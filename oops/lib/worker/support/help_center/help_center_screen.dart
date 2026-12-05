@@ -189,7 +189,7 @@ class WorkerHelpCenterScreen extends StatelessWidget {
                   onPressed: () {
                     Navigator.pushNamed(context, '/worker/support/report-issue');
                   },
-                  icon: const Icon(Icons.report_problem_outlined, size: 18),
+                  icon: const Icon(LucideIcons.triangleAlert, size: 18),
                   label: const Text('Report a Specific Job Problem / Dispute'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.error,

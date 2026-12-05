@@ -157,7 +157,7 @@ class InspectorAssignedScreen extends StatelessWidget {
                         Expanded(
                           child: OutlinedButton.icon(
                             onPressed: () => Navigator.pushNamed(context, AppRoutes.customerChat),
-                            icon: Icon(Icons.chat_bubble_outline_rounded, size: 18),
+                            icon: Icon(LucideIcons.messageCircle, size: 18),
                             label: Text('chat'.tr(context)),
                             style: OutlinedButton.styleFrom(
                               foregroundColor: AppColors.primary,

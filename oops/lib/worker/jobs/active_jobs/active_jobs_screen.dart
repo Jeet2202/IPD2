@@ -289,7 +289,7 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
                           );
                           BookingChatBottomSheet.show(context, chatService: chatService);
                         },
-                        icon: const Icon(Icons.chat_bubble_outline_rounded,
+                        icon: const Icon(LucideIcons.messageCircle,
                             size: 18),
                         label: Text('chat'.tr(context)),
                         style: OutlinedButton.styleFrom(

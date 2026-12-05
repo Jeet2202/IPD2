@@ -25,8 +25,10 @@ import StatusBadge from '../../components/common/StatusBadge';
 import EmptyState from '../../components/common/EmptyState';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import { adminService } from '../../services/adminService';
+import { useToast } from '../../components/common/ToastContext';
 
 export default function Workers() {
+  const { addToast } = useToast();
   const [workers, setWorkers] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
@@ -131,7 +133,7 @@ export default function Workers() {
       action={
         <div className="flex items-center gap-3">
           <button
-            onClick={() => alert('Exporting worker database...')}
+            onClick={() => addToast({ title: 'Notice', message: 'Exporting worker database...', type: 'info' })}
             className="flex items-center gap-2 bg-white hover:bg-n50 text-n900 px-3.5 py-2 rounded-xl border border-n200 shadow-xs text-xs font-bold transition-colors"
           >
             <Download className="w-4 h-4 text-primary" />
@@ -139,7 +141,7 @@ export default function Workers() {
           </button>
 
           <button
-            onClick={() => alert('Add Worker form modal placeholder.')}
+            onClick={() => addToast({ title: 'Notice', message: 'Add Worker form modal placeholder.', type: 'info' })}
             className="flex items-center gap-2 bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-xl shadow-xs text-xs font-bold transition-colors"
           >
             <UserPlus className="w-4 h-4" />
@@ -386,7 +388,7 @@ export default function Workers() {
                         <div className="inline-flex items-center gap-1">
                           <button
                             onClick={() =>
-                              alert(`Reviewing KYC verification for ${worker.name}...`)
+                              addToast({ title: 'Notice', message: `Reviewing KYC verification for ${worker.name}...`, type: 'info' })
                             }
                             className="p-1.5 rounded-lg text-primary hover:bg-primary-surface transition-colors font-bold text-xs flex items-center gap-1"
                             title="Review Verification"
@@ -417,7 +419,7 @@ export default function Workers() {
                                 <button
                                   onClick={() => {
                                     setActiveMenuId(null);
-                                    alert(`Viewing profile for ${worker.name}`);
+                                    addToast({ title: 'Notice', message: `Viewing profile for ${worker.name}`, type: 'info' });
                                   }}
                                   className="w-full px-3 py-2 text-xs font-semibold text-n600 hover:bg-n50 flex items-center gap-2"
                                 >

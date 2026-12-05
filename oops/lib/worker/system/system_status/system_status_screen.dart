@@ -173,7 +173,7 @@ class WorkerSystemStatusScreen extends StatelessWidget {
           title: 'Partner Account Flagged',
           description:
               'Your account has been temporarily flagged due to unverified cancellations. Please reach out to support.',
-          icon: Icons.block_rounded,
+          icon: LucideIcons.ban,
           iconBgColor: AppColors.errorSurface,
           iconColor: AppColors.error,
           primaryBtnText: 'Appeal Account Review',

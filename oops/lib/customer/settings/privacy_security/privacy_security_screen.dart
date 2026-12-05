@@ -83,7 +83,7 @@ class _PrivacySecurityScreenState extends State<PrivacySecurityScreen> {
                 child: Column(
                   children: [
                     ListTile(
-                      leading: Icon(Icons.fingerprint_rounded, color: AppColors.primary, size: 22),
+                      leading: Icon(LucideIcons.fingerprint, color: AppColors.primary, size: 22),
                       title: Text('biometric_login'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                       subtitle: Text('unlock_app_using_face_id'.tr(context), style: TextStyle(fontSize: 11, color: AppColors.slate500)),
                       trailing: Switch(

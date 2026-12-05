@@ -194,7 +194,7 @@ class _WorkerWorkProgressScreenState extends State<WorkerWorkProgressScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.photo_outlined,
+                          Icon(LucideIcons.image,
                               color: AppColors.primary, size: 24),
                           SizedBox(height: 4),
                           Text('photo'.tr(context),

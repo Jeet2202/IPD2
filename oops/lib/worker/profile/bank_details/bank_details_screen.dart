@@ -243,7 +243,7 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
                     child: _buildTextField(
                       controller: _ifscController,
                       hintText: 'eg_sbin'.tr(context),
-                      icon: Icons.code_rounded,
+                      icon: LucideIcons.code,
                     ),
                   ),
                   SizedBox(width: 10),

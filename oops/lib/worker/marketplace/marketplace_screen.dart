@@ -531,7 +531,7 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                           child: Icon(
                             _selectedSort == 'recommended'
                                 ? Icons.star_rounded
-                                : Icons.sort_rounded,
+                                : LucideIcons.arrowUpDown,
                             color: _selectedSort == 'recommended'
                                 ? AppColors.warningDark
                                 : AppColors.slate500,
@@ -735,7 +735,7 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                         _handleRefresh();
                       }
                     },
-                    icon: Icon(isAuthError ? Icons.login_rounded : LucideIcons.refreshCw, size: 18),
+                    icon: Icon(isAuthError ? LucideIcons.logIn : LucideIcons.refreshCw, size: 18),
                     label: Text(isAuthError ? 'Log In Again' : 'Try Again'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primary,
@@ -934,7 +934,7 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                     const SizedBox(height: 18),
                     OutlinedButton.icon(
                       onPressed: _clearAllFilters,
-                      icon: const Icon(Icons.filter_alt_off_rounded, size: 16),
+                      icon: const Icon(LucideIcons.filterX, size: 16),
                       label: Text('clear_all_filters'.tr(context)),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.primary,

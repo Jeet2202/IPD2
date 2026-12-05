@@ -223,7 +223,7 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
               DropdownButtonFormField<String>(
                 value: _selectedReason,
                 decoration: InputDecoration(
-                  prefixIcon: const Icon(Icons.help_outline_rounded,
+                  prefixIcon: const Icon(LucideIcons.circleHelp,
                       color: AppColors.slate500),
                   filled: true,
                   fillColor: AppColors.slate50,

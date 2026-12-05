@@ -63,7 +63,7 @@ class AboutScreen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Icon(Icons.rocket_launch_rounded, color: AppColors.primary, size: 22),
+                        Icon(LucideIcons.rocket, color: AppColors.primary, size: 22),
                         SizedBox(width: 10),
                         Text('our_mission'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                       ],

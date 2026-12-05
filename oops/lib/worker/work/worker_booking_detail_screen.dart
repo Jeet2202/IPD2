@@ -485,7 +485,7 @@ class _WorkerBookingDetailScreenState
                     child: const Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.directions_rounded, size: 14, color: AppColors.primary),
+                        Icon(LucideIcons.navigation, size: 14, color: AppColors.primary),
                         SizedBox(width: 4),
                         Text(
                           'Open Maps',
@@ -534,7 +534,7 @@ class _WorkerBookingDetailScreenState
             ),
             if (addr.landmark != null && addr.landmark!.isNotEmpty) ...[
               const SizedBox(height: 6),
-              _infoRow(Icons.flag_outlined, 'Landmark: ${addr.landmark}'),
+              _infoRow(LucideIcons.flag, 'Landmark: ${addr.landmark}'),
             ],
           ],
         ),
@@ -587,7 +587,7 @@ class _WorkerBookingDetailScreenState
             if (_isLocationSharing) ...[
               const Divider(height: 24),
               if (_distanceMeters != null)
-                _infoRow(Icons.route_outlined, 'Distance to Customer: ${(_distanceMeters! / 1000).toStringAsFixed(1)} km'),
+                _infoRow(LucideIcons.route, 'Distance to Customer: ${(_distanceMeters! / 1000).toStringAsFixed(1)} km'),
               const SizedBox(height: 8),
               if (_etaMinutes != null)
                 _infoRow(LucideIcons.timer, 'Estimated Time of Arrival: $_etaMinutes min'),
@@ -660,7 +660,7 @@ class _WorkerBookingDetailScreenState
               if (_booking.inspectionStatus != null) ...[
                 const SizedBox(height: 6),
                 _infoRow(
-                  Icons.timeline_rounded,
+                  LucideIcons.chartLine,
                   'Inspection Status: ${_booking.inspectionStatus!.humanized}',
                 ),
               ],

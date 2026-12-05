@@ -30,14 +30,15 @@ export default function Navbar({ onOpenMobileSidebar }) {
 
   // Compute page title dynamically from route
   const getPageTitle = () => {
+    // Longest matching nav path wins, so detail pages (/admin/jobs/JOB-1) show "Jobs".
+    let best = null;
     for (const group of NAVIGATION_ITEMS) {
       for (const item of group.items) {
-        if (item.path === location.pathname) {
-          return item.name;
-        }
+        const hit = location.pathname === item.path || location.pathname.startsWith(item.path + '/');
+        if (hit && (!best || item.path.length > best.path.length)) best = item;
       }
     }
-    return 'Dashboard';
+    return best ? best.name : 'Dashboard';
   };
 
   return (

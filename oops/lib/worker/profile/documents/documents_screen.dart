@@ -133,7 +133,7 @@ class WorkerDocumentsScreen extends StatelessWidget {
                 height: 52,
                 child: OutlinedButton.icon(
                   onPressed: () => Navigator.pushNamed(context, '/worker/verification/kyc'),
-                  icon: Icon(Icons.upload_file_rounded, size: 18),
+                  icon: Icon(LucideIcons.fileUp, size: 18),
                   label: Text('upload_additional_doc'.tr(context)),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.primary,

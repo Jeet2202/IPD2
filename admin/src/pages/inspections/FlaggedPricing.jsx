@@ -18,8 +18,10 @@ import StatusBadge from '../../components/common/StatusBadge';
 import EmptyState from '../../components/common/EmptyState';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import { FLAGGED_PRICING_DATA } from '../../data/flaggedPricing';
+import { useToast } from '../../components/common/ToastContext';
 
 export default function FlaggedPricing() {
+  const { addToast } = useToast();
   const navigate = useNavigate();
 
   const [cases, setCases] = useState(FLAGGED_PRICING_DATA);
@@ -59,7 +61,7 @@ export default function FlaggedPricing() {
         )
       );
       setSelectedCase(null);
-      alert(`Case ${selectedCase.caseId} resolved with action: ${actionName}`);
+      addToast({ title: 'Done', message: `Case ${selectedCase.caseId} resolved with action: ${actionName}`, type: 'success' });
     }
   };
 

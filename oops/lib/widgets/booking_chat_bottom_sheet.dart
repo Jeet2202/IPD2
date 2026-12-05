@@ -131,7 +131,7 @@ class _BookingChatBottomSheetState extends State<BookingChatBottomSheet> {
                 onTap: () => _pickImage(ImageSource.gallery),
               ),
               ListTile(
-                leading: Icon(Icons.insert_drive_file, color: AppColors.primary),
+                leading: Icon(LucideIcons.file, color: AppColors.primary),
                 title: Text('document_pdf'.tr(context)),
                 onTap: _pickDocument,
               ),
@@ -269,7 +269,7 @@ class _BookingChatBottomSheetState extends State<BookingChatBottomSheet> {
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Icon(Icons.picture_as_pdf, color: isMe ? Colors.white : AppColors.error, size: 28),
+                                  Icon(LucideIcons.fileText, color: isMe ? Colors.white : AppColors.error, size: 28),
                                   SizedBox(width: 8),
                                   Flexible(
                                     child: Column(
@@ -311,7 +311,7 @@ class _BookingChatBottomSheetState extends State<BookingChatBottomSheet> {
                         if (isMe) ...[
                           SizedBox(height: 4),
                           Icon(
-                            msg.isRead ? Icons.done_all : LucideIcons.check,
+                            msg.isRead ? LucideIcons.checkCheck : LucideIcons.check,
                             size: 14,
                             color: msg.isRead ? AppColors.blue300 : Colors.white70,
                           ),

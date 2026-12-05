@@ -149,7 +149,7 @@ class ReviewDisplayCard extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      Icon(Icons.thumb_up_rounded, size: 12, color: AppColors.successDark),
+                      Icon(LucideIcons.thumbsUp, size: 12, color: AppColors.successDark),
                       SizedBox(width: 4),
                       Text('recommended'.tr(context),
                         style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.emerald700),

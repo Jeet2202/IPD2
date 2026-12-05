@@ -222,7 +222,7 @@ class _WorkerInspectionChecklistScreenState
                           ),
                         );
                       },
-                      icon: const Icon(Icons.videocam_outlined, size: 18),
+                      icon: const Icon(LucideIcons.video, size: 18),
                       label: Text('record_clip'.tr(context)),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.accentSky,

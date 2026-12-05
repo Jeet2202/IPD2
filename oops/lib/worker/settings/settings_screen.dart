@@ -470,7 +470,7 @@ class _WorkerSettingsScreenState extends State<WorkerSettingsScreen> {
                 child: Column(
                   children: [
                     _SettingTile(
-                      icon: Icons.help_outline_rounded,
+                      icon: LucideIcons.circleHelp,
                       title: 'Partner Support Center',
                       onTap: () => Navigator.pushNamed(context, AppRoutes.workerSupport),
                     ),

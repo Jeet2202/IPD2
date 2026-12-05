@@ -18,8 +18,10 @@ import EmptyState from '../../components/common/EmptyState';
 import { TableSkeleton } from '../../components/common/SkeletonLoader';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import { adminService } from '../../services/adminService';
+import { useToast } from '../../components/common/ToastContext';
 
 export default function Jobs() {
+  const { addToast } = useToast();
   const navigate = useNavigate();
 
   const [jobs, setJobs] = useState([]);
@@ -89,7 +91,7 @@ export default function Jobs() {
       action={
         <div className="flex items-center gap-3">
           <button
-            onClick={() => alert('Exporting jobs log...')}
+            onClick={() => addToast({ title: 'Notice', message: 'Exporting jobs log...', type: 'info' })}
             className="flex items-center gap-2 bg-white hover:bg-n50 text-n900 px-3.5 py-2 rounded-xl border border-n200 shadow-xs text-xs font-bold transition-colors"
           >
             <Download className="w-4 h-4 text-primary" />

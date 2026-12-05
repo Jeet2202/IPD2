@@ -425,7 +425,7 @@ class _ZoomControls extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         _ZoomBtn(
-          icon: Icons.remove,
+          icon: LucideIcons.minus,
           onPressed: onZoomOut,
         ),
       ],

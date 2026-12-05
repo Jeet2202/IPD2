@@ -195,7 +195,7 @@ class _ServiceFaqScreenState extends State<ServiceFaqScreen> {
                       height: 48,
                       child: ElevatedButton.icon(
                         onPressed: () {},
-                        icon: Icon(Icons.chat_bubble_outline_rounded, size: 18),
+                        icon: Icon(LucideIcons.messageCircle, size: 18),
                         label: Text('contact_support'.tr(context), style: TextStyle(fontWeight: FontWeight.w700)),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.primary,

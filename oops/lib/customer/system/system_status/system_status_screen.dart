@@ -47,7 +47,7 @@ class _SystemStatusScreenState extends State<SystemStatusScreen> {
         };
       case SystemState.serverError:
         return {
-          'icon': Icons.dns_rounded,
+          'icon': LucideIcons.server,
           'color': AppColors.error,
           'title': '500 • Server Error',
           'desc': 'Something went wrong on our end. Our technical team has been notified.',

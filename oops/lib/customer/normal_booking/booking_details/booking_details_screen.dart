@@ -579,7 +579,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                       children: [
                         Row(
                           children: [
-                            Icon(Icons.today_rounded, color: AppColors.primary, size: 22),
+                            Icon(LucideIcons.calendar, color: AppColors.primary, size: 22),
                             SizedBox(width: 12),
                             Text(
                               '${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}',

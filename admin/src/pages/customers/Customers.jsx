@@ -20,8 +20,10 @@ import StatusBadge from '../../components/common/StatusBadge';
 import EmptyState from '../../components/common/EmptyState';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import { adminService } from '../../services/adminService';
+import { useToast } from '../../components/common/ToastContext';
 
 export default function Customers() {
+  const { addToast } = useToast();
   const navigate = useNavigate();
 
   // State management for dataset, search, filters & pagination
@@ -107,7 +109,7 @@ export default function Customers() {
       subtitle="Manage customer accounts and platform activity."
       action={
         <button
-          onClick={() => alert('Exporting customer report as CSV...')}
+          onClick={() => addToast({ title: 'Notice', message: 'Exporting customer report as CSV...', type: 'info' })}
           className="flex items-center gap-2 bg-white hover:bg-n50 text-n900 px-4 py-2 rounded-xl border border-n200 shadow-xs text-xs font-bold transition-colors"
         >
           <Download className="w-4 h-4 text-primary" />

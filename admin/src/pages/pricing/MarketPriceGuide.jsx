@@ -22,8 +22,10 @@ import ConfirmModal from '../../components/common/ConfirmModal';
 import PricingNavTabs from '../../components/pricing/PricingNavTabs';
 import { MARKET_PRICES_DATA } from '../../data/marketPrices';
 import { SERVICES_DATA } from '../../data/services';
+import { useToast } from '../../components/common/ToastContext';
 
 export default function MarketPriceGuide() {
+  const { addToast } = useToast();
   const navigate = useNavigate();
   const [prices, setPrices] = useState(MARKET_PRICES_DATA);
   const [searchTerm, setSearchTerm] = useState('');
@@ -72,7 +74,7 @@ export default function MarketPriceGuide() {
       action={
         <div className="flex items-center gap-3">
           <button
-            onClick={() => alert('Import CSV pricing sheet placeholder...')}
+            onClick={() => addToast({ title: 'Notice', message: 'Import CSV pricing sheet placeholder...', type: 'info' })}
             className="flex items-center gap-2 bg-white hover:bg-n50 text-n900 px-3.5 py-2 rounded-xl border border-n200 shadow-xs text-xs font-bold transition-colors"
           >
             <Upload className="w-4 h-4 text-n500" />
@@ -80,7 +82,7 @@ export default function MarketPriceGuide() {
           </button>
 
           <button
-            onClick={() => alert('Exporting active pricing catalog...')}
+            onClick={() => addToast({ title: 'Notice', message: 'Exporting active pricing catalog...', type: 'info' })}
             className="flex items-center gap-2 bg-white hover:bg-n50 text-n900 px-3.5 py-2 rounded-xl border border-n200 shadow-xs text-xs font-bold transition-colors"
           >
             <Download className="w-4 h-4 text-primary" />

@@ -633,7 +633,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                   controller: _landmarkCtrl,
                   label: 'Landmark (Optional)',
                   hint: 'Near Metro Station, etc.',
-                  icon: Icons.push_pin_outlined,
+                  icon: LucideIcons.pin,
                   backendError: _fieldErrors['landmark'],
                   isRequired: false,
                   textCapitalization: TextCapitalization.sentences,

@@ -760,7 +760,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                   ? LucideIcons.circleCheck
                   : _booking!.isCancelled
                       ? LucideIcons.circleX
-                      : Icons.sync_rounded,
+                      : LucideIcons.refreshCw,
               color: statusColor,
               size: 24,
             ),

@@ -182,7 +182,7 @@ class _WorkerCustomerDecisionScreenState
                   children: [
                     Row(
                       children: [
-                        const Icon(Icons.chat_bubble_outline_rounded,
+                        const Icon(LucideIcons.messageCircle,
                             color: AppColors.primary, size: 20),
                         const SizedBox(width: 8),
                         Text(

@@ -515,7 +515,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 child: Column(
                   children: [
                     _SettingTile(
-                      icon: Icons.help_outline_rounded,
+                      icon: LucideIcons.circleHelp,
                       title: 'Help & Support Center',
                       onTap: () => Navigator.pushNamed(context, AppRoutes.helpSupport),
                     ),

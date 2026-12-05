@@ -415,7 +415,7 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
                   color: Colors.white.withValues(alpha: 0.15),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(Icons.radar_rounded, color: Colors.white, size: 24),
+                child: Icon(LucideIcons.radar, color: Colors.white, size: 24),
               ),
               SizedBox(width: 12),
               Expanded(

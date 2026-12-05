@@ -157,7 +157,7 @@ class BookingTimelineWidget extends StatelessWidget {
         return Icons.note_add_rounded;
       case 'assigned':
       case 'accepted':
-        return Icons.person_add_rounded;
+        return LucideIcons.userPlus;
       case 'worker_en_route':
         return LucideIcons.car;
       case 'arrived':

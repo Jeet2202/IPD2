@@ -272,7 +272,7 @@ class WorkerNavigationScreen extends StatelessWidget {
                         },
                       ),
                       IconButton(
-                        icon: Icon(Icons.chat_bubble_outline_rounded,
+                        icon: Icon(LucideIcons.messageCircle,
                             color: AppColors.primary),
                         onPressed: () {
                           final chatService = BookingChatService(

@@ -55,7 +55,7 @@ class LiveTrackingScreen extends StatelessWidget {
                       ),
                       child: Row(
                         children: [
-                          Icon(Icons.directions_bike_rounded, size: 16, color: AppColors.primary),
+                          Icon(LucideIcons.bike, size: 16, color: AppColors.primary),
                           SizedBox(width: 6),
                           Text('18_km_away'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                         ],
@@ -162,7 +162,7 @@ class LiveTrackingScreen extends StatelessWidget {
                         icon: Container(
                           padding: EdgeInsets.all(8),
                           decoration: BoxDecoration(color: AppColors.primarySurface, shape: BoxShape.circle),
-                          child: Icon(Icons.chat_bubble_outline_rounded, color: AppColors.primary, size: 20),
+                          child: Icon(LucideIcons.messageCircle, color: AppColors.primary, size: 20),
                         ),
                         onPressed: () => Navigator.pushNamed(context, AppRoutes.customerChat),
                       ),

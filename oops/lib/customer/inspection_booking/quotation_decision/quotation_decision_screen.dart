@@ -108,7 +108,7 @@ class _QuotationDecisionScreenState extends State<QuotationDecisionScreen> {
               // ── 2. Negotiate Accordion ──────────────────────────────
               OutlinedButton.icon(
                 onPressed: () => setState(() => _isNegotiating = !_isNegotiating),
-                icon: Icon(Icons.handshake_outlined, size: 20),
+                icon: Icon(LucideIcons.handshake, size: 20),
                 label: Text(_isNegotiating ? 'Hide Negotiation Panel' : 'Negotiate / Counter Offer'),
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size(double.infinity, 52),
@@ -137,7 +137,7 @@ class _QuotationDecisionScreenState extends State<QuotationDecisionScreen> {
                         keyboardType: TextInputType.number,
                         style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900),
                         decoration: InputDecoration(
-                          prefixIcon: Icon(Icons.currency_rupee_rounded, color: AppColors.primary, size: 18),
+                          prefixIcon: Icon(LucideIcons.indianRupee, color: AppColors.primary, size: 18),
                           contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                           border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                         ),

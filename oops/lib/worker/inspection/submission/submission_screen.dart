@@ -155,7 +155,7 @@ class WorkerInspectionSubmissionScreen extends StatelessWidget {
                         color: AppColors.primarySurface,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.picture_as_pdf_rounded,
+                      child: const Icon(LucideIcons.fileText,
                           color: AppColors.primary, size: 24),
                     ),
                     const SizedBox(width: 12),

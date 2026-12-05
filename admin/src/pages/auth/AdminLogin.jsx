@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Mail, Lock, Eye, EyeOff, ShieldCheck, ArrowRight } from 'lucide-react';
+import { useToast } from '../../components/common/ToastContext';
 
 export default function AdminLogin() {
+  const { addToast } = useToast();
   const navigate = useNavigate();
   const [email, setEmail] = useState('admin@kaamsetu.com');
   const [password, setPassword] = useState('admin123');
@@ -170,7 +172,7 @@ export default function AdminLogin() {
               href="#forgot"
               onClick={(e) => {
                 e.preventDefault();
-                alert('Contact system administrator for password resets.');
+                addToast({ title: 'Notice', message: 'Contact system administrator for password resets.', type: 'info' });
               }}
               className="font-bold text-primary hover:underline"
             >

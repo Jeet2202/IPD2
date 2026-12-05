@@ -353,7 +353,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           const SizedBox(height: 16),
           _InfoRow(icon: Icons.phone_android_rounded, label: 'alternate_phone'.tr(context), value: altPhone),
           const SizedBox(height: 12),
-          _InfoRow(icon: Icons.cake_rounded, label: 'date_of_birth'.tr(context), value: dob),
+          _InfoRow(icon: LucideIcons.cake, label: 'date_of_birth'.tr(context), value: dob),
           const SizedBox(height: 12),
           _InfoRow(icon: LucideIcons.user, label: 'gender'.tr(context), value: gender),
           const SizedBox(height: 12),
@@ -411,7 +411,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             onTap: () => Navigator.pushNamed(context, AppRoutes.notifications),
           ),
           _MenuItem(
-            icon: Icons.help_outline_rounded,
+            icon: LucideIcons.circleHelp,
             title: 'help_support'.tr(context),
             onTap: () => Navigator.pushNamed(context, AppRoutes.helpSupport),
           ),

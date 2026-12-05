@@ -144,7 +144,7 @@ class _BookingCommunicationSectionState extends State<BookingCommunicationSectio
               height: 48,
               child: ElevatedButton.icon(
                 onPressed: _openChat,
-                icon: Icon(Icons.chat_bubble_rounded, size: 20),
+                icon: Icon(LucideIcons.messageCircle, size: 20),
                 label: Text(widget.isWorker ? 'Chat with Customer' : 'Chat with Worker'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,

@@ -213,7 +213,7 @@ class _FavoriteProfessionalsScreenState extends State<FavoriteProfessionalsScree
               width: 80,
               height: 80,
               decoration: const BoxDecoration(color: AppColors.red50, shape: BoxShape.circle),
-              child: const Icon(Icons.favorite_border_rounded, color: AppColors.error, size: 40),
+              child: const Icon(LucideIcons.heart, color: AppColors.error, size: 40),
             ),
             const SizedBox(height: 16),
             Text('no_favorite_professionals_yet'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900)),

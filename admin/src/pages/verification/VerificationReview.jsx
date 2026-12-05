@@ -20,8 +20,10 @@ import StatusBadge from '../../components/common/StatusBadge';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import { adminService } from '../../services/adminService';
 import { VERIFICATION_REQUESTS } from '../../data/verifications';
+import { useToast } from '../../components/common/ToastContext';
 
 export default function VerificationReview() {
+  const { addToast } = useToast();
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -97,13 +99,13 @@ export default function VerificationReview() {
       const res = await adminService.reviewVerification(request.id, targetAction, adminNote);
       if (res) {
         setRequest((prev) => ({ ...prev, status: decisionStatus }));
-        alert(`Verification status updated to: ${decisionStatus}`);
+        addToast({ title: 'Done', message: `Verification status updated to: ${decisionStatus}`, type: 'success' });
         navigate('/admin/verifications');
       } else {
-        alert('Failed to update verification status. Check backend connection.');
+        addToast({ title: 'Something went wrong', message: 'Failed to update verification status. Check backend connection.', type: 'error' });
       }
     } catch (e) {
-      alert(`Error updating verification: ${e.message}`);
+      addToast({ title: 'Something went wrong', message: `Error updating verification: ${e.message}`, type: 'error' });
     } finally {
       setIsSubmitting(false);
     }

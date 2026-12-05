@@ -491,7 +491,7 @@ class _WorkerKycVerificationScreenState
                     ] else if (_uploadedDocId != null) ...[
                       const Icon(LucideIcons.circleCheck, color: AppColors.success, size: 28),
                     ] else ...[
-                      const Icon(Icons.cloud_upload_outlined, color: AppColors.primary, size: 28),
+                      const Icon(LucideIcons.cloudUpload, color: AppColors.primary, size: 28),
                     ],
                     const SizedBox(width: 14),
                     Expanded(

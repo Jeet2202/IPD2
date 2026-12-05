@@ -129,7 +129,7 @@ class _InspectionDetailsScreenState extends State<InspectionDetailsScreen> {
                   },
                 ),
                 ListTile(
-                  leading: Icon(Icons.videocam_rounded, color: AppColors.primary),
+                  leading: Icon(LucideIcons.video, color: AppColors.primary),
                   title: Text('record_video_camera'.tr(context)),
                   onTap: () {
                     Navigator.pop(ctx);

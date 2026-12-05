@@ -409,7 +409,7 @@ class _QuotationHistoryTimelineScreenState
       case 'worker_assigned':
         return _EventStyle(
           title: 'Worker Assigned',
-          icon: Icons.person_add_alt_1_rounded,
+          icon: LucideIcons.userPlus,
           bgColor: AppColors.emerald50,
           fgColor: AppColors.emerald700,
         );

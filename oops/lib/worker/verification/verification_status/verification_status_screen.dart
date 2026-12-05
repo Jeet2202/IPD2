@@ -136,7 +136,7 @@ class WorkerVerificationStatusScreen extends StatelessWidget {
                 subtitle: 'Trade experience & service area setup',
                 status: 'Verified',
                 statusColor: AppColors.success,
-                icon: Icons.construction_rounded,
+                icon: LucideIcons.hardHat,
                 isCompleted: true,
                 isLast: false,
               ),

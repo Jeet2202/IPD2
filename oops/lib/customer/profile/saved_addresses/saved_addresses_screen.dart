@@ -513,7 +513,7 @@ class _AddressCard extends StatelessWidget {
             SizedBox(height: 4),
             Row(
               children: [
-                Icon(Icons.push_pin_rounded, size: 12, color: AppColors.slate400),
+                Icon(LucideIcons.pin, size: 12, color: AppColors.slate400),
                 SizedBox(width: 4),
                 Expanded(
                   child: Text(

@@ -22,8 +22,10 @@ import StatusBadge from '../../components/common/StatusBadge';
 import { INSPECTION_REPORTS_DATA } from '../../data/inspectionReports';
 import { INSPECTIONS_DATA } from '../../data/inspections';
 import { PRICE_ASSESSMENTS_DATA } from '../../data/priceAssessments';
+import { useToast } from '../../components/common/ToastContext';
 
 export default function InspectionReportDetails() {
+  const { addToast } = useToast();
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -55,7 +57,7 @@ export default function InspectionReportDetails() {
 
           <div className="flex items-center gap-3">
             <button
-              onClick={() => alert('Downloading official diagnosis PDF...')}
+              onClick={() => addToast({ title: 'Notice', message: 'Downloading official diagnosis PDF...', type: 'info' })}
               className="flex items-center gap-2 bg-white hover:bg-n50 text-n900 px-3.5 py-2 rounded-xl border border-n200 shadow-xs text-xs font-bold transition-colors"
             >
               <Download className="w-4 h-4 text-primary" />

@@ -328,8 +328,8 @@ class _WorkerEarningsDashboardScreenState
                           ),
                           child: Icon(
                             isCredit
-                                ? Icons.arrow_downward_rounded
-                                : Icons.arrow_upward_rounded,
+                                ? LucideIcons.arrowDown
+                                : LucideIcons.arrowUp,
                             color: isCredit
                                 ? AppColors.success
                                 : AppColors.primary,

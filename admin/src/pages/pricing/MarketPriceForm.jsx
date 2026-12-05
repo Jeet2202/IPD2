@@ -6,8 +6,10 @@ import PageContainer from '../../components/layout/PageContainer';
 import { MARKET_PRICES_DATA } from '../../data/marketPrices';
 import { SERVICES_DATA } from '../../data/services';
 import { SERVICE_CATEGORIES } from '../../data/serviceCategories';
+import { useToast } from '../../components/common/ToastContext';
 
 export default function MarketPriceForm() {
+  const { addToast } = useToast();
   const { id } = useParams();
   const navigate = useNavigate();
   const isEditMode = Boolean(id);
@@ -50,7 +52,7 @@ export default function MarketPriceForm() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (validate()) {
-      alert(`Market Price Rule ${isEditMode ? 'updated' : 'created'} successfully!`);
+      addToast({ title: 'Done', message: `Market Price Rule ${isEditMode ? 'updated' : 'created'} successfully!`, type: 'success' });
       navigate('/admin/pricing');
     }
   };

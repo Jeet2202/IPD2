@@ -209,7 +209,7 @@ class BookingStatusScreen extends StatelessWidget {
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: () {},
-                      icon: Icon(Icons.help_outline_rounded, size: 18),
+                      icon: Icon(LucideIcons.circleHelp, size: 18),
                       label: Text('get_support'.tr(context)),
                       style: OutlinedButton.styleFrom(
                         padding: EdgeInsets.symmetric(vertical: 14),

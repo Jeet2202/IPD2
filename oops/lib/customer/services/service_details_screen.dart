@@ -231,7 +231,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                           Row(
                             children: [
                               _buildCircleIconButton(
-                                icon: _isBookmarked ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+                                icon: _isBookmarked ? Icons.bookmark_rounded : LucideIcons.bookmark,
                                 iconColor: _isBookmarked ? AppColors.primary : AppColors.textPrimary,
                                 onTap: () => setState(() => _isBookmarked = !_isBookmarked),
                               ),

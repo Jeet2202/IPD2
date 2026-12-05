@@ -156,7 +156,7 @@ class LiveInspectionTrackingScreen extends StatelessWidget {
                         icon: Container(
                           padding: EdgeInsets.all(8),
                           decoration: BoxDecoration(color: AppColors.primarySurface, shape: BoxShape.circle),
-                          child: Icon(Icons.chat_bubble_outline_rounded, color: AppColors.primary, size: 20),
+                          child: Icon(LucideIcons.messageCircle, color: AppColors.primary, size: 20),
                         ),
                         onPressed: () => Navigator.pushNamed(context, AppRoutes.customerChat),
                       ),

@@ -283,7 +283,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
       icon = LucideIcons.calendarDays;
       color = AppColors.primary; // Blue
     } else if (notif.type == 'new_message' || notif.type == 'new_media') {
-      icon = Icons.chat_bubble_outline_rounded;
+      icon = LucideIcons.messageCircle;
       color = AppColors.success; // Green
     } else if (notif.type == 'system') {
       icon = LucideIcons.info;

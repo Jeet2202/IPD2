@@ -19,8 +19,10 @@ import EmptyState from '../../components/common/EmptyState';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import { adminService } from '../../services/adminService';
 import { SERVICE_CATEGORIES } from '../../data/serviceCategories';
+import { useToast } from '../../components/common/ToastContext';
 
 export default function Services() {
+  const { addToast } = useToast();
   const [services, setServices] = useState([]);
   const [categories, setCategories] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -354,9 +356,7 @@ export default function Services() {
                         <div className="inline-flex items-center gap-2">
                           <button
                             onClick={() =>
-                              alert(
-                                `Market Pricing configuration for ${svc.name} will be added in the next pricing module.`
-                              )
+                              addToast({ title: 'Notice', message: `Market Pricing configuration for ${svc.name} will be added in the next pricing module.`, type: 'info' })
                             }
                             className="px-2 py-1 bg-n50 hover:bg-n100 text-primary font-bold text-[11px] rounded-lg border border-n200"
                           >

@@ -135,7 +135,7 @@ class RecentlyViewedScreen extends StatelessWidget {
                           children: [
                             OutlinedButton.icon(
                               onPressed: () {},
-                              icon: const Icon(Icons.favorite_border_rounded, size: 16),
+                              icon: const Icon(LucideIcons.heart, size: 16),
                               label: Text('save'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
                               style: OutlinedButton.styleFrom(
                                 side: const BorderSide(color: AppColors.slate300),

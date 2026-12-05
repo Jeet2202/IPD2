@@ -41,7 +41,7 @@ class RevisedQuotationScreen extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      Icon(Icons.handshake_rounded, color: AppColors.green600, size: 30),
+                      Icon(LucideIcons.handshake, color: AppColors.green600, size: 30),
                       SizedBox(width: 14),
                       Expanded(
                         child: Column(
