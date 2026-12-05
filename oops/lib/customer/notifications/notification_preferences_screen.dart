@@ -1,6 +1,8 @@
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../services/notification_service.dart';
 import '../../l10n/app_translations.dart';
+import '../../widgets/app_loader.dart';
 
 class NotificationPreferencesScreen extends StatefulWidget {
   const NotificationPreferencesScreen({super.key});
@@ -68,7 +70,7 @@ class _NotificationPreferencesScreenState extends State<NotificationPreferencesS
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('preferences_saved_successfully'.tr(context)),
-            backgroundColor: Color(0xFF10B981),
+            backgroundColor: AppColors.success,
           ),
         );
       }
@@ -77,7 +79,7 @@ class _NotificationPreferencesScreenState extends State<NotificationPreferencesS
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Failed to save preferences: $e'),
-            backgroundColor: const Color(0xFFEF4444),
+            backgroundColor: AppColors.error,
           ),
         );
       }
@@ -87,17 +89,17 @@ class _NotificationPreferencesScreenState extends State<NotificationPreferencesS
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         title: Text('notification_preferences'.tr(context),
-          style: TextStyle(color: Color(0xFF0F172A), fontSize: 18, fontWeight: FontWeight.w700),
+          style: TextStyle(color: AppColors.slate900, fontSize: 18, fontWeight: FontWeight.w700),
         ),
-        iconTheme: const IconThemeData(color: Color(0xFF0F172A)),
+        iconTheme: const IconThemeData(color: AppColors.slate900),
       ),
       body: _isLoading
-          ? Center(child: CircularProgressIndicator(color: Color(0xFF2563EB)))
+          ? const AppLoader()
           : _errorMessage != null
-              ? Center(child: Text('Error: $_errorMessage', style: TextStyle(color: Colors.red)))
+              ? Center(child: Text('Error: $_errorMessage', style: TextStyle(color: AppColors.error)))
               : ListView(
                   padding: EdgeInsets.symmetric(horizontal: 16, vertical: 24),
                   children: [
@@ -148,8 +150,8 @@ class _NotificationPreferencesScreenState extends State<NotificationPreferencesS
         style: TextStyle(
           fontSize: 14,
           fontWeight: FontWeight.w600,
-          color: Color(0xFF64748B),
-          letterSpacing: 0.5,
+          color: AppColors.slate500,
+          letterSpacing: 0.2,
         ),
       ),
     );
@@ -161,14 +163,14 @@ class _NotificationPreferencesScreenState extends State<NotificationPreferencesS
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: SwitchListTile(
         contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-        title: Text(title, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16, color: Color(0xFF0F172A))),
-        subtitle: Text(subtitle, style: TextStyle(fontSize: 13, color: Color(0xFF64748B))),
+        title: Text(title, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16, color: AppColors.slate900)),
+        subtitle: Text(subtitle, style: TextStyle(fontSize: 13, color: AppColors.slate500)),
         value: value,
-        activeColor: const Color(0xFF2563EB),
+        activeColor: AppColors.primary,
         onChanged: onChanged,
       ),
     );
@@ -181,12 +183,12 @@ class _NotificationPreferencesScreenState extends State<NotificationPreferencesS
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16, color: Color(0xFF0F172A))),
+          Text(label, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16, color: AppColors.slate900)),
           InkWell(
             onTap: () async {
               final timeParts = time.split(':');
@@ -201,12 +203,12 @@ class _NotificationPreferencesScreenState extends State<NotificationPreferencesS
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
-                color: const Color(0xFFF1F5F9),
+                color: AppColors.slate100,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
                 time,
-                style: TextStyle(fontWeight: FontWeight.w600, color: Color(0xFF2563EB)),
+                style: TextStyle(fontWeight: FontWeight.w600, color: AppColors.primary),
               ),
             ),
           ),

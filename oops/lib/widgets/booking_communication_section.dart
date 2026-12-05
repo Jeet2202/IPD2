@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -71,7 +72,7 @@ class _BookingCommunicationSectionState extends State<BookingCommunicationSectio
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Copied phone number ($cleanPhone) to clipboard! Opening phone app...'),
-          backgroundColor: const Color(0xFF10B981),
+          backgroundColor: AppColors.success,
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -106,14 +107,14 @@ class _BookingCommunicationSectionState extends State<BookingCommunicationSectio
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             widget.isWorker ? 'Connect with Customer' : 'Connect with your Worker',
-            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
+            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
           ),
           SizedBox(height: 12),
 
@@ -121,16 +122,16 @@ class _BookingCommunicationSectionState extends State<BookingCommunicationSectio
             Container(
               padding: EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFFF1F5F9),
+                color: AppColors.slate100,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Row(
                 children: [
-                  Icon(Icons.hourglass_empty_rounded, color: Color(0xFF64748B), size: 20),
+                  Icon(LucideIcons.hourglass, color: AppColors.slate500, size: 20),
                   SizedBox(width: 12),
                   Expanded(
                     child: Text('waiting_for_a_worker_communication'.tr(context),
-                      style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                      style: TextStyle(fontSize: 13, color: AppColors.slate500),
                     ),
                   ),
                 ],
@@ -166,10 +167,10 @@ class _BookingCommunicationSectionState extends State<BookingCommunicationSectio
                       : (widget.booking.workerPhone ?? '');
                   _makePhoneCall(phone);
                 },
-                icon: Icon(Icons.phone_rounded, size: 20),
+                icon: Icon(LucideIcons.phone, size: 20),
                 label: Text(widget.isWorker ? 'Call Customer' : 'Call Worker'),
                 style: OutlinedButton.styleFrom(
-                  side: BorderSide(color: Color(0xFFCBD5E1)),
+                  side: BorderSide(color: AppColors.slate300),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
               ),
@@ -188,10 +189,10 @@ class _BookingCommunicationSectionState extends State<BookingCommunicationSectio
                       SnackBar(content: Text('live_tracking_will_be_launched'.tr(context))),
                     );
                   },
-                  icon: Icon(Icons.location_on_rounded, size: 20, color: Color(0xFF0D9488)),
+                  icon: Icon(LucideIcons.mapPin, size: 20, color: AppColors.teal600),
                   label: Text('live_track_worker'.tr(context)),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: const Color(0xFF0D9488),
+                    foregroundColor: AppColors.teal600,
                     side: BorderSide(color: Color(0xFF99F6E4)),
                     backgroundColor: const Color(0xFFF0FDFA),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),

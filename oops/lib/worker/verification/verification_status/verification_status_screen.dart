@@ -1,5 +1,6 @@
 // File: lib/worker/verification/verification_status/verification_status_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import '../../../app/theme/app_colors.dart';
 
@@ -14,7 +15,7 @@ class WorkerVerificationStatusScreen extends StatelessWidget {
         backgroundColor: AppColors.surface,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded),
+          icon: const Icon(LucideIcons.arrowLeft),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
@@ -37,11 +38,7 @@ class WorkerVerificationStatusScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [AppColors.primarySurface, Color(0xFFDBEAFE)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: AppColors.primarySurface,
                   borderRadius: BorderRadius.circular(24),
                   border: Border.all(
                       color: AppColors.primary.withValues(alpha: 0.2)),
@@ -57,7 +54,7 @@ class WorkerVerificationStatusScreen extends StatelessWidget {
                       ),
                       child: const Center(
                         child: Icon(
-                          Icons.verified_user_rounded,
+                          LucideIcons.shieldCheck,
                           size: 36,
                           color: AppColors.primary,
                         ),
@@ -75,11 +72,11 @@ class WorkerVerificationStatusScreen extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w800,
-                                  color: Color(0xFF0F172A),
+                                  color: AppColors.slate900,
                                 ),
                               ),
                               const SizedBox(width: 8),
-                              _buildStatusBadge('IN REVIEW', const Color(0xFFF59E0B)),
+                              _buildStatusBadge('In review', AppColors.warning),
                             ],
                           ),
                           const SizedBox(height: 6),
@@ -88,7 +85,7 @@ class WorkerVerificationStatusScreen extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFF0EA5E9),
+                              color: AppColors.accentSky,
                             ),
                           ),
                         ],
@@ -105,7 +102,7 @@ class WorkerVerificationStatusScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                   letterSpacing: -0.4,
                 ),
               ),
@@ -117,8 +114,8 @@ class WorkerVerificationStatusScreen extends StatelessWidget {
                 title: 'Personal Information',
                 subtitle: 'Name, Photo, Address & Contact Details',
                 status: 'Verified',
-                statusColor: const Color(0xFF10B981),
-                icon: Icons.person_rounded,
+                statusColor: AppColors.success,
+                icon: LucideIcons.user,
                 isCompleted: true,
                 isLast: false,
               ),
@@ -127,7 +124,7 @@ class WorkerVerificationStatusScreen extends StatelessWidget {
                 title: 'KYC Document Verification',
                 subtitle: 'Aadhaar Card, PAN & Live Selfie',
                 status: 'Pending Review',
-                statusColor: const Color(0xFFF59E0B),
+                statusColor: AppColors.warning,
                 icon: Icons.badge_rounded,
                 isCompleted: false,
                 isInProgress: true,
@@ -138,7 +135,7 @@ class WorkerVerificationStatusScreen extends StatelessWidget {
                 title: 'Professional Details & Skills',
                 subtitle: 'Trade experience & service area setup',
                 status: 'Verified',
-                statusColor: const Color(0xFF10B981),
+                statusColor: AppColors.success,
                 icon: Icons.construction_rounded,
                 isCompleted: true,
                 isLast: false,
@@ -148,8 +145,8 @@ class WorkerVerificationStatusScreen extends StatelessWidget {
                 title: 'Bank Account & Settlement',
                 subtitle: 'Direct deposit account validation',
                 status: 'Verified',
-                statusColor: const Color(0xFF10B981),
-                icon: Icons.account_balance_rounded,
+                statusColor: AppColors.success,
+                icon: LucideIcons.landmark,
                 isCompleted: true,
                 isLast: false,
               ),
@@ -158,8 +155,8 @@ class WorkerVerificationStatusScreen extends StatelessWidget {
                 title: 'Background Check & Police Clearance',
                 subtitle: 'Safety verification check by partner agency',
                 status: 'In Progress',
-                statusColor: const Color(0xFF0EA5E9),
-                icon: Icons.security_rounded,
+                statusColor: AppColors.accentSky,
+                icon: LucideIcons.shieldCheck,
                 isCompleted: false,
                 isInProgress: true,
                 isLast: true,
@@ -171,16 +168,16 @@ class WorkerVerificationStatusScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF8FAFC),
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  color: AppColors.slate50,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    _buildLegendItem('Verified', const Color(0xFF10B981)),
-                    _buildLegendItem('Pending', const Color(0xFFF59E0B)),
-                    _buildLegendItem('Rejected', const Color(0xFFEF4444)),
+                    _buildLegendItem('Verified', AppColors.success),
+                    _buildLegendItem('Pending', AppColors.warning),
+                    _buildLegendItem('Rejected', AppColors.error),
                   ],
                 ),
               ),
@@ -193,18 +190,18 @@ class WorkerVerificationStatusScreen extends StatelessWidget {
                 height: 54,
                 child: OutlinedButton.icon(
                   onPressed: () => Navigator.pushNamed(context, '/worker/support/help-center'),
-                  icon: const Icon(Icons.headset_mic_outlined,
-                      color: Color(0xFF2563EB)),
+                  icon: const Icon(LucideIcons.headset,
+                      color: AppColors.primary),
                   label: const Text(
                     'Need Help? Contact Partner Support',
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF2563EB),
+                      color: AppColors.primary,
                     ),
                   ),
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: Color(0xFF2563EB), width: 1.5),
+                    side: const BorderSide(color: AppColors.primary, width: 1.5),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),
@@ -241,28 +238,28 @@ class WorkerVerificationStatusScreen extends StatelessWidget {
               height: 38,
               decoration: BoxDecoration(
                 color: isCompleted
-                    ? const Color(0xFFD1FAE5)
+                    ? AppColors.successSurface
                     : (isInProgress
-                        ? const Color(0xFFFEF3C7)
-                        : const Color(0xFFF1F5F9)),
+                        ? AppColors.warningSurface
+                        : AppColors.slate100),
                 shape: BoxShape.circle,
                 border: Border.all(
                   color: isCompleted
-                      ? const Color(0xFF10B981)
+                      ? AppColors.success
                       : (isInProgress
-                          ? const Color(0xFFF59E0B)
-                          : const Color(0xFFCBD5E1)),
+                          ? AppColors.warning
+                          : AppColors.slate300),
                   width: 2,
                 ),
               ),
               child: Icon(
-                isCompleted ? Icons.check_rounded : icon,
+                isCompleted ? LucideIcons.check : icon,
                 size: 20,
                 color: isCompleted
-                    ? const Color(0xFF10B981)
+                    ? AppColors.success
                     : (isInProgress
-                        ? const Color(0xFFD97706)
-                        : const Color(0xFF64748B)),
+                        ? AppColors.warningDark
+                        : AppColors.slate500),
               ),
             ),
             if (!isLast)
@@ -270,8 +267,8 @@ class WorkerVerificationStatusScreen extends StatelessWidget {
                 width: 2,
                 height: 46,
                 color: isCompleted
-                    ? const Color(0xFF10B981)
-                    : const Color(0xFFE2E8F0),
+                    ? AppColors.success
+                    : AppColors.slate200,
               ),
           ],
         ),
@@ -284,7 +281,7 @@ class WorkerVerificationStatusScreen extends StatelessWidget {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+              border: Border.all(color: AppColors.slate100, width: 1.5),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.03),
@@ -305,7 +302,7 @@ class WorkerVerificationStatusScreen extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF0F172A),
+                          color: AppColors.slate900,
                         ),
                       ),
                     ),
@@ -317,7 +314,7 @@ class WorkerVerificationStatusScreen extends StatelessWidget {
                   subtitle,
                   style: const TextStyle(
                     fontSize: 12,
-                    color: Color(0xFF64748B),
+                    color: AppColors.slate500,
                   ),
                 ),
               ],
@@ -363,7 +360,7 @@ class WorkerVerificationStatusScreen extends StatelessWidget {
           style: const TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w600,
-            color: Color(0xFF475569),
+            color: AppColors.slate600,
           ),
         ),
       ],

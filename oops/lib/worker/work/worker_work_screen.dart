@@ -3,6 +3,8 @@
 // Worker Work Module — displays all bookings assigned to the worker,
 // segmented by lifecycle status, with lifecycle action capabilities.
 
+import '../../utils/extensions.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import '../../app/theme/app_colors.dart';
 import '../../models/booking_model.dart';
@@ -12,6 +14,7 @@ import '../../widgets/language_selector_widget.dart';
 import '../../widgets/worker_voice_summary_button.dart';
 import '../widgets/worker_bottom_navigation_bar.dart';
 import 'worker_booking_detail_screen.dart';
+import '../../widgets/app_loader.dart';
 
 class WorkerWorkScreen extends StatefulWidget {
   const WorkerWorkScreen({super.key});
@@ -78,7 +81,7 @@ class _WorkerWorkScreenState extends State<WorkerWorkScreen>
     return Scaffold(      appBar: AppBar(
         title: Row(
           children: [
-            const Icon(Icons.work_rounded, color: AppColors.primary, size: 22),
+            const Icon(LucideIcons.briefcase, color: AppColors.primary, size: 22),
             const SizedBox(width: 8),
             Text(
               'work'.tr(context),
@@ -105,12 +108,12 @@ class _WorkerWorkScreenState extends State<WorkerWorkScreen>
             },
           ),
           IconButton(
-            icon: const Icon(Icons.language_rounded, color: AppColors.primary),
+            icon: const Icon(LucideIcons.globe, color: AppColors.primary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
           IconButton(
-            icon: const Icon(Icons.refresh_rounded),
+            icon: const Icon(LucideIcons.refreshCw),
             onPressed: _loadBookings,
             tooltip: 'Refresh',
           ),
@@ -129,13 +132,13 @@ class _WorkerWorkScreenState extends State<WorkerWorkScreen>
         ),
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
+          ? const AppLoader()
           : _error != null
               ? Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.cloud_off_rounded, size: 48, color: AppColors.error),
+                      const Icon(LucideIcons.cloudOff, size: 48, color: AppColors.error),
                       const SizedBox(height: 12),
                       Text(
                         _error!,
@@ -150,7 +153,7 @@ class _WorkerWorkScreenState extends State<WorkerWorkScreen>
                       const SizedBox(height: 16),
                       ElevatedButton.icon(
                         onPressed: _loadBookings,
-                        icon: const Icon(Icons.refresh_rounded),
+                        icon: const Icon(LucideIcons.refreshCw),
                         label: const Text('Retry'),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.primary,
@@ -185,11 +188,11 @@ class _WorkerWorkScreenState extends State<WorkerWorkScreen>
           Center(
             child: Column(
               children: [
-                const Icon(Icons.work_off_outlined, size: 56, color: Color(0xFFCBD5E1)),
+                const Icon(Icons.work_off_outlined, size: 56, color: AppColors.slate300),
                 const SizedBox(height: 16),
                 Text(
                   emptyMessage,
-                  style: const TextStyle(fontSize: 14, color: Color(0xFF94A3B8)),
+                  style: const TextStyle(fontSize: 14, color: AppColors.slate400),
                   textAlign: TextAlign.center,
                 ),
               ],
@@ -228,25 +231,25 @@ class _WorkerBookingCard extends StatelessWidget {
   const _WorkerBookingCard({required this.booking, required this.onTap});
 
   Color get _statusColor {
-    if (booking.isCancelled) return Colors.red;
-    if (booking.isCustomerConfirmed) return Colors.green;
-    if (booking.isWorkCompleted) return Colors.teal;
-    if (booking.isInProgress) return Colors.amber.shade800;
-    if (booking.isArrived) return Colors.purple;
-    if (booking.isWorkerEnRoute) return Colors.indigo;
-    if (booking.isAssigned) return Colors.blue;
-    return Colors.grey;
+    if (booking.isCancelled) return AppColors.error;
+    if (booking.isCustomerConfirmed) return AppColors.success;
+    if (booking.isWorkCompleted) return AppColors.teal600;
+    if (booking.isInProgress) return AppColors.amber800;
+    if (booking.isArrived) return AppColors.violet600;
+    if (booking.isWorkerEnRoute) return AppColors.aiAccent;
+    if (booking.isAssigned) return AppColors.primary;
+    return AppColors.slate400;
   }
 
   String get _statusLabel {
-    if (booking.isCancelled) return 'CANCELLED';
-    if (booking.isCustomerConfirmed) return 'COMPLETED';
-    if (booking.isWorkCompleted) return 'AWAITING CONFIRMATION';
-    if (booking.isInProgress) return 'IN PROGRESS';
-    if (booking.isArrived) return 'ARRIVED';
-    if (booking.isWorkerEnRoute) return 'EN ROUTE';
-    if (booking.isAssigned) return 'ASSIGNED';
-    return booking.status.toUpperCase();
+    if (booking.isCancelled) return 'Cancelled';
+    if (booking.isCustomerConfirmed) return 'Completed';
+    if (booking.isWorkCompleted) return 'Awaiting confirmation';
+    if (booking.isInProgress) return 'In progress';
+    if (booking.isArrived) return 'Arrived';
+    if (booking.isWorkerEnRoute) return 'En route';
+    if (booking.isAssigned) return 'Assigned';
+    return booking.status.humanized;
   }
 
   String get _nextAction {
@@ -268,7 +271,7 @@ class _WorkerBookingCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFFE2E8F0)),
+          border: Border.all(color: AppColors.slate200),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.04),
@@ -293,7 +296,7 @@ class _WorkerBookingCard extends StatelessWidget {
                     booking.bookingNumber,
                     style: const TextStyle(
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.slate900,
                       fontSize: 13,
                     ),
                   ),
@@ -326,18 +329,18 @@ class _WorkerBookingCard extends StatelessWidget {
                     style: const TextStyle(
                       fontWeight: FontWeight.w700,
                       fontSize: 15,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.slate900,
                     ),
                   ),
                   const SizedBox(height: 6),
                   Row(
                     children: [
-                      const Icon(Icons.location_on_outlined, size: 14, color: Color(0xFF64748B)),
+                      const Icon(LucideIcons.mapPin, size: 14, color: AppColors.slate500),
                       const SizedBox(width: 4),
                       Expanded(
                         child: Text(
                           booking.addressSnapshot.shortAddress,
-                          style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                          style: const TextStyle(fontSize: 12, color: AppColors.slate500),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -348,11 +351,11 @@ class _WorkerBookingCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Row(
                       children: [
-                        const Icon(Icons.calendar_today_outlined, size: 14, color: Color(0xFF64748B)),
+                        const Icon(LucideIcons.calendar, size: 14, color: AppColors.slate500),
                         const SizedBox(width: 4),
                         Text(
-                          '${booking.scheduledDate}${booking.scheduledTime != null ? '  ${booking.scheduledTime}' : ''}',
-                          style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                          '${booking.scheduledDate?.prettyDate}${booking.scheduledTime != null ? '  ${booking.scheduledTime}' : ''}',
+                          style: const TextStyle(fontSize: 12, color: AppColors.slate500),
                         ),
                       ],
                     ),
@@ -367,7 +370,7 @@ class _WorkerBookingCard extends StatelessWidget {
                           style: const TextStyle(
                             fontWeight: FontWeight.w800,
                             fontSize: 15,
-                            color: Color(0xFF2563EB),
+                            color: AppColors.primary,
                           ),
                         ),
                       if (_nextAction.isNotEmpty)
@@ -380,7 +383,7 @@ class _WorkerBookingCard extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
-                              color: booking.isWorkCompleted ? Colors.teal : const Color(0xFF2563EB),
+                              color: booking.isWorkCompleted ? AppColors.teal600 : AppColors.primary,
                             ),
                           ),
                         ),

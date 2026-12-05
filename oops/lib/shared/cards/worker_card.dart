@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_dimensions.dart';
@@ -37,7 +38,7 @@ class WorkerCard extends StatelessWidget {
               color: colorScheme.primary.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
             ),
-            child: Icon(Icons.person_rounded, color: colorScheme.primary, size: 32),
+            child: Icon(LucideIcons.user, color: colorScheme.primary, size: 32),
           ),
           const SizedBox(width: AppDimensions.md),
           Expanded(

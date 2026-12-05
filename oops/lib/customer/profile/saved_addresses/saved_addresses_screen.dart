@@ -11,6 +11,9 @@
 //   • Set Default → PATCH /default → optimistic UI update
 //   • Add New → navigates to AddEditAddressScreen (blank)
 
+import '../../../utils/extensions.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../models/address_model.dart';
@@ -31,11 +34,11 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
   List<AddressModel> _addresses = [];
 
   // ── Colour constants (match existing app palette) ──────────────────────
-  static const _blue = Color(0xFF2563EB);
-  static const _darkText = Color(0xFF0F172A);
-  static const _mutedText = Color(0xFF64748B);
-  static const _border = Color(0xFFE2E8F0);
-  static const _bgPage = Color(0xFFF8FAFC);
+  static const _blue = AppColors.primary;
+  static const _darkText = AppColors.slate900;
+  static const _mutedText = AppColors.slate500;
+  static const _border = AppColors.slate200;
+  static const _bgPage = AppColors.slate50;
 
   // ─────────────────────────────────────────────────────────────────────
 
@@ -169,7 +172,7 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
         content: Row(
           children: [
             Icon(
-              isSuccess ? Icons.check_circle_rounded : Icons.error_outline_rounded,
+              isSuccess ? LucideIcons.circleCheck : LucideIcons.circleAlert,
               color: Colors.white,
               size: 18,
             ),
@@ -177,7 +180,7 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
             Expanded(child: Text(message, style: TextStyle(fontSize: 13))),
           ],
         ),
-        backgroundColor: isSuccess ? const Color(0xFF16A34A) : const Color(0xFFDC2626),
+        backgroundColor: isSuccess ? AppColors.green600 : AppColors.errorDark,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         margin: EdgeInsets.all(16),
@@ -194,7 +197,7 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
       appBar: AppBar(        elevation: 0,
         surfaceTintColor: Colors.transparent,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: _darkText),
+          icon: Icon(LucideIcons.arrowLeft, color: _darkText),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('saved_addresses'.tr(context),
@@ -224,8 +227,8 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
         backgroundColor: _blue,
         foregroundColor: Colors.white,
         elevation: 4,
-        icon: Icon(Icons.add_location_alt_rounded),
-        label: Text('add_address'.tr(context), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
+        icon: Icon(LucideIcons.mapPinPlus),
+        label: Text('add_address'.tr(context), style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
       ),
     );
   }
@@ -275,11 +278,11 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
                   width: 100,
                   height: 100,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEFF6FF),
+                    color: AppColors.primarySurface,
                     shape: BoxShape.circle,
-                    border: Border.all(color: const Color(0xFFBFDBFE), width: 2),
+                    border: Border.all(color: AppColors.primaryBorder, width: 2),
                   ),
-                  child: Icon(Icons.location_off_rounded, size: 44, color: _blue),
+                  child: Icon(LucideIcons.mapPinOff, size: 44, color: _blue),
                 ),
                 SizedBox(height: 24),
                 Text('no_saved_addresses'.tr(context),
@@ -293,13 +296,13 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
                 SizedBox(height: 32),
                 ElevatedButton.icon(
                   onPressed: _navigateToAdd,
-                  icon: Icon(Icons.add_location_alt_rounded),
+                  icon: Icon(LucideIcons.mapPinPlus),
                   label: Text('add_first_address'.tr(context), style: TextStyle(fontWeight: FontWeight.w800)),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: _blue,
                     foregroundColor: Colors.white,
                     padding: EdgeInsets.symmetric(horizontal: 28, vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     elevation: 0,
                   ),
                 ),
@@ -328,11 +331,11 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
                   width: 100,
                   height: 100,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFEF2F2),
+                    color: AppColors.red50,
                     shape: BoxShape.circle,
-                    border: Border.all(color: const Color(0xFFFECACA), width: 2),
+                    border: Border.all(color: AppColors.red200, width: 2),
                   ),
-                  child: Icon(Icons.cloud_off_rounded, size: 44, color: Color(0xFFDC2626)),
+                  child: Icon(LucideIcons.cloudOff, size: 44, color: AppColors.errorDark),
                 ),
                 SizedBox(height: 24),
                 Text('something_went_wrong'.tr(context),
@@ -347,13 +350,13 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
                 SizedBox(height: 32),
                 ElevatedButton.icon(
                   onPressed: _loadAddresses,
-                  icon: Icon(Icons.refresh_rounded),
+                  icon: Icon(LucideIcons.refreshCw),
                   label: Text('try_again'.tr(context), style: TextStyle(fontWeight: FontWeight.w800)),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: _blue,
                     foregroundColor: Colors.white,
                     padding: EdgeInsets.symmetric(horizontal: 28, vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     elevation: 0,
                   ),
                 ),
@@ -386,27 +389,27 @@ class _AddressCard extends StatelessWidget {
   IconData _labelIcon(String label) {
     switch (label.toLowerCase()) {
       case 'home':
-        return Icons.home_rounded;
+        return LucideIcons.house;
       case 'office':
-        return Icons.work_rounded;
+        return LucideIcons.briefcase;
       default:
-        return Icons.place_rounded;
+        return LucideIcons.mapPin;
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    const blue = Color(0xFF2563EB);
-    const darkText = Color(0xFF0F172A);
-    const mutedText = Color(0xFF64748B);
-    const border = Color(0xFFE2E8F0);
+    const blue = AppColors.primary;
+    const darkText = AppColors.slate900;
+    const mutedText = AppColors.slate500;
+    const border = AppColors.slate200;
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       padding: EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: address.isDefault ? blue : border,
           width: address.isDefault ? 2 : 1,
@@ -432,8 +435,8 @@ class _AddressCard extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                 decoration: BoxDecoration(
                   color: address.isDefault
-                      ? const Color(0xFFEFF6FF)
-                      : const Color(0xFFF1F5F9),
+                      ? AppColors.primarySurface
+                      : AppColors.slate100,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Row(
@@ -446,12 +449,12 @@ class _AddressCard extends StatelessWidget {
                     ),
                     SizedBox(width: 5),
                     Text(
-                      address.label.toUpperCase(),
+                      address.label.humanized,
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
                         color: address.isDefault ? blue : mutedText,
-                        letterSpacing: 0.5,
+                        letterSpacing: 0.2,
                       ),
                     ),
                   ],
@@ -463,20 +466,20 @@ class _AddressCard extends StatelessWidget {
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFDCFCE7),
+                    color: AppColors.green100,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.star_rounded, size: 12, color: Color(0xFF16A34A)),
+                      Icon(Icons.star_rounded, size: 12, color: AppColors.green600),
                       SizedBox(width: 4),
                       Text('default'.tr(context),
                         style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF16A34A),
-                          letterSpacing: 0.5,
+                          color: AppColors.green600,
+                          letterSpacing: 0.2,
                         ),
                       ),
                     ],
@@ -510,12 +513,12 @@ class _AddressCard extends StatelessWidget {
             SizedBox(height: 4),
             Row(
               children: [
-                Icon(Icons.push_pin_rounded, size: 12, color: Color(0xFF94A3B8)),
+                Icon(Icons.push_pin_rounded, size: 12, color: AppColors.slate400),
                 SizedBox(width: 4),
                 Expanded(
                   child: Text(
                     address.landmark!,
-                    style: TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
+                    style: TextStyle(fontSize: 12, color: AppColors.slate400),
                   ),
                 ),
               ],
@@ -527,21 +530,21 @@ class _AddressCard extends StatelessWidget {
           // ── Phone ─────────────────────────────────────────────────
           Row(
             children: [
-              Icon(Icons.phone_rounded, size: 13, color: Color(0xFF94A3B8)),
+              Icon(LucideIcons.phone, size: 13, color: AppColors.slate400),
               SizedBox(width: 5),
               Text(
                 address.phone,
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF94A3B8),
+                  color: AppColors.slate400,
                 ),
               ),
             ],
           ),
 
           SizedBox(height: 14),
-          Divider(color: Color(0xFFF1F5F9), height: 1),
+          Divider(color: AppColors.slate100, height: 1),
           SizedBox(height: 10),
 
           // ── Action Row ────────────────────────────────────────────
@@ -554,9 +557,9 @@ class _AddressCard extends StatelessWidget {
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEFF6FF),
+                      color: AppColors.primarySurface,
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: const Color(0xFFBFDBFE)),
+                      border: Border.all(color: AppColors.primaryBorder),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -577,13 +580,13 @@ class _AddressCard extends StatelessWidget {
               if (address.isDefault)
                 Row(
                   children: [
-                    Icon(Icons.check_circle_rounded, size: 14, color: Color(0xFF16A34A)),
+                    Icon(LucideIcons.circleCheck, size: 14, color: AppColors.green600),
                     SizedBox(width: 5),
                     Text('default_selected'.tr(context),
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF16A34A),
+                        color: AppColors.green600,
                       ),
                     ),
                   ],
@@ -593,8 +596,8 @@ class _AddressCard extends StatelessWidget {
 
               // Edit Button
               _ActionIconBtn(
-                icon: Icons.edit_outlined,
-                color: const Color(0xFF475569),
+                icon: LucideIcons.pencil,
+                color: AppColors.slate600,
                 tooltip: 'Edit',
                 onTap: onEdit,
               ),
@@ -602,8 +605,8 @@ class _AddressCard extends StatelessWidget {
 
               // Delete Button
               _ActionIconBtn(
-                icon: Icons.delete_outline_rounded,
-                color: const Color(0xFFEF4444),
+                icon: LucideIcons.trash2,
+                color: AppColors.error,
                 tooltip: 'Delete',
                 onTap: onDelete,
               ),
@@ -670,11 +673,11 @@ class _DeleteConfirmDialog extends StatelessWidget {
       icon: Container(
         padding: EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: const Color(0xFFFEF2F2),
+          color: AppColors.red50,
           shape: BoxShape.circle,
-          border: Border.all(color: const Color(0xFFFECACA)),
+          border: Border.all(color: AppColors.red200),
         ),
-        child: Icon(Icons.delete_outline_rounded, color: Color(0xFFDC2626), size: 28),
+        child: Icon(LucideIcons.trash2, color: AppColors.errorDark, size: 28),
       ),
       title: Text('delete_address'.tr(context),
         textAlign: TextAlign.center,
@@ -683,7 +686,7 @@ class _DeleteConfirmDialog extends StatelessWidget {
       content: Text(
         'Are you sure you want to delete the $addressLabel address for $fullName? This cannot be undone.',
         textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 14, color: Color(0xFF64748B), height: 1.5),
+        style: TextStyle(fontSize: 14, color: AppColors.slate500, height: 1.5),
       ),
       actionsPadding: EdgeInsets.fromLTRB(20, 0, 20, 20),
       actions: [
@@ -694,11 +697,11 @@ class _DeleteConfirmDialog extends StatelessWidget {
                 onPressed: () => Navigator.pop(context, false),
                 style: OutlinedButton.styleFrom(
                   padding: EdgeInsets.symmetric(vertical: 14),
-                  side: BorderSide(color: Color(0xFFE2E8F0)),
+                  side: BorderSide(color: AppColors.slate200),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
                 child: Text('cancel'.tr(context),
-                  style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF64748B)),
+                  style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.slate500),
                 ),
               ),
             ),
@@ -708,7 +711,7 @@ class _DeleteConfirmDialog extends StatelessWidget {
                 onPressed: () => Navigator.pop(context, true),
                 style: ElevatedButton.styleFrom(
                   padding: EdgeInsets.symmetric(vertical: 14),
-                  backgroundColor: const Color(0xFFDC2626),
+                  backgroundColor: AppColors.errorDark,
                   foregroundColor: Colors.white,
                   elevation: 0,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -766,8 +769,8 @@ class _SkeletonCardState extends State<_SkeletonCard>
           padding: EdgeInsets.all(18),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: const Color(0xFFE2E8F0)),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: AppColors.slate200),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -795,7 +798,7 @@ class _SkeletonCardState extends State<_SkeletonCard>
       width: width,
       height: height,
       decoration: BoxDecoration(
-        color: Colors.grey.withValues(alpha: opacity),
+        color: AppColors.slate400.withValues(alpha: opacity),
         borderRadius: BorderRadius.circular(radius),
       ),
     );

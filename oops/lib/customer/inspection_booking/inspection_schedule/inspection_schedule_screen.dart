@@ -1,6 +1,8 @@
 // File:
 // lib/customer/inspection_booking/inspection_schedule/inspection_schedule_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../l10n/app_translations.dart';
@@ -45,15 +47,15 @@ class _InspectionScheduleScreenState extends State<InspectionScheduleScreen> {
     final selectedDate = _dateCards[_selectedDateIndex].date;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('schedule_visit'.tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
       ),
@@ -71,10 +73,10 @@ class _InspectionScheduleScreenState extends State<InspectionScheduleScreen> {
                   child: Container(
                     padding: EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: _isExpressVisit ? const Color(0xFFEFF6FF) : Colors.white,
+                      color: _isExpressVisit ? AppColors.primarySurface : Colors.white,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: _isExpressVisit ? const Color(0xFF2563EB) : const Color(0xFFE2E8F0),
+                        color: _isExpressVisit ? AppColors.primary : AppColors.slate200,
                         width: _isExpressVisit ? 2 : 1,
                       ),
                     ),
@@ -83,25 +85,25 @@ class _InspectionScheduleScreenState extends State<InspectionScheduleScreen> {
                         Container(
                           padding: EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: _isExpressVisit ? const Color(0xFF2563EB) : const Color(0xFFF1F5F9),
+                            color: _isExpressVisit ? AppColors.primary : AppColors.slate100,
                             shape: BoxShape.circle,
                           ),
-                          child: Icon(Icons.flash_on_rounded, color: _isExpressVisit ? Colors.white : const Color(0xFF2563EB), size: 22),
+                          child: Icon(Icons.flash_on_rounded, color: _isExpressVisit ? Colors.white : AppColors.primary, size: 22),
                         ),
                         SizedBox(width: 14),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('express_inspection_within_45_mins'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                              Text('express_inspection_within_45_mins'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                               SizedBox(height: 2),
-                              Text('nearest_expert_assigned_immediately'.tr(context), style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+                              Text('nearest_expert_assigned_immediately'.tr(context), style: TextStyle(fontSize: 12, color: AppColors.slate500)),
                             ],
                           ),
                         ),
                         Checkbox(
                           value: _isExpressVisit,
-                          activeColor: const Color(0xFF2563EB),
+                          activeColor: AppColors.primary,
                           onChanged: (val) => setState(() => _isExpressVisit = val!),
                         ),
                       ],
@@ -113,7 +115,7 @@ class _InspectionScheduleScreenState extends State<InspectionScheduleScreen> {
 
                 if (!_isExpressVisit) ...[
                   // ── Date Selector ────────────────────────────────────
-                  Text('select_date'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                  Text('select_date'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                   SizedBox(height: 12),
 
                   SizedBox(
@@ -143,10 +145,10 @@ class _InspectionScheduleScreenState extends State<InspectionScheduleScreen> {
                             margin: EdgeInsets.only(right: 12),
                             decoration: BoxDecoration(
                               color: isSelected
-                                  ? const Color(0xFF2563EB)
-                                  : (isAvail ? Colors.white : const Color(0xFFF1F5F9)),
-                              borderRadius: BorderRadius.circular(18),
-                              border: Border.all(color: isSelected ? const Color(0xFF2563EB) : const Color(0xFFE2E8F0)),
+                                  ? AppColors.primary
+                                  : (isAvail ? Colors.white : AppColors.slate100),
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(color: isSelected ? AppColors.primary : AppColors.slate200),
                             ),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -156,8 +158,8 @@ class _InspectionScheduleScreenState extends State<InspectionScheduleScreen> {
                                   style: TextStyle(
                                     fontSize: 12,
                                     color: isSelected
-                                        ? const Color(0xFFDBEAFE)
-                                        : (isAvail ? const Color(0xFF64748B) : const Color(0xFF94A3B8)),
+                                        ? AppColors.primaryTint
+                                        : (isAvail ? AppColors.slate500 : AppColors.slate400),
                                   ),
                                 ),
                                 SizedBox(height: 4),
@@ -168,7 +170,7 @@ class _InspectionScheduleScreenState extends State<InspectionScheduleScreen> {
                                     fontWeight: FontWeight.w800,
                                     color: isSelected
                                         ? Colors.white
-                                        : (isAvail ? const Color(0xFF0F172A) : const Color(0xFF94A3B8)),
+                                        : (isAvail ? AppColors.slate900 : AppColors.slate400),
                                   ),
                                 ),
                               ],
@@ -182,7 +184,7 @@ class _InspectionScheduleScreenState extends State<InspectionScheduleScreen> {
                   SizedBox(height: 24),
 
                   // ── Time Slots ───────────────────────────────────────
-                  Text('select_time_slot'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                  Text('select_time_slot'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                   SizedBox(height: 12),
 
                   _buildSlotGroup('Morning', _morningSlots, selectedDate),
@@ -200,25 +202,25 @@ class _InspectionScheduleScreenState extends State<InspectionScheduleScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.slate200),
                   ),
                   child: Row(
                     children: [
-                      Icon(Icons.star_rounded, color: Color(0xFFFBBF24), size: 24),
+                      Icon(Icons.star_rounded, color: AppColors.starRating, size: 24),
                       SizedBox(width: 12),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('assign_toprated_inspector'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                            Text('assign_toprated_inspector'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                             SizedBox(height: 2),
-                            Text('48_rated_certified_experts_only'.tr(context), style: TextStyle(fontSize: 11, color: Color(0xFF64748B))),
+                            Text('48_rated_certified_experts_only'.tr(context), style: TextStyle(fontSize: 11, color: AppColors.slate500)),
                           ],
                         ),
                       ),
                       Switch(
                         value: _preferSeniorTech,
-                        activeThumbColor: const Color(0xFF2563EB),
+                        activeThumbColor: AppColors.primary,
                         onChanged: (val) => setState(() => _preferSeniorTech = val),
                       ),
                     ],
@@ -233,29 +235,29 @@ class _InspectionScheduleScreenState extends State<InspectionScheduleScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.slate200),
                   ),
                   child: Row(
                     children: [
                       Container(
                         padding: EdgeInsets.all(10),
-                        decoration: BoxDecoration(color: const Color(0xFFEFF6FF), borderRadius: BorderRadius.circular(12)),
-                        child: Icon(Icons.location_on_rounded, color: Color(0xFF2563EB), size: 20),
+                        decoration: BoxDecoration(color: AppColors.primarySurface, borderRadius: BorderRadius.circular(12)),
+                        child: Icon(LucideIcons.mapPin, color: AppColors.primary, size: 20),
                       ),
                       SizedBox(width: 12),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('inspection_address'.tr(context), style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
+                            Text('inspection_address'.tr(context), style: TextStyle(fontSize: 11, color: AppColors.slate400)),
                             SizedBox(height: 2),
-                            Text('house_402_green_avenue_hsr'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                            Text('house_402_green_avenue_hsr'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                           ],
                         ),
                       ),
                       TextButton(
                         onPressed: () => Navigator.pushNamed(context, AppRoutes.savedAddresses),
-                        child: Text('change'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Color(0xFF2563EB))),
+                        child: Text('change'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
                       ),
                     ],
                   ),
@@ -296,7 +298,7 @@ class _InspectionScheduleScreenState extends State<InspectionScheduleScreen> {
                     );
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -317,7 +319,7 @@ class _InspectionScheduleScreenState extends State<InspectionScheduleScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(groupTitle, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF94A3B8))),
+        Text(groupTitle, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.slate400)),
         SizedBox(height: 6),
         Wrap(
           spacing: 8,
@@ -334,19 +336,19 @@ class _InspectionScheduleScreenState extends State<InspectionScheduleScreen> {
                   fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                   color: isSelected
                       ? Colors.white
-                      : (isAvail ? const Color(0xFF0F172A) : const Color(0xFF94A3B8)),
+                      : (isAvail ? AppColors.slate900 : AppColors.slate400),
                   decoration: isAvail ? TextDecoration.none : TextDecoration.lineThrough,
                 ),
               ),
               selected: isSelected && isAvail,
-              disabledColor: const Color(0xFFF1F5F9),
-              selectedColor: const Color(0xFF2563EB),
+              disabledColor: AppColors.slate100,
+              selectedColor: AppColors.primary,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
                 side: BorderSide(
                   color: isSelected
-                      ? const Color(0xFF2563EB)
-                      : (isAvail ? const Color(0xFFCBD5E1) : const Color(0xFFE2E8F0)),
+                      ? AppColors.primary
+                      : (isAvail ? AppColors.slate300 : AppColors.slate200),
                 ),
               ),
               onSelected: isAvail ? (_) => setState(() => _selectedTimeSlot = slot) : null,

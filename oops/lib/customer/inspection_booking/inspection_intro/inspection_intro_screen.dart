@@ -1,6 +1,8 @@
 // File:
 // lib/customer/inspection_booking/inspection_intro/inspection_intro_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../l10n/app_translations.dart';
@@ -12,11 +14,11 @@ class InspectionIntroScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('expert_inspection'.tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
       ),
@@ -32,15 +34,11 @@ class InspectionIntroScreen extends StatelessWidget {
                 Container(
                   padding: EdgeInsets.all(22),
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF1E40AF), Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
+                    color: AppColors.primaryDeep,
                     borderRadius: BorderRadius.circular(24),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF2563EB).withOpacity(0.3),
+                        color: AppColors.black10,
                         blurRadius: 18,
                         offset: const Offset(0, 8),
                       ),
@@ -59,16 +57,16 @@ class InspectionIntroScreen extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Text('unique_feature'.tr(context),
-                                style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Colors.white),
+                                style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white),
                               ),
                             ),
                             SizedBox(height: 10),
                             Text('${'not_sure_what'.tr(context)}s Wrong?',
-                              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Colors.white, letterSpacing: -0.4),
+                              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Colors.white, letterSpacing: -0.4),
                             ),
                             SizedBox(height: 6),
                             Text('get_a_certified_expert_to'.tr(context),
-                              style: TextStyle(fontSize: 12, color: Color(0xFFE0F2FE), height: 1.4),
+                              style: TextStyle(fontSize: 12, color: AppColors.sky100, height: 1.4),
                             ),
                           ],
                         ),
@@ -92,16 +90,16 @@ class InspectionIntroScreen extends StatelessWidget {
                 Container(
                   padding: EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEFF6FF),
+                    color: AppColors.primarySurface,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFBFDBFE)),
+                    border: Border.all(color: AppColors.primaryBorder),
                   ),
                   child: Row(
                     children: [
                       Container(
                         padding: EdgeInsets.all(10),
-                        decoration: BoxDecoration(color: Color(0xFF2563EB), shape: BoxShape.circle),
-                        child: Icon(Icons.payments_rounded, color: Colors.white, size: 20),
+                        decoration: BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
+                        child: Icon(LucideIcons.banknote, color: Colors.white, size: 20),
                       ),
                       SizedBox(width: 14),
                       Expanded(
@@ -109,11 +107,11 @@ class InspectionIntroScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text('nominal_diagnosis_fee_99'.tr(context),
-                              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900),
                             ),
                             SizedBox(height: 2),
                             Text('100_waived_off_when_you'.tr(context),
-                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF2563EB)),
+                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primary),
                             ),
                           ],
                         ),
@@ -126,16 +124,16 @@ class InspectionIntroScreen extends StatelessWidget {
 
                 // ── How It Works Steps ────────────────────────────────
                 Text('how_inspection_works'.tr(context),
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
                 ),
                 SizedBox(height: 16),
 
                 Container(
                   padding: EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF8FAFC),
+                    color: AppColors.slate50,
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.slate200),
                   ),
                   child: Column(
                     children: [
@@ -156,15 +154,15 @@ class InspectionIntroScreen extends StatelessWidget {
 
                 // ── Ally Guarantees ───────────────────────────────
                 Text('why_choose_ally_inspection'.tr(context),
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
                 ),
                 SizedBox(height: 14),
 
-                const _BenefitRow(icon: Icons.verified_user_rounded, title: 'No Hidden Charges', desc: 'You decide whether to proceed after seeing the full quotation.'),
+                const _BenefitRow(icon: LucideIcons.shieldCheck, title: 'No Hidden Charges', desc: 'You decide whether to proceed after seeing the full quotation.'),
                 SizedBox(height: 10),
-                const _BenefitRow(icon: Icons.speed_rounded, title: 'Express Arrival', desc: 'Expert arrives at your doorstep in under 45 minutes.'),
+                const _BenefitRow(icon: LucideIcons.gauge, title: 'Express Arrival', desc: 'Expert arrives at your doorstep in under 45 minutes.'),
                 SizedBox(height: 10),
-                const _BenefitRow(icon: Icons.shield_rounded, title: '30-Day Service Guarantee', desc: 'All diagnosed & approved repairs come with warranty.'),
+                const _BenefitRow(icon: LucideIcons.shield, title: '30-Day Service Guarantee', desc: 'All diagnosed & approved repairs come with warranty.'),
 
                 SizedBox(height: 100),
               ],
@@ -190,7 +188,7 @@ class InspectionIntroScreen extends StatelessWidget {
                 child: ElevatedButton(
                   onPressed: () => Navigator.pushNamed(context, AppRoutes.inspectionSchedule),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -200,7 +198,7 @@ class InspectionIntroScreen extends StatelessWidget {
                     children: [
                       Text('book_inspection_99'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                       SizedBox(width: 8),
-                      Icon(Icons.arrow_forward_rounded, size: 20),
+                      Icon(LucideIcons.arrowRight, size: 20),
                     ],
                   ),
                 ),
@@ -228,9 +226,9 @@ class _StepItem extends StatelessWidget {
         Container(
           width: 28,
           height: 28,
-          decoration: BoxDecoration(color: Color(0xFF2563EB), shape: BoxShape.circle),
+          decoration: BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
           child: Center(
-            child: Text(step, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Colors.white)),
+            child: Text(step, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white)),
           ),
         ),
         SizedBox(width: 14),
@@ -238,9 +236,9 @@ class _StepItem extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+              Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900)),
               SizedBox(height: 2),
-              Text(desc, style: TextStyle(fontSize: 12, color: Color(0xFF64748B), height: 1.3)),
+              Text(desc, style: TextStyle(fontSize: 12, color: AppColors.slate500, height: 1.3)),
             ],
           ),
         ),
@@ -263,19 +261,19 @@ class _BenefitRow extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Row(
         children: [
-          Icon(icon, color: const Color(0xFF2563EB), size: 22),
+          Icon(icon, color: AppColors.primary, size: 22),
           SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                Text(title, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                 SizedBox(height: 2),
-                Text(desc, style: TextStyle(fontSize: 11, color: Color(0xFF64748B))),
+                Text(desc, style: TextStyle(fontSize: 11, color: AppColors.slate500)),
               ],
             ),
           ),

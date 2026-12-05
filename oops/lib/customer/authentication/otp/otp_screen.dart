@@ -1,5 +1,7 @@
 // File: lib/customer/authentication/otp/otp_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -73,7 +75,7 @@ class _OtpScreenState extends State<OtpScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('A new 6-digit OTP code has been sent to $_targetEmail.'),
-          backgroundColor: const Color(0xFF2563EB),
+          backgroundColor: AppColors.primary,
         ),
       );
       _startTimer();
@@ -81,7 +83,7 @@ class _OtpScreenState extends State<OtpScreen> {
       if (!mounted) return;
       final msg = e is ApiException ? e.message : 'Resend failed: $e';
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(msg), backgroundColor: Colors.red),
+        SnackBar(content: Text(msg), backgroundColor: AppColors.error),
       );
     }
   }
@@ -92,7 +94,7 @@ class _OtpScreenState extends State<OtpScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('please_enter_the_full_6digit'.tr(context)),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.error,
         ),
       );
       return;
@@ -102,7 +104,7 @@ class _OtpScreenState extends State<OtpScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('email_address_missing_please_register'.tr(context)),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.error,
         ),
       );
       return;
@@ -120,7 +122,7 @@ class _OtpScreenState extends State<OtpScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('otp_verified_please_set_your'.tr(context)),
-            backgroundColor: Color(0xFF2563EB),
+            backgroundColor: AppColors.primary,
           ),
         );
         Navigator.pushReplacementNamed(
@@ -137,7 +139,7 @@ class _OtpScreenState extends State<OtpScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('email_verified_successfully_welcome_to'.tr(context)),
-            backgroundColor: Color(0xFF2563EB),
+            backgroundColor: AppColors.primary,
           ),
         );
         Navigator.pushNamedAndRemoveUntil(
@@ -150,7 +152,7 @@ class _OtpScreenState extends State<OtpScreen> {
       if (!mounted) return;
       final msg = e is ApiException ? e.message : 'OTP verification failed: $e';
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(msg), backgroundColor: Colors.red),
+        SnackBar(content: Text(msg), backgroundColor: AppColors.error),
       );
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -187,7 +189,7 @@ class _OtpScreenState extends State<OtpScreen> {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () {
             if (Navigator.canPop(context)) {
               Navigator.pop(context);
@@ -208,15 +210,11 @@ class _OtpScreenState extends State<OtpScreen> {
                 width: 120,
                 height: 120,
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFFEFF6FF), Color(0xFFDBEAFE)],
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                  ),
+                  color: AppColors.primarySurface,
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF2563EB).withValues(alpha: 0.12),
+                      color: AppColors.primary.withValues(alpha: 0.12),
                       blurRadius: 24,
                       offset: const Offset(0, 8),
                     ),
@@ -230,9 +228,9 @@ class _OtpScreenState extends State<OtpScreen> {
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
-                      Icons.mark_email_read_rounded,
+                      LucideIcons.mailCheck,
                       size: 48,
-                      color: Color(0xFF2563EB),
+                      color: AppColors.primary,
                     ),
                   ),
                 ),
@@ -245,7 +243,7 @@ class _OtpScreenState extends State<OtpScreen> {
                 style: TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                   letterSpacing: -0.5,
                 ),
               ),
@@ -255,14 +253,14 @@ class _OtpScreenState extends State<OtpScreen> {
               RichText(
                 textAlign: TextAlign.center,
                 text: TextSpan(
-                  style: TextStyle(fontSize: 14, color: Color(0xFF64748B), height: 1.5),
+                  style: TextStyle(fontSize: 14, color: AppColors.slate500, height: 1.5),
                   children: [
                     TextSpan(text: 'Enter the 6-digit code sent to your email:\n'),
                     TextSpan(
                       text: _targetEmail.isNotEmpty ? _targetEmail : 'your email address',
                       style: TextStyle(
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.slate900,
                       ),
                     ),
                   ],
@@ -287,20 +285,20 @@ class _OtpScreenState extends State<OtpScreen> {
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF2563EB),
+                        color: AppColors.primary,
                       ),
                       decoration: InputDecoration(
                         counterText: '',
                         filled: true,
-                        fillColor: const Color(0xFFF8FAFC),
+                        fillColor: AppColors.slate50,
                         contentPadding: EdgeInsets.zero,
                         enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(14),
-                          borderSide: BorderSide(color: Color(0xFFE2E8F0), width: 1.5),
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide(color: AppColors.slate200, width: 1.5),
                         ),
                         focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(14),
-                          borderSide: BorderSide(color: Color(0xFF2563EB), width: 2),
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide(color: AppColors.primary, width: 2),
                         ),
                       ),
                       onChanged: (value) => _onDigitEntered(index, value),
@@ -316,7 +314,7 @@ class _OtpScreenState extends State<OtpScreen> {
                 children: [
                   const Text(
                     "Didn't receive code? ",
-                    style: TextStyle(fontSize: 14, color: Color(0xFF64748B)),
+                    style: TextStyle(fontSize: 14, color: AppColors.slate500),
                   ),
                   _canResend
                       ? GestureDetector(
@@ -325,7 +323,7 @@ class _OtpScreenState extends State<OtpScreen> {
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF2563EB),
+                              color: AppColors.primary,
                             ),
                           ),
                         )
@@ -334,7 +332,7 @@ class _OtpScreenState extends State<OtpScreen> {
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF0EA5E9),
+                            color: AppColors.accentSky,
                           ),
                         ),
                 ],
@@ -348,7 +346,7 @@ class _OtpScreenState extends State<OtpScreen> {
                 child: ElevatedButton(
                   onPressed: _isLoading ? null : _verifyOtp,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(

@@ -1,6 +1,8 @@
 // File:
 // lib/customer/inspection_booking/inspection_in_progress/inspection_in_progress_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../l10n/app_translations.dart';
@@ -24,14 +26,14 @@ class _InspectionInProgressScreenState extends State<InspectionInProgressScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('live_inspection_status'.tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
       ),
@@ -46,14 +48,10 @@ class _InspectionInProgressScreenState extends State<InspectionInProgressScreen>
               Container(
                 padding: EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: AppColors.primary,
                   borderRadius: BorderRadius.circular(24),
                   boxShadow: [
-                    BoxShadow(color: const Color(0xFF2563EB).withOpacity(0.28), blurRadius: 16, offset: const Offset(0, 6)),
+                    BoxShadow(color: AppColors.black10, blurRadius: 16, offset: const Offset(0, 6)),
                   ],
                 ),
                 child: Row(
@@ -68,9 +66,9 @@ class _InspectionInProgressScreenState extends State<InspectionInProgressScreen>
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('diagnosis_active'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Color(0xFFDBEAFE))),
+                          Text('diagnosis_active'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primaryTint)),
                           SizedBox(height: 2),
-                          Text('inspecting_main_db_80'.tr(context), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: Colors.white)),
+                          Text('inspecting_main_db_80'.tr(context), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white)),
                         ],
                       ),
                     ),
@@ -86,36 +84,36 @@ class _InspectionInProgressScreenState extends State<InspectionInProgressScreen>
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: Row(
                   children: [
                     Container(
                       width: 50,
                       height: 50,
-                      decoration: BoxDecoration(color: Color(0xFFDBEAFE), shape: BoxShape.circle),
-                      child: Icon(Icons.engineering_rounded, size: 30, color: Color(0xFF2563EB)),
+                      decoration: BoxDecoration(color: AppColors.primaryTint, shape: BoxShape.circle),
+                      child: Icon(LucideIcons.hardHat, size: 30, color: AppColors.primary),
                     ),
                     SizedBox(width: 14),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('sunil_verma'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                          Text('sunil_verma'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                           SizedBox(height: 2),
-                          Text('senior_inspector_on_site'.tr(context), style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+                          Text('senior_inspector_on_site'.tr(context), style: TextStyle(fontSize: 12, color: AppColors.slate500)),
                         ],
                       ),
                     ),
                     IconButton(
                       icon: Container(
                         padding: EdgeInsets.all(8),
-                        decoration: BoxDecoration(color: Color(0xFFEFF6FF), shape: BoxShape.circle),
-                        child: Icon(Icons.call_rounded, color: Color(0xFF2563EB), size: 18),
+                        decoration: BoxDecoration(color: AppColors.primarySurface, shape: BoxShape.circle),
+                        child: Icon(LucideIcons.phone, color: AppColors.primary, size: 18),
                       ),
                       onPressed: () {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('calling_inspector_sunil_verma_91'.tr(context)), backgroundColor: Color(0xFF16A34A)),
+                          SnackBar(content: Text('calling_inspector_sunil_verma_91'.tr(context)), backgroundColor: AppColors.green600),
                         );
                       },
                     ),
@@ -126,7 +124,7 @@ class _InspectionInProgressScreenState extends State<InspectionInProgressScreen>
               SizedBox(height: 24),
 
               // ── Timeline Card ───────────────────────────────────────
-              Text('inspection_timeline'.tr(context), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+              Text('inspection_timeline'.tr(context), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.slate900)),
               SizedBox(height: 12),
 
               Container(
@@ -134,7 +132,7 @@ class _InspectionInProgressScreenState extends State<InspectionInProgressScreen>
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: Column(
                   children: List.generate(_steps.length, (index) {
@@ -154,13 +152,13 @@ class _InspectionInProgressScreenState extends State<InspectionInProgressScreen>
                                 height: 26,
                                 decoration: BoxDecoration(
                                   color: isDone
-                                      ? const Color(0xFF16A34A)
-                                      : (isActive ? const Color(0xFF2563EB) : const Color(0xFFE2E8F0)),
+                                      ? AppColors.green600
+                                      : (isActive ? AppColors.primary : AppColors.slate200),
                                   shape: BoxShape.circle,
                                 ),
                                 child: Center(
                                   child: isDone
-                                      ? Icon(Icons.check_rounded, color: Colors.white, size: 14)
+                                      ? Icon(LucideIcons.check, color: Colors.white, size: 14)
                                       : (isActive
                                           ? Container(width: 8, height: 8, decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle))
                                           : null),
@@ -171,7 +169,7 @@ class _InspectionInProgressScreenState extends State<InspectionInProgressScreen>
                                   child: Container(
                                     width: 2,
                                     margin: EdgeInsets.symmetric(vertical: 4),
-                                    color: isDone ? const Color(0xFF16A34A) : const Color(0xFFE2E8F0),
+                                    color: isDone ? AppColors.green600 : AppColors.slate200,
                                   ),
                                 ),
                             ],
@@ -191,7 +189,7 @@ class _InspectionInProgressScreenState extends State<InspectionInProgressScreen>
                                         style: TextStyle(
                                           fontSize: 14,
                                           fontWeight: isDone || isActive ? FontWeight.w800 : FontWeight.w500,
-                                          color: isDone || isActive ? const Color(0xFF0F172A) : const Color(0xFF94A3B8),
+                                          color: isDone || isActive ? AppColors.slate900 : AppColors.slate400,
                                         ),
                                       ),
                                       Text(
@@ -199,7 +197,7 @@ class _InspectionInProgressScreenState extends State<InspectionInProgressScreen>
                                         style: TextStyle(
                                           fontSize: 11,
                                           fontWeight: FontWeight.w700,
-                                          color: isActive ? const Color(0xFF2563EB) : const Color(0xFF94A3B8),
+                                          color: isActive ? AppColors.primary : AppColors.slate400,
                                         ),
                                       ),
                                     ],
@@ -221,24 +219,24 @@ class _InspectionInProgressScreenState extends State<InspectionInProgressScreen>
               Container(
                 padding: EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFFFBEB),
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: const Color(0xFFFCD34D)),
+                  color: AppColors.amber50,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: AppColors.amber300),
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.notes_rounded, color: Color(0xFFD97706), size: 20),
+                    Icon(LucideIcons.stickyNote, color: AppColors.warningDark, size: 20),
                     SizedBox(width: 10),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('live_observation_by_sunil'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Color(0xFFB45309))),
+                          Text('live_observation_by_sunil'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.amber700)),
                           SizedBox(height: 2),
                           Text(
                             '"Detected thermal burn on 32A DP MCB terminal. Generating itemized repair quote..."',
-                            style: TextStyle(fontSize: 12, color: Color(0xFF92400E), height: 1.4),
+                            style: TextStyle(fontSize: 12, color: AppColors.amber800, height: 1.4),
                           ),
                         ],
                       ),
@@ -255,12 +253,12 @@ class _InspectionInProgressScreenState extends State<InspectionInProgressScreen>
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: () => Navigator.pushNamed(context, AppRoutes.customerChat),
-                      icon: Icon(Icons.chat_outlined, size: 18),
+                      icon: Icon(LucideIcons.messageCircle, size: 18),
                       label: Text('chat_with_sunil'.tr(context)),
                       style: OutlinedButton.styleFrom(
                         padding: EdgeInsets.symmetric(vertical: 14),
-                        side: BorderSide(color: Color(0xFF2563EB)),
-                        foregroundColor: const Color(0xFF2563EB),
+                        side: BorderSide(color: AppColors.primary),
+                        foregroundColor: AppColors.primary,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                       ),
                     ),
@@ -269,10 +267,10 @@ class _InspectionInProgressScreenState extends State<InspectionInProgressScreen>
                   Expanded(
                     child: ElevatedButton.icon(
                       onPressed: () => Navigator.pushNamed(context, AppRoutes.helpSupport),
-                      icon: Icon(Icons.support_agent_rounded, size: 18),
+                      icon: Icon(LucideIcons.headset, size: 18),
                       label: Text('contact_support'.tr(context)),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF2563EB),
+                        backgroundColor: AppColors.primary,
                         foregroundColor: Colors.white,
                         elevation: 0,
                         padding: EdgeInsets.symmetric(vertical: 14),
@@ -291,9 +289,9 @@ class _InspectionInProgressScreenState extends State<InspectionInProgressScreen>
                 child: ElevatedButton.icon(
                   onPressed: () => Navigator.pushNamed(context, AppRoutes.inspectionReport),
                   icon: Icon(Icons.assessment_rounded, size: 20),
-                  label: Text('view_diagnostic_report_quote'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                  label: Text('view_diagnostic_report_quote'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF16A34A),
+                    backgroundColor: AppColors.green600,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),

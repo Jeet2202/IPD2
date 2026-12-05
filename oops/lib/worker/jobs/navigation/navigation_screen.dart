@@ -1,5 +1,7 @@
 // File: lib/worker/jobs/navigation/navigation_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -18,7 +20,7 @@ class WorkerNavigationScreen extends StatelessWidget {
           Container(
             width: double.infinity,
             height: double.infinity,
-            color: const Color(0xFFE2E8F0),
+            color: AppColors.slate200,
             child: Stack(
               children: [
                 // Grid representation of roads/map
@@ -40,7 +42,7 @@ class WorkerNavigationScreen extends StatelessWidget {
                     height: 280,
                     decoration: BoxDecoration(
                       border: Border.all(
-                        color: const Color(0xFF2563EB),
+                        color: AppColors.primary,
                         width: 5,
                       ),
                       borderRadius: BorderRadius.circular(100),
@@ -54,8 +56,8 @@ class WorkerNavigationScreen extends StatelessWidget {
                   left: 100,
                   child: CircleAvatar(
                     radius: 12,
-                    backgroundColor: Color(0xFF2563EB),
-                    child: Icon(Icons.navigation_rounded,
+                    backgroundColor: AppColors.primary,
+                    child: Icon(LucideIcons.navigation,
                         color: Colors.white, size: 14),
                   ),
                 ),
@@ -66,14 +68,14 @@ class WorkerNavigationScreen extends StatelessWidget {
                   right: 110,
                   child: Column(
                     children: [
-                      Icon(Icons.location_on_rounded,
-                          color: Color(0xFFEF4444), size: 36),
+                      Icon(LucideIcons.mapPin,
+                          color: AppColors.error, size: 36),
                       Text(
                         'mock_customer_name'.tr(context),
                         style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF0F172A),
+                          color: AppColors.slate900,
                         ),
                       ),
                     ],
@@ -92,8 +94,8 @@ class WorkerNavigationScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   CircleAvatar(                    child: IconButton(
-                      icon: Icon(Icons.arrow_back_rounded,
-                          color: Color(0xFF0F172A)),
+                      icon: Icon(LucideIcons.arrowLeft,
+                          color: AppColors.slate900),
                       onPressed: () => Navigator.pop(context),
                     ),
                   ),
@@ -102,19 +104,19 @@ class WorkerNavigationScreen extends StatelessWidget {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text('opening_google_maps'.tr(context)),
-                          backgroundColor: const Color(0xFF0F172A),
+                          backgroundColor: AppColors.slate900,
                         ),
                       );
                     },
-                    icon: Icon(Icons.open_in_new_rounded, size: 16),
+                    icon: Icon(LucideIcons.externalLink, size: 16),
                     label: Text('open_google_maps'.tr(context)),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF0F172A),
+                      backgroundColor: AppColors.slate900,
                       foregroundColor: Colors.white,
                       padding: EdgeInsets.symmetric(
                           horizontal: 14, vertical: 10),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(12),
                       ),
                     ),
                   ),
@@ -131,7 +133,7 @@ class WorkerNavigationScreen extends StatelessWidget {
             child: Container(
               padding: EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFF0F172A),
+                color: AppColors.slate900,
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
@@ -146,7 +148,7 @@ class WorkerNavigationScreen extends StatelessWidget {
                   Container(
                     padding: EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: Color(0xFF2563EB),
+                      color: AppColors.primary,
                       shape: BoxShape.circle,
                     ),
                     child: Icon(Icons.turn_right_rounded,
@@ -170,7 +172,7 @@ class WorkerNavigationScreen extends StatelessWidget {
                           'mock_nav_eta'.tr(context),
                           style: TextStyle(
                             fontSize: 12,
-                            color: Color(0xFF94A3B8),
+                            color: AppColors.slate400,
                           ),
                         ),
                       ],
@@ -210,7 +212,7 @@ class WorkerNavigationScreen extends StatelessWidget {
                         width: 48,
                         height: 48,
                         decoration: BoxDecoration(
-                          color: Color(0xFFDBEAFE),
+                          color: AppColors.primaryTint,
                           shape: BoxShape.circle,
                         ),
                         child: Center(
@@ -219,7 +221,7 @@ class WorkerNavigationScreen extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF2563EB),
+                              color: AppColors.primary,
                             ),
                           ),
                         ),
@@ -234,7 +236,7 @@ class WorkerNavigationScreen extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF0F172A),
+                                color: AppColors.slate900,
                               ),
                             ),
                             SizedBox(height: 2),
@@ -242,15 +244,15 @@ class WorkerNavigationScreen extends StatelessWidget {
                               'mock_nav_job_desc'.tr(context),
                               style: TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF64748B),
+                                color: AppColors.slate500,
                               ),
                             ),
                           ],
                         ),
                       ),
                       IconButton(
-                        icon: Icon(Icons.call_rounded,
-                            color: Color(0xFF10B981)),
+                        icon: Icon(LucideIcons.phone,
+                            color: AppColors.success),
                         onPressed: () async {
                           const phone = '+919876543210';
                           await Clipboard.setData(const ClipboardData(text: phone));
@@ -258,7 +260,7 @@ class WorkerNavigationScreen extends StatelessWidget {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Text('copied_phone_to_clipboard'.tr(context)),
-                                backgroundColor: const Color(0xFF10B981),
+                                backgroundColor: AppColors.success,
                                 behavior: SnackBarBehavior.floating,
                               ),
                             );
@@ -271,7 +273,7 @@ class WorkerNavigationScreen extends StatelessWidget {
                       ),
                       IconButton(
                         icon: Icon(Icons.chat_bubble_outline_rounded,
-                            color: Color(0xFF2563EB)),
+                            color: AppColors.primary),
                         onPressed: () {
                           final chatService = BookingChatService(
                             bookingId: 'JOB-8821',
@@ -295,7 +297,7 @@ class WorkerNavigationScreen extends StatelessWidget {
                             context, '/worker/jobs/mark-arrival');
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF2563EB),
+                        backgroundColor: AppColors.primary,
                         foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
@@ -305,7 +307,7 @@ class WorkerNavigationScreen extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.location_city_rounded, size: 20),
+                          Icon(LucideIcons.building2, size: 20),
                           SizedBox(width: 10),
                           Text(
                             'mark_arrived_at_location'.tr(context),

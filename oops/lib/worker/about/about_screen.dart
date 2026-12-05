@@ -1,5 +1,8 @@
 // File: lib/worker/about/about_screen.dart
 
+import '../../widgets/ally_logo.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class WorkerAboutScreen extends StatelessWidget {
@@ -9,13 +12,13 @@ class WorkerAboutScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
           'About Ally Partner',
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -30,34 +33,7 @@ class WorkerAboutScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               // Logo & App Name Header
-              Container(
-                width: 84,
-                height: 84,
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(24),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xFF2563EB).withOpacity(0.25),
-                      blurRadius: 20,
-                      offset: const Offset(0, 8),
-                    ),
-                  ],
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(24),
-                  child: Image.asset(
-                    'assets/images/logos/ally_logo.png',
-                    width: 84,
-                    height: 84,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
+              AllyLogo(size: 84),
 
               const SizedBox(height: 16),
 
@@ -69,7 +45,7 @@ class WorkerAboutScreen extends StatelessWidget {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF0EA5E9).withOpacity(0.12),
+                      color: AppColors.accentSky.withOpacity(0.12),
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: const Text(
@@ -77,8 +53,8 @@ class WorkerAboutScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF0EA5E9),
-                        letterSpacing: 0.8,
+                        color: AppColors.accentSky,
+                        letterSpacing: 0.2,
                       ),
                     ),
                   ),
@@ -90,7 +66,7 @@ class WorkerAboutScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF94A3B8),
+                  color: AppColors.slate400,
                 ),
               ),
 
@@ -100,10 +76,10 @@ class WorkerAboutScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEFF6FF),
-                  borderRadius: BorderRadius.circular(22),
+                  color: AppColors.primarySurface,
+                  borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                      color: const Color(0xFF2563EB).withOpacity(0.2)),
+                      color: AppColors.primary.withOpacity(0.2)),
                 ),
                 child: const Column(
                   children: [
@@ -112,7 +88,7 @@ class WorkerAboutScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF2563EB),
+                        color: AppColors.primary,
                       ),
                     ),
                     SizedBox(height: 8),
@@ -121,7 +97,7 @@ class WorkerAboutScreen extends StatelessWidget {
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 13,
-                        color: Color(0xFF475569),
+                        color: AppColors.slate600,
                         height: 1.5,
                       ),
                     ),
@@ -139,7 +115,7 @@ class WorkerAboutScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.slate900,
                     letterSpacing: -0.4,
                   ),
                 ),
@@ -150,12 +126,12 @@ class WorkerAboutScreen extends StatelessWidget {
                 children: [
                   Expanded(
                     child: _buildStatBox(
-                        'Active Partners', '25,000+', Icons.people_rounded),
+                        'Active Partners', '25,000+', LucideIcons.users),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: _buildStatBox(
-                        'Jobs Completed', '1.2 Lakh+', Icons.task_alt_rounded),
+                        'Jobs Completed', '1.2 Lakh+', LucideIcons.circleCheck),
                   ),
                 ],
               ),
@@ -164,7 +140,7 @@ class WorkerAboutScreen extends StatelessWidget {
                 children: [
                   Expanded(
                     child: _buildStatBox('Total Payouts', '₹ 15 Cr+',
-                        Icons.account_balance_wallet_rounded),
+                        LucideIcons.wallet),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -182,7 +158,7 @@ class WorkerAboutScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+                  border: Border.all(color: AppColors.slate100, width: 1.5),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.03),
@@ -194,13 +170,13 @@ class WorkerAboutScreen extends StatelessWidget {
                 child: Column(
                   children: [
                     _buildContactItem(
-                        Icons.language_rounded, 'Website', 'www.ally.in'),
+                        LucideIcons.globe, 'Website', 'www.ally.in'),
                     const SizedBox(height: 10),
                     _buildContactItem(
-                        Icons.email_outlined, 'Partner Support', 'partners@ally.in'),
+                        LucideIcons.mail, 'Partner Support', 'partners@ally.in'),
                     const SizedBox(height: 10),
                     _buildContactItem(
-                        Icons.phone_outlined, 'Toll Free Desk', '1800-123-KAAM (5226)'),
+                        LucideIcons.phone, 'Toll Free Desk', '1800-123-KAAM (5226)'),
                   ],
                 ),
               ),
@@ -216,18 +192,18 @@ class WorkerAboutScreen extends StatelessWidget {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
                             content: Text('Opening Play Store rating...'),
-                            backgroundColor: Color(0xFF2563EB),
+                            backgroundColor: AppColors.primary,
                           ),
                         );
                       },
                       icon: const Icon(Icons.star_outline_rounded, size: 18),
                       label: const Text('Rate Partner App'),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: const Color(0xFF2563EB),
-                        side: const BorderSide(color: Color(0xFF2563EB)),
+                        foregroundColor: AppColors.primary,
+                        side: const BorderSide(color: AppColors.primary),
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                     ),
@@ -239,18 +215,18 @@ class WorkerAboutScreen extends StatelessWidget {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
                             content: Text('Sharing Ally Partner App link...'),
-                            backgroundColor: Color(0xFF0EA5E9),
+                            backgroundColor: AppColors.accentSky,
                           ),
                         );
                       },
-                      icon: const Icon(Icons.share_rounded, size: 18),
+                      icon: const Icon(LucideIcons.share2, size: 18),
                       label: const Text('Share App'),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: const Color(0xFF0EA5E9),
-                        side: const BorderSide(color: Color(0xFF0EA5E9)),
+                        foregroundColor: AppColors.accentSky,
+                        side: const BorderSide(color: AppColors.accentSky),
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                     ),
@@ -271,8 +247,8 @@ class WorkerAboutScreen extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.slate100, width: 1.5),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.03),
@@ -283,14 +259,14 @@ class WorkerAboutScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: const Color(0xFF2563EB), size: 20),
+          Icon(icon, color: AppColors.primary, size: 20),
           const SizedBox(height: 8),
           Text(
             value,
             style: const TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w800,
-              color: Color(0xFF0F172A),
+              color: AppColors.slate900,
             ),
           ),
           const SizedBox(height: 2),
@@ -299,7 +275,7 @@ class WorkerAboutScreen extends StatelessWidget {
             style: const TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF64748B),
+              color: AppColors.slate500,
             ),
           ),
         ],
@@ -310,13 +286,13 @@ class WorkerAboutScreen extends StatelessWidget {
   Widget _buildContactItem(IconData icon, String label, String value) {
     return Row(
       children: [
-        Icon(icon, size: 18, color: const Color(0xFF64748B)),
+        Icon(icon, size: 18, color: AppColors.slate500),
         const SizedBox(width: 10),
         Text(
           '$label:',
           style: const TextStyle(
             fontSize: 12,
-            color: Color(0xFF64748B),
+            color: AppColors.slate500,
           ),
         ),
         const SizedBox(width: 6),
@@ -326,7 +302,7 @@ class WorkerAboutScreen extends StatelessWidget {
             style: const TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF0F172A),
+              color: AppColors.slate900,
             ),
           ),
         ),

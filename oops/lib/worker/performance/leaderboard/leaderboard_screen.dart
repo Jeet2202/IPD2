@@ -1,5 +1,7 @@
 // File: lib/worker/performance/leaderboard/leaderboard_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class WorkerLeaderboardScreen extends StatefulWidget {
@@ -65,13 +67,13 @@ class _WorkerLeaderboardScreenState extends State<WorkerLeaderboardScreen>
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
           'Regional Leaderboard',
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -79,9 +81,9 @@ class _WorkerLeaderboardScreenState extends State<WorkerLeaderboardScreen>
         centerTitle: true,
         bottom: TabBar(
           controller: _tabController,
-          labelColor: const Color(0xFF2563EB),
-          unselectedLabelColor: const Color(0xFF64748B),
-          indicatorColor: const Color(0xFF2563EB),
+          labelColor: AppColors.primary,
+          unselectedLabelColor: AppColors.slate500,
+          indicatorColor: AppColors.primary,
           indicatorWeight: 3,
           labelStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
           tabs: const [
@@ -99,15 +101,11 @@ class _WorkerLeaderboardScreenState extends State<WorkerLeaderboardScreen>
               margin: const EdgeInsets.all(20),
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
+                color: AppColors.primary,
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF2563EB).withOpacity(0.25),
+                    color: AppColors.black10,
                     blurRadius: 16,
                     offset: const Offset(0, 6),
                   ),
@@ -120,8 +118,8 @@ class _WorkerLeaderboardScreenState extends State<WorkerLeaderboardScreen>
                       '#2',
                       style: TextStyle(
                         fontSize: 15,
-                        fontWeight: FontWeight.w900,
-                        color: Color(0xFF2563EB),
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.primary,
                       ),
                     ),
                   ),
@@ -166,12 +164,12 @@ class _WorkerLeaderboardScreenState extends State<WorkerLeaderboardScreen>
                     margin: const EdgeInsets.only(bottom: 10),
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: isUser ? const Color(0xFFEFF6FF) : Colors.white,
-                      borderRadius: BorderRadius.circular(18),
+                      color: isUser ? AppColors.primarySurface : Colors.white,
+                      borderRadius: BorderRadius.circular(20),
                       border: Border.all(
                         color: isUser
-                            ? const Color(0xFF2563EB)
-                            : const Color(0xFFF1F5F9),
+                            ? AppColors.primary
+                            : AppColors.slate100,
                         width: isUser ? 1.5 : 1,
                       ),
                     ),
@@ -182,10 +180,10 @@ class _WorkerLeaderboardScreenState extends State<WorkerLeaderboardScreen>
                           height: 32,
                           decoration: BoxDecoration(
                             color: worker['rank'] == '1'
-                                ? const Color(0xFFFEF3C7)
+                                ? AppColors.warningSurface
                                 : (worker['rank'] == '2'
-                                    ? const Color(0xFFE0F2FE)
-                                    : const Color(0xFFF1F5F9)),
+                                    ? AppColors.sky100
+                                    : AppColors.slate100),
                             shape: BoxShape.circle,
                           ),
                           child: Center(
@@ -195,8 +193,8 @@ class _WorkerLeaderboardScreenState extends State<WorkerLeaderboardScreen>
                                 fontSize: 13,
                                 fontWeight: FontWeight.w800,
                                 color: worker['rank'] == '1'
-                                    ? const Color(0xFFD97706)
-                                    : const Color(0xFF2563EB),
+                                    ? AppColors.warningDark
+                                    : AppColors.primary,
                               ),
                             ),
                           ),
@@ -212,8 +210,8 @@ class _WorkerLeaderboardScreenState extends State<WorkerLeaderboardScreen>
                                   fontSize: 14,
                                   fontWeight: FontWeight.w800,
                                   color: isUser
-                                      ? const Color(0xFF2563EB)
-                                      : const Color(0xFF0F172A),
+                                      ? AppColors.primary
+                                      : AppColors.slate900,
                                 ),
                               ),
                               const SizedBox(height: 2),
@@ -221,7 +219,7 @@ class _WorkerLeaderboardScreenState extends State<WorkerLeaderboardScreen>
                                 '${worker['category']} • ${worker['jobs']}',
                                 style: const TextStyle(
                                   fontSize: 11,
-                                  color: Color(0xFF64748B),
+                                  color: AppColors.slate500,
                                 ),
                               ),
                             ],
@@ -235,7 +233,7 @@ class _WorkerLeaderboardScreenState extends State<WorkerLeaderboardScreen>
                               style: const TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF10B981),
+                                color: AppColors.success,
                               ),
                             ),
                             const SizedBox(height: 2),
@@ -244,7 +242,7 @@ class _WorkerLeaderboardScreenState extends State<WorkerLeaderboardScreen>
                               style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFFF59E0B),
+                                color: AppColors.warning,
                               ),
                             ),
                           ],

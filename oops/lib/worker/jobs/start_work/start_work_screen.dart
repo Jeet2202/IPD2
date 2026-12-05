@@ -1,5 +1,7 @@
 // File: lib/worker/jobs/start_work/start_work_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/app_translations.dart';
 
@@ -23,13 +25,13 @@ class _WorkerStartWorkScreenState extends State<WorkerStartWorkScreen> {
 
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'start_job_mock'.tr(context),
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -47,21 +49,21 @@ class _WorkerStartWorkScreenState extends State<WorkerStartWorkScreen> {
               Container(
                 padding: EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEFF6FF),
+                  color: AppColors.primarySurface,
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                      color: const Color(0xFF2563EB).withOpacity(0.2)),
+                      color: AppColors.primary.withOpacity(0.2)),
                 ),
                 child: Row(
                   children: [
                     Container(
                       padding: EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: Color(0xFF2563EB),
+                        color: AppColors.primary,
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
-                        Icons.engineering_rounded,
+                        LucideIcons.hardHat,
                         color: Colors.white,
                         size: 26,
                       ),
@@ -76,7 +78,7 @@ class _WorkerStartWorkScreenState extends State<WorkerStartWorkScreen> {
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF0F172A),
+                              color: AppColors.slate900,
                             ),
                           ),
                           SizedBox(height: 2),
@@ -84,7 +86,7 @@ class _WorkerStartWorkScreenState extends State<WorkerStartWorkScreen> {
                             'mock_customer_name_dwarka'.tr(context),
                             style: TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF64748B),
+                              color: AppColors.slate500,
                             ),
                           ),
                         ],
@@ -102,7 +104,7 @@ class _WorkerStartWorkScreenState extends State<WorkerStartWorkScreen> {
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                   letterSpacing: -0.4,
                 ),
               ),
@@ -134,7 +136,7 @@ class _WorkerStartWorkScreenState extends State<WorkerStartWorkScreen> {
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                 ),
               ),
               SizedBox(height: 6),
@@ -142,7 +144,7 @@ class _WorkerStartWorkScreenState extends State<WorkerStartWorkScreen> {
                 'capture_before_work_desc'.tr(context),
                 style: TextStyle(
                   fontSize: 12,
-                  color: Color(0xFF64748B),
+                  color: AppColors.slate500,
                   height: 1.4,
                 ),
               ),
@@ -156,25 +158,25 @@ class _WorkerStartWorkScreenState extends State<WorkerStartWorkScreen> {
                       height: 84,
                       margin: EdgeInsets.only(right: 12),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFD1FAE5),
+                        color: AppColors.successSurface,
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: const Color(0xFF10B981)),
+                        border: Border.all(color: AppColors.success),
                       ),
                       child: Stack(
                         alignment: Alignment.center,
                         children: [
-                          Icon(Icons.image_rounded,
-                              color: Color(0xFF10B981), size: 32),
+                          Icon(LucideIcons.image,
+                              color: AppColors.success, size: 32),
                           Positioned(
                             top: 4,
                             right: 4,
                             child: Container(
                               padding: EdgeInsets.all(2),
                               decoration: BoxDecoration(
-                                color: Color(0xFF10B981),
+                                color: AppColors.success,
                                 shape: BoxShape.circle,
                               ),
-                              child: Icon(Icons.check,
+                              child: Icon(LucideIcons.check,
                                   color: Colors.white, size: 10),
                             ),
                           ),
@@ -192,23 +194,23 @@ class _WorkerStartWorkScreenState extends State<WorkerStartWorkScreen> {
                       width: 84,
                       height: 84,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF8FAFC),
+                        color: AppColors.slate50,
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                            color: const Color(0xFF2563EB), width: 1.5),
+                            color: AppColors.primary, width: 1.5),
                       ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.add_a_photo_outlined,
-                              color: Color(0xFF2563EB), size: 24),
+                          Icon(LucideIcons.camera,
+                              color: AppColors.primary, size: 24),
                           SizedBox(height: 4),
                           Text(
                             'add_photo'.tr(context),
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF2563EB),
+                              color: AppColors.primary,
                             ),
                           ),
                         ],
@@ -232,10 +234,10 @@ class _WorkerStartWorkScreenState extends State<WorkerStartWorkScreen> {
                         }
                       : null,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
-                    disabledBackgroundColor: const Color(0xFFE2E8F0),
-                    disabledForegroundColor: const Color(0xFF94A3B8),
+                    disabledBackgroundColor: AppColors.slate200,
+                    disabledForegroundColor: AppColors.slate400,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
@@ -244,7 +246,7 @@ class _WorkerStartWorkScreenState extends State<WorkerStartWorkScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.play_arrow_rounded, size: 24),
+                      Icon(LucideIcons.play, size: 24),
                       SizedBox(width: 8),
                       Text(
                         'start_work_timer'.tr(context),
@@ -274,10 +276,10 @@ class _WorkerStartWorkScreenState extends State<WorkerStartWorkScreen> {
     return Container(
       padding: EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: value ? const Color(0xFFEFF6FF) : const Color(0xFFF8FAFC),
+        color: value ? AppColors.primarySurface : AppColors.slate50,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: value ? const Color(0xFF2563EB) : const Color(0xFFE2E8F0),
+          color: value ? AppColors.primary : AppColors.slate200,
           width: value ? 1.5 : 1,
         ),
       ),
@@ -285,7 +287,7 @@ class _WorkerStartWorkScreenState extends State<WorkerStartWorkScreen> {
         children: [
           Checkbox(
             value: value,
-            activeColor: const Color(0xFF2563EB),
+            activeColor: AppColors.primary,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(5),
             ),
@@ -298,7 +300,7 @@ class _WorkerStartWorkScreenState extends State<WorkerStartWorkScreen> {
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF0F172A),
+                color: AppColors.slate900,
               ),
             ),
           ),

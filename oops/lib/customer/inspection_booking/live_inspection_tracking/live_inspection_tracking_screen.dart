@@ -1,6 +1,8 @@
 // File:
 // lib/customer/inspection_booking/live_inspection_tracking/live_inspection_tracking_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../l10n/app_translations.dart';
@@ -15,7 +17,7 @@ class LiveInspectionTrackingScreen extends StatelessWidget {
           // ── Map Canvas Canvas ─────────────────────────────────────
           Positioned.fill(
             child: Container(
-              color: const Color(0xFFE2E8F0),
+              color: AppColors.slate200,
               child: Stack(
                 children: [
                   Positioned.fill(child: CustomPaint(painter: _InspectorMapPainter())),
@@ -33,7 +35,7 @@ class LiveInspectionTrackingScreen extends StatelessWidget {
                             BoxShadow(color: Colors.black.withOpacity(0.12), blurRadius: 10),
                           ],
                         ),
-                        child: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A), size: 20),
+                        child: Icon(LucideIcons.arrowLeft, color: AppColors.slate900, size: 20),
                       ),
                     ),
                   ),
@@ -51,9 +53,9 @@ class LiveInspectionTrackingScreen extends StatelessWidget {
                       ),
                       child: Row(
                         children: [
-                          Icon(Icons.search_rounded, size: 16, color: Color(0xFF2563EB)),
+                          Icon(LucideIcons.search, size: 16, color: AppColors.primary),
                           SizedBox(width: 6),
-                          Text('12_km_est_10_mins'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF0F172A))),
+                          Text('12_km_est_10_mins'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                         ],
                       ),
                     ),
@@ -86,7 +88,7 @@ class LiveInspectionTrackingScreen extends StatelessWidget {
                       width: 36,
                       height: 4,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFCBD5E1),
+                        color: AppColors.slate300,
                         borderRadius: BorderRadius.circular(2),
                       ),
                     ),
@@ -98,20 +100,20 @@ class LiveInspectionTrackingScreen extends StatelessWidget {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('sunil_is_en_route_for'.tr(context), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                          Text('sunil_is_en_route_for'.tr(context), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.slate900)),
                           SizedBox(height: 2),
-                          Text('carrying_diagnostic_multimeter_kit'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF2563EB))),
+                          Text('carrying_diagnostic_multimeter_kit'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primary)),
                         ],
                       ),
                       Container(
                         padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                        decoration: BoxDecoration(color: const Color(0xFFDCFCE7), borderRadius: BorderRadius.circular(8)),
-                        child: Text('on_time'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Color(0xFF16A34A))),
+                        decoration: BoxDecoration(color: AppColors.green100, borderRadius: BorderRadius.circular(8)),
+                        child: Text('on_time'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.green600)),
                       ),
                     ],
                   ),
                   SizedBox(height: 16),
-                  Divider(color: Color(0xFFF1F5F9), height: 1),
+                  Divider(color: AppColors.slate100, height: 1),
                   SizedBox(height: 14),
 
                   // Inspector Contact Card
@@ -121,40 +123,40 @@ class LiveInspectionTrackingScreen extends StatelessWidget {
                         width: 48,
                         height: 48,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFDBEAFE),
+                          color: AppColors.primaryTint,
                           shape: BoxShape.circle,
-                          border: Border.all(color: const Color(0xFF2563EB), width: 1.5),
+                          border: Border.all(color: AppColors.primary, width: 1.5),
                         ),
-                        child: Icon(Icons.engineering_rounded, size: 28, color: Color(0xFF2563EB)),
+                        child: Icon(LucideIcons.hardHat, size: 28, color: AppColors.primary),
                       ),
                       SizedBox(width: 12),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('sunil_verma'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                            Text('sunil_verma'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                             SizedBox(height: 2),
-                            Text('tvs_jupiter_ka03hl8812'.tr(context), style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+                            Text('tvs_jupiter_ka03hl8812'.tr(context), style: TextStyle(fontSize: 12, color: AppColors.slate500)),
                           ],
                         ),
                       ),
                       IconButton(
                         icon: Container(
                           padding: EdgeInsets.all(8),
-                          decoration: BoxDecoration(color: Color(0xFFEFF6FF), shape: BoxShape.circle),
-                          child: Icon(Icons.call_rounded, color: Color(0xFF2563EB), size: 20),
+                          decoration: BoxDecoration(color: AppColors.primarySurface, shape: BoxShape.circle),
+                          child: Icon(LucideIcons.phone, color: AppColors.primary, size: 20),
                         ),
                         onPressed: () {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('calling_inspector_sunil_verma_91'.tr(context)), backgroundColor: Color(0xFF16A34A)),
+                            SnackBar(content: Text('calling_inspector_sunil_verma_91'.tr(context)), backgroundColor: AppColors.green600),
                           );
                         },
                       ),
                       IconButton(
                         icon: Container(
                           padding: EdgeInsets.all(8),
-                          decoration: BoxDecoration(color: Color(0xFFEFF6FF), shape: BoxShape.circle),
-                          child: Icon(Icons.chat_bubble_outline_rounded, color: Color(0xFF2563EB), size: 20),
+                          decoration: BoxDecoration(color: AppColors.primarySurface, shape: BoxShape.circle),
+                          child: Icon(Icons.chat_bubble_outline_rounded, color: AppColors.primary, size: 20),
                         ),
                         onPressed: () => Navigator.pushNamed(context, AppRoutes.customerChat),
                       ),
@@ -173,12 +175,12 @@ class LiveInspectionTrackingScreen extends StatelessWidget {
                               SnackBar(content: Text('inspection_tracking_link_copied_to'.tr(context))),
                             );
                           },
-                          icon: Icon(Icons.share_location_rounded, size: 18),
+                          icon: Icon(LucideIcons.mapPin, size: 18),
                           label: Text('share_status'.tr(context)),
                           style: OutlinedButton.styleFrom(
                             padding: EdgeInsets.symmetric(vertical: 14),
-                            side: BorderSide(color: Color(0xFFE2E8F0)),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                            side: BorderSide(color: AppColors.slate200),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           ),
                         ),
                       ),
@@ -197,14 +199,14 @@ class LiveInspectionTrackingScreen extends StatelessWidget {
                               ),
                             );
                           },
-                          icon: Icon(Icons.qr_code_rounded, size: 18),
+                          icon: Icon(LucideIcons.qrCode, size: 18),
                           label: Text('show_otp_7391'.tr(context)),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF2563EB),
+                            backgroundColor: AppColors.primary,
                             foregroundColor: Colors.white,
                             padding: EdgeInsets.symmetric(vertical: 14),
                             elevation: 0,
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           ),
                         ),
                       ),
@@ -224,7 +226,7 @@ class _InspectorMapPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final gridPaint = Paint()
-      ..color = const Color(0xFFCBD5E1)
+      ..color = AppColors.slate300
       ..strokeWidth = 1;
     for (double i = 0; i < size.width; i += 30) {
       canvas.drawLine(Offset(i, 0), Offset(i, size.height), gridPaint);
@@ -234,7 +236,7 @@ class _InspectorMapPainter extends CustomPainter {
     }
 
     final routePaint = Paint()
-      ..color = const Color(0xFF2563EB)
+      ..color = AppColors.primary
       ..strokeWidth = 5
       ..style = PaintingStyle.stroke;
     final path = Path()

@@ -1,5 +1,7 @@
 // File: lib/worker/verification/under_review/under_review_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class WorkerUnderReviewScreen extends StatelessWidget {
@@ -21,15 +23,11 @@ class WorkerUnderReviewScreen extends StatelessWidget {
                 width: 130,
                 height: 130,
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFFEFF6FF), Color(0xFFDBEAFE)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: AppColors.primarySurface,
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF2563EB).withValues(alpha: 0.2),
+                      color: AppColors.black10,
                       blurRadius: 32,
                       offset: const Offset(0, 10),
                     ),
@@ -37,9 +35,9 @@ class WorkerUnderReviewScreen extends StatelessWidget {
                 ),
                 child: const Center(
                   child: Icon(
-                    Icons.hourglass_top_rounded,
+                    LucideIcons.hourglass,
                     size: 64,
-                    color: Color(0xFF2563EB),
+                    color: AppColors.primary,
                   ),
                 ),
               ),
@@ -53,7 +51,7 @@ class WorkerUnderReviewScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                   letterSpacing: -0.6,
                   height: 1.25,
                 ),
@@ -65,7 +63,7 @@ class WorkerUnderReviewScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w400,
-                  color: Color(0xFF64748B),
+                  color: AppColors.slate500,
                   height: 1.5,
                 ),
               ),
@@ -76,22 +74,22 @@ class WorkerUnderReviewScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFEF3C7),
+                  color: AppColors.warningSurface,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFF59E0B).withValues(alpha: 0.4)),
+                  border: Border.all(color: AppColors.warning.withValues(alpha: 0.4)),
                 ),
                 child: const Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.access_time_filled_rounded,
-                        size: 18, color: Color(0xFFD97706)),
+                    Icon(LucideIcons.clock,
+                        size: 18, color: AppColors.warningDark),
                     SizedBox(width: 8),
                     Text(
                       'Expected Review Time: 12 – 24 Hours',
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFFB45309),
+                        color: AppColors.amber700,
                       ),
                     ),
                   ],
@@ -106,7 +104,7 @@ class WorkerUnderReviewScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+                  border: Border.all(color: AppColors.slate100, width: 1.5),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withValues(alpha: 0.04),
@@ -123,7 +121,7 @@ class WorkerUnderReviewScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.slate900,
                       ),
                     ),
                     const SizedBox(height: 14),
@@ -144,9 +142,9 @@ class WorkerUnderReviewScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF8FAFC),
+                  color: AppColors.slate50,
                   borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -156,7 +154,7 @@ class WorkerUnderReviewScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.slate900,
                       ),
                     ),
                     const SizedBox(height: 14),
@@ -191,8 +189,8 @@ class WorkerUnderReviewScreen extends StatelessWidget {
                 child: ElevatedButton(
                   onPressed: null, // Disabled until approved
                   style: ElevatedButton.styleFrom(
-                    disabledBackgroundColor: const Color(0xFFE2E8F0),
-                    disabledForegroundColor: const Color(0xFF94A3B8),
+                    disabledBackgroundColor: AppColors.slate200,
+                    disabledForegroundColor: AppColors.slate400,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
@@ -201,7 +199,7 @@ class WorkerUnderReviewScreen extends StatelessWidget {
                   child: const Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.lock_outline_rounded, size: 18),
+                      Icon(LucideIcons.lock, size: 18),
                       SizedBox(width: 8),
                       Text(
                         'Go to Dashboard (Pending Approval)',
@@ -223,18 +221,18 @@ class WorkerUnderReviewScreen extends StatelessWidget {
                 height: 54,
                 child: OutlinedButton.icon(
                   onPressed: () => Navigator.pushNamed(context, '/worker/support/help-center'),
-                  icon: const Icon(Icons.headset_mic_outlined,
-                      color: Color(0xFF2563EB)),
+                  icon: const Icon(LucideIcons.headset,
+                      color: AppColors.primary),
                   label: const Text(
                     'Contact Partner Support',
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF2563EB),
+                      color: AppColors.primary,
                     ),
                   ),
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: Color(0xFF2563EB), width: 1.5),
+                    side: const BorderSide(color: AppColors.primary, width: 1.5),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),
@@ -249,14 +247,14 @@ class WorkerUnderReviewScreen extends StatelessWidget {
                 onPressed: () {
                   Navigator.pushReplacementNamed(context, '/worker/auth/login');
                 },
-                icon: const Icon(Icons.logout_rounded,
-                    size: 18, color: Color(0xFFEF4444)),
+                icon: const Icon(LucideIcons.logOut,
+                    size: 18, color: AppColors.error),
                 label: const Text(
                   'Log Out',
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFFEF4444),
+                    color: AppColors.error,
                   ),
                 ),
               ),
@@ -275,13 +273,13 @@ class WorkerUnderReviewScreen extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(4),
           decoration: const BoxDecoration(
-            color: Color(0xFFD1FAE5),
+            color: AppColors.successSurface,
             shape: BoxShape.circle,
           ),
           child: const Icon(
-            Icons.check_rounded,
+            LucideIcons.check,
             size: 14,
-            color: Color(0xFF10B981),
+            color: AppColors.success,
           ),
         ),
         const SizedBox(width: 10),
@@ -291,7 +289,7 @@ class WorkerUnderReviewScreen extends StatelessWidget {
             style: const TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF334155),
+              color: AppColors.slate700,
             ),
           ),
         ),
@@ -311,7 +309,7 @@ class WorkerUnderReviewScreen extends StatelessWidget {
           width: 24,
           height: 24,
           decoration: const BoxDecoration(
-            color: Color(0xFFEFF6FF),
+            color: AppColors.primarySurface,
             shape: BoxShape.circle,
           ),
           child: Center(
@@ -320,7 +318,7 @@ class WorkerUnderReviewScreen extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF2563EB),
+                color: AppColors.primary,
               ),
             ),
           ),
@@ -335,7 +333,7 @@ class WorkerUnderReviewScreen extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                 ),
               ),
               const SizedBox(height: 2),
@@ -343,7 +341,7 @@ class WorkerUnderReviewScreen extends StatelessWidget {
                 description,
                 style: const TextStyle(
                   fontSize: 12,
-                  color: Color(0xFF64748B),
+                  color: AppColors.slate500,
                   height: 1.4,
                 ),
               ),

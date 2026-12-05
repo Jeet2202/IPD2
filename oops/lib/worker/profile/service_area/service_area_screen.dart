@@ -1,5 +1,7 @@
 // File: lib/worker/profile/service_area/service_area_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../services/auth_service.dart';
 import '../../../services/api_service.dart';
@@ -9,6 +11,7 @@ import '../../../customer/address/map_picker_screen.dart';
 import '../../../l10n/app_translations.dart';
 import '../../../widgets/language_selector_widget.dart';
 import 'package:latlong2/latlong.dart' as ll;
+import '../../../widgets/app_loader.dart';
 
 class WorkerServiceAreaScreen extends StatefulWidget {
   const WorkerServiceAreaScreen({super.key});
@@ -92,7 +95,7 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(_detectedAddress ?? '${'location_detected'.tr(context)}!'),
-            backgroundColor: const Color(0xFF10B981),
+            backgroundColor: AppColors.success,
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -102,7 +105,7 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(e.message),
-            backgroundColor: const Color(0xFFEF4444),
+            backgroundColor: AppColors.error,
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -137,7 +140,7 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('${'map_location_selected'.tr(context)}$addressLine'),
-            backgroundColor: const Color(0xFF10B981),
+            backgroundColor: AppColors.success,
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -166,7 +169,7 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('service_area_saved_success'.tr(context)),
-            backgroundColor: const Color(0xFF10B981),
+            backgroundColor: AppColors.success,
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -177,7 +180,7 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(e.message),
-            backgroundColor: const Color(0xFFEF4444),
+            backgroundColor: AppColors.error,
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -190,18 +193,18 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(
         elevation: 0,
         backgroundColor: Colors.white,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'service_area_location'.tr(context),
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w800,
             fontSize: 18,
           ),
@@ -209,13 +212,13 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
         centerTitle: true,
         actions: [
           IconButton(
-            icon: Icon(Icons.language_rounded, color: Color(0xFF0F172A)),
+            icon: Icon(LucideIcons.globe, color: AppColors.slate900),
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
         ],
       ),
       body: _isLoading
-          ? Center(child: CircularProgressIndicator(color: Color(0xFF2563EB)))
+          ? const AppLoader()
           : SafeArea(
               child: SingleChildScrollView(
                 padding: EdgeInsets.all(20.0),
@@ -252,17 +255,17 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
                                     height: 16,
                                     child: CircularProgressIndicator(
                                       strokeWidth: 2,
-                                      color: Color(0xFF2563EB),
+                                      color: AppColors.primary,
                                     ),
                                   )
-                                : Icon(Icons.my_location_rounded, size: 18),
+                                : Icon(LucideIcons.locateFixed, size: 18),
                             label: Text(_isDetectingLocation ? 'detecting_gps'.tr(context) : 'detect_gps'.tr(context)),
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: const Color(0xFF2563EB),
-                              side: BorderSide(color: Color(0xFF2563EB), width: 1.5),
+                              foregroundColor: AppColors.primary,
+                              side: BorderSide(color: AppColors.primary, width: 1.5),
                               padding: EdgeInsets.symmetric(vertical: 14),
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(12),
                               ),
                             ),
                           ),
@@ -271,15 +274,15 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
                         Expanded(
                           child: ElevatedButton.icon(
                             onPressed: _pickOnMap,
-                            icon: Icon(Icons.map_rounded, size: 18),
+                            icon: Icon(LucideIcons.map, size: 18),
                             label: Text('pick_on_map'.tr(context)),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF1E293B),
+                              backgroundColor: AppColors.slate800,
                               foregroundColor: Colors.white,
                               padding: EdgeInsets.symmetric(vertical: 14),
                               elevation: 0,
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(12),
                               ),
                             ),
                           ),
@@ -318,20 +321,19 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
                                   style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w700,
-                                    color: Color(0xFF0F172A),
+                                    color: AppColors.slate900,
                                   ),
                                 ),
                                 SizedBox(height: 4),
                                 Text(
                                   'standard_travel_fee_desc'.tr(context),
-                                  style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                                  style: TextStyle(fontSize: 12, color: AppColors.slate500),
                                 ),
                               ],
                             ),
                           ),
                           Switch(
                             value: _chargeTravelFee,
-                            activeTrackColor: const Color(0xFF2563EB),
                             onChanged: (val) => setState(() => _chargeTravelFee = val),
                           ),
                         ],
@@ -347,11 +349,11 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
                       child: ElevatedButton(
                         onPressed: _isSaving ? null : _saveServiceArea,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF2563EB),
+                          backgroundColor: AppColors.primary,
                           foregroundColor: Colors.white,
-                          disabledBackgroundColor: const Color(0xFFCBD5E1),
+                          disabledBackgroundColor: AppColors.slate300,
                           elevation: 2,
-                          shadowColor: const Color(0xFF2563EB).withValues(alpha: 0.3),
+                          shadowColor: AppColors.primary.withValues(alpha: 0.3),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(16),
                           ),
@@ -368,11 +370,11 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
                             : Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Icon(Icons.check_circle_rounded, size: 20),
+                                  Icon(LucideIcons.circleCheck, size: 20),
                                   SizedBox(width: 8),
                                   Text(
                                     'save_service_area_location'.tr(context),
-                                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                                   ),
                                 ],
                               ),
@@ -392,15 +394,11 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
       width: double.infinity,
       padding: EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF1E3A8A), Color(0xFF2563EB)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        color: AppColors.primaryDeep,
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF2563EB).withValues(alpha: 0.25),
+            color: AppColors.black10,
             blurRadius: 16,
             offset: const Offset(0, 6),
           ),
@@ -426,12 +424,12 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
                   children: [
                     Text(
                       'work_radius_coverage'.tr(context),
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Colors.white),
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white),
                     ),
                     SizedBox(height: 2),
                     Text(
                       '${'active_operating_zone_prefix'.tr(context)}${_radius.round()} ${'km_radius'.tr(context)}',
-                      style: TextStyle(fontSize: 12, color: Color(0xFFDBEAFE)),
+                      style: TextStyle(fontSize: 12, color: AppColors.primaryTint),
                     ),
                   ],
                 ),
@@ -453,9 +451,9 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
       height: 200,
       width: double.infinity,
       decoration: BoxDecoration(
-        color: const Color(0xFFF1F5F9),
+        color: AppColors.slate100,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFCBD5E1)),
+        border: Border.all(color: AppColors.slate300),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
@@ -483,15 +481,15 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
             height: (100 + (_radius * 2)).clamp(90.0, 180.0),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: const Color(0xFF2563EB).withValues(alpha: 0.15),
-              border: Border.all(color: const Color(0xFF2563EB), width: 2.5),
+              color: AppColors.primary.withValues(alpha: 0.15),
+              border: Border.all(color: AppColors.primary, width: 2.5),
             ),
           ),
           // Location Pin Marker
           Container(
             padding: EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: _detectedLocation != null ? const Color(0xFF10B981) : const Color(0xFF2563EB),
+              color: _detectedLocation != null ? AppColors.success : AppColors.primary,
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
@@ -501,7 +499,7 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
                 ),
               ],
             ),
-            child: Icon(Icons.place_rounded, color: Colors.white, size: 24),
+            child: Icon(LucideIcons.mapPin, color: Colors.white, size: 24),
           ),
           // Floating Coverage Badge
           Positioned(
@@ -512,7 +510,7 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: const Color(0xFFE2E8F0)),
+                border: Border.all(color: AppColors.slate200),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.08),
@@ -523,11 +521,11 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.share_location_rounded, size: 14, color: Color(0xFF2563EB)),
+                  Icon(LucideIcons.mapPin, size: 14, color: AppColors.primary),
                   SizedBox(width: 6),
                   Text(
                     '${_radius.round()} ${'km_radius'.tr(context)}',
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Color(0xFF2563EB)),
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary),
                   ),
                 ],
               ),
@@ -548,18 +546,18 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
             Container(
               padding: EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: const Color(0xFFECFDF5),
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: const Color(0xFFA7F3D0)),
+                color: AppColors.emerald50,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: AppColors.emerald200),
               ),
               child: Row(
                 children: [
-                  Icon(Icons.location_on_rounded, color: Color(0xFF059669), size: 22),
+                  Icon(LucideIcons.mapPin, color: AppColors.successDark, size: 22),
                   SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       _detectedAddress!,
-                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF065F46), height: 1.3),
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.emerald800, height: 1.3),
                     ),
                   ),
                 ],
@@ -569,18 +567,18 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
             Container(
               padding: EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: const Color(0xFFFFFBEB),
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: const Color(0xFFFDE68A)),
+                color: AppColors.amber50,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: AppColors.amber200),
               ),
               child: Row(
                 children: [
-                  Icon(Icons.location_off_rounded, color: Color(0xFFD97706), size: 22),
+                  Icon(LucideIcons.mapPinOff, color: AppColors.warningDark, size: 22),
                   SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       'no_location_set_desc'.tr(context),
-                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF92400E)),
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.amber800),
                     ),
                   ),
                 ],
@@ -603,11 +601,11 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
             children: [
               Text(
                 'max_coverage_radius'.tr(context),
-                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF64748B)),
+                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.slate500),
               ),
               Text(
                 '${_radius.round()} ${'km'.tr(context)}',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: Color(0xFF2563EB)),
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.primary),
               ),
             ],
           ),
@@ -621,10 +619,10 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
               return ChoiceChip(
                 label: Text('$dist${'km'.tr(context)}'),
                 selected: isSelected,
-                selectedColor: const Color(0xFF2563EB),
-                backgroundColor: const Color(0xFFF1F5F9),
+                selectedColor: AppColors.primary,
+                backgroundColor: AppColors.slate100,
                 labelStyle: TextStyle(
-                  color: isSelected ? Colors.white : const Color(0xFF475569),
+                  color: isSelected ? Colors.white : AppColors.slate600,
                   fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
                   fontSize: 12,
                 ),
@@ -639,9 +637,9 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
 
           SliderTheme(
             data: SliderTheme.of(context).copyWith(
-              activeTrackColor: const Color(0xFF2563EB),
-              inactiveTrackColor: const Color(0xFFE2E8F0),
-              thumbColor: const Color(0xFF2563EB),
+              activeTrackColor: AppColors.primary,
+              inactiveTrackColor: AppColors.slate200,
+              thumbColor: AppColors.primary,
             ),
             child: Slider(
               value: _radius,
@@ -654,8 +652,8 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('2 ${'km'.tr(context)}', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-              Text('40 ${'km'.tr(context)}', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
+              Text('2 ${'km'.tr(context)}', style: TextStyle(fontSize: 11, color: AppColors.slate400)),
+              Text('40 ${'km'.tr(context)}', style: TextStyle(fontSize: 11, color: AppColors.slate400)),
             ],
           ),
         ],
@@ -669,7 +667,7 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE2E8F0), width: 1.2),
+        border: Border.all(color: AppColors.slate200, width: 1.2),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -683,7 +681,7 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
         children: [
           Text(
             title,
-            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900),
           ),
           SizedBox(height: 14),
           child,

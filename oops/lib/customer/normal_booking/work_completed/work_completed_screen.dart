@@ -1,6 +1,8 @@
 // File:
 // lib/customer/normal_booking/work_completed/work_completed_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/app_translations.dart';
 
@@ -11,11 +13,11 @@ class WorkCompletedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.close_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.x, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('service_completed'.tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
       ),
@@ -34,14 +36,14 @@ class WorkCompletedScreen extends StatelessWidget {
                   width: 100,
                   height: 100,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFDCFCE7),
+                    color: AppColors.green100,
                     shape: BoxShape.circle,
                     boxShadow: [
-                      BoxShadow(color: const Color(0xFF16A34A).withOpacity(0.2), blurRadius: 20, offset: const Offset(0, 6)),
+                      BoxShadow(color: AppColors.black10, blurRadius: 20, offset: const Offset(0, 6)),
                     ],
                   ),
                   child: Center(
-                    child: Icon(Icons.task_alt_rounded, color: Color(0xFF16A34A), size: 60),
+                    child: Icon(LucideIcons.circleCheck, color: AppColors.green600, size: 60),
                   ),
                 ),
 
@@ -49,12 +51,12 @@ class WorkCompletedScreen extends StatelessWidget {
 
                 Text('work_completed_successfully'.tr(context),
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Color(0xFF0F172A), letterSpacing: -0.4),
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.slate900, letterSpacing: -0.4),
                 ),
                 SizedBox(height: 6),
                 Text('ramesh_kumar_has_finished_the'.tr(context),
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                  style: TextStyle(fontSize: 13, color: AppColors.slate500),
                 ),
 
                 SizedBox(height: 28),
@@ -63,25 +65,25 @@ class WorkCompletedScreen extends StatelessWidget {
                 Container(
                   padding: EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF8FAFC),
+                    color: AppColors.slate50,
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.slate200),
                   ),
                   child: Column(
                     children: [
                       Row(
                         children: [
-                          Icon(Icons.electrical_services_rounded, color: Color(0xFF2563EB), size: 22),
+                          Icon(Icons.electrical_services_rounded, color: AppColors.primary, size: 22),
                           SizedBox(width: 10),
                           Expanded(
                             child: Text('switchboard_wiring_repair'.tr(context),
-                              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900),
                             ),
                           ),
                         ],
                       ),
                       SizedBox(height: 16),
-                      Divider(color: Color(0xFFE2E8F0), height: 1),
+                      Divider(color: AppColors.slate200, height: 1),
                       SizedBox(height: 16),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -101,7 +103,7 @@ class WorkCompletedScreen extends StatelessWidget {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text('before_after_proof_photos'.tr(context),
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900),
                   ),
                 ),
                 SizedBox(height: 12),
@@ -112,16 +114,16 @@ class WorkCompletedScreen extends StatelessWidget {
                       child: Container(
                         height: 110,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFEF2F2),
-                          borderRadius: BorderRadius.circular(18),
-                          border: Border.all(color: const Color(0xFFFCA5A5)),
+                          color: AppColors.red50,
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(color: AppColors.red300),
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.broken_image_rounded, color: Color(0xFFEF4444), size: 30),
+                            Icon(LucideIcons.imageOff, color: AppColors.error, size: 30),
                             SizedBox(height: 6),
-                            Text('before'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Color(0xFFEF4444))),
+                            Text('before'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.error)),
                           ],
                         ),
                       ),
@@ -131,16 +133,16 @@ class WorkCompletedScreen extends StatelessWidget {
                       child: Container(
                         height: 110,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFDCFCE7),
-                          borderRadius: BorderRadius.circular(18),
-                          border: Border.all(color: const Color(0xFF86EFAC)),
+                          color: AppColors.green100,
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(color: AppColors.green300),
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.verified_rounded, color: Color(0xFF16A34A), size: 30),
+                            Icon(LucideIcons.badgeCheck, color: AppColors.green600, size: 30),
                             SizedBox(height: 6),
-                            Text('after'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Color(0xFF16A34A))),
+                            Text('after'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.green600)),
                           ],
                         ),
                       ),
@@ -154,7 +156,7 @@ class WorkCompletedScreen extends StatelessWidget {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text('completed_tasks_list'.tr(context),
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900),
                   ),
                 ),
                 SizedBox(height: 10),
@@ -164,7 +166,7 @@ class WorkCompletedScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.slate200),
                   ),
                   child: Column(
                     children: [
@@ -203,7 +205,7 @@ class WorkCompletedScreen extends StatelessWidget {
                     // Navigate to Payment
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -215,7 +217,7 @@ class WorkCompletedScreen extends StatelessWidget {
                         style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                       ),
                       SizedBox(width: 8),
-                      Icon(Icons.arrow_forward_rounded, size: 20),
+                      Icon(LucideIcons.arrowRight, size: 20),
                     ],
                   ),
                 ),
@@ -231,9 +233,9 @@ class WorkCompletedScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
+        Text(title, style: TextStyle(fontSize: 11, color: AppColors.slate400)),
         SizedBox(height: 2),
-        Text(value, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+        Text(value, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
       ],
     );
   }
@@ -247,9 +249,9 @@ class _TaskRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(Icons.check_circle_rounded, color: Color(0xFF16A34A), size: 18),
+        Icon(LucideIcons.circleCheck, color: AppColors.green600, size: 18),
         SizedBox(width: 10),
-        Expanded(child: Text(title, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF0F172A)))),
+        Expanded(child: Text(title, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.slate900))),
       ],
     );
   }

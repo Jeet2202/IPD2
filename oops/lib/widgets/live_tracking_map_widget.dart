@@ -1,3 +1,5 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
@@ -166,7 +168,7 @@ class _LiveTrackingMapWidgetState extends State<LiveTrackingMapWidget> {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(color: Color(0xFFE2E8F0)),
+        side: const BorderSide(color: AppColors.slate200),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -174,21 +176,21 @@ class _LiveTrackingMapWidgetState extends State<LiveTrackingMapWidget> {
         children: [
           // Header
           Container(
-            color: const Color(0xFFF8FAFC),
+            color: AppColors.slate50,
             padding: const EdgeInsets.all(16),
             child: Row(
               children: [
-                const Icon(Icons.location_on_rounded, color: Color(0xFF2563EB), size: 20),
+                const Icon(LucideIcons.mapPin, color: AppColors.primary, size: 20),
                 const SizedBox(width: 8),
                 Text('live_worker_location'.tr(context),
-                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: Color(0xFF0F172A)),
+                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: AppColors.slate900),
                 ),
                 const Spacer(),
                 if (widget.etaMinutes != null)
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFDBEAFE),
+                      color: AppColors.primaryTint,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
@@ -196,7 +198,7 @@ class _LiveTrackingMapWidgetState extends State<LiveTrackingMapWidget> {
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF1E40AF),
+                        color: AppColors.primaryDeep,
                       ),
                     ),
                   ),
@@ -233,7 +235,7 @@ class _LiveTrackingMapWidgetState extends State<LiveTrackingMapWidget> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.location_off_rounded, color: Color(0xFF94A3B8), size: 32),
+                        const Icon(LucideIcons.mapPinOff, color: AppColors.slate400, size: 32),
                         const SizedBox(height: 8),
                         Text(
                           widget.lastUpdated != null
@@ -241,7 +243,7 @@ class _LiveTrackingMapWidgetState extends State<LiveTrackingMapWidget> {
                               : 'Waiting for worker to start travelling...',
                           textAlign: TextAlign.center,
                           style: const TextStyle(
-                            color: Color(0xFF64748B),
+                            color: AppColors.slate500,
                             fontSize: 13,
                             fontWeight: FontWeight.w500,
                           ),
@@ -262,12 +264,12 @@ class _LiveTrackingMapWidgetState extends State<LiveTrackingMapWidget> {
                 children: [
                   Text(
                     'Distance: ${(widget.distanceMeters! / 1000).toStringAsFixed(1)} km',
-                    style: const TextStyle(fontSize: 13, color: Color(0xFF64748B), fontWeight: FontWeight.w500),
+                    style: const TextStyle(fontSize: 13, color: AppColors.slate500, fontWeight: FontWeight.w500),
                   ),
                   if (widget.lastUpdated != null)
                     Text(
                       'Updated: ${widget.lastUpdated}',
-                      style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
+                      style: const TextStyle(fontSize: 12, color: AppColors.slate400),
                     ),
                 ],
               ),

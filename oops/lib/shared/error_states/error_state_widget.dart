@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import '../../app/theme/app_dimensions.dart';
 import '../../widgets/app_button.dart';
@@ -13,7 +14,7 @@ class ErrorStateWidget extends StatelessWidget {
     this.title = 'Something Went Wrong',
     this.message = 'An unexpected error occurred. Please try again.',
     this.onRetry,
-    this.icon = Icons.error_outline_rounded,
+    this.icon = LucideIcons.circleAlert,
   });
 
   @override
@@ -62,7 +63,7 @@ class ErrorStateWidget extends StatelessWidget {
               const SizedBox(height: AppDimensions.lg),
               AppButton(
                 label: 'Retry',
-                icon: Icons.refresh_rounded,
+                icon: LucideIcons.refreshCw,
                 onPressed: onRetry,
                 width: 160,
               ),

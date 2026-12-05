@@ -1,5 +1,8 @@
 // File: lib/app/role_selection/role_selection_screen.dart
 
+import '../../widgets/ally_logo.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/app_translations.dart';
 
@@ -17,48 +20,21 @@ class RoleSelectionScreen extends StatelessWidget {
               const Spacer(),
 
               // App Logo
-              Container(
-                width: 90,
-                height: 90,
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(26),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xFF2563EB).withOpacity(0.28),
-                      blurRadius: 28,
-                      offset: const Offset(0, 12),
-                    ),
-                  ],
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(26),
-                  child: Image.asset(
-                    'assets/images/logos/ally_logo.png',
-                    width: 90,
-                    height: 90,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
+              AllyLogo(size: 90),
 
               const SizedBox(height: 20),
               Text('who_are_you'.tr(context),
                 style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                 ),
               ),
               const SizedBox(height: 6),
               Text('select_your_role_to_get'.tr(context),
                 style: TextStyle(
                   fontSize: 14,
-                  color: Color(0xFF64748B),
+                  color: AppColors.slate500,
                 ),
               ),
 
@@ -69,9 +45,9 @@ class RoleSelectionScreen extends StatelessWidget {
                 icon: Icons.person_search_rounded,
                 title: 'I\'m a Customer',
                 subtitle: 'Book trusted home services\nnear you instantly',
-                iconBgColor: const Color(0xFFEFF6FF),
-                iconColor: const Color(0xFF2563EB),
-                borderColor: const Color(0xFF2563EB),
+                iconBgColor: AppColors.primarySurface,
+                iconColor: AppColors.primary,
+                borderColor: AppColors.primary,
                 onTap: () {
                   Navigator.pushReplacementNamed(
                       context, '/customer/onboarding/1');
@@ -82,12 +58,12 @@ class RoleSelectionScreen extends StatelessWidget {
 
               // ── Worker Card ────────────────────────────────────────────
               _RoleCard(
-                icon: Icons.engineering_rounded,
+                icon: LucideIcons.hardHat,
                 title: 'I\'m a Worker / Partner',
                 subtitle: 'Join as an electrician, plumber,\npainter or other tradesman',
-                iconBgColor: const Color(0xFFD1FAE5),
-                iconColor: const Color(0xFF10B981),
-                borderColor: const Color(0xFF10B981),
+                iconBgColor: AppColors.successSurface,
+                iconColor: AppColors.success,
+                borderColor: AppColors.success,
                 onTap: () {
                   Navigator.pushReplacementNamed(context, '/worker/auth/login');
                 },
@@ -103,20 +79,20 @@ class RoleSelectionScreen extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF8FAFC),
+                      color: AppColors.slate50,
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                      border: Border.all(color: AppColors.slate200),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.lock_outlined,
-                            size: 13, color: Color(0xFF94A3B8)),
+                        Icon(LucideIcons.lock,
+                            size: 13, color: AppColors.slate400),
                         SizedBox(width: 6),
                         Text('worker_demo_9876543210_partner123'.tr(context),
                           style: TextStyle(
                             fontSize: 11,
-                            color: Color(0xFF94A3B8),
+                            color: AppColors.slate400,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -163,7 +139,7 @@ class _RoleCard extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(20),
           border: Border.all(color: borderColor.withOpacity(0.4), width: 1.5),
           boxShadow: [
             BoxShadow(
@@ -180,7 +156,7 @@ class _RoleCard extends StatelessWidget {
               height: 60,
               decoration: BoxDecoration(
                 color: iconBgColor,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(20),
               ),
               child: Icon(icon, color: iconColor, size: 30),
             ),
@@ -194,7 +170,7 @@ class _RoleCard extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.slate900,
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -202,14 +178,14 @@ class _RoleCard extends StatelessWidget {
                     subtitle,
                     style: const TextStyle(
                       fontSize: 12,
-                      color: Color(0xFF64748B),
+                      color: AppColors.slate500,
                       height: 1.4,
                     ),
                   ),
                 ],
               ),
             ),
-            Icon(Icons.arrow_forward_ios_rounded,
+            Icon(LucideIcons.chevronRight,
                 size: 16, color: borderColor),
           ],
         ),

@@ -1,5 +1,7 @@
 // File: lib/worker/inspection/create_report/create_report_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../../l10n/app_translations.dart';
 import '../../../../widgets/language_selector_widget.dart';
@@ -56,13 +58,13 @@ class _WorkerCreateReportScreenState extends State<WorkerCreateReportScreen> {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'prepare_inspection_report'.tr(context),
           style: const TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -70,7 +72,7 @@ class _WorkerCreateReportScreenState extends State<WorkerCreateReportScreen> {
         centerTitle: true,
         actions: [
           IconButton(
-            icon: const Icon(Icons.language_rounded, color: Color(0xFF8B5CF6)),
+            icon: const Icon(LucideIcons.globe, color: AppColors.violet500),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
@@ -90,7 +92,7 @@ class _WorkerCreateReportScreenState extends State<WorkerCreateReportScreen> {
                     child: Container(
                       height: 6,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF8B5CF6),
+                        color: AppColors.violet500,
                         borderRadius: BorderRadius.circular(3),
                       ),
                     ),
@@ -100,7 +102,7 @@ class _WorkerCreateReportScreenState extends State<WorkerCreateReportScreen> {
                     child: Container(
                       height: 6,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF8B5CF6),
+                        color: AppColors.violet500,
                         borderRadius: BorderRadius.circular(3),
                       ),
                     ),
@@ -110,7 +112,7 @@ class _WorkerCreateReportScreenState extends State<WorkerCreateReportScreen> {
                     child: Container(
                       height: 6,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF8B5CF6),
+                        color: AppColors.violet500,
                         borderRadius: BorderRadius.circular(3),
                       ),
                     ),
@@ -123,7 +125,7 @@ class _WorkerCreateReportScreenState extends State<WorkerCreateReportScreen> {
                 style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF8B5CF6),
+                  color: AppColors.violet500,
                 ),
               ),
 
@@ -136,23 +138,23 @@ class _WorkerCreateReportScreenState extends State<WorkerCreateReportScreen> {
                 value: _rootCause,
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.psychology_outlined,
-                      color: Color(0xFF8B5CF6)),
+                      color: AppColors.violet500),
                   filled: true,
-                  fillColor: const Color(0xFFF8FAFC),
+                  fillColor: AppColors.slate50,
                   contentPadding:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                    borderSide: const BorderSide(color: AppColors.slate200),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
                     borderSide:
-                        const BorderSide(color: Color(0xFF8B5CF6), width: 1.5),
+                        const BorderSide(color: AppColors.violet500, width: 1.5),
                   ),
                 ),
-                icon: const Icon(Icons.keyboard_arrow_down_rounded,
-                    color: Color(0xFF64748B)),
+                icon: const Icon(LucideIcons.chevronDown,
+                    color: AppColors.slate500),
                 items: _rootCauses.map((cause) {
                   return DropdownMenuItem(
                     value: cause,
@@ -161,7 +163,7 @@ class _WorkerCreateReportScreenState extends State<WorkerCreateReportScreen> {
                       style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.slate900,
                       ),
                     ),
                   );
@@ -182,10 +184,10 @@ class _WorkerCreateReportScreenState extends State<WorkerCreateReportScreen> {
                 children: _severities.map((sev) {
                   final isSelected = _severity == sev;
                   final color = sev == 'severity_critical'.tr(context)
-                      ? const Color(0xFFEF4444)
+                      ? AppColors.error
                       : (sev == 'severity_moderate'.tr(context)
-                          ? const Color(0xFFF59E0B)
-                          : const Color(0xFF10B981));
+                          ? AppColors.warning
+                          : AppColors.success);
 
                   return Expanded(
                     child: GestureDetector(
@@ -198,10 +200,10 @@ class _WorkerCreateReportScreenState extends State<WorkerCreateReportScreen> {
                         decoration: BoxDecoration(
                           color: isSelected
                               ? color.withOpacity(0.12)
-                              : const Color(0xFFF8FAFC),
-                          borderRadius: BorderRadius.circular(14),
+                              : AppColors.slate50,
+                          borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: isSelected ? color : const Color(0xFFE2E8F0),
+                            color: isSelected ? color : AppColors.slate200,
                             width: isSelected ? 1.5 : 1,
                           ),
                         ),
@@ -213,7 +215,7 @@ class _WorkerCreateReportScreenState extends State<WorkerCreateReportScreen> {
                               fontWeight: isSelected
                                   ? FontWeight.w800
                                   : FontWeight.w500,
-                              color: isSelected ? color : const Color(0xFF475569),
+                              color: isSelected ? color : AppColors.slate600,
                             ),
                           ),
                         ),
@@ -265,7 +267,7 @@ class _WorkerCreateReportScreenState extends State<WorkerCreateReportScreen> {
                         context, '/worker/inspection/create-quotation');
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF8B5CF6),
+                    backgroundColor: AppColors.violet500,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -283,7 +285,7 @@ class _WorkerCreateReportScreenState extends State<WorkerCreateReportScreen> {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      const Icon(Icons.arrow_forward_rounded, size: 20),
+                      const Icon(LucideIcons.arrowRight, size: 20),
                     ],
                   ),
                 ),
@@ -303,7 +305,7 @@ class _WorkerCreateReportScreenState extends State<WorkerCreateReportScreen> {
       style: const TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w600,
-        color: Color(0xFF334155),
+        color: AppColors.slate700,
       ),
     );
   }
@@ -317,17 +319,17 @@ class _WorkerCreateReportScreenState extends State<WorkerCreateReportScreen> {
       maxLines: 3,
       decoration: InputDecoration(
         hintText: hintText,
-        hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
+        hintStyle: const TextStyle(color: AppColors.slate400, fontSize: 13),
         filled: true,
-        fillColor: const Color(0xFFF8FAFC),
+        fillColor: AppColors.slate50,
         contentPadding: const EdgeInsets.all(14),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+          borderSide: const BorderSide(color: AppColors.slate200),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: Color(0xFF8B5CF6), width: 1.5),
+          borderSide: const BorderSide(color: AppColors.violet500, width: 1.5),
         ),
       ),
     );

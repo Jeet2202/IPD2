@@ -1,6 +1,8 @@
 // File:
 // lib/customer/inspection_booking/quotation_decision/quotation_decision_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../l10n/app_translations.dart';
@@ -33,14 +35,14 @@ class _QuotationDecisionScreenState extends State<QuotationDecisionScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('quotation_decision'.tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
       ),
@@ -55,14 +57,10 @@ class _QuotationDecisionScreenState extends State<QuotationDecisionScreen> {
               Container(
                 padding: EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: AppColors.primary,
                   borderRadius: BorderRadius.circular(24),
                   boxShadow: [
-                    BoxShadow(color: const Color(0xFF2563EB).withOpacity(0.28), blurRadius: 16, offset: const Offset(0, 6)),
+                    BoxShadow(color: AppColors.black10, blurRadius: 16, offset: const Offset(0, 6)),
                   ],
                 ),
                 child: Row(
@@ -71,21 +69,21 @@ class _QuotationDecisionScreenState extends State<QuotationDecisionScreen> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('final_quotation'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Color(0xFFDBEAFE))),
+                        Text('final_quotation'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primaryTint)),
                         SizedBox(height: 4),
-                        Text('125000'.tr(context), style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: Colors.white)),
+                        Text('125000'.tr(context), style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: Colors.white)),
                         SizedBox(height: 2),
-                        Text('includes_havells_mcb_30day_warranty'.tr(context), style: TextStyle(fontSize: 11, color: Color(0xFFE0F2FE))),
+                        Text('includes_havells_mcb_30day_warranty'.tr(context), style: TextStyle(fontSize: 11, color: AppColors.sky100)),
                       ],
                     ),
-                    Icon(Icons.gavel_rounded, color: Colors.white, size: 36),
+                    Icon(LucideIcons.gavel, color: Colors.white, size: 36),
                   ],
                 ),
               ),
 
               SizedBox(height: 28),
 
-              Text('select_action'.tr(context), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+              Text('select_action'.tr(context), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.slate900)),
               SizedBox(height: 14),
 
               // ── 1. Accept Button ────────────────────────────────────
@@ -94,13 +92,13 @@ class _QuotationDecisionScreenState extends State<QuotationDecisionScreen> {
                 height: 56,
                 child: ElevatedButton.icon(
                   onPressed: () => Navigator.pushNamed(context, AppRoutes.repairConfirmation),
-                  icon: Icon(Icons.check_circle_rounded, size: 22),
-                  label: Text('accept_quote_start_repair'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                  icon: Icon(LucideIcons.circleCheck, size: 22),
+                  label: Text('accept_quote_start_repair'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF16A34A),
+                    backgroundColor: AppColors.green600,
                     foregroundColor: Colors.white,
                     elevation: 0,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                   ),
                 ),
               ),
@@ -114,9 +112,9 @@ class _QuotationDecisionScreenState extends State<QuotationDecisionScreen> {
                 label: Text(_isNegotiating ? 'Hide Negotiation Panel' : 'Negotiate / Counter Offer'),
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size(double.infinity, 52),
-                  foregroundColor: const Color(0xFF2563EB),
-                  side: BorderSide(color: Color(0xFF2563EB)),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                  foregroundColor: AppColors.primary,
+                  side: BorderSide(color: AppColors.primary),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                 ),
               ),
 
@@ -127,31 +125,31 @@ class _QuotationDecisionScreenState extends State<QuotationDecisionScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFBFDBFE)),
+                    border: Border.all(color: AppColors.primaryBorder),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('your_counter_offer'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF0F172A))),
+                      Text('your_counter_offer'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                       SizedBox(height: 6),
                       TextField(
                         controller: _counterAmountController,
                         keyboardType: TextInputType.number,
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900),
                         decoration: InputDecoration(
-                          prefixIcon: Icon(Icons.currency_rupee_rounded, color: Color(0xFF2563EB), size: 18),
+                          prefixIcon: Icon(Icons.currency_rupee_rounded, color: AppColors.primary, size: 18),
                           contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                           border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                         ),
                       ),
                       SizedBox(height: 14),
-                      Text('reason_for_counter_offer'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF0F172A))),
+                      Text('reason_for_counter_offer'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                       SizedBox(height: 6),
                       Container(
                         padding: EdgeInsets.symmetric(horizontal: 14),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: const Color(0xFFCBD5E1)),
+                          border: Border.all(color: AppColors.slate300),
                         ),
                         child: DropdownButtonHideUnderline(
                           child: DropdownButton<String>(
@@ -169,7 +167,7 @@ class _QuotationDecisionScreenState extends State<QuotationDecisionScreen> {
                         child: ElevatedButton(
                           onPressed: () => Navigator.pushNamed(context, AppRoutes.negotiationChat),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF2563EB),
+                            backgroundColor: AppColors.primary,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           ),
@@ -201,19 +199,19 @@ class _QuotationDecisionScreenState extends State<QuotationDecisionScreen> {
                               Navigator.pop(ctx);
                               Navigator.pop(context);
                             },
-                            style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFEF4444)),
+                            style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
                             child: Text('reject'.tr(context)),
                           ),
                         ],
                       ),
                     );
                   },
-                  icon: Icon(Icons.cancel_outlined, size: 20),
+                  icon: Icon(LucideIcons.circleX, size: 20),
                   label: Text('reject_quotation_2'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: const Color(0xFFEF4444),
-                    side: BorderSide(color: Color(0xFFEF4444)),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                    foregroundColor: AppColors.error,
+                    side: BorderSide(color: AppColors.error),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                   ),
                 ),
               ),
@@ -224,16 +222,16 @@ class _QuotationDecisionScreenState extends State<QuotationDecisionScreen> {
               Container(
                 padding: EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEFF6FF),
-                  borderRadius: BorderRadius.circular(18),
+                  color: AppColors.primarySurface,
+                  borderRadius: BorderRadius.circular(20),
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.info_outline_rounded, color: Color(0xFF2563EB), size: 20),
+                    Icon(LucideIcons.info, color: AppColors.primary, size: 20),
                     SizedBox(width: 10),
                     Expanded(
                       child: Text('upon_accepting_sunil_will_immediately'.tr(context),
-                        style: TextStyle(fontSize: 12, color: Color(0xFF1E40AF), height: 1.3),
+                        style: TextStyle(fontSize: 12, color: AppColors.primaryDeep, height: 1.3),
                       ),
                     ),
                   ],

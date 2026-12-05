@@ -1,10 +1,14 @@
 // File: lib/customer/profile/edit_profile/edit_profile_screen.dart
 
+import '../../../utils/extensions.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../services/auth_service.dart';
 import '../../../services/api_service.dart';
 import '../../../l10n/app_translations.dart';
+import '../../../widgets/app_loader.dart';
 
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
@@ -78,7 +82,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       if (mounted) {
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to load profile: $e'), backgroundColor: Colors.red),
+          SnackBar(content: Text('Failed to load profile: $e'), backgroundColor: AppColors.error),
         );
       }
     }
@@ -100,7 +104,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       builder: (context, child) {
         return Theme(
           data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.light(primary: Color(0xFF2563EB)),
+            colorScheme: const ColorScheme.light(primary: AppColors.primary),
           ),
           child: child!,
         );
@@ -141,7 +145,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('profile_photo_updated_successfully'.tr(context)), backgroundColor: Color(0xFF16A34A)),
+          SnackBar(content: Text('profile_photo_updated_successfully'.tr(context)), backgroundColor: AppColors.green600),
         );
       }
     } catch (e) {
@@ -151,7 +155,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       });
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Upload failed: $e'), backgroundColor: Colors.red),
+          SnackBar(content: Text('Upload failed: $e'), backgroundColor: AppColors.error),
         );
       }
     }
@@ -173,7 +177,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('profile_photo_removed'.tr(context)), backgroundColor: Color(0xFF16A34A)),
+          SnackBar(content: Text('profile_photo_removed'.tr(context)), backgroundColor: AppColors.green600),
         );
       }
     } catch (e) {
@@ -183,7 +187,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       });
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to delete photo: $e'), backgroundColor: Colors.red),
+          SnackBar(content: Text('Failed to delete photo: $e'), backgroundColor: AppColors.error),
         );
       }
     }
@@ -202,11 +206,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             child: Wrap(
               children: [
                 Center(
-                  child: Text('profile_photo'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+                  child: Text('profile_photo'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.slate900)),
                 ),
                 SizedBox(height: 24),
                 ListTile(
-                  leading: Icon(Icons.photo_camera_rounded, color: Color(0xFF2563EB)),
+                  leading: Icon(LucideIcons.camera, color: AppColors.primary),
                   title: Text('take_photo_camera'.tr(context)),
                   onTap: () {
                     Navigator.pop(context);
@@ -214,7 +218,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   },
                 ),
                 ListTile(
-                  leading: Icon(Icons.photo_library_rounded, color: Color(0xFF2563EB)),
+                  leading: Icon(LucideIcons.images, color: AppColors.primary),
                   title: Text('choose_from_gallery'.tr(context)),
                   onTap: () {
                     Navigator.pop(context);
@@ -223,8 +227,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 ),
                 if (_profilePhotoUrl != null && _profilePhotoUrl!.isNotEmpty)
                   ListTile(
-                    leading: Icon(Icons.delete_outline_rounded, color: Colors.red),
-                    title: Text('remove_photo'.tr(context), style: TextStyle(color: Colors.red)),
+                    leading: Icon(LucideIcons.trash2, color: AppColors.error),
+                    title: Text('remove_photo'.tr(context), style: TextStyle(color: AppColors.error)),
                     onTap: () {
                       Navigator.pop(context);
                       _deletePhoto();
@@ -261,7 +265,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       if (mounted) {
         setState(() => _isSaving = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('profile_updated_successfully'.tr(context)), backgroundColor: Color(0xFF16A34A)),
+          SnackBar(content: Text('profile_updated_successfully'.tr(context)), backgroundColor: AppColors.green600),
         );
         Navigator.pop(context);
       }
@@ -269,14 +273,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       if (mounted) {
         setState(() => _isSaving = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.message), backgroundColor: Colors.red),
+          SnackBar(content: Text(e.message), backgroundColor: AppColors.error),
         );
       }
     } catch (e) {
       if (mounted) {
         setState(() => _isSaving = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to update profile: $e'), backgroundColor: Colors.red),
+          SnackBar(content: Text('Failed to update profile: $e'), backgroundColor: AppColors.error),
         );
       }
     }
@@ -294,16 +298,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('edit_profile'.tr(context),
-          style: TextStyle(color: Color(0xFF0F172A), fontWeight: FontWeight.w800, fontSize: 18),
+          style: TextStyle(color: AppColors.slate900, fontWeight: FontWeight.w800, fontSize: 18),
         ),
         centerTitle: true,
       ),
       body: _isLoading
-          ? Center(child: CircularProgressIndicator(color: Color(0xFF2563EB)))
+          ? const AppLoader()
           : SafeArea(
               child: SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
@@ -321,14 +325,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             children: [
                               CircleAvatar(
                                 radius: 50,
-                                backgroundColor: const Color(0xFFDBEAFE),
+                                backgroundColor: AppColors.primaryTint,
                                 backgroundImage: (_profilePhotoUrl != null && _profilePhotoUrl!.isNotEmpty)
                                     ? NetworkImage(_profilePhotoUrl!)
                                     : null,
                                 child: _isUploadingPhoto
-                                    ? const CircularProgressIndicator(color: Color(0xFF2563EB))
+                                    ? const CircularProgressIndicator(color: AppColors.primary)
                                     : ((_profilePhotoUrl == null || _profilePhotoUrl!.isEmpty)
-                                        ? Icon(Icons.person_rounded, size: 54, color: Color(0xFF2563EB))
+                                        ? Icon(LucideIcons.user, size: 54, color: AppColors.primary)
                                         : null),
                               ),
                               Positioned(
@@ -336,8 +340,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                 right: 0,
                                 child: Container(
                                   padding: EdgeInsets.all(8),
-                                  decoration: BoxDecoration(color: Color(0xFF2563EB), shape: BoxShape.circle),
-                                  child: Icon(Icons.camera_alt_rounded, color: Colors.white, size: 18),
+                                  decoration: BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
+                                  child: Icon(LucideIcons.camera, color: Colors.white, size: 18),
                                 ),
                               ),
                             ],
@@ -348,7 +352,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       SizedBox(height: 28),
 
                       // Full Name
-                      Text('full_name'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+                      Text('full_name'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.slate900)),
                       SizedBox(height: 6),
                       TextFormField(
                         controller: _nameController,
@@ -366,7 +370,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       SizedBox(height: 20),
 
                       // Alternate Phone
-                      Text('alternate_phone_number'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+                      Text('alternate_phone_number'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.slate900)),
                       SizedBox(height: 6),
                       TextFormField(
                         controller: _altPhoneController,
@@ -389,7 +393,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       SizedBox(height: 20),
 
                       // Date of Birth
-                      Text('date_of_birth'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+                      Text('date_of_birth'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.slate900)),
                       SizedBox(height: 6),
                       TextFormField(
                         controller: _dobController,
@@ -397,7 +401,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         onTap: _selectDateOfBirth,
                         decoration: InputDecoration(
                           hintText: 'YYYY-MM-DD',
-                          suffixIcon: Icon(Icons.calendar_today_rounded, color: Color(0xFF2563EB)),
+                          suffixIcon: Icon(LucideIcons.calendar, color: AppColors.primary),
                           border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                           contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                         ),
@@ -406,17 +410,17 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       SizedBox(height: 20),
 
                       // Gender Selection
-                      Text('gender'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+                      Text('gender'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.slate900)),
                       SizedBox(height: 8),
                       Wrap(
                         spacing: 8,
                         children: _genders.map((g) {
                           final isSelected = _gender == g;
                           return ChoiceChip(
-                            label: Text(g.replaceAll('_', ' ').toUpperCase(), style: TextStyle(color: isSelected ? Colors.white : const Color(0xFF0F172A), fontSize: 12)),
+                            label: Text(g.humanized, style: TextStyle(color: isSelected ? Colors.white : AppColors.slate900, fontSize: 12)),
                             selected: isSelected,
-                            selectedColor: const Color(0xFF2563EB),
-                            backgroundColor: const Color(0xFFF1F5F9),
+                            selectedColor: AppColors.primary,
+                            backgroundColor: AppColors.slate100,
                             onSelected: (selected) {
                               setState(() => _gender = selected ? g : null);
                             },
@@ -427,7 +431,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       SizedBox(height: 20),
 
                       // Preferred Language
-                      Text('preferred_app_language'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+                      Text('preferred_app_language'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.slate900)),
                       SizedBox(height: 8),
                       Wrap(
                         spacing: 8,
@@ -435,10 +439,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         children: _languages.entries.map((entry) {
                           final isSelected = _preferredLanguage == entry.key;
                           return ChoiceChip(
-                            label: Text(entry.value, style: TextStyle(color: isSelected ? Colors.white : const Color(0xFF0F172A), fontSize: 12)),
+                            label: Text(entry.value, style: TextStyle(color: isSelected ? Colors.white : AppColors.slate900, fontSize: 12)),
                             selected: isSelected,
-                            selectedColor: const Color(0xFF2563EB),
-                            backgroundColor: const Color(0xFFF1F5F9),
+                            selectedColor: AppColors.primary,
+                            backgroundColor: AppColors.slate100,
                             onSelected: (selected) {
                               if (selected) setState(() => _preferredLanguage = entry.key);
                             },
@@ -449,24 +453,24 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       SizedBox(height: 24),
 
                       // Notification Preferences
-                      Text('notification_settings'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+                      Text('notification_settings'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.slate900)),
                       SizedBox(height: 8),
                       SwitchListTile(
                         title: Text('push_notifications'.tr(context), style: TextStyle(fontSize: 13)),
                         value: _pushNotifications,
-                        activeThumbColor: const Color(0xFF2563EB),
+                        activeThumbColor: AppColors.primary,
                         onChanged: (val) => setState(() => _pushNotifications = val),
                       ),
                       SwitchListTile(
                         title: Text('email_alerts'.tr(context), style: TextStyle(fontSize: 13)),
                         value: _emailNotifications,
-                        activeThumbColor: const Color(0xFF2563EB),
+                        activeThumbColor: AppColors.primary,
                         onChanged: (val) => setState(() => _emailNotifications = val),
                       ),
                       SwitchListTile(
                         title: Text('sms_updates'.tr(context), style: TextStyle(fontSize: 13)),
                         value: _smsNotifications,
-                        activeThumbColor: const Color(0xFF2563EB),
+                        activeThumbColor: AppColors.primary,
                         onChanged: (val) => setState(() => _smsNotifications = val),
                       ),
 
@@ -479,7 +483,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         child: ElevatedButton(
                           onPressed: _isSaving ? null : _saveProfile,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF2563EB),
+                            backgroundColor: AppColors.primary,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                           ),

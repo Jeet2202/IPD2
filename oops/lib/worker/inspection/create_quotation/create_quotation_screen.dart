@@ -1,5 +1,7 @@
 // File: lib/worker/inspection/create_quotation/create_quotation_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../../l10n/app_translations.dart';
 import '../../../../widgets/language_selector_widget.dart';
@@ -56,13 +58,13 @@ class _WorkerCreateQuotationScreenState
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'generate_official_quotation'.tr(context),
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -70,7 +72,7 @@ class _WorkerCreateQuotationScreenState
         centerTitle: true,
         actions: [
           IconButton(
-            icon: Icon(Icons.language_rounded, color: Color(0xFF2563EB)),
+            icon: Icon(LucideIcons.globe, color: AppColors.primary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
@@ -87,15 +89,11 @@ class _WorkerCreateQuotationScreenState
               Container(
                 padding: EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: AppColors.primary,
                   borderRadius: BorderRadius.circular(24),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF2563EB).withOpacity(0.25),
+                      color: AppColors.black10,
                       blurRadius: 20,
                       offset: const Offset(0, 8),
                     ),
@@ -112,7 +110,7 @@ class _WorkerCreateQuotationScreenState
                             fontSize: 11,
                             fontWeight: FontWeight.w800,
                             color: Colors.white,
-                            letterSpacing: 0.8,
+                            letterSpacing: 0.2,
                           ),
                         ),
                         Container(
@@ -138,7 +136,7 @@ class _WorkerCreateQuotationScreenState
                       '₹ ${_grandTotal.toStringAsFixed(0)}',
                       style: TextStyle(
                         fontSize: 36,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         color: Colors.white,
                         letterSpacing: -0.8,
                       ),
@@ -163,7 +161,7 @@ class _WorkerCreateQuotationScreenState
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                   letterSpacing: -0.4,
                 ),
               ),
@@ -196,9 +194,9 @@ class _WorkerCreateQuotationScreenState
               Container(
                 padding: EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF8FAFC),
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  color: AppColors.slate50,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: Column(
                   children: [
@@ -207,12 +205,12 @@ class _WorkerCreateQuotationScreenState
                       children: [
                         Text('subtotal'.tr(context),
                             style: TextStyle(
-                                fontSize: 13, color: Color(0xFF64748B))),
+                                fontSize: 13, color: AppColors.slate500)),
                         Text('₹ ${_subtotal.toStringAsFixed(0)}',
                             style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
-                                color: Color(0xFF0F172A))),
+                                color: AppColors.slate900)),
                       ],
                     ),
                     SizedBox(height: 6),
@@ -221,16 +219,16 @@ class _WorkerCreateQuotationScreenState
                       children: [
                         Text('applicable_gst_18'.tr(context),
                             style: TextStyle(
-                                fontSize: 13, color: Color(0xFF64748B))),
+                                fontSize: 13, color: AppColors.slate500)),
                         Text('₹ ${_gstTax.toStringAsFixed(0)}',
                             style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
-                                color: Color(0xFF0F172A))),
+                                color: AppColors.slate900)),
                       ],
                     ),
                     SizedBox(height: 8),
-                    Divider(color: Color(0xFFE2E8F0)),
+                    Divider(color: AppColors.slate200),
                     SizedBox(height: 6),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -239,12 +237,12 @@ class _WorkerCreateQuotationScreenState
                             style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF0F172A))),
+                                color: AppColors.slate900)),
                         Text('₹ ${_grandTotal.toStringAsFixed(0)}',
                             style: TextStyle(
                                 fontSize: 18,
-                                fontWeight: FontWeight.w900,
-                                color: Color(0xFF10B981))),
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.success)),
                       ],
                     ),
                   ],
@@ -257,15 +255,15 @@ class _WorkerCreateQuotationScreenState
               Container(
                 padding: EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEFF6FF),
+                  color: AppColors.primarySurface,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                      color: const Color(0xFF2563EB).withOpacity(0.2)),
+                      color: AppColors.primary.withOpacity(0.2)),
                 ),
                 child: Row(
                   children: [
                     Icon(Icons.compare_arrows_rounded,
-                        color: Color(0xFF2563EB), size: 22),
+                        color: AppColors.primary, size: 22),
                     SizedBox(width: 10),
                     Expanded(
                       child: Text(
@@ -273,7 +271,7 @@ class _WorkerCreateQuotationScreenState
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF1E40AF),
+                          color: AppColors.primaryDeep,
                           height: 1.4,
                         ),
                       ),
@@ -290,7 +288,7 @@ class _WorkerCreateQuotationScreenState
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF334155),
+                  color: AppColors.slate700,
                 ),
               ),
               SizedBox(height: 8),
@@ -299,17 +297,17 @@ class _WorkerCreateQuotationScreenState
                 maxLines: 2,
                 decoration: InputDecoration(
                   hintText: 'add_warranty_period_hint'.tr(context),
-                  hintStyle: TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
+                  hintStyle: TextStyle(color: AppColors.slate400, fontSize: 13),
                   filled: true,
-                  fillColor: const Color(0xFFF8FAFC),
+                  fillColor: AppColors.slate50,
                   contentPadding: EdgeInsets.all(14),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: BorderSide(color: Color(0xFFE2E8F0)),
+                    borderSide: BorderSide(color: AppColors.slate200),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: BorderSide(color: Color(0xFF2563EB), width: 1.5),
+                    borderSide: BorderSide(color: AppColors.primary, width: 1.5),
                   ),
                 ),
               ),
@@ -326,7 +324,7 @@ class _WorkerCreateQuotationScreenState
                         context, '/worker/inspection/submission');
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -336,7 +334,7 @@ class _WorkerCreateQuotationScreenState
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.send_rounded, size: 20),
+                      Icon(LucideIcons.send, size: 20),
                       SizedBox(width: 8),
                       Text(
                         'submit_quotation_customer'.tr(context),
@@ -372,8 +370,8 @@ class _WorkerCreateQuotationScreenState
             fontSize: 13,
             fontWeight: FontWeight.w600,
             color: isDiscount
-                ? const Color(0xFF10B981)
-                : const Color(0xFF334155),
+                ? AppColors.success
+                : AppColors.slate700,
           ),
         ),
         SizedBox(
@@ -387,26 +385,26 @@ class _WorkerCreateQuotationScreenState
               fontSize: 14,
               fontWeight: FontWeight.w700,
               color: isDiscount
-                  ? const Color(0xFF10B981)
-                  : const Color(0xFF0F172A),
+                  ? AppColors.success
+                  : AppColors.slate900,
             ),
             decoration: InputDecoration(
               prefixText: isDiscount ? '- ₹ ' : '₹ ',
               prefixStyle: TextStyle(
                 color: isDiscount
-                    ? const Color(0xFF10B981)
-                    : const Color(0xFF0F172A),
+                    ? AppColors.success
+                    : AppColors.slate900,
                 fontWeight: FontWeight.w700,
               ),
               contentPadding:
                   EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: Color(0xFFE2E8F0)),
+                borderSide: BorderSide(color: AppColors.slate200),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: Color(0xFF2563EB)),
+                borderSide: BorderSide(color: AppColors.primary),
               ),
             ),
             onChanged: (_) => setState(() {}),

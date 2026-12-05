@@ -1,5 +1,7 @@
 // File: lib/customer/categories/category_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../app/routes/app_routes.dart';
 import '../../models/category_model.dart';
@@ -10,6 +12,7 @@ import '../../shared/modals/service_filter_modal.dart';
 import '../../shared/utils/category_helper.dart';
 import '../../shared/widgets/active_filter_chips_bar.dart';
 import '../../l10n/app_translations.dart';
+import '../../widgets/network_image_x.dart';
 
 class CategoryScreen extends StatefulWidget {
   final String categoryId;
@@ -213,21 +216,21 @@ class _CategoryScreenState extends State<CategoryScreen> {
     final title = _categoryDetail?.name ?? (widget.categoryName.isNotEmpty ? widget.categoryName : 'Category Services');
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0.5,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Color(0xFF0F172A), size: 20),
+          icon: const Icon(LucideIcons.chevronLeft, color: AppColors.slate900, size: 20),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           title,
-          style: const TextStyle(color: Color(0xFF0F172A), fontSize: 18, fontWeight: FontWeight.bold),
+          style: const TextStyle(color: AppColors.slate900, fontSize: 18, fontWeight: FontWeight.bold),
         ),
         actions: [
           IconButton(
             icon: Icon(
-              Icons.tune_rounded,
-              color: _filterData.hasActiveFilters ? const Color(0xFF2563EB) : const Color(0xFF334155),
+              LucideIcons.slidersHorizontal,
+              color: _filterData.hasActiveFilters ? AppColors.primary : AppColors.slate700,
             ),
             onPressed: _openFilterModal,
           ),
@@ -235,7 +238,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
       ),
       body: RefreshIndicator(
         onRefresh: _initialLoad,
-        color: const Color(0xFF2563EB),
+        color: AppColors.primary,
         child: Column(
           children: [
             ActiveFilterChipsBar(
@@ -296,11 +299,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
       margin: const EdgeInsets.all(20),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [catColor, catColor.withValues(alpha: 0.85)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        color: catColor,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
@@ -336,7 +335,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
               shape: BoxShape.circle,
             ),
             child: ClipOval(
-              child: Image.network(
+              child: NetworkImageX(
                 catImage,
                 fit: BoxFit.cover,
                 errorBuilder: (_, __, ___) => Icon(catIcon, color: Colors.white, size: 28),
@@ -356,10 +355,10 @@ class _CategoryScreenState extends State<CategoryScreen> {
         onChanged: (val) => setState(() => _searchQuery = val),
         decoration: InputDecoration(
           hintText: 'Filter services in this category...',
-          prefixIcon: const Icon(Icons.search_rounded, color: Color(0xFF94A3B8)),
+          prefixIcon: const Icon(LucideIcons.search, color: AppColors.slate400),
           suffixIcon: _searchQuery.isNotEmpty
               ? IconButton(
-                  icon: const Icon(Icons.clear_rounded, color: Color(0xFF94A3B8)),
+                  icon: const Icon(LucideIcons.x, color: AppColors.slate400),
                   onPressed: () {
                     _searchController.clear();
                     setState(() => _searchQuery = '');
@@ -370,16 +369,16 @@ class _CategoryScreenState extends State<CategoryScreen> {
           fillColor: Colors.white,
           contentPadding: const EdgeInsets.symmetric(vertical: 12),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(color: AppColors.slate200),
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(color: AppColors.slate200),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: const BorderSide(color: Color(0xFF2563EB), width: 1.5),
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
           ),
         ),
       ),
@@ -418,7 +417,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
         child: SizedBox(
           width: 24,
           height: 24,
-          child: CircularProgressIndicator(strokeWidth: 2.5, color: Color(0xFF2563EB)),
+          child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.primary),
         ),
       ),
     );
@@ -451,26 +450,26 @@ class _CategoryScreenState extends State<CategoryScreen> {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: const BoxDecoration(
-                color: Color(0xFFEFF6FF),
+                color: AppColors.primarySurface,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.inventory_2_outlined, size: 48, color: Color(0xFF2563EB)),
+              child: const Icon(Icons.inventory_2_outlined, size: 48, color: AppColors.primary),
             ),
             const SizedBox(height: 16),
             Text('no_matching_services_found'.tr(context),
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.slate900),
             ),
             const SizedBox(height: 8),
             Text('no_services_match_your_active'.tr(context),
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+              style: TextStyle(fontSize: 13, color: AppColors.slate500),
             ),
             if (_filterData.hasActiveFilters) ...[
               const SizedBox(height: 16),
               ElevatedButton(
                 onPressed: _clearAllFilters,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF2563EB),
+                  backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
@@ -490,24 +489,24 @@ class _CategoryScreenState extends State<CategoryScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.error_outline_rounded, size: 48, color: Color(0xFFEF4444)),
+            const Icon(LucideIcons.circleAlert, size: 48, color: AppColors.error),
             const SizedBox(height: 12),
             Text('unable_to_load_category_services'.tr(context),
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.slate900),
             ),
             const SizedBox(height: 6),
             Text(
               _errorMessage ?? 'Please check your internet connection.',
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+              style: const TextStyle(fontSize: 13, color: AppColors.slate500),
             ),
             const SizedBox(height: 16),
             ElevatedButton.icon(
               onPressed: _initialLoad,
-              icon: const Icon(Icons.refresh_rounded, size: 18),
+              icon: const Icon(LucideIcons.refreshCw, size: 18),
               label: Text('try_again'.tr(context)),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF2563EB),
+                backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),

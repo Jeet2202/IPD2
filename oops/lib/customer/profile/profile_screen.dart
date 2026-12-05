@@ -1,5 +1,7 @@
 // File: lib/customer/profile/profile_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../app/routes/app_routes.dart';
 import '../../services/auth_service.dart';
@@ -86,10 +88,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () {
             if (Navigator.canPop(context)) {
               Navigator.pop(context);
@@ -99,17 +101,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
           },
         ),
         title: Text('profile'.tr(context).tr(context),
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
         actions: [
           IconButton(
-            icon: const Icon(Icons.language_rounded, color: Color(0xFF2563EB)),
+            icon: const Icon(LucideIcons.globe, color: AppColors.primary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
           IconButton(
-            icon: const Icon(Icons.settings_outlined, color: Color(0xFF0F172A)),
+            icon: const Icon(LucideIcons.settings, color: AppColors.slate900),
             onPressed: () => Navigator.pushNamed(context, AppRoutes.customerSettings),
           ),
         ],
@@ -117,7 +119,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: _loadProfile,
-          color: const Color(0xFF2563EB),
+          color: AppColors.primary,
           child: _isLoading
               ? _buildSkeletonLoader()
               : _errorMessage != null
@@ -167,7 +169,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
         boxShadow: [
           BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 16, offset: const Offset(0, 4)),
         ],
@@ -176,12 +178,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
         children: [
           CircleAvatar(
             radius: 36,
-            backgroundColor: const Color(0xFFDBEAFE),
+            backgroundColor: AppColors.primaryTint,
             backgroundImage: (photoUrl != null && photoUrl.isNotEmpty) ? NetworkImage(photoUrl) : null,
             child: (photoUrl == null || photoUrl.isEmpty)
                 ? Text(
                     _getInitials(fullName),
-                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Color(0xFF2563EB)),
+                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.primary),
                   )
                 : null,
           ),
@@ -195,21 +197,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Flexible(
                       child: Text(
                         fullName,
-                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: Color(0xFF0F172A)),
+                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.slate900),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     const SizedBox(width: 6),
                     const Tooltip(
                       message: 'Verified Account',
-                      child: Icon(Icons.verified_rounded, color: Color(0xFF2563EB), size: 18),
+                      child: Icon(LucideIcons.badgeCheck, color: AppColors.primary, size: 18),
                     ),
                   ],
                 ),
                 const SizedBox(height: 4),
-                Text(phone, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF64748B))),
+                Text(phone, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.slate500)),
                 const SizedBox(height: 2),
-                Text(email, style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8)), overflow: TextOverflow.ellipsis),
+                Text(email, style: const TextStyle(fontSize: 12, color: AppColors.slate400), overflow: TextOverflow.ellipsis),
               ],
             ),
           ),
@@ -233,15 +235,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: isCompleted
-              ? [const Color(0xFF10B981), const Color(0xFF059669)]
-              : [const Color(0xFF2563EB), const Color(0xFF1D4ED8)],
+              ? [AppColors.success, AppColors.successDark]
+              : [AppColors.primary, AppColors.primaryDark],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: (isCompleted ? const Color(0xFF10B981) : const Color(0xFF2563EB)).withValues(alpha: 0.25),
+            color: (isCompleted ? AppColors.success : AppColors.primary).withValues(alpha: 0.25),
             blurRadius: 16,
             offset: const Offset(0, 6),
           ),
@@ -256,7 +258,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ? const SizedBox(
                       width: 54,
                       height: 54,
-                      child: Icon(Icons.check_circle_rounded, color: Colors.white, size: 54),
+                      child: Icon(LucideIcons.circleCheck, color: Colors.white, size: 54),
                     )
                   : Stack(
                       alignment: Alignment.center,
@@ -273,7 +275,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         Text(
                           '$percentage%',
-                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: Colors.white),
+                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white),
                         ),
                       ],
                     ),
@@ -309,7 +311,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 padding: const EdgeInsets.only(bottom: 4.0),
                 child: Row(
                   children: [
-                    const Icon(Icons.add_circle_outline_rounded, color: Colors.white70, size: 14),
+                    const Icon(LucideIcons.circlePlus, color: Colors.white70, size: 14),
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(s, style: const TextStyle(fontSize: 11, color: Color(0xE6FFFFFF))),
@@ -342,22 +344,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('customerprofile'.tr(context).tr(context), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+          Text('customerprofile'.tr(context).tr(context), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppColors.slate900)),
           const SizedBox(height: 16),
           _InfoRow(icon: Icons.phone_android_rounded, label: 'alternate_phone'.tr(context), value: altPhone),
           const SizedBox(height: 12),
           _InfoRow(icon: Icons.cake_rounded, label: 'date_of_birth'.tr(context), value: dob),
           const SizedBox(height: 12),
-          _InfoRow(icon: Icons.person_outline_rounded, label: 'gender'.tr(context), value: gender),
+          _InfoRow(icon: LucideIcons.user, label: 'gender'.tr(context), value: gender),
           const SizedBox(height: 12),
-          _InfoRow(icon: Icons.language_rounded, label: 'language'.tr(context), value: lang),
+          _InfoRow(icon: LucideIcons.globe, label: 'language'.tr(context), value: lang),
           const SizedBox(height: 12),
-          _InfoRow(icon: Icons.location_on_outlined, label: 'service_address'.tr(context), value: defaultAddr),
+          _InfoRow(icon: LucideIcons.mapPin, label: 'service_address'.tr(context), value: defaultAddr),
         ],
       ),
     );
@@ -368,17 +370,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         children: [
           _MenuItem(
-            icon: Icons.language_rounded,
+            icon: LucideIcons.globe,
             title: 'select_language'.tr(context),
             onTap: () => LanguageSelectorWidget.show(context),
           ),
           _MenuItem(
-            icon: Icons.person_outline_rounded,
+            icon: LucideIcons.user,
             title: 'edit_profile'.tr(context),
             onTap: () async {
               await Navigator.pushNamed(context, AppRoutes.editProfile);
@@ -386,12 +388,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
             },
           ),
           _MenuItem(
-            icon: Icons.receipt_long_rounded,
+            icon: LucideIcons.receipt,
             title: 'my_bookings'.tr(context),
             onTap: () => Navigator.pushNamed(context, AppRoutes.myBookings),
           ),
           _MenuItem(
-            icon: Icons.location_on_outlined,
+            icon: LucideIcons.mapPin,
             title: 'saved_addresses'.tr(context),
             onTap: () async {
               await Navigator.pushNamed(context, AppRoutes.savedAddresses);
@@ -399,12 +401,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
             },
           ),
           _MenuItem(
-            icon: Icons.lock_reset_rounded,
+            icon: LucideIcons.lockKeyhole,
             title: 'change_password'.tr(context),
             onTap: () => Navigator.pushNamed(context, AppRoutes.customerSettings),
           ),
           _MenuItem(
-            icon: Icons.notifications_none_rounded,
+            icon: LucideIcons.bell,
             title: 'notifications'.tr(context),
             onTap: () => Navigator.pushNamed(context, AppRoutes.notifications),
           ),
@@ -414,7 +416,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             onTap: () => Navigator.pushNamed(context, AppRoutes.helpSupport),
           ),
           _MenuItem(
-            icon: Icons.logout_rounded,
+            icon: LucideIcons.logOut,
             title: 'logout'.tr(context),
             isRed: true,
             onTap: _showLogoutDialog,
@@ -455,18 +457,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.cloud_off_rounded, size: 64, color: Color(0xFF94A3B8)),
+            const Icon(LucideIcons.cloudOff, size: 64, color: AppColors.slate400),
             const SizedBox(height: 16),
-            Text('failed_to_load_profile'.tr(context), style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+            Text('failed_to_load_profile'.tr(context), style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.slate900)),
             const SizedBox(height: 8),
-            Text(_errorMessage ?? 'Network error', textAlign: TextAlign.center, style: const TextStyle(fontSize: 13, color: Color(0xFF64748B))),
+            Text(_errorMessage ?? 'Network error', textAlign: TextAlign.center, style: const TextStyle(fontSize: 13, color: AppColors.slate500)),
             const SizedBox(height: 24),
             ElevatedButton.icon(
               onPressed: _loadProfile,
-              icon: const Icon(Icons.refresh_rounded),
+              icon: const Icon(LucideIcons.refreshCw),
               label: Text('retry_2'.tr(context).tr(context)),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF2563EB),
+                backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
@@ -487,7 +489,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text('cancel_2'.tr(context).tr(context), style: const TextStyle(color: Color(0xFF64748B))),
+            child: Text('cancel_2'.tr(context).tr(context), style: const TextStyle(color: AppColors.slate500)),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -498,7 +500,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               }
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFEF4444),
+              backgroundColor: AppColors.error,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
@@ -522,15 +524,15 @@ class _InfoRow extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 18, color: const Color(0xFF2563EB)),
+        Icon(icon, size: 18, color: AppColors.primary),
         const SizedBox(width: 12),
-        Text(label, style: const TextStyle(fontSize: 13, color: Color(0xFF64748B))),
+        Text(label, style: const TextStyle(fontSize: 13, color: AppColors.slate500)),
         const SizedBox(width: 12),
         Expanded(
           child: Text(
             value,
             textAlign: TextAlign.end,
-            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
+            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.slate900),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
@@ -556,9 +558,9 @@ class _MenuItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Icon(icon, color: isRed ? const Color(0xFFEF4444) : const Color(0xFF475569)),
-      title: Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: isRed ? const Color(0xFFEF4444) : const Color(0xFF0F172A))),
-      trailing: const Icon(Icons.chevron_right_rounded, color: Color(0xFF94A3B8)),
+      leading: Icon(icon, color: isRed ? AppColors.error : AppColors.slate600),
+      title: Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: isRed ? AppColors.error : AppColors.slate900)),
+      trailing: const Icon(LucideIcons.chevronRight, color: AppColors.slate400),
       onTap: onTap,
     );
   }

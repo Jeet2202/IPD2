@@ -1,5 +1,7 @@
 // File: lib/worker/inspection/customer_decision/customer_decision_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../../l10n/app_translations.dart';
 import '../../../../widgets/language_selector_widget.dart';
@@ -20,13 +22,13 @@ class _WorkerCustomerDecisionScreenState
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'customer_decision_tracker'.tr(context),
           style: const TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -34,7 +36,7 @@ class _WorkerCustomerDecisionScreenState
         centerTitle: true,
         actions: [
           IconButton(
-            icon: const Icon(Icons.language_rounded, color: Color(0xFF2563EB)),
+            icon: const Icon(LucideIcons.globe, color: AppColors.primary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
@@ -51,15 +53,11 @@ class _WorkerCustomerDecisionScreenState
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: AppColors.primary,
                   borderRadius: BorderRadius.circular(24),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF2563EB).withOpacity(0.25),
+                      color: AppColors.black10,
                       blurRadius: 20,
                       offset: const Offset(0, 8),
                     ),
@@ -84,7 +82,7 @@ class _WorkerCustomerDecisionScreenState
                               fontSize: 11,
                               fontWeight: FontWeight.w800,
                               color: Colors.white,
-                              letterSpacing: 0.8,
+                              letterSpacing: 0.2,
                             ),
                           ),
                         ),
@@ -92,7 +90,7 @@ class _WorkerCustomerDecisionScreenState
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF59E0B),
+                            color: AppColors.warning,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
@@ -135,7 +133,7 @@ class _WorkerCustomerDecisionScreenState
                 style: const TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                   letterSpacing: -0.4,
                 ),
               ),
@@ -174,10 +172,10 @@ class _WorkerCustomerDecisionScreenState
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEFF6FF),
+                  color: AppColors.primarySurface,
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                      color: const Color(0xFF2563EB).withOpacity(0.2)),
+                      color: AppColors.primary.withOpacity(0.2)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -185,14 +183,14 @@ class _WorkerCustomerDecisionScreenState
                     Row(
                       children: [
                         const Icon(Icons.chat_bubble_outline_rounded,
-                            color: Color(0xFF2563EB), size: 20),
+                            color: AppColors.primary, size: 20),
                         const SizedBox(width: 8),
                         Text(
                           'direct_customer_communication'.tr(context),
                           style: const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF2563EB),
+                            color: AppColors.primary,
                           ),
                         ),
                       ],
@@ -202,7 +200,7 @@ class _WorkerCustomerDecisionScreenState
                       'pooja_can_request'.tr(context),
                       style: const TextStyle(
                         fontSize: 12,
-                        color: Color(0xFF475569),
+                        color: AppColors.slate600,
                         height: 1.4,
                       ),
                     ),
@@ -215,10 +213,10 @@ class _WorkerCustomerDecisionScreenState
                           Navigator.pushNamed(
                               context, '/worker/inspection/negotiation-chat');
                         },
-                        icon: const Icon(Icons.chat_rounded, size: 18),
+                        icon: const Icon(LucideIcons.messageCircle, size: 18),
                         label: Text('open_negotiation_chat'.tr(context)),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF2563EB),
+                          backgroundColor: AppColors.primary,
                           foregroundColor: Colors.white,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
@@ -245,7 +243,7 @@ class _WorkerCustomerDecisionScreenState
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF0F172A),
+                          color: AppColors.slate900,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -253,14 +251,13 @@ class _WorkerCustomerDecisionScreenState
                         'notify_on_customer_decision'.tr(context),
                         style: const TextStyle(
                           fontSize: 12,
-                          color: Color(0xFF64748B),
+                          color: AppColors.slate500,
                         ),
                       ),
                     ],
                   ),
                   Switch(
                     value: _notifyOnDecision,
-                    activeColor: const Color(0xFF2563EB),
                     onChanged: (val) =>
                         setState(() => _notifyOnDecision = val),
                   ),
@@ -279,7 +276,7 @@ class _WorkerCustomerDecisionScreenState
                         context, '/worker/dashboard');
                   },
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: Color(0xFFCBD5E1), width: 1.5),
+                    side: const BorderSide(color: AppColors.slate300, width: 1.5),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),
@@ -289,7 +286,7 @@ class _WorkerCustomerDecisionScreenState
                     style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF475569),
+                      color: AppColors.slate600,
                     ),
                   ),
                 ),
@@ -312,8 +309,8 @@ class _WorkerCustomerDecisionScreenState
     bool isLast = false,
   }) {
     final color = isDone
-        ? const Color(0xFF10B981)
-        : (isCurrent ? const Color(0xFF2563EB) : const Color(0xFFCBD5E1));
+        ? AppColors.success
+        : (isCurrent ? AppColors.primary : AppColors.slate300);
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -328,7 +325,7 @@ class _WorkerCustomerDecisionScreenState
                 shape: BoxShape.circle,
               ),
               child: Icon(
-                isDone ? Icons.check_rounded : Icons.circle,
+                isDone ? LucideIcons.check : Icons.circle,
                 size: 12,
                 color: Colors.white,
               ),
@@ -337,7 +334,7 @@ class _WorkerCustomerDecisionScreenState
               Container(
                 width: 2,
                 height: 36,
-                color: isDone ? const Color(0xFF10B981) : const Color(0xFFE2E8F0),
+                color: isDone ? AppColors.success : AppColors.slate200,
               ),
           ],
         ),
@@ -352,8 +349,8 @@ class _WorkerCustomerDecisionScreenState
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: isPending
-                      ? const Color(0xFF94A3B8)
-                      : const Color(0xFF0F172A),
+                      ? AppColors.slate400
+                      : AppColors.slate900,
                 ),
               ),
               const SizedBox(height: 2),
@@ -361,7 +358,7 @@ class _WorkerCustomerDecisionScreenState
                 subtitle,
                 style: const TextStyle(
                   fontSize: 11,
-                  color: Color(0xFF64748B),
+                  color: AppColors.slate500,
                 ),
               ),
               const SizedBox(height: 12),

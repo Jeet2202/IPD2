@@ -1,5 +1,7 @@
 // File: lib/worker/authentication/reset_password/reset_password_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../services/api_service.dart';
 import '../../../services/auth_service.dart';
@@ -49,7 +51,7 @@ class _WorkerResetPasswordScreenState extends State<WorkerResetPasswordScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('session_expired_request_otp'.tr(context)),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.error,
         ),
       );
       return;
@@ -68,7 +70,7 @@ class _WorkerResetPasswordScreenState extends State<WorkerResetPasswordScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('password_reset_success'.tr(context)),
-          backgroundColor: const Color(0xFF2563EB),
+          backgroundColor: AppColors.primary,
           duration: const Duration(seconds: 3),
         ),
       );
@@ -82,7 +84,7 @@ class _WorkerResetPasswordScreenState extends State<WorkerResetPasswordScreen> {
       if (!mounted) return;
       final msg = e is ApiException ? e.message : '${'password_reset_failed'.tr(context)}: $e';
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(msg), backgroundColor: Colors.red),
+        SnackBar(content: Text(msg), backgroundColor: AppColors.error),
       );
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -95,7 +97,7 @@ class _WorkerResetPasswordScreenState extends State<WorkerResetPasswordScreen> {
       appBar: AppBar(
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () {
             if (Navigator.canPop(context)) {
               Navigator.pop(context);
@@ -104,7 +106,7 @@ class _WorkerResetPasswordScreenState extends State<WorkerResetPasswordScreen> {
         ),
         actions: [
           IconButton(
-            icon: Icon(Icons.language_rounded, color: Color(0xFF0F172A)),
+            icon: Icon(LucideIcons.globe, color: AppColors.slate900),
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
         ],
@@ -124,22 +126,18 @@ class _WorkerResetPasswordScreenState extends State<WorkerResetPasswordScreen> {
                   width: 72,
                   height: 72,
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    borderRadius: BorderRadius.circular(22),
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(20),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF2563EB).withValues(alpha: 0.25),
+                        color: AppColors.black10,
                         blurRadius: 20,
                         offset: const Offset(0, 8),
                       ),
                     ],
                   ),
                   child: Icon(
-                    Icons.lock_reset_rounded,
+                    LucideIcons.lockKeyhole,
                     size: 38,
                     color: Colors.white,
                   ),
@@ -153,7 +151,7 @@ class _WorkerResetPasswordScreenState extends State<WorkerResetPasswordScreen> {
                   style: TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.slate900,
                     letterSpacing: -0.5,
                   ),
                 ),
@@ -163,7 +161,7 @@ class _WorkerResetPasswordScreenState extends State<WorkerResetPasswordScreen> {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 14,
-                    color: Color(0xFF64748B),
+                    color: AppColors.slate500,
                   ),
                 ),
 
@@ -173,7 +171,7 @@ class _WorkerResetPasswordScreenState extends State<WorkerResetPasswordScreen> {
                   alignment: Alignment.centerLeft,
                   child: Text(
                     'new_password'.tr(context),
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF334155)),
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.slate700),
                   ),
                 ),
                 SizedBox(height: 8),
@@ -182,26 +180,26 @@ class _WorkerResetPasswordScreenState extends State<WorkerResetPasswordScreen> {
                   obscureText: _obscurePassword,
                   decoration: InputDecoration(
                     hintText: 'password_hint'.tr(context),
-                    hintStyle: TextStyle(fontSize: 14, color: Color(0xFF94A3B8)),
-                    prefixIcon: Icon(Icons.lock_outline_rounded, color: Color(0xFF94A3B8), size: 20),
+                    hintStyle: TextStyle(fontSize: 14, color: AppColors.slate400),
+                    prefixIcon: Icon(LucideIcons.lock, color: AppColors.slate400, size: 20),
                     suffixIcon: IconButton(
                       icon: Icon(
-                        _obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-                        color: const Color(0xFF94A3B8),
+                        _obscurePassword ? LucideIcons.eyeOff : LucideIcons.eye,
+                        color: AppColors.slate400,
                         size: 20,
                       ),
                       onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
                     ),
                     filled: true,
-                    fillColor: const Color(0xFFF8FAFC),
+                    fillColor: AppColors.slate50,
                     contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(color: Color(0xFFE2E8F0), width: 1.5),
+                      borderSide: BorderSide(color: AppColors.slate200, width: 1.5),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(color: Color(0xFF2563EB), width: 1.5),
+                      borderSide: BorderSide(color: AppColors.primary, width: 1.5),
                     ),
                   ),
                   validator: Validators.password,
@@ -213,7 +211,7 @@ class _WorkerResetPasswordScreenState extends State<WorkerResetPasswordScreen> {
                   alignment: Alignment.centerLeft,
                   child: Text(
                     'confirm_new_password'.tr(context),
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF334155)),
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.slate700),
                   ),
                 ),
                 SizedBox(height: 8),
@@ -222,26 +220,26 @@ class _WorkerResetPasswordScreenState extends State<WorkerResetPasswordScreen> {
                   obscureText: _obscureConfirmPassword,
                   decoration: InputDecoration(
                     hintText: 're_enter_password'.tr(context),
-                    hintStyle: TextStyle(fontSize: 14, color: Color(0xFF94A3B8)),
-                    prefixIcon: Icon(Icons.lock_outline_rounded, color: Color(0xFF94A3B8), size: 20),
+                    hintStyle: TextStyle(fontSize: 14, color: AppColors.slate400),
+                    prefixIcon: Icon(LucideIcons.lock, color: AppColors.slate400, size: 20),
                     suffixIcon: IconButton(
                       icon: Icon(
-                        _obscureConfirmPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-                        color: const Color(0xFF94A3B8),
+                        _obscureConfirmPassword ? LucideIcons.eyeOff : LucideIcons.eye,
+                        color: AppColors.slate400,
                         size: 20,
                       ),
                       onPressed: () => setState(() => _obscureConfirmPassword = !_obscureConfirmPassword),
                     ),
                     filled: true,
-                    fillColor: const Color(0xFFF8FAFC),
+                    fillColor: AppColors.slate50,
                     contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(color: Color(0xFFE2E8F0), width: 1.5),
+                      borderSide: BorderSide(color: AppColors.slate200, width: 1.5),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(color: Color(0xFF2563EB), width: 1.5),
+                      borderSide: BorderSide(color: AppColors.primary, width: 1.5),
                     ),
                   ),
                   validator: (v) => Validators.confirmPassword(v, _passwordController.text),
@@ -255,7 +253,7 @@ class _WorkerResetPasswordScreenState extends State<WorkerResetPasswordScreen> {
                   child: ElevatedButton(
                     onPressed: _isLoading ? null : _submitReset,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF2563EB),
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(

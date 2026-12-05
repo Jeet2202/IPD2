@@ -1,6 +1,8 @@
 // File:
 // lib/customer/inspection_booking/quotation_review/quotation_review_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../l10n/app_translations.dart';
@@ -11,19 +13,19 @@ class QuotationReviewScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('quotation_review'.tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
         actions: [
           IconButton(
-            icon: Icon(Icons.download_rounded, color: Color(0xFF2563EB)),
+            icon: Icon(LucideIcons.download, color: AppColors.primary),
             onPressed: () {},
           ),
         ],
@@ -42,24 +44,24 @@ class QuotationReviewScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.slate200),
                   ),
                   child: Row(
                     children: [
                       Container(
                         width: 48,
                         height: 48,
-                        decoration: BoxDecoration(color: Color(0xFFDBEAFE), shape: BoxShape.circle),
-                        child: Icon(Icons.engineering_rounded, size: 28, color: Color(0xFF2563EB)),
+                        decoration: BoxDecoration(color: AppColors.primaryTint, shape: BoxShape.circle),
+                        child: Icon(LucideIcons.hardHat, size: 28, color: AppColors.primary),
                       ),
                       SizedBox(width: 14),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('quotation_by_sunil_verma'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                            Text('quotation_by_sunil_verma'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                             SizedBox(height: 2),
-                            Text('quote_ref_qt84920_30_july'.tr(context), style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+                            Text('quote_ref_qt84920_30_july'.tr(context), style: TextStyle(fontSize: 12, color: AppColors.slate500)),
                           ],
                         ),
                       ),
@@ -70,7 +72,7 @@ class QuotationReviewScreen extends StatelessWidget {
                 SizedBox(height: 24),
 
                 // ── Itemized Cost Breakdown ────────────────────────────
-                Text('itemized_cost_breakdown'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                Text('itemized_cost_breakdown'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                 SizedBox(height: 10),
 
                 Container(
@@ -78,7 +80,7 @@ class QuotationReviewScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.slate200),
                   ),
                   child: Column(
                     children: [
@@ -93,14 +95,14 @@ class QuotationReviewScreen extends StatelessWidget {
                       _buildCostRow('Taxes & Platform GST (18%)', '₹249.00'),
 
                       SizedBox(height: 16),
-                      Divider(color: Color(0xFFE2E8F0), height: 1),
+                      Divider(color: AppColors.slate200, height: 1),
                       SizedBox(height: 14),
 
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('final_quotation_total'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF0F172A))),
-                          Text('125000'.tr(context), style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Color(0xFF2563EB))),
+                          Text('final_quotation_total'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900)),
+                          Text('125000'.tr(context), style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.primary)),
                         ],
                       ),
                     ],
@@ -113,22 +115,22 @@ class QuotationReviewScreen extends StatelessWidget {
                 Container(
                   padding: EdgeInsets.all(18),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF8FAFC),
+                    color: AppColors.slate50,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.slate200),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
                         children: [
-                          Icon(Icons.shield_outlined, color: Color(0xFF2563EB), size: 20),
+                          Icon(LucideIcons.shield, color: AppColors.primary, size: 20),
                           SizedBox(width: 8),
-                          Text('includes_30day_warranty'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                          Text('includes_30day_warranty'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                         ],
                       ),
                       SizedBox(height: 6),
-                      Text('covers_free_revisit_replacement_if'.tr(context), style: TextStyle(fontSize: 12, color: Color(0xFF64748B), height: 1.3)),
+                      Text('covers_free_revisit_replacement_if'.tr(context), style: TextStyle(fontSize: 12, color: AppColors.slate500, height: 1.3)),
                     ],
                   ),
                 ),
@@ -157,7 +159,7 @@ class QuotationReviewScreen extends StatelessWidget {
                 child: ElevatedButton(
                   onPressed: () => Navigator.pushNamed(context, AppRoutes.quotationDecision),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -167,7 +169,7 @@ class QuotationReviewScreen extends StatelessWidget {
                     children: [
                       Text('make_decision_accept_negotiate'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                       SizedBox(width: 8),
-                      Icon(Icons.arrow_forward_rounded, size: 20),
+                      Icon(LucideIcons.arrowRight, size: 20),
                     ],
                   ),
                 ),
@@ -186,20 +188,20 @@ class QuotationReviewScreen extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(title, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: isDiscount ? const Color(0xFF16A34A) : const Color(0xFF0F172A))),
+            Text(title, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: isDiscount ? AppColors.green600 : AppColors.slate900)),
             Text(
               val,
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: isDiscount ? FontWeight.w800 : FontWeight.w700,
-                color: isDiscount ? const Color(0xFF16A34A) : const Color(0xFF0F172A),
+                color: isDiscount ? AppColors.green600 : AppColors.slate900,
               ),
             ),
           ],
         ),
         if (subtitle != null) ...[
           SizedBox(height: 2),
-          Text(subtitle, style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
+          Text(subtitle, style: TextStyle(fontSize: 11, color: AppColors.slate400)),
         ],
       ],
     );

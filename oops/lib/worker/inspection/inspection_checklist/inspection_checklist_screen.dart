@@ -1,5 +1,7 @@
 // File: lib/worker/inspection/inspection_checklist/inspection_checklist_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../../l10n/app_translations.dart';
 import '../../../../widgets/language_selector_widget.dart';
@@ -36,13 +38,13 @@ class _WorkerInspectionChecklistScreenState
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'inspection_checklist'.tr(context),
           style: const TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -50,7 +52,7 @@ class _WorkerInspectionChecklistScreenState
         centerTitle: true,
         actions: [
           IconButton(
-            icon: const Icon(Icons.language_rounded, color: Color(0xFF8B5CF6)),
+            icon: const Icon(LucideIcons.globe, color: AppColors.violet500),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
@@ -70,7 +72,7 @@ class _WorkerInspectionChecklistScreenState
                     child: Container(
                       height: 6,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF8B5CF6),
+                        color: AppColors.violet500,
                         borderRadius: BorderRadius.circular(3),
                       ),
                     ),
@@ -80,7 +82,7 @@ class _WorkerInspectionChecklistScreenState
                     child: Container(
                       height: 6,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF8B5CF6),
+                        color: AppColors.violet500,
                         borderRadius: BorderRadius.circular(3),
                       ),
                     ),
@@ -90,7 +92,7 @@ class _WorkerInspectionChecklistScreenState
                     child: Container(
                       height: 6,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFE2E8F0),
+                        color: AppColors.slate200,
                         borderRadius: BorderRadius.circular(3),
                       ),
                     ),
@@ -103,7 +105,7 @@ class _WorkerInspectionChecklistScreenState
                 style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF8B5CF6),
+                  color: AppColors.violet500,
                 ),
               ),
 
@@ -115,7 +117,7 @@ class _WorkerInspectionChecklistScreenState
                 style: const TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                   letterSpacing: -0.4,
                 ),
               ),
@@ -129,12 +131,12 @@ class _WorkerInspectionChecklistScreenState
                   decoration: BoxDecoration(
                     color: isChecked
                         ? const Color(0xFFF3E8FF)
-                        : const Color(0xFFF8FAFC),
+                        : AppColors.slate50,
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
                       color: isChecked
-                          ? const Color(0xFF8B5CF6)
-                          : const Color(0xFFE2E8F0),
+                          ? AppColors.violet500
+                          : AppColors.slate200,
                       width: isChecked ? 1.5 : 1,
                     ),
                   ),
@@ -142,7 +144,7 @@ class _WorkerInspectionChecklistScreenState
                     children: [
                       Checkbox(
                         value: isChecked,
-                        activeColor: const Color(0xFF8B5CF6),
+                        activeColor: AppColors.violet500,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(5),
                         ),
@@ -162,8 +164,8 @@ class _WorkerInspectionChecklistScreenState
                                 ? FontWeight.w700
                                 : FontWeight.w500,
                             color: isChecked
-                                ? const Color(0xFF5B21B6)
-                                : const Color(0xFF334155),
+                                ? AppColors.violet800
+                                : AppColors.slate700,
                           ),
                         ),
                       ),
@@ -180,7 +182,7 @@ class _WorkerInspectionChecklistScreenState
                 style: const TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                 ),
               ),
               const SizedBox(height: 10),
@@ -193,18 +195,18 @@ class _WorkerInspectionChecklistScreenState
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text('inspection_photo_captured'.tr(context)),
-                            backgroundColor: const Color(0xFF8B5CF6),
+                            backgroundColor: AppColors.violet500,
                           ),
                         );
                       },
-                      icon: const Icon(Icons.camera_alt_outlined, size: 18),
+                      icon: const Icon(LucideIcons.camera, size: 18),
                       label: Text('capture_photo'.tr(context)),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: const Color(0xFF8B5CF6),
-                        side: const BorderSide(color: Color(0xFF8B5CF6)),
+                        foregroundColor: AppColors.violet500,
+                        side: const BorderSide(color: AppColors.violet500),
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                     ),
@@ -216,18 +218,18 @@ class _WorkerInspectionChecklistScreenState
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text('inspection_video_recorded'.tr(context)),
-                            backgroundColor: const Color(0xFF0EA5E9),
+                            backgroundColor: AppColors.accentSky,
                           ),
                         );
                       },
                       icon: const Icon(Icons.videocam_outlined, size: 18),
                       label: Text('record_clip'.tr(context)),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: const Color(0xFF0EA5E9),
-                        side: const BorderSide(color: Color(0xFF0EA5E9)),
+                        foregroundColor: AppColors.accentSky,
+                        side: const BorderSide(color: AppColors.accentSky),
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                     ),
@@ -243,7 +245,7 @@ class _WorkerInspectionChecklistScreenState
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF334155),
+                  color: AppColors.slate700,
                 ),
               ),
               const SizedBox(height: 8),
@@ -252,17 +254,17 @@ class _WorkerInspectionChecklistScreenState
                 maxLines: 3,
                 decoration: InputDecoration(
                   hintText: 'enter_technical_findings_hint'.tr(context),
-                  hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
+                  hintStyle: const TextStyle(color: AppColors.slate400, fontSize: 13),
                   filled: true,
-                  fillColor: const Color(0xFFF8FAFC),
+                  fillColor: AppColors.slate50,
                   contentPadding: const EdgeInsets.all(14),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                    borderSide: const BorderSide(color: AppColors.slate200),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: const BorderSide(color: Color(0xFF8B5CF6), width: 1.5),
+                    borderSide: const BorderSide(color: AppColors.violet500, width: 1.5),
                   ),
                 ),
               ),
@@ -279,7 +281,7 @@ class _WorkerInspectionChecklistScreenState
                         context, '/worker/inspection/create-report');
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF8B5CF6),
+                    backgroundColor: AppColors.violet500,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -297,7 +299,7 @@ class _WorkerInspectionChecklistScreenState
                         ),
                       ),
                       const SizedBox(width: 8),
-                      const Icon(Icons.arrow_forward_rounded, size: 20),
+                      const Icon(LucideIcons.arrowRight, size: 20),
                     ],
                   ),
                 ),

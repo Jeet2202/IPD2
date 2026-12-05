@@ -1,5 +1,7 @@
 // File: lib/customer/address/select_address_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../app/routes/app_routes.dart';
 import '../../models/address_model.dart';
@@ -20,10 +22,10 @@ class _SelectAddressScreenState extends State<SelectAddressScreen> {
   List<AddressModel> _savedAddresses = [];
   int _selectedIndex = 0;
 
-  static const _blue = Color(0xFF2563EB);
-  static const _darkText = Color(0xFF0F172A);
-  static const _mutedText = Color(0xFF64748B);
-  static const _border = Color(0xFFE2E8F0);
+  static const _blue = AppColors.primary;
+  static const _darkText = AppColors.slate900;
+  static const _mutedText = AppColors.slate500;
+  static const _border = AppColors.slate200;
 
   @override
   void initState() {
@@ -85,21 +87,21 @@ class _SelectAddressScreenState extends State<SelectAddressScreen> {
   IconData _getLabelIcon(String label) {
     switch (label.toLowerCase()) {
       case 'home':
-        return Icons.home_rounded;
+        return LucideIcons.house;
       case 'office':
-        return Icons.work_rounded;
+        return LucideIcons.briefcase;
       default:
-        return Icons.place_rounded;
+        return LucideIcons.mapPin;
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0.5,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: _darkText),
+          icon: Icon(LucideIcons.arrowLeft, color: _darkText),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('select_address'.tr(context),
@@ -108,7 +110,7 @@ class _SelectAddressScreenState extends State<SelectAddressScreen> {
         centerTitle: true,
         actions: [
           IconButton(
-            icon: Icon(Icons.add_location_alt_rounded, color: _blue),
+            icon: Icon(LucideIcons.mapPinPlus, color: _blue),
             onPressed: _navigateToAddAddress,
           ),
         ],
@@ -139,7 +141,7 @@ class _SelectAddressScreenState extends State<SelectAddressScreen> {
                               onTap: _navigateToAddAddress,
                               child: Row(
                                 children: [
-                                  Icon(Icons.add_rounded, size: 18, color: _blue),
+                                  Icon(LucideIcons.plus, size: 18, color: _blue),
                                   SizedBox(width: 4),
                                   Text('add_new'.tr(context),
                                     style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: _blue),
@@ -196,7 +198,7 @@ class _SelectAddressScreenState extends State<SelectAddressScreen> {
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                     ),
                     child: Text('confirm_address'.tr(context),
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                     ),
                   ),
                 ),
@@ -228,13 +230,13 @@ class _SelectAddressScreenState extends State<SelectAddressScreen> {
     return Container(
       padding: EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: const Color(0xFFFEF2F2),
+        color: AppColors.red50,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFFECACA)),
+        border: Border.all(color: AppColors.red200),
       ),
       child: Column(
         children: [
-          Icon(Icons.error_outline_rounded, color: Color(0xFFDC2626), size: 36),
+          Icon(LucideIcons.circleAlert, color: AppColors.errorDark, size: 36),
           SizedBox(height: 10),
           Text(
             _errorMessage ?? 'Unable to load addresses.',
@@ -244,7 +246,7 @@ class _SelectAddressScreenState extends State<SelectAddressScreen> {
           SizedBox(height: 14),
           ElevatedButton.icon(
             onPressed: _loadAddresses,
-            icon: Icon(Icons.refresh_rounded, size: 16),
+            icon: Icon(LucideIcons.refreshCw, size: 16),
             label: Text('try_again'.tr(context)),
             style: ElevatedButton.styleFrom(
               backgroundColor: _blue,
@@ -268,10 +270,10 @@ class _SelectAddressScreenState extends State<SelectAddressScreen> {
       ),
       child: Column(
         children: [
-          Icon(Icons.location_off_rounded, size: 48, color: _blue),
+          Icon(LucideIcons.mapPinOff, size: 48, color: _blue),
           SizedBox(height: 12),
           Text('no_saved_addresses_found'.tr(context),
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: _darkText),
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: _darkText),
           ),
           SizedBox(height: 6),
           Text('please_add_a_service_address'.tr(context),
@@ -281,7 +283,7 @@ class _SelectAddressScreenState extends State<SelectAddressScreen> {
           SizedBox(height: 16),
           ElevatedButton.icon(
             onPressed: _navigateToAddAddress,
-            icon: Icon(Icons.add_location_alt_rounded, size: 18),
+            icon: Icon(LucideIcons.mapPinPlus, size: 18),
             label: Text('add_new_address'.tr(context), style: TextStyle(fontWeight: FontWeight.w800)),
             style: ElevatedButton.styleFrom(
               backgroundColor: _blue,
@@ -342,18 +344,18 @@ class _SelectAddressScreenState extends State<SelectAddressScreen> {
                           SizedBox(width: 8),
                           Text(
                             addr.label,
-                            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: _darkText),
+                            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: _darkText),
                           ),
                           if (addr.isDefault) ...[
                             SizedBox(width: 8),
                             Container(
                               padding: EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFDCFCE7),
+                                color: AppColors.green100,
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Text('default'.tr(context),
-                                style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Color(0xFF16A34A)),
+                                style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.green600),
                               ),
                             ),
                           ],

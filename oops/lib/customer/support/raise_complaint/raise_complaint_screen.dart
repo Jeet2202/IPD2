@@ -1,11 +1,14 @@
 // File: lib/customer/support/raise_complaint/raise_complaint_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../models/booking_model.dart';
 import '../../../services/booking_service.dart';
 import '../../../services/support_service.dart';
 import '../../../l10n/app_translations.dart';
+import '../../../widgets/app_loader.dart';
 
 class RaiseComplaintScreen extends StatefulWidget {
   const RaiseComplaintScreen({super.key});
@@ -133,21 +136,21 @@ class _RaiseComplaintScreenState extends State<RaiseComplaintScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('raise_a_complaint_ticket'.tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
       ),
       body: SafeArea(
         child: _isLoading
-            ? Center(child: CircularProgressIndicator(color: Color(0xFF2563EB)))
+            ? const AppLoader()
             : SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
                 padding: EdgeInsets.all(20.0),
@@ -155,7 +158,7 @@ class _RaiseComplaintScreenState extends State<RaiseComplaintScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // ── Select Related Booking ─────────────────────────────
-                    Text('related_booking_optional'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF0F172A))),
+                    Text('related_booking_optional'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                     SizedBox(height: 6),
 
                     if (_userBookings.isEmpty)
@@ -165,10 +168,10 @@ class _RaiseComplaintScreenState extends State<RaiseComplaintScreen> {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: const Color(0xFFCBD5E1)),
+                          border: Border.all(color: AppColors.slate300),
                         ),
                         child: Text('no_recent_bookings_found_raising'.tr(context),
-                          style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                          style: TextStyle(fontSize: 12, color: AppColors.slate500),
                         ),
                       )
                     else
@@ -177,7 +180,7 @@ class _RaiseComplaintScreenState extends State<RaiseComplaintScreen> {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: const Color(0xFFCBD5E1)),
+                          border: Border.all(color: AppColors.slate300),
                         ),
                         child: DropdownButtonHideUnderline(
                           child: DropdownButton<BookingModel?>(
@@ -187,7 +190,7 @@ class _RaiseComplaintScreenState extends State<RaiseComplaintScreen> {
                             items: [
                               DropdownMenuItem<BookingModel?>(
                                 value: null,
-                                child: Text('none_general_query'.tr(context), style: TextStyle(fontSize: 13, color: Color(0xFF64748B))),
+                                child: Text('none_general_query'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
                               ),
                               ..._userBookings.map((b) => DropdownMenuItem<BookingModel?>(
                                     value: b,
@@ -216,14 +219,14 @@ class _RaiseComplaintScreenState extends State<RaiseComplaintScreen> {
                     SizedBox(height: 16),
 
                     // ── Complaint Category ──────────────────────────────────
-                    Text('ticket_category'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF0F172A))),
+                    Text('ticket_category'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                     SizedBox(height: 6),
                     Container(
                       padding: EdgeInsets.symmetric(horizontal: 16),
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: const Color(0xFFCBD5E1)),
+                        border: Border.all(color: AppColors.slate300),
                       ),
                       child: DropdownButtonHideUnderline(
                         child: DropdownButton<String>(
@@ -240,7 +243,7 @@ class _RaiseComplaintScreenState extends State<RaiseComplaintScreen> {
                     SizedBox(height: 16),
 
                     // ── Priority Chips ──────────────────────────────────────
-                    Text('priority_level'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF0F172A))),
+                    Text('priority_level'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                     SizedBox(height: 8),
 
                     Row(
@@ -254,7 +257,7 @@ class _RaiseComplaintScreenState extends State<RaiseComplaintScreen> {
                     SizedBox(height: 16),
 
                     // ── Subject ─────────────────────────────────────────────
-                    Text('ticket_subject'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF0F172A))),
+                    Text('ticket_subject'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                     SizedBox(height: 6),
                     TextField(
                       controller: _subjectController,
@@ -265,7 +268,7 @@ class _RaiseComplaintScreenState extends State<RaiseComplaintScreen> {
                         contentPadding: EdgeInsets.all(14),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(16),
-                          borderSide: BorderSide(color: Color(0xFFCBD5E1)),
+                          borderSide: BorderSide(color: AppColors.slate300),
                         ),
                       ),
                     ),
@@ -273,7 +276,7 @@ class _RaiseComplaintScreenState extends State<RaiseComplaintScreen> {
                     SizedBox(height: 16),
 
                     // ── Description ─────────────────────────────────────────
-                    Text('detailed_description'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF0F172A))),
+                    Text('detailed_description'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                     SizedBox(height: 6),
                     TextField(
                       controller: _descriptionController,
@@ -285,7 +288,7 @@ class _RaiseComplaintScreenState extends State<RaiseComplaintScreen> {
                         contentPadding: EdgeInsets.all(14),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(16),
-                          borderSide: BorderSide(color: Color(0xFFCBD5E1)),
+                          borderSide: BorderSide(color: AppColors.slate300),
                         ),
                       ),
                     ),
@@ -299,7 +302,7 @@ class _RaiseComplaintScreenState extends State<RaiseComplaintScreen> {
                       child: ElevatedButton(
                         onPressed: _isSubmitting ? null : _submitTicket,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF2563EB),
+                          backgroundColor: AppColors.primary,
                           foregroundColor: Colors.white,
                           elevation: 0,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -310,7 +313,7 @@ class _RaiseComplaintScreenState extends State<RaiseComplaintScreen> {
                                 width: 20,
                                 child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
                               )
-                            : Text('submit_ticket_start_admin_chat'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                            : Text('submit_ticket_start_admin_chat'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                       ),
                     ),
 
@@ -329,11 +332,11 @@ class _RaiseComplaintScreenState extends State<RaiseComplaintScreen> {
       child: ChoiceChip(
         label: Text(label),
         selected: isSelected,
-        selectedColor: const Color(0xFF2563EB),
+        selectedColor: AppColors.primary,
         labelStyle: TextStyle(
           fontSize: 12,
           fontWeight: isSelected ? FontWeight.w800 : FontWeight.w500,
-          color: isSelected ? Colors.white : const Color(0xFF475569),
+          color: isSelected ? Colors.white : AppColors.slate600,
         ),
         onSelected: (_) => setState(() => _priority = value),
       ),

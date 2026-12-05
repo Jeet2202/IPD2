@@ -1,5 +1,7 @@
 // File: lib/worker/jobs/active_jobs/active_jobs_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -35,7 +37,7 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () {
             if (Navigator.canPop(context)) {
               Navigator.pop(context);
@@ -47,7 +49,7 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
         title: Text(
           'active_scheduled_jobs'.tr(context),
           style: const TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -55,9 +57,9 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
         centerTitle: true,
         bottom: TabBar(
           controller: _tabController,
-          labelColor: const Color(0xFF2563EB),
-          unselectedLabelColor: const Color(0xFF64748B),
-          indicatorColor: const Color(0xFF2563EB),
+          labelColor: AppColors.primary,
+          unselectedLabelColor: AppColors.slate500,
+          indicatorColor: AppColors.primary,
           indicatorWeight: 3,
           labelStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
           tabs: [
@@ -99,10 +101,10 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: const Color(0xFF2563EB), width: 1.5),
+              border: Border.all(color: AppColors.primary, width: 1.5),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF2563EB).withOpacity(0.12),
+                  color: AppColors.primary.withOpacity(0.12),
                   blurRadius: 20,
                   offset: const Offset(0, 6),
                 ),
@@ -118,7 +120,7 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
                       padding: const EdgeInsets.symmetric(
                           horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEFF6FF),
+                        color: AppColors.primarySurface,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
@@ -126,8 +128,8 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
                         style: const TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF2563EB),
-                          letterSpacing: 0.5,
+                          color: AppColors.primary,
+                          letterSpacing: 0.2,
                         ),
                       ),
                     ),
@@ -136,7 +138,7 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF94A3B8),
+                        color: AppColors.slate400,
                       ),
                     ),
                   ],
@@ -149,7 +151,7 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.slate900,
                     letterSpacing: -0.4,
                   ),
                 ),
@@ -158,7 +160,7 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
                   '${'customer_prefix'.tr(context)}Sunil Verma',
                   style: const TextStyle(
                     fontSize: 13,
-                    color: Color(0xFF64748B),
+                    color: AppColors.slate500,
                   ),
                 ),
 
@@ -167,8 +169,8 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
                 // Address Line
                 Row(
                   children: [
-                    const Icon(Icons.place_outlined,
-                        size: 18, color: Color(0xFF64748B)),
+                    const Icon(LucideIcons.mapPin,
+                        size: 18, color: AppColors.slate500),
                     const SizedBox(width: 6),
                     const Expanded(
                       child: Text(
@@ -176,7 +178,7 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF334155),
+                          color: AppColors.slate700,
                         ),
                       ),
                     ),
@@ -197,14 +199,14 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF2563EB),
+                            color: AppColors.primary,
                           ),
                         ),
                         Text(
                           'step_2_of_4'.tr(context),
                           style: const TextStyle(
                             fontSize: 11,
-                            color: Color(0xFF64748B),
+                            color: AppColors.slate500,
                           ),
                         ),
                       ],
@@ -215,9 +217,9 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
                       child: const LinearProgressIndicator(
                         value: 0.5,
                         minHeight: 6,
-                        backgroundColor: Color(0xFFE2E8F0),
+                        backgroundColor: AppColors.slate200,
                         valueColor:
-                            AlwaysStoppedAnimation<Color>(Color(0xFF2563EB)),
+                            AlwaysStoppedAnimation<Color>(AppColors.primary),
                       ),
                     ),
                   ],
@@ -233,14 +235,14 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
                         onPressed: () {
                           Navigator.pushNamed(context, '/worker/jobs/navigation');
                         },
-                        icon: const Icon(Icons.navigation_rounded, size: 18),
+                        icon: const Icon(LucideIcons.navigation, size: 18),
                         label: Text('navigate'.tr(context)),
                         style: OutlinedButton.styleFrom(
-                          foregroundColor: const Color(0xFF2563EB),
-                          side: const BorderSide(color: Color(0xFF2563EB)),
+                          foregroundColor: AppColors.primary,
+                          side: const BorderSide(color: AppColors.primary),
                           padding: const EdgeInsets.symmetric(vertical: 12),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                         ),
                       ),
@@ -255,7 +257,7 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Text('${'copied_phone_prefix'.tr(context)}$phone${'copied_phone_suffix'.tr(context)}'),
-                                backgroundColor: const Color(0xFF10B981),
+                                backgroundColor: AppColors.success,
                                 behavior: SnackBarBehavior.floating,
                               ),
                             );
@@ -265,14 +267,14 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
                             await launchUrl(launchUri);
                           }
                         },
-                        icon: const Icon(Icons.call_rounded, size: 18),
+                        icon: const Icon(LucideIcons.phone, size: 18),
                         label: Text('call'.tr(context)),
                         style: OutlinedButton.styleFrom(
-                          foregroundColor: const Color(0xFF10B981),
-                          side: const BorderSide(color: Color(0xFF10B981)),
+                          foregroundColor: AppColors.success,
+                          side: const BorderSide(color: AppColors.success),
                           padding: const EdgeInsets.symmetric(vertical: 12),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                         ),
                       ),
@@ -291,11 +293,11 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
                             size: 18),
                         label: Text('chat'.tr(context)),
                         style: OutlinedButton.styleFrom(
-                          foregroundColor: const Color(0xFF0EA5E9),
-                          side: const BorderSide(color: Color(0xFF0EA5E9)),
+                          foregroundColor: AppColors.accentSky,
+                          side: const BorderSide(color: AppColors.accentSky),
                           padding: const EdgeInsets.symmetric(vertical: 12),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                         ),
                       ),
@@ -315,16 +317,16 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
                         SnackBar(
                           content:
                               Text('status_arrived_customer_location'.tr(context)),
-                          backgroundColor: const Color(0xFF10B981),
+                          backgroundColor: AppColors.success,
                         ),
                       );
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF2563EB),
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(12),
                       ),
                     ),
                     child: Text(
@@ -376,19 +378,19 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.slate100, width: 1.5),
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(10),
             decoration: const BoxDecoration(
-              color: Color(0xFFD1FAE5),
+              color: AppColors.successSurface,
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.check_rounded,
-                color: Color(0xFF10B981), size: 22),
+            child: const Icon(LucideIcons.check,
+                color: AppColors.success, size: 22),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -400,7 +402,7 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.slate900,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -408,7 +410,7 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
                   '$customer • $time',
                   style: const TextStyle(
                     fontSize: 12,
-                    color: Color(0xFF64748B),
+                    color: AppColors.slate500,
                   ),
                 ),
               ],
@@ -419,7 +421,7 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
             style: const TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w800,
-              color: Color(0xFF10B981),
+              color: AppColors.success,
             ),
           ),
         ],
@@ -432,13 +434,13 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.inbox_outlined, size: 54, color: Colors.grey.shade300),
+          Icon(LucideIcons.inbox, size: 54, color: AppColors.slate300),
           const SizedBox(height: 12),
           Text(
             message,
             style: const TextStyle(
               fontSize: 14,
-              color: Color(0xFF64748B),
+              color: AppColors.slate500,
               fontWeight: FontWeight.w500,
             ),
           ),

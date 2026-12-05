@@ -1,6 +1,8 @@
 // File:
 // lib/customer/offers/offers_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../app/routes/app_routes.dart';
 import '../../l10n/app_translations.dart';
@@ -23,8 +25,8 @@ class _OffersScreenState extends State<OffersScreen> {
       'desc': 'Applicable on inspection & complete DB rewiring orders above ₹2,999.',
       'code': 'KAAM500',
       'valid': 'Valid till 15 Aug 2026',
-      'tag': 'FESTIVAL SPECIAL',
-      'color': const Color(0xFF2563EB),
+      'tag': 'Festival special',
+      'color': AppColors.primary,
     },
     {
       'title': '20% Instant Cashback via Ally Pay',
@@ -32,7 +34,7 @@ class _OffersScreenState extends State<OffersScreen> {
       'code': 'WALLETSAVE',
       'valid': 'Valid till 31 Aug 2026',
       'tag': 'CASHBACK',
-      'color': const Color(0xFF16A34A),
+      'color': AppColors.green600,
     },
     {
       'title': 'Free Diagnostic Inspection (₹99 Value)',
@@ -40,21 +42,21 @@ class _OffersScreenState extends State<OffersScreen> {
       'code': 'FREEINSPECT',
       'valid': 'Valid till 10 Aug 2026',
       'tag': 'EXCLUSIVE',
-      'color': const Color(0xFF0EA5E9),
+      'color': AppColors.accentSky,
     },
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('offers_coupons'.tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
       ),
@@ -71,28 +73,33 @@ class _OffersScreenState extends State<OffersScreen> {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.confirmation_number_outlined, color: Color(0xFF2563EB)),
+                    Icon(Icons.confirmation_number_outlined, color: AppColors.primary),
                     SizedBox(width: 12),
                     Expanded(
                       child: TextField(
                         decoration: InputDecoration(
                           hintText: 'Enter coupon promo code...',
-                          hintStyle: TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
+                          hintStyle: TextStyle(fontSize: 13, color: AppColors.slate400),
                           border: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          errorBorder: InputBorder.none,
+                          disabledBorder: InputBorder.none,
+                          filled: false,
                         ),
                       ),
                     ),
                     TextButton(
                       onPressed: () {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('promo_code_applied_successfully'.tr(context)), backgroundColor: Color(0xFF16A34A)),
+                          SnackBar(content: Text('promo_code_applied_successfully'.tr(context)), backgroundColor: AppColors.green600),
                         );
                       },
-                      child: Text('apply'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: Color(0xFF2563EB))),
+                      child: Text('apply'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary)),
                     ),
                   ],
                 ),
@@ -114,10 +121,10 @@ class _OffersScreenState extends State<OffersScreen> {
                       child: ChoiceChip(
                         label: Text(cat),
                         selected: isSelected,
-                        selectedColor: const Color(0xFF2563EB),                        labelStyle: TextStyle(
+                        selectedColor: AppColors.primary,                        labelStyle: TextStyle(
                           fontSize: 12,
                           fontWeight: isSelected ? FontWeight.w800 : FontWeight.w500,
-                          color: isSelected ? Colors.white : const Color(0xFF475569),
+                          color: isSelected ? Colors.white : AppColors.slate600,
                         ),
                         onSelected: (_) => setState(() => _selectedCategory = cat),
                       ),
@@ -136,7 +143,7 @@ class _OffersScreenState extends State<OffersScreen> {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(24),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                      border: Border.all(color: AppColors.slate200),
                       boxShadow: [
                         BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 16, offset: const Offset(0, 4)),
                       ],
@@ -153,8 +160,8 @@ class _OffersScreenState extends State<OffersScreen> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(offer['tag'] as String, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900, color: offer['color'] as Color)),
-                              Text(offer['valid'] as String, style: TextStyle(fontSize: 11, color: Color(0xFF64748B))),
+                              Text(offer['tag'] as String, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: offer['color'] as Color)),
+                              Text(offer['valid'] as String, style: TextStyle(fontSize: 11, color: AppColors.slate500)),
                             ],
                           ),
                         ),
@@ -163,9 +170,9 @@ class _OffersScreenState extends State<OffersScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(offer['title'] as String, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF0F172A))),
+                              Text(offer['title'] as String, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                               SizedBox(height: 4),
-                              Text(offer['desc'] as String, style: TextStyle(fontSize: 12, color: Color(0xFF64748B), height: 1.3)),
+                              Text(offer['desc'] as String, style: TextStyle(fontSize: 12, color: AppColors.slate500, height: 1.3)),
                               SizedBox(height: 16),
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -173,26 +180,26 @@ class _OffersScreenState extends State<OffersScreen> {
                                   Container(
                                     padding: EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFF1F5F9),
+                                      color: AppColors.slate100,
                                       borderRadius: BorderRadius.circular(10),
-                                      border: Border.all(color: const Color(0xFFCBD5E1), style: BorderStyle.solid),
+                                      border: Border.all(color: AppColors.slate300, style: BorderStyle.solid),
                                     ),
-                                    child: Text(offer['code'] as String, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w900, letterSpacing: 1, color: Color(0xFF0F172A))),
+                                    child: Text(offer['code'] as String, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, letterSpacing: 0.2, color: AppColors.slate900)),
                                   ),
                                   ElevatedButton(
                                     onPressed: () {
                                       ScaffoldMessenger.of(context).showSnackBar(
-                                        SnackBar(content: Text('Promo "${offer['code']}" applied! Redirecting to booking...'), backgroundColor: const Color(0xFF2563EB)),
+                                        SnackBar(content: Text('Promo "${offer['code']}" applied! Redirecting to booking...'), backgroundColor: AppColors.primary),
                                       );
                                       Navigator.pushNamed(context, AppRoutes.customerServices);
                                     },
                                     style: ElevatedButton.styleFrom(
-                                      backgroundColor: const Color(0xFF2563EB),
+                                      backgroundColor: AppColors.primary,
                                       foregroundColor: Colors.white,
                                       elevation: 0,
                                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                                     ),
-                                    child: Text('apply_offer'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800)),
+                                    child: Text('apply_offer'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
                                   ),
                                 ],
                               ),

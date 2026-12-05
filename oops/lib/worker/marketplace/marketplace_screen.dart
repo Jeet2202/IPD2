@@ -1,5 +1,8 @@
 // File: lib/worker/marketplace/marketplace_screen.dart
 
+import '../../utils/extensions.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../app/routes/app_routes.dart';
@@ -15,6 +18,7 @@ import '../widgets/worker_bottom_navigation_bar.dart';
 import 'widgets/marketplace_booking_card.dart';
 import 'widgets/marketplace_booking_detail_modal.dart';
 import 'widgets/marketplace_filter_bottom_sheet.dart';
+import '../../widgets/app_loader.dart';
 
 class WorkerMarketplaceScreen extends StatefulWidget {
   const WorkerMarketplaceScreen({super.key});
@@ -125,7 +129,7 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text('Location updated successfully! Market dispatches refreshed.'),
-              backgroundColor: Color(0xFF16A34A),
+              backgroundColor: AppColors.green600,
               duration: Duration(seconds: 2),
             ),
           );
@@ -217,25 +221,25 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
 
     return Container(
       width: double.infinity,
-      color: const Color(0xFFFEF3C7),
+      color: AppColors.warningSurface,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: Row(
         children: [
-          const Icon(Icons.warning_amber_rounded, size: 20, color: Color(0xFFD97706)),
+          const Icon(LucideIcons.triangleAlert, size: 20, color: AppColors.warningDark),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
               _lastLocationUpdatedAt == null
                   ? 'Location update required to view nearby job dispatches.'
                   : 'Your location was last updated over 2 hours ago.',
-              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF92400E)),
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.amber800),
             ),
           ),
           const SizedBox(width: 8),
           ElevatedButton(
             onPressed: _isLocationUpdating ? null : () => _updateWorkerLocation(showToast: true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFD97706),
+              backgroundColor: AppColors.warningDark,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               minimumSize: Size.zero,
@@ -260,11 +264,11 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
 
     return Container(
       width: double.infinity,
-      color: const Color(0xFFFEF2F2),
+      color: AppColors.red50,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Row(
         children: [
-          const Icon(Icons.shield_outlined, size: 22, color: Color(0xFFDC2626)),
+          const Icon(LucideIcons.shield, size: 22, color: AppColors.errorDark),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -272,12 +276,12 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
               children: [
                 Text(
                   'verification_required'.tr(context),
-                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF991B1B)),
+                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.red800),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   'verification_required_desc'.tr(context),
-                  style: const TextStyle(fontSize: 11, color: Color(0xFFB91C1C)),
+                  style: const TextStyle(fontSize: 11, color: AppColors.red700),
                 ),
               ],
             ),
@@ -289,7 +293,7 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
               _initializeMarketplace();
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFDC2626),
+              backgroundColor: AppColors.errorDark,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               minimumSize: Size.zero,
@@ -320,12 +324,12 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: const Color(0xFFEFF6FF),
+                color: AppColors.primarySurface,
                 borderRadius: BorderRadius.circular(10),
               ),
               child: const Icon(
-                Icons.storefront_rounded,
-                color: Color(0xFF2563EB),
+                LucideIcons.store,
+                color: AppColors.primary,
                 size: 22,
               ),
             ),
@@ -338,7 +342,7 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.slate900,
                   ),
                 ),
                 Text(
@@ -346,7 +350,7 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                   style: const TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFF64748B),
+                    color: AppColors.slate500,
                   ),
                 ),
               ],
@@ -370,12 +374,12 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
             },
           ),
           IconButton(
-            icon: const Icon(Icons.language_rounded, color: Color(0xFF2563EB)),
+            icon: const Icon(LucideIcons.globe, color: AppColors.primary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
           IconButton(
-            icon: const Icon(Icons.refresh_rounded, color: Color(0xFF64748B)),
+            icon: const Icon(LucideIcons.refreshCw, color: AppColors.slate500),
             onPressed: _handleRefresh,
             tooltip: 'Refresh Marketplace',
           ),
@@ -399,9 +403,9 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                         child: Container(
                           height: 44,
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF8FAFC),
+                            color: AppColors.slate50,
                             borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: AppColors.slate200),
                           ),
                           child: TextField(
                             controller: _searchController,
@@ -411,17 +415,17 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                               hintText: 'search_marketplace_hint'.tr(context),
                               hintStyle: const TextStyle(
                                 fontSize: 13,
-                                color: Color(0xFF94A3B8),
+                                color: AppColors.slate400,
                               ),
                               prefixIcon: const Icon(
-                                Icons.search_rounded,
-                                color: Color(0xFF64748B),
+                                LucideIcons.search,
+                                color: AppColors.slate500,
                                 size: 20,
                               ),
                               suffixIcon: _searchController.text.isNotEmpty
                                   ? IconButton(
-                                      icon: const Icon(Icons.clear_rounded,
-                                          size: 18, color: Color(0xFF64748B)),
+                                      icon: const Icon(LucideIcons.x,
+                                          size: 18, color: AppColors.slate500),
                                       onPressed: () {
                                         _searchController.clear();
                                         _loadMarketplaceBookings();
@@ -429,6 +433,11 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                                     )
                                   : null,
                               border: InputBorder.none,
+                              enabledBorder: InputBorder.none,
+                              focusedBorder: InputBorder.none,
+                              errorBorder: InputBorder.none,
+                              disabledBorder: InputBorder.none,
+                              filled: false,
                               contentPadding:
                                   const EdgeInsets.symmetric(vertical: 10),
                             ),
@@ -445,20 +454,20 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                           height: 44,
                           decoration: BoxDecoration(
                             color: _filterData.hasActiveFilters
-                                ? const Color(0xFFEFF6FF)
-                                : const Color(0xFFF8FAFC),
+                                ? AppColors.primarySurface
+                                : AppColors.slate50,
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
                               color: _filterData.hasActiveFilters
-                                  ? const Color(0xFF2563EB)
-                                  : const Color(0xFFE2E8F0),
+                                  ? AppColors.primary
+                                  : AppColors.slate200,
                             ),
                           ),
                           child: Icon(
-                            Icons.tune_rounded,
+                            LucideIcons.slidersHorizontal,
                             color: _filterData.hasActiveFilters
-                                ? const Color(0xFF2563EB)
-                                : const Color(0xFF64748B),
+                                ? AppColors.primary
+                                : AppColors.slate500,
                             size: 20,
                           ),
                         ),
@@ -482,7 +491,7 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                             value: 'recommended',
                             child: Row(
                               children: [
-                                const Icon(Icons.star_rounded, size: 16, color: Color(0xFFD97706)),
+                                const Icon(Icons.star_rounded, size: 16, color: AppColors.warningDark),
                                 const SizedBox(width: 8),
                                 Text('recommended_for_you'.tr(context)),
                               ],
@@ -510,13 +519,13 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                           height: 44,
                           decoration: BoxDecoration(
                             color: _selectedSort == 'recommended'
-                                ? const Color(0xFFFEF3C7)
-                                : const Color(0xFFF8FAFC),
+                                ? AppColors.warningSurface
+                                : AppColors.slate50,
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
                               color: _selectedSort == 'recommended'
-                                  ? const Color(0xFFFDE68A)
-                                  : const Color(0xFFE2E8F0),
+                                  ? AppColors.amber200
+                                  : AppColors.slate200,
                             ),
                           ),
                           child: Icon(
@@ -524,8 +533,8 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                                 ? Icons.star_rounded
                                 : Icons.sort_rounded,
                             color: _selectedSort == 'recommended'
-                                ? const Color(0xFFD97706)
-                                : const Color(0xFF64748B),
+                                ? AppColors.warningDark
+                                : AppColors.slate500,
                             size: 20,
                           ),
                         ),
@@ -562,7 +571,7 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                             ),
                           if (_filterData.scheduledDate != null)
                             _buildActiveBadge(
-                              'Date: ${_filterData.scheduledDate}',
+                              'Date: ${_filterData.scheduledDate?.prettyDate}',
                               () {
                                 setState(() {
                                   _filterData = _filterData.copyWith(clearDate: true);
@@ -591,7 +600,7 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                               style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFFEF4444),
+                                color: AppColors.error,
                               ),
                             ),
                           ),
@@ -603,12 +612,12 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
               ),
             ),
 
-            const Divider(height: 1, color: Color(0xFFF1F5F9)),
+            const Divider(height: 1, color: AppColors.slate100),
 
             // Content Body
             Expanded(
               child: RefreshIndicator(
-                color: const Color(0xFF2563EB),
+                color: AppColors.primary,
                 onRefresh: _handleRefresh,
                 child: _buildBodyContent(hasActiveFilters),
               ),
@@ -625,9 +634,9 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
       margin: const EdgeInsets.only(right: 6),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: const Color(0xFFEFF6FF),
+        color: AppColors.primarySurface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFBFDBFE)),
+        border: Border.all(color: AppColors.primaryBorder),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -637,13 +646,13 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
             style: const TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF2563EB),
+              color: AppColors.primary,
             ),
           ),
           const SizedBox(width: 4),
           GestureDetector(
             onTap: onRemove,
-            child: const Icon(Icons.close_rounded, size: 14, color: Color(0xFF2563EB)),
+            child: const Icon(LucideIcons.x, size: 14, color: AppColors.primary),
           ),
         ],
       ),
@@ -672,9 +681,7 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
 
   Widget _buildBodyContent(bool hasActiveFilters) {
     if (_isLoading) {
-      return const Center(
-        child: CircularProgressIndicator(color: Color(0xFF2563EB)),
-      );
+      return const AppLoader();
     }
 
     if (_errorMessage != null) {
@@ -693,9 +700,9 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(
-                    isAuthError ? Icons.lock_clock_rounded : Icons.wifi_off_rounded,
+                    isAuthError ? LucideIcons.clock : LucideIcons.wifiOff,
                     size: 52,
-                    color: isAuthError ? const Color(0xFFEF4444) : const Color(0xFF94A3B8),
+                    color: isAuthError ? AppColors.error : AppColors.slate400,
                   ),
                   const SizedBox(height: 16),
                   Text(
@@ -703,7 +710,7 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                     style: const TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.slate900,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -712,7 +719,7 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                         ? 'Your authentication token is invalid or has expired. Please log in again.'
                         : _errorMessage!,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                    style: const TextStyle(fontSize: 12, color: AppColors.slate500),
                   ),
                   const SizedBox(height: 20),
                   ElevatedButton.icon(
@@ -728,10 +735,10 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                         _handleRefresh();
                       }
                     },
-                    icon: Icon(isAuthError ? Icons.login_rounded : Icons.refresh_rounded, size: 18),
+                    icon: Icon(isAuthError ? Icons.login_rounded : LucideIcons.refreshCw, size: 18),
                     label: Text(isAuthError ? 'Log In Again' : 'Try Again'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF2563EB),
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                       shape: RoundedRectangleBorder(
@@ -762,13 +769,13 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: const BoxDecoration(
-                      color: Color(0xFFFEF2F2),
+                      color: AppColors.red50,
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
-                      Icons.location_off_rounded,
+                      LucideIcons.mapPinOff,
                       size: 44,
-                      color: Color(0xFFEF4444),
+                      color: AppColors.error,
                     ),
                   ),
                   const SizedBox(height: 18),
@@ -777,7 +784,7 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.slate900,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -786,17 +793,17 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontSize: 13,
-                      color: Color(0xFF64748B),
+                      color: AppColors.slate500,
                       height: 1.4,
                     ),
                   ),
                   const SizedBox(height: 20),
                   ElevatedButton.icon(
                     onPressed: () => LocationService.instance.openAppSettings(),
-                    icon: const Icon(Icons.settings_rounded, size: 18),
+                    icon: const Icon(LucideIcons.settings, size: 18),
                     label: const Text('Enable Location in Settings'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF2563EB),
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                       shape: RoundedRectangleBorder(
@@ -827,13 +834,13 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: const BoxDecoration(
-                      color: Color(0xFFFEF3C7),
+                      color: AppColors.warningSurface,
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
-                      Icons.build_circle_outlined,
+                      LucideIcons.wrench,
                       size: 44,
-                      color: Color(0xFFD97706),
+                      color: AppColors.warningDark,
                     ),
                   ),
                   const SizedBox(height: 18),
@@ -842,7 +849,7 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.slate900,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -851,17 +858,17 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 13,
-                      color: Color(0xFF64748B),
+                      color: AppColors.slate500,
                       height: 1.4,
                     ),
                   ),
                   const SizedBox(height: 20),
                   ElevatedButton.icon(
                     onPressed: () => Navigator.pushNamed(context, AppRoutes.workerEditProfile),
-                    icon: const Icon(Icons.add_task_rounded, size: 18),
+                    icon: const Icon(LucideIcons.circlePlus, size: 18),
                     label: const Text('Add Service Skills'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF2563EB),
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                       shape: RoundedRectangleBorder(
@@ -891,13 +898,13 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: const BoxDecoration(
-                      color: Color(0xFFF1F5F9),
+                      color: AppColors.slate100,
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
-                      Icons.search_off_rounded,
+                      LucideIcons.searchX,
                       size: 44,
-                      color: Color(0xFF64748B),
+                      color: AppColors.slate500,
                     ),
                   ),
                   const SizedBox(height: 18),
@@ -908,7 +915,7 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.slate900,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -919,7 +926,7 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontSize: 13,
-                      color: Color(0xFF64748B),
+                      color: AppColors.slate500,
                       height: 1.4,
                     ),
                   ),
@@ -930,8 +937,8 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
                       icon: const Icon(Icons.filter_alt_off_rounded, size: 16),
                       label: Text('clear_all_filters'.tr(context)),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: const Color(0xFF2563EB),
-                        side: const BorderSide(color: Color(0xFFBFDBFE)),
+                        foregroundColor: AppColors.primary,
+                        side: const BorderSide(color: AppColors.primaryBorder),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
@@ -955,13 +962,13 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
         physics: const AlwaysScrollableScrollPhysics(),
         children: [
-          _buildSectionHeader('recommended_for_you'.tr(context), Icons.star_rounded, const Color(0xFFD97706)),
+          _buildSectionHeader('recommended_for_you'.tr(context), Icons.star_rounded, AppColors.warningDark),
           ...recommendedJobs.map((b) => MarketplaceBookingCard(
                 booking: b,
                 onTap: () => MarketplaceBookingDetailModal.show(context, b.id),
               )),
           const SizedBox(height: 12),
-          _buildSectionHeader('other_available_jobs'.tr(context), Icons.work_outline_rounded, const Color(0xFF64748B)),
+          _buildSectionHeader('other_available_jobs'.tr(context), LucideIcons.briefcase, AppColors.slate500),
           ...otherJobs.map((b) => MarketplaceBookingCard(
                 booking: b,
                 onTap: () => MarketplaceBookingDetailModal.show(context, b.id),

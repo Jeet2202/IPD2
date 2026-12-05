@@ -1,5 +1,7 @@
 // File: lib/worker/inspection/negotiation_chat/negotiation_chat_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../../l10n/app_translations.dart';
 import '../../../../widgets/language_selector_widget.dart';
@@ -63,10 +65,10 @@ class _WorkerNegotiationChatScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0.5,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Row(
@@ -75,7 +77,7 @@ class _WorkerNegotiationChatScreenState
               width: 38,
               height: 38,
               decoration: const BoxDecoration(
-                color: Color(0xFFDBEAFE),
+                color: AppColors.primaryTint,
                 shape: BoxShape.circle,
               ),
               child: const Center(
@@ -84,7 +86,7 @@ class _WorkerNegotiationChatScreenState
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF2563EB),
+                    color: AppColors.primary,
                   ),
                 ),
               ),
@@ -98,7 +100,7 @@ class _WorkerNegotiationChatScreenState
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.slate900,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -106,7 +108,7 @@ class _WorkerNegotiationChatScreenState
                   'online_quote'.tr(context),
                   style: const TextStyle(
                     fontSize: 11,
-                    color: Color(0xFF10B981),
+                    color: AppColors.success,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -116,15 +118,15 @@ class _WorkerNegotiationChatScreenState
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.description_outlined,
-                color: Color(0xFF2563EB)),
+            icon: const Icon(LucideIcons.fileText,
+                color: AppColors.primary),
             onPressed: () {
               Navigator.pushNamed(
                   context, '/worker/inspection/revised-quotation');
             },
           ),
           IconButton(
-            icon: const Icon(Icons.language_rounded, color: Color(0xFF2563EB)),
+            icon: const Icon(LucideIcons.globe, color: AppColors.primary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
@@ -148,7 +150,7 @@ class _WorkerNegotiationChatScreenState
                         style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF475569),
+                          color: AppColors.slate600,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -156,7 +158,7 @@ class _WorkerNegotiationChatScreenState
                         'negotiation_in_progress'.tr(context),
                         style: const TextStyle(
                           fontSize: 11,
-                          color: Color(0xFF2563EB),
+                          color: AppColors.primary,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -168,7 +170,7 @@ class _WorkerNegotiationChatScreenState
                           context, '/worker/inspection/revised-quotation');
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF2563EB),
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(
                           horizontal: 14, vertical: 8),
@@ -186,7 +188,7 @@ class _WorkerNegotiationChatScreenState
               ),
             ),
 
-            const Divider(height: 1, color: Color(0xFFE2E8F0)),
+            const Divider(height: 1, color: AppColors.slate200),
 
             // Chat Messages List
             Expanded(
@@ -204,7 +206,7 @@ class _WorkerNegotiationChatScreenState
                         padding: const EdgeInsets.symmetric(
                             horizontal: 14, vertical: 6),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFE2E8F0),
+                          color: AppColors.slate200,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
@@ -212,7 +214,7 @@ class _WorkerNegotiationChatScreenState
                           style: const TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF475569),
+                            color: AppColors.slate600,
                           ),
                         ),
                       ),
@@ -232,7 +234,7 @@ class _WorkerNegotiationChatScreenState
                       ),
                       decoration: BoxDecoration(
                         color: isSender
-                            ? const Color(0xFF2563EB)
+                            ? AppColors.primary
                             : Colors.white,
                         borderRadius: BorderRadius.only(
                           topLeft: const Radius.circular(16),
@@ -259,7 +261,7 @@ class _WorkerNegotiationChatScreenState
                               fontSize: 14,
                               color: isSender
                                   ? Colors.white
-                                  : const Color(0xFF0F172A),
+                                  : AppColors.slate900,
                               height: 1.4,
                             ),
                           ),
@@ -270,7 +272,7 @@ class _WorkerNegotiationChatScreenState
                               fontSize: 10,
                               color: isSender
                                   ? Colors.white.withOpacity(0.7)
-                                  : const Color(0xFF94A3B8),
+                                  : AppColors.slate400,
                             ),
                           ),
                         ],
@@ -306,20 +308,20 @@ class _WorkerNegotiationChatScreenState
                       decoration: InputDecoration(
                         hintText: 'type_your_message'.tr(context),
                         hintStyle: const TextStyle(
-                            color: Color(0xFF94A3B8), fontSize: 14),
+                            color: AppColors.slate400, fontSize: 14),
                         filled: true,
-                        fillColor: const Color(0xFFF8FAFC),
+                        fillColor: AppColors.slate50,
                         contentPadding: const EdgeInsets.symmetric(
                             horizontal: 16, vertical: 12),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(24),
                           borderSide:
-                              const BorderSide(color: Color(0xFFE2E8F0)),
+                              const BorderSide(color: AppColors.slate200),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(24),
                           borderSide: const BorderSide(
-                              color: Color(0xFF2563EB), width: 1.5),
+                              color: AppColors.primary, width: 1.5),
                         ),
                       ),
                     ),
@@ -330,11 +332,11 @@ class _WorkerNegotiationChatScreenState
                     child: Container(
                       padding: const EdgeInsets.all(12),
                       decoration: const BoxDecoration(
-                        color: Color(0xFF2563EB),
+                        color: AppColors.primary,
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
-                        Icons.send_rounded,
+                        LucideIcons.send,
                         color: Colors.white,
                         size: 20,
                       ),
@@ -354,15 +356,15 @@ class _WorkerNegotiationChatScreenState
       padding: const EdgeInsets.only(right: 8.0),
       child: ActionChip(
         label: Text(text),
-        backgroundColor: const Color(0xFFEFF6FF),
+        backgroundColor: AppColors.primarySurface,
         labelStyle: const TextStyle(
           fontSize: 11,
           fontWeight: FontWeight.w600,
-          color: Color(0xFF2563EB),
+          color: AppColors.primary,
         ),
-        side: const BorderSide(color: Color(0xFFDBEAFE)),
+        side: const BorderSide(color: AppColors.primaryTint),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(12),
         ),
         onPressed: () => _sendMessage(text),
       ),

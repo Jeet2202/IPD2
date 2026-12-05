@@ -1,6 +1,8 @@
 // File:
 // lib/customer/bookings/cancel_booking/cancel_booking_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../services/booking_service.dart';
 import '../../../l10n/app_translations.dart';
@@ -42,7 +44,7 @@ class _CancelBookingScreenState extends State<CancelBookingScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Booking cancelled successfully'),
-          backgroundColor: Color(0xFF10B981),
+          backgroundColor: AppColors.success,
         ),
       );
       Navigator.pop(context, true);
@@ -52,7 +54,7 @@ class _CancelBookingScreenState extends State<CancelBookingScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Failed to cancel booking: $e'),
-          backgroundColor: const Color(0xFFEF4444),
+          backgroundColor: AppColors.error,
         ),
       );
     }
@@ -63,11 +65,11 @@ class _CancelBookingScreenState extends State<CancelBookingScreen> {
       context: context,
       builder: (dialogCtx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        title: Text('cancel_booking'.tr(context), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+        title: Text('cancel_booking'.tr(context), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogCtx),
-            child: Text('keep_booking'.tr(context), style: const TextStyle(color: Color(0xFF64748B), fontWeight: FontWeight.w700)),
+            child: Text('keep_booking'.tr(context), style: const TextStyle(color: AppColors.slate500, fontWeight: FontWeight.w700)),
           ),
           ElevatedButton(
             onPressed: () {
@@ -75,7 +77,7 @@ class _CancelBookingScreenState extends State<CancelBookingScreen> {
               _performCancellation(bookingId);
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFEF4444),
+              backgroundColor: AppColors.error,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
@@ -95,15 +97,15 @@ class _CancelBookingScreenState extends State<CancelBookingScreen> {
     }
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('cancel_booking_2'.tr(context),
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
       ),
@@ -116,23 +118,23 @@ class _CancelBookingScreenState extends State<CancelBookingScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // ── Select Reason ──────────────────────────────────────
-                Text('reason_for_cancellation'.tr(context), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                Text('reason_for_cancellation'.tr(context), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                 const SizedBox(height: 12),
 
                 Container(
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.slate200),
                   ),
                   child: Column(
                     children: _cancellationReasons.map((reason) {
                       final isSelected = _selectedReason == reason;
                       return RadioListTile<String>(
-                        title: Text(reason, style: TextStyle(fontSize: 13, fontWeight: isSelected ? FontWeight.w800 : FontWeight.w500, color: const Color(0xFF0F172A))),
+                        title: Text(reason, style: TextStyle(fontSize: 13, fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500, color: AppColors.slate900)),
                         value: reason,
                         groupValue: _selectedReason,
-                        activeColor: const Color(0xFF2563EB),
+                        activeColor: AppColors.primary,
                         onChanged: (val) => setState(() => _selectedReason = val!),
                       );
                     }).toList(),
@@ -142,7 +144,7 @@ class _CancelBookingScreenState extends State<CancelBookingScreen> {
                 const SizedBox(height: 20),
 
                 // ── Additional Comments ────────────────────────────────
-                Text('additional_comments_optional'.tr(context), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                Text('additional_comments_optional'.tr(context), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                 const SizedBox(height: 8),
 
                 Container(
@@ -150,16 +152,21 @@ class _CancelBookingScreenState extends State<CancelBookingScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.slate200),
                   ),
                   child: TextField(
                     controller: _commentsController,
                     maxLines: 3,
-                    style: const TextStyle(fontSize: 13, color: Color(0xFF0F172A)),
+                    style: const TextStyle(fontSize: 13, color: AppColors.slate900),
                     decoration: const InputDecoration(
                       hintText: 'Tell us how we can improve our service...',
-                      hintStyle: TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
+                      hintStyle: TextStyle(fontSize: 12, color: AppColors.slate400),
                       border: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      errorBorder: InputBorder.none,
+                      disabledBorder: InputBorder.none,
+                      filled: false,
                     ),
                   ),
                 ),
@@ -190,14 +197,14 @@ class _CancelBookingScreenState extends State<CancelBookingScreen> {
                       ? null
                       : () => _showCancellationDialog(bId!),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFEF4444),
+                    backgroundColor: AppColors.error,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   ),
                   child: _isCancelling
                       ? const CircularProgressIndicator(color: Colors.white)
-                      : Text('confirm_cancellation'.tr(context), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+                      : Text('confirm_cancellation'.tr(context), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                 ),
               ),
             ),

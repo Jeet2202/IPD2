@@ -1,5 +1,7 @@
 // File: lib/worker/inspection/revised_quotation/revised_quotation_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../../l10n/app_translations.dart';
 import '../../../../widgets/language_selector_widget.dart';
@@ -54,13 +56,13 @@ class _WorkerRevisedQuotationScreenState
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'revised_quotation_editor'.tr(context),
           style: const TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -68,7 +70,7 @@ class _WorkerRevisedQuotationScreenState
         centerTitle: true,
         actions: [
           IconButton(
-            icon: const Icon(Icons.language_rounded, color: Color(0xFF2563EB)),
+            icon: const Icon(LucideIcons.globe, color: AppColors.primary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
@@ -85,9 +87,9 @@ class _WorkerRevisedQuotationScreenState
               Container(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF8FAFC),
+                  color: AppColors.slate50,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -97,21 +99,21 @@ class _WorkerRevisedQuotationScreenState
                     children: [
                       Text('original_quote_label2'.tr(context),
                           style: const TextStyle(
-                              fontSize: 11, color: Color(0xFF64748B))),
+                              fontSize: 11, color: AppColors.slate500)),
                       const SizedBox(height: 4),
                       const Text(
                         '₹ 1,298',
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF94A3B8),
+                          color: AppColors.slate400,
                           decoration: TextDecoration.lineThrough,
                         ),
                       ),
                     ],
                   ),
-                    const Icon(Icons.arrow_forward_rounded,
-                        color: Color(0xFF2563EB), size: 24),
+                    const Icon(LucideIcons.arrowRight,
+                        color: AppColors.primary, size: 24),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
@@ -119,14 +121,14 @@ class _WorkerRevisedQuotationScreenState
                             style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFF2563EB))),
+                                color: AppColors.primary)),
                         const SizedBox(height: 4),
                         Text(
                           '₹ ${_revisedTotal.toStringAsFixed(0)}',
                           style: const TextStyle(
                             fontSize: 22,
-                            fontWeight: FontWeight.w900,
-                            color: Color(0xFF10B981),
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.success,
                           ),
                         ),
                       ],
@@ -142,7 +144,7 @@ class _WorkerRevisedQuotationScreenState
                 style: const TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                   letterSpacing: -0.4,
                 ),
               ),
@@ -177,7 +179,7 @@ class _WorkerRevisedQuotationScreenState
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF334155),
+                  color: AppColors.slate700,
                 ),
               ),
               const SizedBox(height: 8),
@@ -186,17 +188,17 @@ class _WorkerRevisedQuotationScreenState
                 maxLines: 2,
                 decoration: InputDecoration(
                   hintText: 'enter_reason_price_update'.tr(context),
-                  hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
+                  hintStyle: const TextStyle(color: AppColors.slate400, fontSize: 13),
                   filled: true,
-                  fillColor: const Color(0xFFF8FAFC),
+                  fillColor: AppColors.slate50,
                   contentPadding: const EdgeInsets.all(14),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                    borderSide: const BorderSide(color: AppColors.slate200),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: const BorderSide(color: Color(0xFF2563EB), width: 1.5),
+                    borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
                   ),
                 ),
               ),
@@ -213,7 +215,7 @@ class _WorkerRevisedQuotationScreenState
                         context, '/worker/inspection/repair-confirmation');
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -223,7 +225,7 @@ class _WorkerRevisedQuotationScreenState
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.send_rounded, size: 20),
+                      const Icon(LucideIcons.send, size: 20),
                       const SizedBox(width: 8),
                       Text(
                         'submit_revised_quotation'.tr(context),
@@ -259,8 +261,8 @@ class _WorkerRevisedQuotationScreenState
             fontSize: 13,
             fontWeight: FontWeight.w600,
             color: isDiscount
-                ? const Color(0xFF10B981)
-                : const Color(0xFF334155),
+                ? AppColors.success
+                : AppColors.slate700,
           ),
         ),
         SizedBox(
@@ -274,8 +276,8 @@ class _WorkerRevisedQuotationScreenState
               fontSize: 14,
               fontWeight: FontWeight.w700,
               color: isDiscount
-                  ? const Color(0xFF10B981)
-                  : const Color(0xFF0F172A),
+                  ? AppColors.success
+                  : AppColors.slate900,
             ),
             decoration: InputDecoration(
               prefixText: isDiscount ? '- ₹ ' : '₹ ',
@@ -283,11 +285,11 @@ class _WorkerRevisedQuotationScreenState
                   const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                borderSide: const BorderSide(color: AppColors.slate200),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: Color(0xFF2563EB)),
+                borderSide: const BorderSide(color: AppColors.primary),
               ),
             ),
             onChanged: (_) => setState(() {}),

@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import '../../app/theme/app_dimensions.dart';
 import '../../widgets/app_button.dart';
@@ -11,7 +12,7 @@ class EmptyStateWidget extends StatelessWidget {
 
   const EmptyStateWidget({
     super.key,
-    this.icon = Icons.inbox_outlined,
+    this.icon = LucideIcons.inbox,
     this.title = 'No Data Available',
     this.message = 'There is nothing to display right now.',
     this.actionLabel,

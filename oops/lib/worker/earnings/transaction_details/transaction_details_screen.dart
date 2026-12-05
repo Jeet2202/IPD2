@@ -1,5 +1,7 @@
 // File: lib/worker/earnings/transaction_details/transaction_details_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../../l10n/app_translations.dart';
 
@@ -10,13 +12,13 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'transaction_details'.tr(context),
           style: const TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -34,20 +36,20 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFD1FAE5),
+                  color: AppColors.successSurface,
                   borderRadius: BorderRadius.circular(24),
                   border: Border.all(
-                      color: const Color(0xFF10B981).withOpacity(0.3)),
+                      color: AppColors.success.withOpacity(0.3)),
                 ),
                 child: Column(
                   children: [
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: const BoxDecoration(
-                        color: Color(0xFF10B981),
+                        color: AppColors.success,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.check_rounded,
+                      child: const Icon(LucideIcons.check,
                           color: Colors.white, size: 28),
                     ),
                     const SizedBox(height: 12),
@@ -55,8 +57,8 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                       'amount_850'.tr(context),
                       style: const TextStyle(
                         fontSize: 34,
-                        fontWeight: FontWeight.w900,
-                        color: Color(0xFF065F46),
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.emerald800,
                         letterSpacing: -0.5,
                       ),
                     ),
@@ -66,7 +68,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF047857),
+                        color: AppColors.emerald700,
                       ),
                     ),
                   ],
@@ -106,7 +108,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                     const SizedBox(height: 8),
                     _buildRowItem('tds_tax_deducted_0'.tr(context), 'amount_0_00'.tr(context)),
                     const SizedBox(height: 10),
-                    const Divider(color: Color(0xFFE2E8F0)),
+                    const Divider(color: AppColors.slate200),
                     const SizedBox(height: 8),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -116,15 +118,15 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF0F172A),
+                            color: AppColors.slate900,
                           ),
                         ),
                         Text(
                           'amount_950_00'.tr(context),
                           style: const TextStyle(
                             fontSize: 18,
-                            fontWeight: FontWeight.w900,
-                            color: Color(0xFF10B981),
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.success,
                           ),
                         ),
                       ],
@@ -160,18 +162,18 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text('downloading_tax_invoice'.tr(context)),
-                            backgroundColor: const Color(0xFF2563EB),
+                            backgroundColor: AppColors.primary,
                           ),
                         );
                       },
-                      icon: const Icon(Icons.download_rounded, size: 18),
+                      icon: const Icon(LucideIcons.download, size: 18),
                       label: Text('invoice_pdf'.tr(context)),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: const Color(0xFF2563EB),
-                        side: const BorderSide(color: Color(0xFF2563EB)),
+                        foregroundColor: AppColors.primary,
+                        side: const BorderSide(color: AppColors.primary),
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                     ),
@@ -183,19 +185,19 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text('sharing_transaction_receipt'.tr(context)),
-                            backgroundColor: const Color(0xFF2563EB),
+                            backgroundColor: AppColors.primary,
                           ),
                         );
                       },
-                      icon: const Icon(Icons.share_rounded, size: 18),
+                      icon: const Icon(LucideIcons.share2, size: 18),
                       label: Text('share_receipt'.tr(context)),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF2563EB),
+                        backgroundColor: AppColors.primary,
                         foregroundColor: Colors.white,
                         elevation: 0,
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                     ),
@@ -220,7 +222,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+        border: Border.all(color: AppColors.slate100, width: 1.5),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.03),
@@ -236,7 +238,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
             style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF0F172A),
+              color: AppColors.slate900,
             ),
           ),
           const SizedBox(height: 12),
@@ -254,7 +256,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
           label,
           style: const TextStyle(
             fontSize: 12,
-            color: Color(0xFF64748B),
+            color: AppColors.slate500,
           ),
         ),
         Text(
@@ -262,7 +264,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
           style: const TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w600,
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
           ),
         ),
       ],

@@ -1,5 +1,6 @@
 // File: lib/customer/inspection_booking/inspection_summary/inspection_summary_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../app/theme/app_colors.dart';
@@ -155,18 +156,24 @@ class _InspectionSummaryScreenState extends State<InspectionSummaryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final catTitle = _categorySlug.replaceAll('-', ' ').replaceAll('_', ' ').toUpperCase();
+    final catTitle = _categorySlug
+        .replaceAll('-', ' ')
+        .replaceAll('_', ' ')
+        .split(' ')
+        .where((w) => w.isNotEmpty)
+        .map((w) => w[0].toUpperCase() + w.substring(1))
+        .join(' ');
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('inspection_summary'.tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
       ),
@@ -178,45 +185,24 @@ class _InspectionSummaryScreenState extends State<InspectionSummaryScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // ── Diagnostic Overview Banner ───────────────────────
-                Container(
-                  padding: EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    borderRadius: BorderRadius.circular(24),
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0xFF2563EB).withValues(alpha: 0.3),
-                        blurRadius: 16,
-                        offset: const Offset(0, 6),
-                      ),
-                    ],
+                // ── Title (no banner — hierarchy comes from type, not colour) ──
+                Text(
+                  '$catTitle inspection',
+                  style: const TextStyle(
+                    fontSize: 26,
+                    height: 1.15,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.6,
+                    color: AppColors.textPrimary,
                   ),
-                  child: Row(
-                    children: [
-                      Icon(Icons.assignment_turned_in_rounded, color: Colors.white, size: 36),
-                      SizedBox(width: 14),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              '$catTitle Inspection',
-                              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: Colors.white),
-                            ),
-                            SizedBox(height: 2),
-                            Text(
-                              _typeOfWork,
-                              style: TextStyle(fontSize: 12, color: Color(0xFFDBEAFE)),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  _typeOfWork,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    color: AppColors.textSecondary,
+                    height: 1.4,
                   ),
                 ),
 
@@ -227,38 +213,38 @@ class _InspectionSummaryScreenState extends State<InspectionSummaryScreen> {
                   padding: EdgeInsets.all(20),
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(22),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: AppColors.divider),
                   ),
                   child: Column(
                     children: [
                       Row(
                         children: [
-                          Icon(Icons.calendar_today_rounded, size: 18, color: Color(0xFF2563EB)),
+                          Icon(LucideIcons.calendar, size: 18, color: AppColors.primary),
                           SizedBox(width: 10),
-                          Text('schedule'.tr(context), style: TextStyle(fontSize: 13, color: Color(0xFF64748B))),
+                          Text('schedule'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
                           Spacer(),
                           Text(
                             '${_scheduledDate ?? "ASAP"} • ${_scheduledTime ?? "Flexible"}',
-                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900),
                           ),
                         ],
                       ),
                       SizedBox(height: 12),
-                      Divider(color: Color(0xFFF1F5F9), height: 1),
+                      Divider(color: AppColors.slate100, height: 1),
                       SizedBox(height: 12),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Icon(Icons.location_on_rounded, size: 18, color: Color(0xFF2563EB)),
+                          Icon(LucideIcons.mapPin, size: 18, color: AppColors.primary),
                           SizedBox(width: 10),
-                          Text('location'.tr(context), style: TextStyle(fontSize: 13, color: Color(0xFF64748B))),
+                          Text('location'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
                           SizedBox(width: 12),
                           Expanded(
                             child: Text(
                               _address != null ? '${_address!.label}: ${_address!.shortAddress}' : 'No address selected',
                               textAlign: TextAlign.right,
-                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF0F172A)),
+                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.slate900),
                             ),
                           ),
                         ],
@@ -270,41 +256,41 @@ class _InspectionSummaryScreenState extends State<InspectionSummaryScreen> {
                 SizedBox(height: 24),
 
                 // ── Diagnosis Fee Breakdown Card ──────────────────────
-                Text('fee_breakdown'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                Text('fee_breakdown'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                 SizedBox(height: 10),
 
                 Container(
                   padding: EdgeInsets.all(20),
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(22),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: AppColors.divider),
                   ),
                   child: Column(
                     children: [
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('diagnostic_visit_charge'.tr(context), style: TextStyle(fontSize: 13, color: Color(0xFF64748B))),
-                          Text('₹${_inspectionCharge.toStringAsFixed(2)}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                          Text('diagnostic_visit_charge'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
+                          Text('₹${_inspectionCharge.toStringAsFixed(2)}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                         ],
                       ),
                       SizedBox(height: 8),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('taxes_gst_18'.tr(context), style: TextStyle(fontSize: 13, color: Color(0xFF64748B))),
-                          Text('included'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF16A34A))),
+                          Text('taxes_gst_18'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
+                          Text('included'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.green600)),
                         ],
                       ),
                       SizedBox(height: 12),
-                      Divider(color: Color(0xFFF1F5F9), height: 1),
+                      Divider(color: AppColors.slate100, height: 1),
                       SizedBox(height: 12),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('total_payable_now'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: Color(0xFF0F172A))),
-                          Text('₹${_inspectionCharge.toStringAsFixed(2)}', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF2563EB))),
+                          Text('total_payable_now'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
+                          Text('₹${_inspectionCharge.toStringAsFixed(2)}', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.primary)),
                         ],
                       ),
                     ],
@@ -317,17 +303,17 @@ class _InspectionSummaryScreenState extends State<InspectionSummaryScreen> {
                 Container(
                   padding: EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEFF6FF),
-                    borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: const Color(0xFFBFDBFE)),
+                    color: AppColors.primarySurface,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: AppColors.primaryBorder),
                   ),
                   child: Row(
                     children: [
-                      Icon(Icons.workspace_premium_rounded, color: Color(0xFF2563EB), size: 24),
+                      Icon(LucideIcons.award, color: AppColors.primary, size: 24),
                       SizedBox(width: 12),
                       Expanded(
                         child: Text('100_of_this_99_fee'.tr(context),
-                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF1E40AF), height: 1.3),
+                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primaryDeep, height: 1.3),
                         ),
                       ),
                     ],
@@ -344,11 +330,9 @@ class _InspectionSummaryScreenState extends State<InspectionSummaryScreen> {
             bottom: 0,
             child: Container(
               padding: EdgeInsets.fromLTRB(20, 14, 20, 24),
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 color: Colors.white,
-                boxShadow: [
-                  BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: 20, offset: const Offset(0, -4)),
-                ],
+                border: Border(top: BorderSide(color: AppColors.divider)),
               ),
               child: SizedBox(
                 width: double.infinity,
@@ -356,7 +340,7 @@ class _InspectionSummaryScreenState extends State<InspectionSummaryScreen> {
                 child: ElevatedButton(
                   onPressed: _isSubmitting ? null : _handlePaymentAndBooking,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -368,7 +352,7 @@ class _InspectionSummaryScreenState extends State<InspectionSummaryScreen> {
                           children: [
                             Text('pay_99_book_inspection'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                             SizedBox(width: 8),
-                            Icon(Icons.arrow_forward_rounded, size: 20),
+                            Icon(LucideIcons.arrowRight, size: 20),
                           ],
                         ),
                 ),

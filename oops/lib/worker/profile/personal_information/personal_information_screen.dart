@@ -1,5 +1,7 @@
 // File: lib/worker/profile/personal_information/personal_information_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class WorkerPersonalInformationScreen extends StatefulWidget {
@@ -41,13 +43,13 @@ class _WorkerPersonalInformationScreenState
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
           'Personal Details',
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -68,7 +70,7 @@ class _WorkerPersonalInformationScreenState
                     child: Container(
                       height: 6,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF2563EB),
+                        color: AppColors.primary,
                         borderRadius: BorderRadius.circular(3),
                       ),
                     ),
@@ -78,7 +80,7 @@ class _WorkerPersonalInformationScreenState
                     child: Container(
                       height: 6,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFE2E8F0),
+                        color: AppColors.slate200,
                         borderRadius: BorderRadius.circular(3),
                       ),
                     ),
@@ -88,7 +90,7 @@ class _WorkerPersonalInformationScreenState
                     child: Container(
                       height: 6,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFE2E8F0),
+                        color: AppColors.slate200,
                         borderRadius: BorderRadius.circular(3),
                       ),
                     ),
@@ -101,7 +103,7 @@ class _WorkerPersonalInformationScreenState
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF2563EB),
+                  color: AppColors.primary,
                 ),
               ),
 
@@ -116,13 +118,13 @@ class _WorkerPersonalInformationScreenState
                       height: 104,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: const Color(0xFFEFF6FF),
+                        color: AppColors.primarySurface,
                         border: Border.all(
-                            color: const Color(0xFF2563EB).withOpacity(0.3),
+                            color: AppColors.primary.withOpacity(0.3),
                             width: 2.5),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF2563EB).withOpacity(0.12),
+                            color: AppColors.primary.withOpacity(0.12),
                             blurRadius: 16,
                             offset: const Offset(0, 6),
                           ),
@@ -130,9 +132,9 @@ class _WorkerPersonalInformationScreenState
                       ),
                       child: const Center(
                         child: Icon(
-                          Icons.person_rounded,
+                          LucideIcons.user,
                           size: 56,
-                          color: Color(0xFF2563EB),
+                          color: AppColors.primary,
                         ),
                       ),
                     ),
@@ -142,12 +144,12 @@ class _WorkerPersonalInformationScreenState
                       child: Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF2563EB),
+                          color: AppColors.primary,
                           shape: BoxShape.circle,
                           border: Border.all(color: Colors.white, width: 2),
                         ),
                         child: const Icon(
-                          Icons.camera_alt_rounded,
+                          LucideIcons.camera,
                           size: 16,
                           color: Colors.white,
                         ),
@@ -165,7 +167,7 @@ class _WorkerPersonalInformationScreenState
               _buildTextField(
                 controller: _fullNameController,
                 hintText: 'Enter your full name',
-                icon: Icons.person_outline_rounded,
+                icon: LucideIcons.user,
               ),
 
               const SizedBox(height: 18),
@@ -176,7 +178,7 @@ class _WorkerPersonalInformationScreenState
               _buildTextField(
                 controller: _emailController,
                 hintText: 'Enter your email address',
-                icon: Icons.email_outlined,
+                icon: LucideIcons.mail,
                 keyboardType: TextInputType.emailAddress,
               ),
 
@@ -200,13 +202,13 @@ class _WorkerPersonalInformationScreenState
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         decoration: BoxDecoration(
                           color: selected
-                              ? const Color(0xFFEFF6FF)
-                              : const Color(0xFFF8FAFC),
-                          borderRadius: BorderRadius.circular(14),
+                              ? AppColors.primarySurface
+                              : AppColors.slate50,
+                          borderRadius: BorderRadius.circular(12),
                           border: Border.all(
                             color: selected
-                                ? const Color(0xFF2563EB)
-                                : const Color(0xFFE2E8F0),
+                                ? AppColors.primary
+                                : AppColors.slate200,
                             width: selected ? 1.5 : 1,
                           ),
                         ),
@@ -219,8 +221,8 @@ class _WorkerPersonalInformationScreenState
                                   ? FontWeight.w700
                                   : FontWeight.w500,
                               color: selected
-                                  ? const Color(0xFF2563EB)
-                                  : const Color(0xFF475569),
+                                  ? AppColors.primary
+                                  : AppColors.slate600,
                             ),
                           ),
                         ),
@@ -238,7 +240,7 @@ class _WorkerPersonalInformationScreenState
               _buildTextField(
                 controller: _dobController,
                 hintText: 'DD/MM/YYYY',
-                icon: Icons.calendar_today_rounded,
+                icon: LucideIcons.calendar,
                 keyboardType: TextInputType.datetime,
               ),
 
@@ -250,7 +252,7 @@ class _WorkerPersonalInformationScreenState
               _buildTextField(
                 controller: _addressController,
                 hintText: 'House/Flat No, Street, Landmark',
-                icon: Icons.location_on_outlined,
+                icon: LucideIcons.mapPin,
               ),
 
               const SizedBox(height: 18),
@@ -267,7 +269,7 @@ class _WorkerPersonalInformationScreenState
                         _buildTextField(
                           controller: _cityController,
                           hintText: 'City',
-                          icon: Icons.location_city_rounded,
+                          icon: LucideIcons.building2,
                         ),
                       ],
                     ),
@@ -282,7 +284,7 @@ class _WorkerPersonalInformationScreenState
                         _buildTextField(
                           controller: _stateController,
                           hintText: 'State',
-                          icon: Icons.map_outlined,
+                          icon: LucideIcons.map,
                         ),
                       ],
                     ),
@@ -298,7 +300,7 @@ class _WorkerPersonalInformationScreenState
               _buildTextField(
                 controller: _pinController,
                 hintText: 'Enter 6-digit PIN code',
-                icon: Icons.pin_drop_outlined,
+                icon: LucideIcons.mapPin,
                 keyboardType: TextInputType.number,
               ),
 
@@ -326,7 +328,7 @@ class _WorkerPersonalInformationScreenState
                         context, '/worker/profile/professional-info');
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -347,7 +349,7 @@ class _WorkerPersonalInformationScreenState
                         ),
                       ),
                       SizedBox(width: 8),
-                      Icon(Icons.arrow_forward_rounded, size: 20),
+                      Icon(LucideIcons.arrowRight, size: 20),
                     ],
                   ),
                 ),
@@ -367,7 +369,7 @@ class _WorkerPersonalInformationScreenState
       style: const TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w600,
-        color: Color(0xFF334155),
+        color: AppColors.slate700,
       ),
     );
   }
@@ -383,19 +385,19 @@ class _WorkerPersonalInformationScreenState
       keyboardType: keyboardType,
       decoration: InputDecoration(
         hintText: hintText,
-        hintStyle: const TextStyle(color: Color(0xFF94A3B8)),
-        prefixIcon: Icon(icon, color: const Color(0xFF64748B)),
+        hintStyle: const TextStyle(color: AppColors.slate400),
+        prefixIcon: Icon(icon, color: AppColors.slate500),
         filled: true,
-        fillColor: const Color(0xFFF8FAFC),
+        fillColor: AppColors.slate50,
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+          borderSide: const BorderSide(color: AppColors.slate200),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: Color(0xFF2563EB), width: 1.5),
+          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
         ),
       ),
     );

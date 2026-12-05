@@ -1,8 +1,10 @@
 // File: lib/worker/splash/splash_screen.dart
 
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../services/auth_service.dart';
 import '../../utils/token_storage.dart';
+import '../../widgets/ally_logo.dart';
 
 class WorkerSplashScreen extends StatefulWidget {
   const WorkerSplashScreen({super.key});
@@ -61,113 +63,82 @@ class _WorkerSplashScreenState extends State<WorkerSplashScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(      body: FadeTransition(
+    return Scaffold(
+      backgroundColor: AppColors.surface,
+      body: FadeTransition(
         opacity: _fadeAnim,
         child: Stack(
           children: [
-            // Centered Logo & Title
             Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   ScaleTransition(
                     scale: _scaleAnim,
-                    child: Container(
-                      width: 110,
-                      height: 110,
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
+                    child: const AllyLogo(size: 92),
+                  ),
+                  const SizedBox(height: 22),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Text(
+                        'Ally',
+                        style: TextStyle(
+                          fontSize: 30,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: -0.8,
+                          color: AppColors.textPrimary,
                         ),
-                        borderRadius: BorderRadius.circular(30),
-                        boxShadow: [
-                          BoxShadow(
-                            color: const Color(0xFF2563EB).withOpacity(0.3),
-                            blurRadius: 32,
-                            offset: const Offset(0, 14),
+                      ),
+                      const SizedBox(width: 10),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: AppColors.primarySurface,
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: const Text(
+                          'Partner',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.primary,
                           ),
-                        ],
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(30),
-                        child: Image.asset(
-                          'assets/images/logos/ally_logo.png',
-                          width: 110,
-                          height: 110,
-                          fit: BoxFit.cover,
                         ),
                       ),
-                    ),
+                    ],
                   ),
-                  const SizedBox(height: 16),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 10, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF0EA5E9).withOpacity(0.12),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: const Text(
-                      'PARTNER',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
-                        color: Color(0xFF0EA5E9),
-                        letterSpacing: 1.0,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 8),
                   const Text(
                     'Earn More • Grow Your Business',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
-                      color: Color(0xFF64748B),
+                      color: AppColors.textSecondary,
                       height: 1.5,
                     ),
                   ),
                 ],
               ),
             ),
-
-            // Bottom Loader & Version
-            Positioned(
+            const Positioned(
               left: 0,
               right: 0,
-              bottom: 40,
+              bottom: 44,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const SizedBox(
-                    width: 24,
-                    height: 24,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2.5,
-                      valueColor:
-                          AlwaysStoppedAnimation<Color>(Color(0xFF2563EB)),
-                      backgroundColor: Color(0xFFE2E8F0),
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 14, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFF1F5F9),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: const Text(
-                      'v 1.0.0 Partner',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
-                        color: Color(0xFF94A3B8),
-                        letterSpacing: 0.6,
-                      ),
+                  AllyLoader(size: 34),
+                  SizedBox(height: 16),
+                  Text(
+                    'v 1.0.0 Partner',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.textHint,
+                      letterSpacing: 0.4,
                     ),
                   ),
                 ],

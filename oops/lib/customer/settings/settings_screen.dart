@@ -1,10 +1,13 @@
 // File: lib/customer/settings/settings_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../app/routes/app_routes.dart';
 import '../../services/api_service.dart';
 import '../../services/auth_service.dart';
 import '../../l10n/app_translations.dart';
+import '../../widgets/app_loader.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -68,13 +71,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
       });
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('preferences_updated'.tr(context)), backgroundColor: Color(0xFF16A34A)),
+          SnackBar(content: Text('preferences_updated'.tr(context)), backgroundColor: AppColors.green600),
         );
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to update preferences: $e'), backgroundColor: Colors.red),
+          SnackBar(content: Text('Failed to update preferences: $e'), backgroundColor: AppColors.error),
         );
       }
     }
@@ -140,7 +143,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx),
-                child: Text('cancel'.tr(context), style: TextStyle(color: Color(0xFF64748B))),
+                child: Text('cancel'.tr(context), style: TextStyle(color: AppColors.slate500)),
               ),
               ElevatedButton(
                 onPressed: _isActionLoading
@@ -158,7 +161,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Text('password_changed_successfully_please_log'.tr(context)),
-                                backgroundColor: Color(0xFF16A34A),
+                                backgroundColor: AppColors.green600,
                               ),
                             );
                             Navigator.pushNamedAndRemoveUntil(context, AppRoutes.customerLogin, (r) => false);
@@ -166,17 +169,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         } on ApiException catch (e) {
                           setDialogState(() => _isActionLoading = false);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(e.message), backgroundColor: Colors.red),
+                            SnackBar(content: Text(e.message), backgroundColor: AppColors.error),
                           );
                         } catch (e) {
                           setDialogState(() => _isActionLoading = false);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('Failed: $e'), backgroundColor: Colors.red),
+                            SnackBar(content: Text('Failed: $e'), backgroundColor: AppColors.error),
                           );
                         }
                       },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF2563EB),
+                  backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
@@ -201,7 +204,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text('cancel'.tr(context), style: TextStyle(color: Color(0xFF64748B))),
+            child: Text('cancel'.tr(context), style: TextStyle(color: AppColors.slate500)),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -209,13 +212,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
               await AuthService.instance.logoutAll();
               if (mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('logged_out_from_all_devices'.tr(context)), backgroundColor: Color(0xFF16A34A)),
+                  SnackBar(content: Text('logged_out_from_all_devices'.tr(context)), backgroundColor: AppColors.green600),
                 );
                 Navigator.pushNamedAndRemoveUntil(context, AppRoutes.customerLogin, (r) => false);
               }
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFEF4444),
+              backgroundColor: AppColors.error,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
@@ -236,9 +239,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
             title: Row(
               children: [
-                Icon(Icons.warning_amber_rounded, color: Color(0xFFEF4444)),
+                Icon(LucideIcons.triangleAlert, color: AppColors.error),
                 SizedBox(width: 8),
-                Text('delete_account'.tr(context), style: TextStyle(fontWeight: FontWeight.w800, color: Color(0xFFEF4444))),
+                Text('delete_account'.tr(context), style: TextStyle(fontWeight: FontWeight.w800, color: AppColors.error)),
               ],
             ),
             content: Form(
@@ -248,10 +251,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('this_action_is_permanent_and'.tr(context),
-                    style: TextStyle(fontSize: 13, color: Color(0xFF475569)),
+                    style: TextStyle(fontSize: 13, color: AppColors.slate600),
                   ),
                   SizedBox(height: 16),
-                  Text('enter_your_password_to_confirm'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+                  Text('enter_your_password_to_confirm'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.slate900)),
                   SizedBox(height: 8),
                   TextFormField(
                     controller: _deletePasswordController,
@@ -268,7 +271,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx),
-                child: Text('cancel'.tr(context), style: TextStyle(color: Color(0xFF64748B))),
+                child: Text('cancel'.tr(context), style: TextStyle(color: AppColors.slate500)),
               ),
               ElevatedButton(
                 onPressed: _isActionLoading
@@ -281,24 +284,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           if (mounted) {
                             Navigator.pop(ctx);
                             ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text('account_permanently_deleted'.tr(context)), backgroundColor: Color(0xFF16A34A)),
+                              SnackBar(content: Text('account_permanently_deleted'.tr(context)), backgroundColor: AppColors.green600),
                             );
                             Navigator.pushNamedAndRemoveUntil(context, AppRoutes.customerLogin, (r) => false);
                           }
                         } on ApiException catch (e) {
                           setDialogState(() => _isActionLoading = false);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(e.message), backgroundColor: Colors.red),
+                            SnackBar(content: Text(e.message), backgroundColor: AppColors.error),
                           );
                         } catch (e) {
                           setDialogState(() => _isActionLoading = false);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('Account deletion failed: $e'), backgroundColor: Colors.red),
+                            SnackBar(content: Text('Account deletion failed: $e'), backgroundColor: AppColors.error),
                           );
                         }
                       },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFEF4444),
+                  backgroundColor: AppColors.error,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
@@ -332,20 +335,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final completion = (data?['profile_completion_percentage'] as num?)?.toInt() ?? 0;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('settings_account'.tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
       ),
       body: SafeArea(
         child: _isLoading
-            ? Center(child: CircularProgressIndicator())
+            ? const AppLoader()
             : SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
           padding: EdgeInsets.all(20.0),
@@ -353,7 +356,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // ── ACCOUNT SECTION ─────────────────────────────────────
-              Text('account_information'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Color(0xFF94A3B8))),
+              Text('account_information'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.slate400)),
               SizedBox(height: 10),
 
               Container(
@@ -361,7 +364,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: Column(
                   children: [
@@ -369,10 +372,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       children: [
                         CircleAvatar(
                           radius: 28,
-                          backgroundColor: const Color(0xFFDBEAFE),
+                          backgroundColor: AppColors.primaryTint,
                           backgroundImage: (photoUrl != null && photoUrl.isNotEmpty) ? NetworkImage(photoUrl) : null,
                           child: (photoUrl == null || photoUrl.isEmpty)
-                              ? Icon(Icons.person_rounded, size: 32, color: Color(0xFF2563EB))
+                              ? Icon(LucideIcons.user, size: 32, color: AppColors.primary)
                               : null,
                         ),
                         SizedBox(width: 14),
@@ -380,22 +383,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(fullName, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+                              Text(fullName, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.slate900)),
                               SizedBox(height: 2),
-                              Text(email, style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
-                              Text(phone, style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+                              Text(email, style: TextStyle(fontSize: 12, color: AppColors.slate500)),
+                              Text(phone, style: TextStyle(fontSize: 12, color: AppColors.slate500)),
                             ],
                           ),
                         ),
                       ],
                     ),
                     SizedBox(height: 14),
-                    Divider(color: Color(0xFFF1F5F9), height: 1),
+                    Divider(color: AppColors.slate100, height: 1),
                     SizedBox(height: 10),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Profile Completion: $completion%', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF2563EB))),
+                        Text('Profile Completion: $completion%', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primary)),
                         TextButton(
                           onPressed: () => Navigator.pushNamed(context, AppRoutes.customerProfile),
                           child: Text('view_full_profile'.tr(context)),
@@ -409,33 +412,33 @@ class _SettingsScreenState extends State<SettingsScreen> {
               SizedBox(height: 24),
 
               // ── SECURITY SECTION ────────────────────────────────────
-              Text('security_sessions'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Color(0xFF94A3B8))),
+              Text('security_sessions'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.slate400)),
               SizedBox(height: 10),
 
               Container(
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: Column(
                   children: [
                     _SettingTile(
-                      icon: Icons.lock_reset_rounded,
+                      icon: LucideIcons.lockKeyhole,
                       title: 'Change Password',
                       subtitle: 'Update your login password',
                       onTap: _showChangePasswordDialog,
                     ),
-                    Divider(color: Color(0xFFF1F5F9), height: 1),
+                    Divider(color: AppColors.slate100, height: 1),
                     _SettingTile(
-                      icon: Icons.devices_rounded,
+                      icon: LucideIcons.smartphone,
                       title: 'Logout All Devices',
                       subtitle: 'Revoke active sessions across all devices',
                       onTap: _showLogoutAllDialog,
                     ),
-                    Divider(color: Color(0xFFF1F5F9), height: 1),
+                    Divider(color: AppColors.slate100, height: 1),
                     _SettingTile(
-                      icon: Icons.logout_rounded,
+                      icon: LucideIcons.logOut,
                       title: 'Logout Current Session',
                       subtitle: 'Sign out from this device',
                       isRed: true,
@@ -453,41 +456,41 @@ class _SettingsScreenState extends State<SettingsScreen> {
               SizedBox(height: 24),
 
               // ── PREFERENCES SECTION ──────────────────────────────────
-              Text('app_preferences'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Color(0xFF94A3B8))),
+              Text('app_preferences'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.slate400)),
               SizedBox(height: 10),
 
               Container(
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: Column(
                   children: [
                     SwitchListTile(
                       title: Text('push_notifications'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
                       value: _pushNotifications,
-                      activeThumbColor: const Color(0xFF2563EB),
+                      activeThumbColor: AppColors.primary,
                       onChanged: (val) {
                         setState(() => _pushNotifications = val);
                         _updateNotificationPreferences();
                       },
                     ),
-                    Divider(color: Color(0xFFF1F5F9), height: 1),
+                    Divider(color: AppColors.slate100, height: 1),
                     SwitchListTile(
                       title: Text('email_alerts'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
                       value: _emailNotifications,
-                      activeThumbColor: const Color(0xFF2563EB),
+                      activeThumbColor: AppColors.primary,
                       onChanged: (val) {
                         setState(() => _emailNotifications = val);
                         _updateNotificationPreferences();
                       },
                     ),
-                    Divider(color: Color(0xFFF1F5F9), height: 1),
+                    Divider(color: AppColors.slate100, height: 1),
                     SwitchListTile(
                       title: Text('sms_updates'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
                       value: _smsNotifications,
-                      activeThumbColor: const Color(0xFF2563EB),
+                      activeThumbColor: AppColors.primary,
                       onChanged: (val) {
                         setState(() => _smsNotifications = val);
                         _updateNotificationPreferences();
@@ -500,14 +503,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
               SizedBox(height: 24),
 
               // ── SUPPORT & LEGAL SECTION ─────────────────────────────
-              Text('support_legal'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Color(0xFF94A3B8))),
+              Text('support_legal'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.slate400)),
               SizedBox(height: 10),
 
               Container(
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: Column(
                   children: [
@@ -516,21 +519,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       title: 'Help & Support Center',
                       onTap: () => Navigator.pushNamed(context, AppRoutes.helpSupport),
                     ),
-                    Divider(color: Color(0xFFF1F5F9), height: 1),
+                    Divider(color: AppColors.slate100, height: 1),
                     _SettingTile(
-                      icon: Icons.policy_rounded,
+                      icon: LucideIcons.scrollText,
                       title: 'Privacy Policy',
                       onTap: () => Navigator.pushNamed(context, AppRoutes.privacyPolicy),
                     ),
-                    Divider(color: Color(0xFFF1F5F9), height: 1),
+                    Divider(color: AppColors.slate100, height: 1),
                     _SettingTile(
-                      icon: Icons.description_outlined,
+                      icon: LucideIcons.fileText,
                       title: 'Terms & Conditions',
                       onTap: () => Navigator.pushNamed(context, AppRoutes.termsConditions),
                     ),
-                    Divider(color: Color(0xFFF1F5F9), height: 1),
+                    Divider(color: AppColors.slate100, height: 1),
                     _SettingTile(
-                      icon: Icons.info_outline_rounded,
+                      icon: LucideIcons.info,
                       title: 'About Ally',
                       subtitle: 'Version 1.0.0 (Build 2026.08)',
                       onTap: () => Navigator.pushNamed(context, AppRoutes.aboutUs),
@@ -542,17 +545,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
               SizedBox(height: 24),
 
               // ── DANGER ZONE ──────────────────────────────────────────
-              Text('danger_zone'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Color(0xFFEF4444))),
+              Text('danger_zone'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.error)),
               SizedBox(height: 10),
 
               Container(
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFFCA5A5)),
+                  border: Border.all(color: AppColors.red300),
                 ),
                 child: _SettingTile(
-                  icon: Icons.delete_forever_rounded,
+                  icon: LucideIcons.trash2,
                   title: 'Delete Account',
                   subtitle: 'Permanently remove your account & all data',
                   isRed: true,
@@ -589,10 +592,10 @@ class _SettingTile extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       child: ListTile(
-        leading: Icon(icon, color: isRed ? const Color(0xFFEF4444) : const Color(0xFF2563EB)),
-        title: Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: isRed ? const Color(0xFFEF4444) : const Color(0xFF0F172A))),
-        subtitle: subtitle != null ? Text(subtitle!, style: TextStyle(fontSize: 12, color: Color(0xFF64748B))) : null,
-        trailing: Icon(Icons.chevron_right_rounded, color: Color(0xFF94A3B8)),
+        leading: Icon(icon, color: isRed ? AppColors.error : AppColors.primary),
+        title: Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: isRed ? AppColors.error : AppColors.slate900)),
+        subtitle: subtitle != null ? Text(subtitle!, style: TextStyle(fontSize: 12, color: AppColors.slate500)) : null,
+        trailing: Icon(LucideIcons.chevronRight, color: AppColors.slate400),
         onTap: onTap,
       ),
     );

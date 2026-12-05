@@ -1,6 +1,8 @@
 // File:
 // lib/customer/services/service_faq_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/app_translations.dart';
 
@@ -72,14 +74,14 @@ class _ServiceFaqScreenState extends State<ServiceFaqScreen> {
     }).toList();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('frequently_asked_questions'.tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
       ),
@@ -95,7 +97,7 @@ class _ServiceFaqScreenState extends State<ServiceFaqScreen> {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: const Color(0xFFE2E8F0), width: 1.5),
+                  border: Border.all(color: AppColors.slate200, width: 1.5),
                   boxShadow: [
                     BoxShadow(color: Colors.black.withOpacity(0.03), blurRadius: 10, offset: const Offset(0, 4)),
                   ],
@@ -103,12 +105,17 @@ class _ServiceFaqScreenState extends State<ServiceFaqScreen> {
                 child: TextField(
                   controller: _faqSearchController,
                   onChanged: (_) => setState(() {}),
-                  style: TextStyle(fontSize: 14, color: Color(0xFF0F172A)),
+                  style: TextStyle(fontSize: 14, color: AppColors.slate900),
                   decoration: const InputDecoration(
                     hintText: 'Search questions or keywords...',
-                    hintStyle: TextStyle(fontSize: 14, color: Color(0xFF94A3B8)),
-                    prefixIcon: Icon(Icons.search_rounded, color: Color(0xFF2563EB), size: 20),
+                    hintStyle: TextStyle(fontSize: 14, color: AppColors.slate400),
+                    prefixIcon: Icon(LucideIcons.search, color: AppColors.primary, size: 20),
                     border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    errorBorder: InputBorder.none,
+                    disabledBorder: InputBorder.none,
+                    filled: false,
                     contentPadding: EdgeInsets.symmetric(vertical: 14),
                   ),
                 ),
@@ -131,12 +138,12 @@ class _ServiceFaqScreenState extends State<ServiceFaqScreen> {
                         labelStyle: TextStyle(
                           fontSize: 13,
                           fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
-                          color: isSelected ? Colors.white : const Color(0xFF475569),
-                        ),                        selectedColor: const Color(0xFF2563EB),
+                          color: isSelected ? Colors.white : AppColors.slate600,
+                        ),                        selectedColor: AppColors.primary,
                         padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
-                          side: BorderSide(color: isSelected ? const Color(0xFF2563EB) : const Color(0xFFE2E8F0)),
+                          side: BorderSide(color: isSelected ? AppColors.primary : AppColors.slate200),
                         ),
                         onSelected: (_) => setState(() => _selectedCategory = cat),
                       ),
@@ -153,7 +160,7 @@ class _ServiceFaqScreenState extends State<ServiceFaqScreen> {
                   child: Padding(
                     padding: EdgeInsets.all(32.0),
                     child: Text('no_matching_questions_found'.tr(context),
-                      style: TextStyle(fontSize: 14, color: Color(0xFF64748B)),
+                      style: TextStyle(fontSize: 14, color: AppColors.slate500),
                     ),
                   ),
                 )
@@ -166,25 +173,21 @@ class _ServiceFaqScreenState extends State<ServiceFaqScreen> {
               Container(
                 padding: EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFFEFF6FF), Color(0xFFDBEAFE)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: AppColors.primarySurface,
                   borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: const Color(0xFFBFDBFE)),
+                  border: Border.all(color: AppColors.primaryBorder),
                 ),
                 child: Column(
                   children: [
-                    Icon(Icons.headset_mic_rounded, size: 42, color: Color(0xFF2563EB)),
+                    Icon(LucideIcons.headset, size: 42, color: AppColors.primary),
                     SizedBox(height: 12),
                     Text('still_have_questions'.tr(context),
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
                     ),
                     SizedBox(height: 6),
                     Text('our_customer_support_team_is'.tr(context),
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 13, color: Color(0xFF475569), height: 1.4),
+                      style: TextStyle(fontSize: 13, color: AppColors.slate600, height: 1.4),
                     ),
                     SizedBox(height: 16),
                     SizedBox(
@@ -195,7 +198,7 @@ class _ServiceFaqScreenState extends State<ServiceFaqScreen> {
                         icon: Icon(Icons.chat_bubble_outline_rounded, size: 18),
                         label: Text('contact_support'.tr(context), style: TextStyle(fontWeight: FontWeight.w700)),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF2563EB),
+                          backgroundColor: AppColors.primary,
                           foregroundColor: Colors.white,
                           elevation: 0,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
@@ -220,7 +223,7 @@ class _ServiceFaqScreenState extends State<ServiceFaqScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
         boxShadow: [
           BoxShadow(color: Colors.black.withOpacity(0.02), blurRadius: 8, offset: const Offset(0, 3)),
         ],
@@ -228,12 +231,12 @@ class _ServiceFaqScreenState extends State<ServiceFaqScreen> {
       child: Theme(
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
         child: ExpansionTile(
-          iconColor: const Color(0xFF2563EB),
-          collapsedIconColor: const Color(0xFF64748B),
+          iconColor: AppColors.primary,
+          collapsedIconColor: AppColors.slate500,
           tilePadding: EdgeInsets.symmetric(horizontal: 18, vertical: 4),
           title: Text(
             faq['question']!,
-            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFF0F172A)),
+            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900),
           ),
           children: [
             Padding(
@@ -242,7 +245,7 @@ class _ServiceFaqScreenState extends State<ServiceFaqScreen> {
                 alignment: Alignment.centerLeft,
                 child: Text(
                   faq['answer']!,
-                  style: TextStyle(fontSize: 14, color: Color(0xFF475569), height: 1.5),
+                  style: TextStyle(fontSize: 14, color: AppColors.slate600, height: 1.5),
                 ),
               ),
             ),

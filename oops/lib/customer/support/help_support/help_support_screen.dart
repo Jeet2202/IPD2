@@ -1,5 +1,9 @@
 // File: lib/customer/support/help_support/help_support_screen.dart
 
+import '../../../shared/navigation/bottom_nav_bar.dart';
+import '../../../utils/extensions.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -8,6 +12,7 @@ import '../../../models/support_model.dart';
 import '../../../services/support_service.dart';
 import '../../../l10n/app_translations.dart';
 import '../../../widgets/language_selector_widget.dart';
+import '../../../widgets/app_loader.dart';
 
 class HelpSupportScreen extends StatefulWidget {
   const HelpSupportScreen({super.key});
@@ -151,7 +156,7 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                   width: 40,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFCBD5E1),
+                    color: AppColors.slate300,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -159,16 +164,16 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
               SizedBox(height: 16),
               Row(
                 children: [
-                  Icon(Icons.warning_amber_rounded, color: Color(0xFFEF4444), size: 28),
+                  Icon(LucideIcons.triangleAlert, color: AppColors.error, size: 28),
                   SizedBox(width: 10),
                   Text('emergency_assistance'.tr(context),
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF991B1B)),
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.red800),
                   ),
                 ],
               ),
               SizedBox(height: 6),
               Text('if_you_are_in_immediate'.tr(context),
-                style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                style: TextStyle(fontSize: 12, color: AppColors.slate500),
               ),
               SizedBox(height: 20),
 
@@ -176,7 +181,7 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                 icon: Icons.local_police_rounded,
                 title: 'Police Helpline',
                 number: sos?.policeHelpline ?? '112',
-                color: const Color(0xFF1E3A8A),
+                color: AppColors.primaryDeep,
                 onTap: () => _makePhoneCall(sos?.policeHelpline ?? '112'),
               ),
               SizedBox(height: 10),
@@ -192,7 +197,7 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                 icon: Icons.medical_services_rounded,
                 title: 'Ambulance',
                 number: sos?.ambulanceHelpline ?? '108',
-                color: const Color(0xFFDC2626),
+                color: AppColors.errorDark,
                 onTap: () => _makePhoneCall(sos?.ambulanceHelpline ?? '108'),
               ),
               SizedBox(height: 20),
@@ -209,11 +214,11 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
     final contact = _contactInfo;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () {
             if (Navigator.canPop(context)) {
               Navigator.pop(context);
@@ -223,27 +228,27 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
           },
         ),
         title: Text('helpsupport'.tr(context).tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
         actions: [
           IconButton(
-            icon: Icon(Icons.language_rounded, color: Color(0xFF2563EB)),
+            icon: Icon(LucideIcons.globe, color: AppColors.primary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
           IconButton(
-            icon: Icon(Icons.refresh_rounded, color: Color(0xFF0F172A)),
+            icon: Icon(LucideIcons.refreshCw, color: AppColors.slate900),
             onPressed: _loadSupportData,
           ),
         ],
       ),
       body: SafeArea(
         child: _isLoading
-            ? Center(child: CircularProgressIndicator(color: Color(0xFF2563EB)))
+            ? const AppLoader()
             : RefreshIndicator(
                 onRefresh: _loadSupportData,
-                color: const Color(0xFF2563EB),
+                color: AppColors.primary,
                 child: SingleChildScrollView(
                   physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
                   padding: EdgeInsets.all(20.0),
@@ -254,18 +259,18 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                         Container(
                           padding: EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFEF2F2),
+                            color: AppColors.red50,
                             borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: const Color(0xFFFCA5A5)),
+                            border: Border.all(color: AppColors.red300),
                           ),
                           child: Row(
                             children: [
-                              Icon(Icons.error_outline_rounded, color: Color(0xFFDC2626)),
+                              Icon(LucideIcons.circleAlert, color: AppColors.errorDark),
                               SizedBox(width: 10),
                               Expanded(
                                 child: Text(
                                   _errorMessage!,
-                                  style: TextStyle(fontSize: 12, color: Color(0xFF991B1B)),
+                                  style: TextStyle(fontSize: 12, color: AppColors.red800),
                                 ),
                               ),
                             ],
@@ -280,11 +285,11 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: const Color(0xFFE2E8F0)),
+                          border: Border.all(color: AppColors.slate200),
                         ),
                         child: Row(
                           children: [
-                            Icon(Icons.search_rounded, color: Color(0xFF2563EB)),
+                            Icon(LucideIcons.search, color: AppColors.primary),
                             SizedBox(width: 10),
                             Expanded(
                               child: TextField(
@@ -292,14 +297,19 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                                 onChanged: _onSearchChanged,
                                 decoration: const InputDecoration(
                                   hintText: 'Search help topics, FAQs, booking issues...',
-                                  hintStyle: TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
+                                  hintStyle: TextStyle(fontSize: 13, color: AppColors.slate400),
                                   border: InputBorder.none,
+                                  enabledBorder: InputBorder.none,
+                                  focusedBorder: InputBorder.none,
+                                  errorBorder: InputBorder.none,
+                                  disabledBorder: InputBorder.none,
+                                  filled: false,
                                 ),
                               ),
                             ),
                             if (_searchController.text.isNotEmpty)
                               IconButton(
-                                icon: Icon(Icons.clear_rounded, size: 18, color: Color(0xFF94A3B8)),
+                                icon: Icon(LucideIcons.x, size: 18, color: AppColors.slate400),
                                 onPressed: () {
                                   _searchController.clear();
                                   _onSearchChanged('');
@@ -313,7 +323,7 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
 
                       // ── Active Support Ticket Card ───────────────────────────
                       Text('support_ticket_admin_chat'.tr(context),
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900),
                       ),
                       SizedBox(height: 12),
 
@@ -334,9 +344,9 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                           padding: EdgeInsets.all(18),
                           decoration: BoxDecoration(
                             color: Colors.white,
-                            borderRadius: BorderRadius.circular(22),
+                            borderRadius: BorderRadius.circular(20),
                             border: Border.all(
-                              color: ticket != null ? const Color(0xFF3B82F6) : const Color(0xFFE2E8F0),
+                              color: ticket != null ? AppColors.primaryLight : AppColors.slate200,
                             ),
                             boxShadow: [
                               BoxShadow(
@@ -351,12 +361,12 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                               Container(
                                 padding: EdgeInsets.all(10),
                                 decoration: BoxDecoration(
-                                  color: ticket != null ? const Color(0xFFDBEAFE) : const Color(0xFFF1F5F9),
+                                  color: ticket != null ? AppColors.primaryTint : AppColors.slate100,
                                   shape: BoxShape.circle,
                                 ),
                                 child: Icon(
-                                  ticket != null ? Icons.chat_rounded : Icons.add_comment_rounded,
-                                  color: ticket != null ? const Color(0xFF2563EB) : const Color(0xFF64748B),
+                                  ticket != null ? LucideIcons.messageCircle : Icons.add_comment_rounded,
+                                  color: ticket != null ? AppColors.primary : AppColors.slate500,
                                   size: 22,
                                 ),
                               ),
@@ -373,22 +383,22 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                                           style: TextStyle(
                                             fontSize: 14,
                                             fontWeight: FontWeight.w800,
-                                            color: Color(0xFF0F172A),
+                                            color: AppColors.slate900,
                                           ),
                                         ),
                                         if (ticket != null)
                                           Container(
                                             padding: EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                                             decoration: BoxDecoration(
-                                              color: ticket.isOpen ? const Color(0xFFFEF3C7) : const Color(0xFFDCFCE7),
+                                              color: ticket.isOpen ? AppColors.warningSurface : AppColors.green100,
                                               borderRadius: BorderRadius.circular(8),
                                             ),
                                             child: Text(
-                                              ticket.status.toUpperCase(),
+                                              ticket.status.humanized,
                                               style: TextStyle(
                                                 fontSize: 10,
-                                                fontWeight: FontWeight.w900,
-                                                color: ticket.isOpen ? const Color(0xFFD97706) : const Color(0xFF16A34A),
+                                                fontWeight: FontWeight.w700,
+                                                color: ticket.isOpen ? AppColors.warningDark : AppColors.green600,
                                               ),
                                             ),
                                           ),
@@ -399,7 +409,7 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                                       ticket != null
                                           ? ticket.subject
                                           : 'Tap here to raise a ticket and chat with Ally support team.',
-                                      style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                                      style: TextStyle(fontSize: 12, color: AppColors.slate500),
                                       overflow: TextOverflow.ellipsis,
                                       maxLines: 1,
                                     ),
@@ -407,7 +417,7 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                                 ),
                               ),
                               SizedBox(width: 8),
-                              Icon(Icons.arrow_forward_ios_rounded, size: 14, color: Color(0xFF94A3B8)),
+                              Icon(LucideIcons.chevronRight, size: 14, color: AppColors.slate400),
                             ],
                           ),
                         ),
@@ -417,7 +427,7 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
 
                       // ── Direct Contact Row ───────────────────────────────────
                       Text('contact_support_247'.tr(context),
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900),
                       ),
                       SizedBox(height: 12),
 
@@ -425,10 +435,10 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                         children: [
                           Expanded(
                             child: _ContactBox(
-                              icon: Icons.headset_mic_rounded,
+                              icon: LucideIcons.headset,
                               title: 'Live Chat',
                               sub: 'Chat with Admin',
-                              color: const Color(0xFF2563EB),
+                              color: AppColors.primary,
                               onTap: () {
                                 if (ticket != null) {
                                   Navigator.pushNamed(
@@ -446,10 +456,10 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                           SizedBox(width: 12),
                           Expanded(
                             child: _ContactBox(
-                              icon: Icons.call_rounded,
+                              icon: LucideIcons.phone,
                               title: 'Call Us',
                               sub: contact?.helplinePhone ?? '1800-123-4567',
-                              color: const Color(0xFF16A34A),
+                              color: AppColors.green600,
                               onTap: () => _makePhoneCall(contact?.helplinePhone ?? '1800-123-4567'),
                             ),
                           ),
@@ -462,24 +472,24 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                       Container(
                         padding: EdgeInsets.all(18),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFEF2F2),
-                          borderRadius: BorderRadius.circular(22),
-                          border: Border.all(color: const Color(0xFFFCA5A5)),
+                          color: AppColors.red50,
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(color: AppColors.red300),
                         ),
                         child: Row(
                           children: [
-                            Icon(Icons.warning_amber_rounded, color: Color(0xFFEF4444), size: 28),
+                            Icon(LucideIcons.triangleAlert, color: AppColors.error, size: 28),
                             SizedBox(width: 14),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text('emergency_safety_sos'.tr(context),
-                                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF991B1B)),
+                                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.red800),
                                   ),
                                   SizedBox(height: 2),
                                   Text('immediate_assistance_for_active_safety'.tr(context),
-                                    style: TextStyle(fontSize: 11, color: Color(0xFF7F1D1D)),
+                                    style: TextStyle(fontSize: 11, color: AppColors.red900),
                                     overflow: TextOverflow.ellipsis,
                                     maxLines: 2,
                                   ),
@@ -489,12 +499,12 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                             ElevatedButton(
                               onPressed: _showSOSModal,
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFFEF4444),
+                                backgroundColor: AppColors.error,
                                 foregroundColor: Colors.white,
                                 elevation: 0,
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                               ),
-                              child: Text('sos'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900)),
+                              child: Text('sos'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
                             ),
                           ],
                         ),
@@ -504,7 +514,7 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
 
                       // ── FAQs List ───────────────────────────────────────────
                       Text('frequently_asked_questions'.tr(context),
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900),
                       ),
                       SizedBox(height: 12),
 
@@ -515,11 +525,11 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: AppColors.slate200),
                           ),
                           child: Center(
                             child: Text('no_faqs_found_matching_your'.tr(context),
-                              style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                              style: TextStyle(fontSize: 13, color: AppColors.slate500),
                             ),
                           ),
                         )
@@ -535,20 +545,20 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                               decoration: BoxDecoration(
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(16),
-                                border: Border.all(color: const Color(0xFFE2E8F0)),
+                                border: Border.all(color: AppColors.slate200),
                               ),
                               child: ExpansionTile(
                                 shape: Border(),
                                 title: Text(
                                   faq.question,
-                                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF0F172A)),
+                                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900),
                                 ),
                                 children: [
                                   Padding(
                                     padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
                                     child: Text(
                                       faq.answer,
-                                      style: TextStyle(fontSize: 12, color: Color(0xFF475569), height: 1.5),
+                                      style: TextStyle(fontSize: 12, color: AppColors.slate600, height: 1.5),
                                     ),
                                   ),
                                 ],
@@ -563,20 +573,9 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                 ),
               ),
       ),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.06),
-              blurRadius: 20,
-              offset: const Offset(0, -4),
-            ),
-          ],
-        ),
-        child: BottomNavigationBar(
-          currentIndex: 2,
-          onTap: (index) {
+      bottomNavigationBar: BottomNavBar(
+        currentIndex: 2,
+        onTap: (index) {
             if (index == 2) return;
             switch (index) {
               case 0:
@@ -594,31 +593,6 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                 break;
             }
           },
-          type: BottomNavigationBarType.fixed,
-          selectedItemColor: const Color(0xFF2563EB),
-          unselectedItemColor: const Color(0xFF94A3B8),
-          selectedLabelStyle: TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
-          unselectedLabelStyle: TextStyle(fontWeight: FontWeight.w500, fontSize: 12),
-          elevation: 0,
-          items: [
-            BottomNavigationBarItem(
-              icon: Icon(Icons.home_rounded),
-              label: 'home'.tr(context),
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.calendar_today_rounded),
-              label: 'my_bookings'.tr(context),
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.headset_mic_rounded),
-              label: 'support'.tr(context),
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.person_rounded),
-              label: 'profile'.tr(context),
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -648,7 +622,7 @@ class _ContactBox extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: const Color(0xFFE2E8F0)),
+          border: Border.all(color: AppColors.slate200),
         ),
         child: Row(
           children: [
@@ -660,14 +634,14 @@ class _ContactBox extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900),
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
                   ),
                   SizedBox(height: 2),
                   Text(
                     sub,
-                    style: TextStyle(fontSize: 11, color: Color(0xFF64748B)),
+                    style: TextStyle(fontSize: 11, color: AppColors.slate500),
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
                   ),
@@ -709,11 +683,11 @@ class _EmergencyButton extends StatelessWidget {
           backgroundColor: color,
           child: Icon(icon, color: Colors.white, size: 20),
         ),
-        title: Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+        title: Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
         subtitle: Text(number, style: TextStyle(fontSize: 12, color: color, fontWeight: FontWeight.w700)),
         trailing: ElevatedButton.icon(
           onPressed: onTap,
-          icon: Icon(Icons.call_rounded, size: 16),
+          icon: Icon(LucideIcons.phone, size: 16),
           label: Text('call'.tr(context)),
           style: ElevatedButton.styleFrom(
             backgroundColor: color,

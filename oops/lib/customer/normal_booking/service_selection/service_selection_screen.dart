@@ -1,6 +1,8 @@
 // File:
 // lib/customer/normal_booking/service_selection/service_selection_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../l10n/app_translations.dart';
@@ -52,16 +54,16 @@ class _ServiceSelectionScreenState extends State<ServiceSelectionScreen> {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Column(
           children: [
             Text('step_1_of_3'.tr(context),
-              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF2563EB)),
+              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary),
             ),
             Text('service_selection'.tr(context),
-              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.slate900),
             ),
           ],
         ),
@@ -79,9 +81,9 @@ class _ServiceSelectionScreenState extends State<ServiceSelectionScreen> {
                 Container(
                   padding: EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEFF6FF),
+                    color: AppColors.primarySurface,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFBFDBFE), width: 1.5),
+                    border: Border.all(color: AppColors.primaryBorder, width: 1.5),
                   ),
                   child: Row(
                     children: [
@@ -89,10 +91,10 @@ class _ServiceSelectionScreenState extends State<ServiceSelectionScreen> {
                         width: 56,
                         height: 56,
                         decoration: BoxDecoration(
-                          color: const Color(0xFF2563EB),
+                          color: AppColors.primary,
                           borderRadius: BorderRadius.circular(16),
                         ),
-                        child: Icon(Icons.bolt_rounded, color: Colors.white, size: 30),
+                        child: Icon(LucideIcons.zap, color: Colors.white, size: 30),
                       ),
                       SizedBox(width: 14),
                       Expanded(
@@ -100,11 +102,11 @@ class _ServiceSelectionScreenState extends State<ServiceSelectionScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text('electrical_repair_installation'.tr(context),
-                              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900),
                             ),
                             SizedBox(height: 3),
                             Text('est_price_149_499_3060'.tr(context),
-                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF2563EB)),
+                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primary),
                             ),
                           ],
                         ),
@@ -120,13 +122,13 @@ class _ServiceSelectionScreenState extends State<ServiceSelectionScreen> {
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.slate900,
                     letterSpacing: -0.4,
                   ),
                 ),
                 SizedBox(height: 6),
                 Text('select_one_or_multiple_tasks'.tr(context),
-                  style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                  style: TextStyle(fontSize: 13, color: AppColors.slate500),
                 ),
 
                 SizedBox(height: 16),
@@ -145,15 +147,15 @@ class _ServiceSelectionScreenState extends State<ServiceSelectionScreen> {
                       labelStyle: TextStyle(
                         fontSize: 13,
                         fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
-                        color: isSelected ? Colors.white : const Color(0xFF334155),
+                        color: isSelected ? Colors.white : AppColors.slate700,
                       ),
-                      backgroundColor: const Color(0xFFF8FAFC),
-                      selectedColor: const Color(0xFF2563EB),
+                      backgroundColor: AppColors.slate50,
+                      selectedColor: AppColors.primary,
                       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(12),
                         side: BorderSide(
-                          color: isSelected ? const Color(0xFF2563EB) : const Color(0xFFE2E8F0),
+                          color: isSelected ? AppColors.primary : AppColors.slate200,
                           width: 1.5,
                         ),
                       ),
@@ -166,23 +168,28 @@ class _ServiceSelectionScreenState extends State<ServiceSelectionScreen> {
 
                 // ── Problem Description Field ──────────────────────────
                 Text('describe_your_problem_optional'.tr(context),
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFF0F172A)),
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900),
                 ),
                 SizedBox(height: 8),
                 Container(
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF8FAFC),
-                    borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: const Color(0xFFE2E8F0), width: 1.5),
+                    color: AppColors.slate50,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: AppColors.slate200, width: 1.5),
                   ),
                   child: TextField(
                     controller: _problemDescriptionController,
                     maxLines: 4,
-                    style: TextStyle(fontSize: 14, color: Color(0xFF0F172A)),
+                    style: TextStyle(fontSize: 14, color: AppColors.slate900),
                     decoration: const InputDecoration(
                       hintText: 'e.g. Living room switchboard sparking when turning on AC...',
-                      hintStyle: TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
+                      hintStyle: TextStyle(fontSize: 13, color: AppColors.slate400),
                       border: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      errorBorder: InputBorder.none,
+                      disabledBorder: InputBorder.none,
+                      filled: false,
                       contentPadding: EdgeInsets.all(16),
                     ),
                   ),
@@ -192,11 +199,11 @@ class _ServiceSelectionScreenState extends State<ServiceSelectionScreen> {
 
                 // ── Upload Photos Section ─────────────────────────────
                 Text('upload_photos_of_the_issue'.tr(context),
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFF0F172A)),
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900),
                 ),
                 SizedBox(height: 6),
                 Text('helps_the_professional_bring_proper'.tr(context),
-                  style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                  style: TextStyle(fontSize: 12, color: AppColors.slate500),
                 ),
                 SizedBox(height: 14),
 
@@ -213,16 +220,16 @@ class _ServiceSelectionScreenState extends State<ServiceSelectionScreen> {
                           width: 84,
                           height: 84,
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF1F5F9),
-                            borderRadius: BorderRadius.circular(18),
-                            border: Border.all(color: const Color(0xFFCBD5E1), style: BorderStyle.solid, width: 1.5),
+                            color: AppColors.slate100,
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(color: AppColors.slate300, style: BorderStyle.solid, width: 1.5),
                           ),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(Icons.add_a_photo_rounded, color: Color(0xFF2563EB), size: 26),
+                              Icon(LucideIcons.camera, color: AppColors.primary, size: 26),
                               SizedBox(height: 4),
-                              Text('add_photo'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFF2563EB))),
+                              Text('add_photo'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.primary)),
                             ],
                           ),
                         ),
@@ -237,14 +244,14 @@ class _ServiceSelectionScreenState extends State<ServiceSelectionScreen> {
                           height: 84,
                           margin: EdgeInsets.only(right: 12),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFE0F2FE),
-                            borderRadius: BorderRadius.circular(18),
-                            border: Border.all(color: const Color(0xFF0EA5E9)),
+                            color: AppColors.sky100,
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(color: AppColors.accentSky),
                           ),
                           child: Stack(
                             children: [
                               Center(
-                                child: Icon(Icons.image_rounded, color: Color(0xFF0EA5E9), size: 36),
+                                child: Icon(LucideIcons.image, color: AppColors.accentSky, size: 36),
                               ),
                               Positioned(
                                 top: 4,
@@ -256,10 +263,10 @@ class _ServiceSelectionScreenState extends State<ServiceSelectionScreen> {
                                   child: Container(
                                     padding: EdgeInsets.all(2),
                                     decoration: BoxDecoration(
-                                      color: Color(0xFFEF4444),
+                                      color: AppColors.error,
                                       shape: BoxShape.circle,
                                     ),
-                                    child: Icon(Icons.close_rounded, size: 14, color: Colors.white),
+                                    child: Icon(LucideIcons.x, size: 14, color: Colors.white),
                                   ),
                                 ),
                               ),
@@ -299,7 +306,7 @@ class _ServiceSelectionScreenState extends State<ServiceSelectionScreen> {
                 child: ElevatedButton(
                   onPressed: () => Navigator.pushNamed(context, AppRoutes.bookingSchedule),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -314,7 +321,7 @@ class _ServiceSelectionScreenState extends State<ServiceSelectionScreen> {
                         ),
                       ),
                       SizedBox(width: 8),
-                      Icon(Icons.arrow_forward_rounded, size: 20),
+                      Icon(LucideIcons.arrowRight, size: 20),
                     ],
                   ),
                 ),

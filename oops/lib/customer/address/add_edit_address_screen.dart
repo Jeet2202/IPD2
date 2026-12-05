@@ -15,6 +15,8 @@
 //   • Form validation + backend 422 field errors
 //   • Returns true to caller on success (triggers list refresh)
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../app/routes/app_routes.dart';
@@ -66,10 +68,10 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
   Map<String, String> _fieldErrors = {};
 
   // ── Colour palette ────────────────────────────────────────────────
-  static const _blue = Color(0xFF2563EB);
-  static const _darkText = Color(0xFF0F172A);
-  static const _mutedText = Color(0xFF64748B);
-  static const _border = Color(0xFFE2E8F0);
+  static const _blue = AppColors.primary;
+  static const _darkText = AppColors.slate900;
+  static const _mutedText = AppColors.slate500;
+  static const _border = AppColors.slate200;
 
   bool get _isEditMode => widget.existingAddress != null;
   bool get _hasLocation => _latitude != null && _longitude != null;
@@ -314,7 +316,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
         content: Row(
           children: [
             Icon(
-              isSuccess ? Icons.check_circle_rounded : Icons.error_outline_rounded,
+              isSuccess ? LucideIcons.circleCheck : LucideIcons.circleAlert,
               color: Colors.white,
               size: 18,
             ),
@@ -322,7 +324,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
             Expanded(child: Text(message, style: const TextStyle(fontSize: 13))),
           ],
         ),
-        backgroundColor: isSuccess ? const Color(0xFF16A34A) : const Color(0xFFDC2626),
+        backgroundColor: isSuccess ? AppColors.green600 : AppColors.errorDark,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         margin: const EdgeInsets.all(16),
@@ -342,10 +344,10 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
         icon: Container(
           padding: const EdgeInsets.all(12),
           decoration: const BoxDecoration(
-            color: Color(0xFFFEF2F2),
+            color: AppColors.red50,
             shape: BoxShape.circle,
           ),
-          child: const Icon(Icons.location_off_rounded, color: Color(0xFFDC2626), size: 28),
+          child: const Icon(LucideIcons.mapPinOff, color: AppColors.errorDark, size: 28),
         ),
         title: Text(
           isDisabled ? 'GPS Disabled' : 'Location Permission',
@@ -420,11 +422,11 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         surfaceTintColor: Colors.transparent,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: _darkText),
+          icon: const Icon(LucideIcons.arrowLeft, color: _darkText),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
@@ -473,14 +475,14 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                 const SizedBox(height: 20),
 
                 // ── Location Buttons ──────────────────────────────────
-                _SectionHeader(icon: Icons.my_location_rounded, title: 'Detect Location'),
+                _SectionHeader(icon: LucideIcons.locateFixed, title: 'Detect Location'),
                 const SizedBox(height: 10),
                 Row(
                   children: [
                     // Use Current Location
                     Expanded(
                       child: _LocationButton(
-                        icon: Icons.gps_fixed_rounded,
+                        icon: LucideIcons.locateFixed,
                         label: 'Use Current\nLocation',
                         isLoading: _isGettingLocation,
                         isActive: _hasLocation,
@@ -491,7 +493,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                     // Pick on Map
                     Expanded(
                       child: _LocationButton(
-                        icon: Icons.map_rounded,
+                        icon: LucideIcons.map,
                         label: 'Pick on\nMap',
                         isLoading: false,
                         isActive: false,
@@ -550,10 +552,10 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                             children: [
                               Icon(
                                 label == 'Home'
-                                    ? Icons.home_rounded
+                                    ? LucideIcons.house
                                     : label == 'Office'
-                                        ? Icons.work_rounded
-                                        : Icons.place_rounded,
+                                        ? LucideIcons.briefcase
+                                        : LucideIcons.mapPin,
                                 size: 20,
                                 color: isSelected ? Colors.white : _mutedText,
                               ),
@@ -577,7 +579,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                 const SizedBox(height: 28),
 
                 // ── Contact Info ──────────────────────────────────────
-                _SectionHeader(icon: Icons.person_outline_rounded, title: 'Contact Details'),
+                _SectionHeader(icon: LucideIcons.user, title: 'Contact Details'),
                 const SizedBox(height: 12),
                 _FormField(
                   controller: _fullNameCtrl,
@@ -593,7 +595,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                   controller: _phoneCtrl,
                   label: 'Phone Number',
                   hint: '+91XXXXXXXXXX',
-                  icon: Icons.phone_outlined,
+                  icon: LucideIcons.phone,
                   backendError: _fieldErrors['phone'],
                   validator: _validatePhone,
                   keyboardType: TextInputType.phone,
@@ -604,7 +606,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                 const SizedBox(height: 28),
 
                 // ── Address Info ──────────────────────────────────────
-                _SectionHeader(icon: Icons.location_on_outlined, title: 'Address Details'),
+                _SectionHeader(icon: LucideIcons.mapPin, title: 'Address Details'),
                 const SizedBox(height: 12),
                 _FormField(
                   controller: _addressLine1Ctrl,
@@ -644,7 +646,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                         controller: _cityCtrl,
                         label: 'City',
                         hint: 'Mumbai',
-                        icon: Icons.location_city_outlined,
+                        icon: LucideIcons.building2,
                         backendError: _fieldErrors['city'],
                         validator: (v) => _validateRequired(v, 'City'),
                         textCapitalization: TextCapitalization.words,
@@ -656,7 +658,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                         controller: _postalCodeCtrl,
                         label: 'PIN Code',
                         hint: '400001',
-                        icon: Icons.pin_drop_outlined,
+                        icon: LucideIcons.mapPin,
                         backendError: _fieldErrors['postal_code'],
                         validator: _validatePostalCode,
                         keyboardType: TextInputType.number,
@@ -671,7 +673,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                   controller: _stateCtrl,
                   label: 'State',
                   hint: 'Maharashtra',
-                  icon: Icons.map_outlined,
+                  icon: LucideIcons.map,
                   backendError: _fieldErrors['state'],
                   validator: (v) => _validateRequired(v, 'State'),
                   textCapitalization: TextCapitalization.words,
@@ -752,7 +754,7 @@ class _LocationButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const blue = Color(0xFF2563EB);
+    const blue = AppColors.primary;
 
     return GestureDetector(
       onTap: isLoading ? null : onTap,
@@ -760,10 +762,10 @@ class _LocationButton extends StatelessWidget {
         duration: const Duration(milliseconds: 180),
         padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
         decoration: BoxDecoration(
-          color: isActive ? const Color(0xFFEFF6FF) : Colors.white,
-          borderRadius: BorderRadius.circular(14),
+          color: isActive ? AppColors.primarySurface : Colors.white,
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isActive ? blue : const Color(0xFFE2E8F0),
+            color: isActive ? blue : AppColors.slate200,
             width: isActive ? 2 : 1,
           ),
           boxShadow: [
@@ -784,7 +786,7 @@ class _LocationButton extends StatelessWidget {
                 child: CircularProgressIndicator(strokeWidth: 2, color: blue),
               )
             else
-              Icon(icon, size: 18, color: isActive ? blue : const Color(0xFF64748B)),
+              Icon(icon, size: 18, color: isActive ? blue : AppColors.slate500),
             const SizedBox(width: 8),
             Flexible(
               child: Text(
@@ -793,7 +795,7 @@ class _LocationButton extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  color: isActive ? blue : const Color(0xFF64748B),
+                  color: isActive ? blue : AppColors.slate500,
                   height: 1.3,
                 ),
               ),
@@ -825,19 +827,19 @@ class _LocationPreviewCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFFEFF6FF),
+        color: AppColors.primarySurface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFBFDBFE)),
+        border: Border.all(color: AppColors.primaryBorder),
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(8),
             decoration: const BoxDecoration(
-              color: Color(0xFF2563EB),
+              color: AppColors.primary,
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.location_on_rounded, color: Colors.white, size: 14),
+            child: const Icon(LucideIcons.mapPin, color: Colors.white, size: 14),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -848,7 +850,7 @@ class _LocationPreviewCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF1E3A8A),
+                    color: AppColors.primaryDeep,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -856,7 +858,7 @@ class _LocationPreviewCard extends StatelessWidget {
                   '${latitude.toStringAsFixed(5)}, ${longitude.toStringAsFixed(5)}',
                   style: const TextStyle(
                     fontSize: 11,
-                    color: Color(0xFF1E40AF),
+                    color: AppColors.primaryDeep,
                     fontFamily: 'monospace',
                   ),
                 ),
@@ -867,7 +869,7 @@ class _LocationPreviewCard extends StatelessWidget {
             onTap: onClear,
             child: Container(
               padding: const EdgeInsets.all(4),
-              child: const Icon(Icons.close_rounded, size: 16, color: Color(0xFF64748B)),
+              child: const Icon(LucideIcons.x, size: 16, color: AppColors.slate500),
             ),
           ),
         ],
@@ -893,10 +895,10 @@ class _SectionHeader extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
-            color: const Color(0xFFEFF6FF),
+            color: AppColors.primarySurface,
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Icon(icon, size: 16, color: const Color(0xFF2563EB)),
+          child: Icon(icon, size: 16, color: AppColors.primary),
         ),
         const SizedBox(width: 10),
         Text(
@@ -904,7 +906,7 @@ class _SectionHeader extends StatelessWidget {
           style: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w800,
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
           ),
         ),
       ],
@@ -947,9 +949,9 @@ class _FormField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const blue = Color(0xFF2563EB);
-    const border = Color(0xFFE2E8F0);
-    const mutedText = Color(0xFF64748B);
+    const blue = AppColors.primary;
+    const border = AppColors.slate200;
+    const mutedText = AppColors.slate500;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -960,13 +962,13 @@ class _FormField extends StatelessWidget {
             style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF374151),
+              color: AppColors.slate700,
             ),
             children: isRequired
                 ? [
                     const TextSpan(
                       text: ' *',
-                      style: TextStyle(color: Color(0xFFDC2626)),
+                      style: TextStyle(color: AppColors.errorDark),
                     ),
                   ]
                 : [],
@@ -1012,11 +1014,11 @@ class _FormField extends StatelessWidget {
             ),
             errorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: Color(0xFFDC2626)),
+              borderSide: const BorderSide(color: AppColors.errorDark),
             ),
             focusedErrorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: Color(0xFFDC2626), width: 2),
+              borderSide: const BorderSide(color: AppColors.errorDark, width: 2),
             ),
           ),
         ),
@@ -1039,20 +1041,20 @@ class _ErrorBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFFFEF2F2),
+        color: AppColors.red50,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFFECACA)),
+        border: Border.all(color: AppColors.red200),
       ),
       child: Row(
         children: [
-          const Icon(Icons.error_outline_rounded, color: Color(0xFFDC2626), size: 20),
+          const Icon(LucideIcons.circleAlert, color: AppColors.errorDark, size: 20),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
               message,
               style: const TextStyle(
                 fontSize: 13,
-                color: Color(0xFFDC2626),
+                color: AppColors.errorDark,
                 fontWeight: FontWeight.w600,
               ),
             ),

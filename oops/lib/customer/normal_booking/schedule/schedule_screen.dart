@@ -1,6 +1,8 @@
 // File:
 // lib/customer/normal_booking/schedule/schedule_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../l10n/app_translations.dart';
@@ -47,16 +49,16 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
       appBar: AppBar(
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Column(
           children: [
             Text('step_3_of_4'.tr(context),
-              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF2563EB)),
+              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary),
             ),
             Text('select_date_time'.tr(context),
-              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.slate900),
             ),
           ],
         ),
@@ -72,7 +74,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
               children: [
                 // ── Date Selection Header ─────────────────────────────
                 Text('select_date'.tr(context),
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
                 ),
                 SizedBox(height: 14),
 
@@ -103,17 +105,17 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                           padding: EdgeInsets.symmetric(vertical: 16),
                           decoration: BoxDecoration(
                             color: isSelected
-                                ? const Color(0xFF2563EB)
-                                : (isAvail ? const Color(0xFFF8FAFC) : const Color(0xFFF1F5F9)),
+                                ? AppColors.primary
+                                : (isAvail ? AppColors.slate50 : AppColors.slate100),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(
-                              color: isSelected ? const Color(0xFF2563EB) : const Color(0xFFE2E8F0),
+                              color: isSelected ? AppColors.primary : AppColors.slate200,
                               width: 1.5,
                             ),
                             boxShadow: [
                               if (isSelected)
                                 BoxShadow(
-                                  color: const Color(0xFF2563EB).withValues(alpha:0.3),
+                                  color: AppColors.black10,
                                   blurRadius: 12,
                                   offset: const Offset(0, 4),
                                 ),
@@ -127,8 +129,8 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                                   fontSize: 12,
                                   fontWeight: FontWeight.w600,
                                   color: isSelected
-                                      ? const Color(0xFFDBEAFE)
-                                      : (isAvail ? const Color(0xFF64748B) : const Color(0xFF94A3B8)),
+                                      ? AppColors.primaryTint
+                                      : (isAvail ? AppColors.slate500 : AppColors.slate400),
                                 ),
                               ),
                               SizedBox(height: 6),
@@ -139,7 +141,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                                   fontWeight: FontWeight.w800,
                                   color: isSelected
                                       ? Colors.white
-                                      : (isAvail ? const Color(0xFF0F172A) : const Color(0xFF94A3B8)),
+                                      : (isAvail ? AppColors.slate900 : AppColors.slate400),
                                 ),
                               ),
                               SizedBox(height: 6),
@@ -148,7 +150,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                                 decoration: BoxDecoration(
                                   color: isSelected
                                       ? Colors.white.withValues(alpha:0.2)
-                                      : (isAvail ? const Color(0xFFEFF6FF) : const Color(0xFFE2E8F0)),
+                                      : (isAvail ? AppColors.primarySurface : AppColors.slate200),
                                   borderRadius: BorderRadius.circular(6),
                                 ),
                                 child: Text(
@@ -158,7 +160,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                                     fontWeight: FontWeight.w700,
                                     color: isSelected
                                         ? Colors.white
-                                        : (isAvail ? const Color(0xFF2563EB) : const Color(0xFF64748B)),
+                                        : (isAvail ? AppColors.primary : AppColors.slate500),
                                   ),
                                 ),
                               ),
@@ -176,11 +178,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                 Container(
                   padding: EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF0EA5E9), Color(0xFF2563EB)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
+                    color: AppColors.accentSky,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Row(
@@ -188,7 +186,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                       Container(
                         padding: EdgeInsets.all(10),
                         decoration: BoxDecoration(color: Colors.white.withValues(alpha:0.2), shape: BoxShape.circle),
-                        child: Icon(Icons.bolt_rounded, color: Colors.white, size: 24),
+                        child: Icon(LucideIcons.zap, color: Colors.white, size: 24),
                       ),
                       SizedBox(width: 14),
                       Expanded(
@@ -196,11 +194,11 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text('need_immediate_assistance'.tr(context),
-                              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Colors.white),
+                              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white),
                             ),
                             SizedBox(height: 2),
                             Text('instant_pro_dispatch_available_within'.tr(context),
-                              style: TextStyle(fontSize: 12, color: Color(0xFFE0F2FE)),
+                              style: TextStyle(fontSize: 12, color: AppColors.sky100),
                             ),
                           ],
                         ),
@@ -208,12 +206,12 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                       ElevatedButton(
                         onPressed: () => Navigator.pushNamed(context, AppRoutes.bookingAddress),
                         style: ElevatedButton.styleFrom(
-                          foregroundColor: const Color(0xFF2563EB),
+                          foregroundColor: AppColors.primary,
                           elevation: 0,
                           padding: EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                         ),
-                        child: Text('book_now'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800)),
+                        child: Text('book_now'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
                       ),
                     ],
                   ),
@@ -223,7 +221,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
 
                 // ── Time Slots Section ────────────────────────────────
                 Text('select_time_slot'.tr(context),
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
                 ),
                 SizedBox(height: 16),
 
@@ -244,31 +242,31 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                 Container(
                   padding: EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF8FAFC),
-                    borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    color: AppColors.slate50,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: AppColors.slate200),
                   ),
                   child: Row(
                     children: [
-                      Icon(Icons.person_pin_rounded, color: Color(0xFF2563EB), size: 26),
+                      Icon(Icons.person_pin_rounded, color: AppColors.primary, size: 26),
                       SizedBox(width: 14),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text('prefer_previously_booked_pro'.tr(context),
-                              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900),
                             ),
                             SizedBox(height: 2),
                             Text('assign_ramesh_kumar_49_if'.tr(context),
-                              style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                              style: TextStyle(fontSize: 12, color: AppColors.slate500),
                             ),
                           ],
                         ),
                       ),
                       Switch(
                         value: _preferPreviousPro,
-                        activeThumbColor: const Color(0xFF2563EB),
+                        activeThumbColor: AppColors.primary,
                         onChanged: (val) => setState(() => _preferPreviousPro = val),
                       ),
                     ],
@@ -309,7 +307,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                     );
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -321,7 +319,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                         style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                       ),
                       SizedBox(width: 8),
-                      Icon(Icons.arrow_forward_rounded, size: 20),
+                      Icon(LucideIcons.arrowRight, size: 20),
                     ],
                   ),
                 ),
@@ -339,11 +337,11 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
       children: [
         Row(
           children: [
-            Icon(icon, size: 16, color: const Color(0xFF64748B)),
+            Icon(icon, size: 16, color: AppColors.slate500),
             SizedBox(width: 6),
             Text(
               groupTitle,
-              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF64748B)),
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate500),
             ),
           ],
         ),
@@ -363,21 +361,21 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                   fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
                   color: isSelected
                       ? Colors.white
-                      : (isAvail ? const Color(0xFF334155) : const Color(0xFF94A3B8)),
+                      : (isAvail ? AppColors.slate700 : AppColors.slate400),
                   decoration: isAvail ? TextDecoration.none : TextDecoration.lineThrough,
                 ),
               ),
               selected: isSelected && isAvail,
-              disabledColor: const Color(0xFFF1F5F9),
-              backgroundColor: const Color(0xFFF8FAFC),
-              selectedColor: const Color(0xFF2563EB),
+              disabledColor: AppColors.slate100,
+              backgroundColor: AppColors.slate50,
+              selectedColor: AppColors.primary,
               padding: EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(12),
                 side: BorderSide(
                   color: isSelected
-                      ? const Color(0xFF2563EB)
-                      : (isAvail ? const Color(0xFFE2E8F0) : const Color(0xFFCBD5E1)),
+                      ? AppColors.primary
+                      : (isAvail ? AppColors.slate200 : AppColors.slate300),
                   width: 1.5,
                 ),
               ),

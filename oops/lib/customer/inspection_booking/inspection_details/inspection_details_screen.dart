@@ -1,5 +1,6 @@
 // File: lib/customer/inspection_booking/inspection_details/inspection_details_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../app/routes/app_routes.dart';
@@ -39,13 +40,13 @@ class _InspectionDetailsScreenState extends State<InspectionDetailsScreen> {
 
   final List<Map<String, String>> _categories = [
     {'name': 'Electrical', 'slug': 'electrical', 'icon': '⚡'},
-    {'name': 'Plumbing', 'slug': 'plumbing', 'icon': '🔧'},
+    {'name': 'Plumbing', 'slug': 'plumbing', 'icon': ''},
     {'name': 'AC Repair', 'slug': 'ac-repair', 'icon': '❄️'},
-    {'name': 'Appliance Repair', 'slug': 'appliance-repair', 'icon': '📱'},
-    {'name': 'Carpentry', 'slug': 'carpentry', 'icon': '🪚'},
-    {'name': 'Painting', 'slug': 'painting', 'icon': '🎨'},
-    {'name': 'Cleaning', 'slug': 'cleaning', 'icon': '🧹'},
-    {'name': 'Pest Control', 'slug': 'pest-control', 'icon': '🐜'},
+    {'name': 'Appliance Repair', 'slug': 'appliance-repair', 'icon': ''},
+    {'name': 'Carpentry', 'slug': 'carpentry', 'icon': ''},
+    {'name': 'Painting', 'slug': 'painting', 'icon': ''},
+    {'name': 'Cleaning', 'slug': 'cleaning', 'icon': ''},
+    {'name': 'Pest Control', 'slug': 'pest-control', 'icon': ''},
   ];
 
   final List<String> _timeSlots = [
@@ -112,7 +113,7 @@ class _InspectionDetailsScreenState extends State<InspectionDetailsScreen> {
                 ),
                 SizedBox(height: 16),
                 ListTile(
-                  leading: Icon(Icons.camera_alt_rounded, color: AppColors.primary),
+                  leading: Icon(LucideIcons.camera, color: AppColors.primary),
                   title: Text('take_photo_camera'.tr(context)),
                   onTap: () {
                     Navigator.pop(ctx);
@@ -120,7 +121,7 @@ class _InspectionDetailsScreenState extends State<InspectionDetailsScreen> {
                   },
                 ),
                 ListTile(
-                  leading: Icon(Icons.photo_library_rounded, color: AppColors.primary),
+                  leading: Icon(LucideIcons.images, color: AppColors.primary),
                   title: Text('choose_photo_from_gallery'.tr(context)),
                   onTap: () {
                     Navigator.pop(ctx);
@@ -267,11 +268,11 @@ class _InspectionDetailsScreenState extends State<InspectionDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded),
+          icon: Icon(LucideIcons.arrowLeft),
           onPressed: () => Navigator.pop(context),
         ),
         title: Column(
@@ -294,19 +295,19 @@ class _InspectionDetailsScreenState extends State<InspectionDetailsScreen> {
                 Container(
                   padding: EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEFF6FF),
+                    color: AppColors.primarySurface,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: const Color(0xFFBFDBFE)),
+                    border: Border.all(color: AppColors.primaryBorder),
                   ),
                   child: Row(
                     children: [
-                      Icon(Icons.search_rounded, color: AppColors.primary, size: 28),
+                      Icon(LucideIcons.search, color: AppColors.primary, size: 28),
                       SizedBox(width: 12),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('doorstep_technical_inspection'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.primary)),
+                            Text('doorstep_technical_inspection'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary)),
                             SizedBox(height: 2),
                             Text('a_verified_expert_will_visit'.tr(context), style: TextStyle(fontSize: 12, color: AppColors.textSecondary, height: 1.3)),
                           ],
@@ -319,7 +320,7 @@ class _InspectionDetailsScreenState extends State<InspectionDetailsScreen> {
                 SizedBox(height: 24),
 
                 // ── Category Selection ────────────────────────────────────
-                Text('select_category'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                Text('select_category'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                 SizedBox(height: 10),
                 SizedBox(
                   height: 40,
@@ -352,7 +353,7 @@ class _InspectionDetailsScreenState extends State<InspectionDetailsScreen> {
                 SizedBox(height: 24),
 
                 // ── Type of Work ──────────────────────────────────────────
-                Text('type_of_work_subarea'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                Text('type_of_work_subarea'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                 SizedBox(height: 8),
                 TextField(
                   onChanged: (val) => _selectedTypeOfWork = val,
@@ -366,7 +367,7 @@ class _InspectionDetailsScreenState extends State<InspectionDetailsScreen> {
                 SizedBox(height: 24),
 
                 // ── Problem Description ──────────────────────────────────
-                Text('describe_problem_symptoms'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                Text('describe_problem_symptoms'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                 SizedBox(height: 8),
                 TextField(
                   controller: _problemDescController,
@@ -384,12 +385,12 @@ class _InspectionDetailsScreenState extends State<InspectionDetailsScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('upload_photos_videos'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                    Text('upload_photos_videos'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                     TextButton.icon(
                       onPressed: _isUploadingImage ? null : _showMediaPickerOptions,
                       icon: _isUploadingImage
                           ? SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
-                          : Icon(Icons.add_a_photo_rounded, size: 16),
+                          : Icon(LucideIcons.camera, size: 16),
                       label: Text(_isUploadingImage ? 'Uploading...' : 'Add Media'),
                     ),
                   ],
@@ -423,8 +424,8 @@ class _InspectionDetailsScreenState extends State<InspectionDetailsScreen> {
                                 onTap: () => _removeImage(idx),
                                 child: Container(
                                   padding: EdgeInsets.all(2),
-                                  decoration: BoxDecoration(color: Colors.red, shape: BoxShape.circle),
-                                  child: Icon(Icons.close_rounded, size: 14, color: Colors.white),
+                                  decoration: BoxDecoration(color: AppColors.error, shape: BoxShape.circle),
+                                  child: Icon(LucideIcons.x, size: 14, color: Colors.white),
                                 ),
                               ),
                             ),
@@ -438,14 +439,14 @@ class _InspectionDetailsScreenState extends State<InspectionDetailsScreen> {
                 SizedBox(height: 24),
 
                 // ── Select Address ────────────────────────────────────────
-                Text('select_service_address'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                Text('select_service_address'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                 SizedBox(height: 10),
                 if (_isLoadingAddresses)
                   const CircularProgressIndicator()
                 else if (_savedAddresses.isEmpty)
                   TextButton.icon(
                     onPressed: _fetchAddresses,
-                    icon: Icon(Icons.add_location_alt_rounded),
+                    icon: Icon(LucideIcons.mapPinPlus),
                     label: Text('refresh_add_saved_address'.tr(context)),
                   )
                 else
@@ -467,14 +468,14 @@ class _InspectionDetailsScreenState extends State<InspectionDetailsScreen> {
                 SizedBox(height: 24),
 
                 // ── Schedule Visit Date & Time Slot ───────────────────────
-                Text('preferred_visit_date_time'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                Text('preferred_visit_date_time'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                 SizedBox(height: 10),
                 Row(
                   children: [
                     Expanded(
                       child: OutlinedButton.icon(
                         onPressed: _selectDate,
-                        icon: Icon(Icons.calendar_today_rounded, size: 18),
+                        icon: Icon(LucideIcons.calendar, size: 18),
                         label: Text('${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}'),
                       ),
                     ),
@@ -499,7 +500,7 @@ class _InspectionDetailsScreenState extends State<InspectionDetailsScreen> {
                         ),
                       ),
                       selected: isSelected && isAvail,
-                      disabledColor: const Color(0xFFF1F5F9),
+                      disabledColor: AppColors.slate100,
                       selectedColor: AppColors.primary,
                       onSelected: isAvail ? (_) => setState(() => _selectedTimeSlot = slot) : null,
                     );
@@ -509,7 +510,7 @@ class _InspectionDetailsScreenState extends State<InspectionDetailsScreen> {
                 SizedBox(height: 24),
 
                 // ── Additional Notes ─────────────────────────────────────
-                Text('additional_notes'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                Text('additional_notes'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                 SizedBox(height: 8),
                 TextField(
                   controller: _notesController,
@@ -553,7 +554,7 @@ class _InspectionDetailsScreenState extends State<InspectionDetailsScreen> {
                     children: [
                       Text('continue_to_inspection_summary_99'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
                       SizedBox(width: 8),
-                      Icon(Icons.arrow_forward_rounded, size: 20),
+                      Icon(LucideIcons.arrowRight, size: 20),
                     ],
                   ),
                 ),

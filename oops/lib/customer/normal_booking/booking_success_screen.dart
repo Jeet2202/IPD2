@@ -1,5 +1,6 @@
 // File: lib/customer/normal_booking/booking_success_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../app/routes/app_routes.dart';
@@ -35,7 +36,7 @@ class BookingSuccessScreen extends StatelessWidget {
         automaticallyImplyLeading: false,        elevation: 0,
         actions: [
           IconButton(
-            icon: Icon(Icons.close_rounded),
+            icon: Icon(LucideIcons.x),
             onPressed: () => Navigator.pushNamedAndRemoveUntil(
               context,
               AppRoutes.customerHome,
@@ -56,12 +57,12 @@ class BookingSuccessScreen extends StatelessWidget {
               width: 88,
               height: 88,
               decoration: BoxDecoration(
-                color: Color(0xFFDCFCE7),
+                color: AppColors.green100,
                 shape: BoxShape.circle,
               ),
               child: Icon(
-                Icons.check_circle_rounded,
-                color: Color(0xFF16A34A),
+                LucideIcons.circleCheck,
+                color: AppColors.green600,
                 size: 56,
               ),
             ),
@@ -71,7 +72,7 @@ class BookingSuccessScreen extends StatelessWidget {
             Text('booking_successful'.tr(context),
               style: TextStyle(
                 fontSize: 24,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
               ),
             ),
             SizedBox(height: 6),
@@ -86,8 +87,8 @@ class BookingSuccessScreen extends StatelessWidget {
             Container(
               padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               decoration: BoxDecoration(
-                color: const Color(0xFFF8FAFC),
-                borderRadius: BorderRadius.circular(14),
+                color: AppColors.slate50,
+                borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: AppColors.divider),
               ),
               child: Row(
@@ -96,7 +97,7 @@ class BookingSuccessScreen extends StatelessWidget {
                   Text('booking_id_2'.tr(context), style: TextStyle(fontSize: 13)),
                   Text(
                     bookingNumber,
-                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: AppColors.primary),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.primary),
                   ),
                   SizedBox(width: 8),
                   GestureDetector(
@@ -106,7 +107,7 @@ class BookingSuccessScreen extends StatelessWidget {
                         SnackBar(content: Text('booking_id_copied_to_clipboard'.tr(context))),
                       );
                     },
-                    child: Icon(Icons.copy_rounded, size: 16, color: AppColors.primary),
+                    child: Icon(LucideIcons.copy, size: 16, color: AppColors.primary),
                   ),
                 ],
               ),
@@ -132,41 +133,41 @@ class BookingSuccessScreen extends StatelessWidget {
               child: Column(
                 children: [
                   _buildDetailRow(
-                    icon: Icons.build_circle_rounded,
+                    icon: LucideIcons.wrench,
                     label: 'Service',
                     value: serviceName,
                   ),
                   Divider(height: 20, color: AppColors.divider),
                   _buildDetailRow(
-                    icon: Icons.location_on_rounded,
+                    icon: LucideIcons.mapPin,
                     label: 'Address',
                     value: addressLine,
                   ),
                   Divider(height: 20, color: AppColors.divider),
                   _buildDetailRow(
-                    icon: Icons.calendar_month_rounded,
+                    icon: LucideIcons.calendarDays,
                     label: 'Scheduled Date',
                     value: scheduledDate,
                   ),
                   Divider(height: 20, color: AppColors.divider),
                   _buildDetailRow(
-                    icon: Icons.access_time_rounded,
+                    icon: LucideIcons.clock,
                     label: 'Scheduled Time',
                     value: scheduledTime,
                   ),
                   Divider(height: 20, color: AppColors.divider),
                   _buildDetailRow(
-                    icon: Icons.info_outline_rounded,
+                    icon: LucideIcons.info,
                     label: 'Status',
                     valueWidget: Container(
                       padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFEF3C7),
+                        color: AppColors.warningSurface,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
                         status,
-                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Color(0xFFD97706)),
+                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.warningDark),
                       ),
                     ),
                   ),
@@ -207,7 +208,7 @@ class BookingSuccessScreen extends StatelessWidget {
                     (route) => false,
                   );
                 },
-                icon: Icon(Icons.home_rounded),
+                icon: Icon(LucideIcons.house),
                 label: Text('back_to_home'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
                 style: OutlinedButton.styleFrom(
                   side: BorderSide(color: Theme.of(context).dividerColor),

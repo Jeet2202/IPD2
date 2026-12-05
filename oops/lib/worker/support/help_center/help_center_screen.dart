@@ -1,5 +1,6 @@
 // File: lib/worker/support/help_center/help_center_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import '../../../app/theme/app_colors.dart';
 
@@ -12,7 +13,7 @@ class WorkerHelpCenterScreen extends StatelessWidget {
         backgroundColor: AppColors.surface,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded),
+          icon: const Icon(LucideIcons.arrowLeft),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
@@ -26,7 +27,7 @@ class WorkerHelpCenterScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.confirmation_number_outlined,
-                color: Color(0xFF2563EB)),
+                color: AppColors.primary),
             onPressed: () {
               Navigator.pushNamed(context, '/worker/support/ticket-history');
             },
@@ -44,19 +45,19 @@ class WorkerHelpCenterScreen extends StatelessWidget {
               TextField(
                 decoration: InputDecoration(
                   hintText: 'Search help topics, FAQs or job issues...',
-                  hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 14),
+                  hintStyle: const TextStyle(color: AppColors.slate400, fontSize: 14),
                   prefixIcon:
-                      const Icon(Icons.search_rounded, color: Color(0xFF64748B)),
+                      const Icon(LucideIcons.search, color: AppColors.slate500),
                   filled: true,
-                  fillColor: const Color(0xFFF8FAFC),
+                  fillColor: AppColors.slate50,
                   contentPadding: const EdgeInsets.symmetric(vertical: 14),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                    borderSide: const BorderSide(color: AppColors.slate200),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: const BorderSide(color: Color(0xFF2563EB), width: 1.5),
+                    borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
                   ),
                 ),
               ),
@@ -67,15 +68,11 @@ class WorkerHelpCenterScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: AppColors.primary,
                   borderRadius: BorderRadius.circular(24),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF2563EB).withOpacity(0.25),
+                      color: AppColors.black10,
                       blurRadius: 20,
                       offset: const Offset(0, 8),
                     ),
@@ -109,13 +106,13 @@ class WorkerHelpCenterScreen extends StatelessWidget {
                               Navigator.pushNamed(
                                   context, '/worker/support/live-chat');
                             },
-                            icon: const Icon(Icons.chat_rounded, size: 18),
+                            icon: const Icon(LucideIcons.messageCircle, size: 18),
                             label: const Text('Live Chat'),
-                            style: ElevatedButton.styleFrom(                              foregroundColor: const Color(0xFF2563EB),
+                            style: ElevatedButton.styleFrom(                              foregroundColor: AppColors.primary,
                               padding: const EdgeInsets.symmetric(vertical: 12),
                               elevation: 0,
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(12),
                               ),
                             ),
                           ),
@@ -127,18 +124,18 @@ class WorkerHelpCenterScreen extends StatelessWidget {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
                                   content: Text('Calling Support Helpline: 1800-123-4567...'),
-                                  backgroundColor: Color(0xFF2563EB),
+                                  backgroundColor: AppColors.primary,
                                 ),
                               );
                             },
-                            icon: const Icon(Icons.call_rounded, size: 18),
+                            icon: const Icon(LucideIcons.phone, size: 18),
                             label: const Text('Call Support'),
                             style: OutlinedButton.styleFrom(
                               foregroundColor: Colors.white,
                               side: const BorderSide(color: Colors.white),
                               padding: const EdgeInsets.symmetric(vertical: 12),
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(12),
                               ),
                             ),
                           ),
@@ -157,7 +154,7 @@ class WorkerHelpCenterScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                   letterSpacing: -0.4,
                 ),
               ),
@@ -171,14 +168,14 @@ class WorkerHelpCenterScreen extends StatelessWidget {
                 crossAxisSpacing: 12,
                 childAspectRatio: 1.5,
                 children: [
-                  _buildCategoryCard('Job Issues', Icons.work_outline_rounded,
-                      const Color(0xFF2563EB)),
+                  _buildCategoryCard('Job Issues', LucideIcons.briefcase,
+                      AppColors.primary),
                   _buildCategoryCard('Payouts',
-                      Icons.account_balance_wallet_outlined, const Color(0xFF10B981)),
+                      LucideIcons.wallet, AppColors.success),
                   _buildCategoryCard('KYC Verification', Icons.badge_outlined,
-                      const Color(0xFFF59E0B)),
-                  _buildCategoryCard('App & Account', Icons.settings_outlined,
-                      const Color(0xFF8B5CF6)),
+                      AppColors.warning),
+                  _buildCategoryCard('App & Account', LucideIcons.settings,
+                      AppColors.violet500),
                 ],
               ),
 
@@ -195,8 +192,8 @@ class WorkerHelpCenterScreen extends StatelessWidget {
                   icon: const Icon(Icons.report_problem_outlined, size: 18),
                   label: const Text('Report a Specific Job Problem / Dispute'),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: const Color(0xFFEF4444),
-                    side: const BorderSide(color: Color(0xFFFCA5A5), width: 1.5),
+                    foregroundColor: AppColors.error,
+                    side: const BorderSide(color: AppColors.red300, width: 1.5),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),
@@ -217,8 +214,8 @@ class WorkerHelpCenterScreen extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.slate100, width: 1.5),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.03),
@@ -244,7 +241,7 @@ class WorkerHelpCenterScreen extends StatelessWidget {
             style: const TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF0F172A),
+              color: AppColors.slate900,
             ),
           ),
         ],

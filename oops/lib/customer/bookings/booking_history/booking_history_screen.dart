@@ -1,6 +1,8 @@
 // File:
 // lib/customer/bookings/booking_history/booking_history_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/app_translations.dart';
 
@@ -37,14 +39,14 @@ class BookingHistoryScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('completed_history'.tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
       ),
@@ -59,14 +61,10 @@ class BookingHistoryScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: AppColors.primary,
                   borderRadius: BorderRadius.circular(24),
                   boxShadow: [
-                    BoxShadow(color: const Color(0xFF2563EB).withOpacity(0.25), blurRadius: 16, offset: const Offset(0, 6)),
+                    BoxShadow(color: AppColors.black10, blurRadius: 16, offset: const Offset(0, 6)),
                   ],
                 ),
                 child: const Row(
@@ -82,7 +80,7 @@ class BookingHistoryScreen extends StatelessWidget {
               const SizedBox(height: 24),
 
               // ── Search & Header ─────────────────────────────────────
-              Text('past_bookings'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+              Text('past_bookings'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900)),
               const SizedBox(height: 12),
 
               Column(
@@ -92,8 +90,8 @@ class BookingHistoryScreen extends StatelessWidget {
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(22),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: AppColors.slate200),
                       boxShadow: [
                         BoxShadow(color: Colors.black.withOpacity(0.03), blurRadius: 10, offset: const Offset(0, 4)),
                       ],
@@ -104,11 +102,11 @@ class BookingHistoryScreen extends StatelessWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(h['id'] as String, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF64748B))),
+                            Text(h['id'] as String, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.slate500)),
                             Row(
                               children: List.generate(
                                 h['rating'] as int,
-                                (index) => const Icon(Icons.star_rounded, color: Color(0xFFFBBF24), size: 16),
+                                (index) => const Icon(Icons.star_rounded, color: AppColors.starRating, size: 16),
                               ),
                             ),
                           ],
@@ -116,30 +114,30 @@ class BookingHistoryScreen extends StatelessWidget {
                         const SizedBox(height: 10),
                         Text(
                           h['service'] as String,
-                          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           'Done by ${h['tech']} • ${h['date']}',
-                          style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                          style: const TextStyle(fontSize: 12, color: AppColors.slate500),
                         ),
                         const SizedBox(height: 14),
-                        const Divider(color: Color(0xFFF1F5F9), height: 1),
+                        const Divider(color: AppColors.slate100, height: 1),
                         const SizedBox(height: 12),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(h['amount'] as String, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: Color(0xFF2563EB))),
+                            Text(h['amount'] as String, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.primary)),
                             Row(
                               children: [
                                 OutlinedButton.icon(
                                   onPressed: () {},
-                                  icon: const Icon(Icons.download_rounded, size: 14),
+                                  icon: const Icon(LucideIcons.download, size: 14),
                                   label: Text('invoice'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
                                   style: OutlinedButton.styleFrom(
                                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                                    side: const BorderSide(color: Color(0xFFCBD5E1)),
-                                    foregroundColor: const Color(0xFF0F172A),
+                                    side: const BorderSide(color: AppColors.slate300),
+                                    foregroundColor: AppColors.slate900,
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                   ),
                                 ),
@@ -147,13 +145,13 @@ class BookingHistoryScreen extends StatelessWidget {
                                 ElevatedButton(
                                   onPressed: () {},
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: const Color(0xFF2563EB),
+                                    backgroundColor: AppColors.primary,
                                     foregroundColor: Colors.white,
                                     elevation: 0,
                                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                   ),
-                                  child: Text('book_again'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800)),
+                                  child: Text('book_again'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
                                 ),
                               ],
                             ),
@@ -184,9 +182,9 @@ class _StatCol extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text(title, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFFDBEAFE))),
+        Text(title, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primaryTint)),
         const SizedBox(height: 4),
-        Text(val, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: Colors.white)),
+        Text(val, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white)),
       ],
     );
   }

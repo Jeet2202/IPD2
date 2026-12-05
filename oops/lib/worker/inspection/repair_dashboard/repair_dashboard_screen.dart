@@ -1,5 +1,7 @@
 // File: lib/worker/inspection/repair_dashboard/repair_dashboard_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/app_translations.dart';
 
@@ -52,7 +54,7 @@ class _WorkerRepairDashboardScreenState
         title: Text(
           'inspection_repair_dashboard'.tr(context),
           style: const TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w800,
             fontSize: 18,
           ),
@@ -60,8 +62,8 @@ class _WorkerRepairDashboardScreenState
         centerTitle: false,
         actions: [
           IconButton(
-            icon: const Icon(Icons.notifications_outlined,
-                color: Color(0xFF0F172A)),
+            icon: const Icon(LucideIcons.bell,
+                color: AppColors.slate900),
             onPressed: () => Navigator.pushNamed(context, '/worker/notifications'),
           ),
         ],
@@ -80,8 +82,8 @@ class _WorkerRepairDashboardScreenState
                     child: _buildMetricTile(
                       label: 'todays_repairs'.tr(context),
                       value: 'two_ready'.tr(context),
-                      icon: Icons.build_rounded,
-                      color: const Color(0xFF2563EB),
+                      icon: LucideIcons.wrench,
+                      color: AppColors.primary,
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -89,8 +91,8 @@ class _WorkerRepairDashboardScreenState
                     child: _buildMetricTile(
                       label: 'quotes_pending'.tr(context),
                       value: 'one_review'.tr(context),
-                      icon: Icons.hourglass_top_rounded,
-                      color: const Color(0xFFF59E0B),
+                      icon: LucideIcons.hourglass,
+                      color: AppColors.warning,
                     ),
                   ),
                 ],
@@ -102,8 +104,8 @@ class _WorkerRepairDashboardScreenState
                     child: _buildMetricTile(
                       label: 'completed_repairs'.tr(context),
                       value: 'eighteen_this_month'.tr(context),
-                      icon: Icons.check_circle_rounded,
-                      color: const Color(0xFF10B981),
+                      icon: LucideIcons.circleCheck,
+                      color: AppColors.success,
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -111,8 +113,8 @@ class _WorkerRepairDashboardScreenState
                     child: _buildMetricTile(
                       label: 'est_revenue'.tr(context),
                       value: '₹ 14,450',
-                      icon: Icons.account_balance_wallet_rounded,
-                      color: const Color(0xFF0EA5E9),
+                      icon: LucideIcons.wallet,
+                      color: AppColors.accentSky,
                     ),
                   ),
                 ],
@@ -126,7 +128,7 @@ class _WorkerRepairDashboardScreenState
                 style: const TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                   letterSpacing: -0.4,
                 ),
               ),
@@ -141,7 +143,7 @@ class _WorkerRepairDashboardScreenState
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+                    border: Border.all(color: AppColors.slate100, width: 1.5),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withOpacity(0.04),
@@ -177,7 +179,7 @@ class _WorkerRepairDashboardScreenState
                             style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF10B981),
+                              color: AppColors.success,
                             ),
                           ),
                         ],
@@ -188,7 +190,7 @@ class _WorkerRepairDashboardScreenState
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF0F172A),
+                          color: AppColors.slate900,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -196,7 +198,7 @@ class _WorkerRepairDashboardScreenState
                         '${r['customer']} • ${r['address']}',
                         style: const TextStyle(
                           fontSize: 12,
-                          color: Color(0xFF64748B),
+                          color: AppColors.slate500,
                         ),
                       ),
                       const SizedBox(height: 14),
@@ -209,7 +211,7 @@ class _WorkerRepairDashboardScreenState
                                     context, '/worker/inspection/submission');
                               },
                               style: OutlinedButton.styleFrom(
-                                side: const BorderSide(color: Color(0xFFCBD5E1)),
+                                side: const BorderSide(color: AppColors.slate300),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12),
                                 ),
@@ -217,7 +219,7 @@ class _WorkerRepairDashboardScreenState
                               child: Text('view_report'.tr(context),
                                   style: const TextStyle(
                                       fontSize: 12,
-                                      color: Color(0xFF475569))),
+                                      color: AppColors.slate600)),
                             ),
                           ),
                           const SizedBox(width: 10),
@@ -228,7 +230,7 @@ class _WorkerRepairDashboardScreenState
                                     context, '/worker/jobs/start-work');
                               },
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF2563EB),
+                                backgroundColor: AppColors.primary,
                                 foregroundColor: Colors.white,
                                 elevation: 0,
                                 shape: RoundedRectangleBorder(
@@ -253,11 +255,21 @@ class _WorkerRepairDashboardScreenState
           ),
         ),
       ),
-      bottomNavigationBar: BottomNavigationBar(
+      bottomNavigationBar: DecoratedBox(
+        decoration: const BoxDecoration(
+          color: AppColors.surface,
+          border: Border(top: BorderSide(color: AppColors.divider)),
+        ),
+        child: BottomNavigationBar(
         currentIndex: _currentNavIndex,
-        selectedItemColor: const Color(0xFF2563EB),
-        unselectedItemColor: const Color(0xFF94A3B8),
-        type: BottomNavigationBarType.fixed,        elevation: 12,
+        selectedItemColor: AppColors.primary,
+        unselectedItemColor: AppColors.textSecondary,
+        type: BottomNavigationBarType.fixed,
+        backgroundColor: AppColors.surface,
+        elevation: 0,
+        selectedFontSize: 11,
+        unselectedFontSize: 11,
+        iconSize: 22,
         onTap: (idx) {
           if (idx == 0) {
             Navigator.pushReplacementNamed(context, '/worker/dashboard');
@@ -271,23 +283,23 @@ class _WorkerRepairDashboardScreenState
         },
         items: [
           BottomNavigationBarItem(
-            icon: const Icon(Icons.dashboard_rounded),
+            icon: const Icon(LucideIcons.layoutDashboard),
             label: 'home'.tr(context),
           ),
           BottomNavigationBarItem(
-            icon: const Icon(Icons.handyman_rounded),
+            icon: const Icon(LucideIcons.hammer),
             label: 'repairs'.tr(context),
           ),
           BottomNavigationBarItem(
-            icon: const Icon(Icons.account_balance_wallet_rounded),
+            icon: const Icon(LucideIcons.wallet),
             label: 'earnings'.tr(context),
           ),
           BottomNavigationBarItem(
-            icon: const Icon(Icons.person_rounded),
+            icon: const Icon(LucideIcons.user),
             label: 'profile'.tr(context),
           ),
         ],
-      ),
+      )),
     );
   }
 
@@ -301,8 +313,8 @@ class _WorkerRepairDashboardScreenState
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.slate100, width: 1.5),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.03),
@@ -331,7 +343,7 @@ class _WorkerRepairDashboardScreenState
                   style: const TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF64748B),
+                    color: AppColors.slate500,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -340,7 +352,7 @@ class _WorkerRepairDashboardScreenState
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.slate900,
                   ),
                 ),
               ],

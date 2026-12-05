@@ -1,10 +1,12 @@
 // File: lib/worker/settings/settings_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import '../../app/routes/app_routes.dart';
 import '../../app/theme/app_colors.dart';
 import '../../services/api_service.dart';
 import '../../services/auth_service.dart';
+import '../../widgets/app_loader.dart';
 
 class WorkerSettingsScreen extends StatefulWidget {
   const WorkerSettingsScreen({super.key});
@@ -110,7 +112,7 @@ class _WorkerSettingsScreenState extends State<WorkerSettingsScreen> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx),
-                child: const Text('Cancel', style: TextStyle(color: Color(0xFF64748B))),
+                child: const Text('Cancel', style: TextStyle(color: AppColors.slate500)),
               ),
               ElevatedButton(
                 onPressed: _isActionLoading
@@ -128,7 +130,7 @@ class _WorkerSettingsScreenState extends State<WorkerSettingsScreen> {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
                                 content: Text('Password changed successfully! Please log in again.'),
-                                backgroundColor: Color(0xFF16A34A),
+                                backgroundColor: AppColors.green600,
                               ),
                             );
                             Navigator.pushNamedAndRemoveUntil(context, AppRoutes.workerLogin, (r) => false);
@@ -136,17 +138,17 @@ class _WorkerSettingsScreenState extends State<WorkerSettingsScreen> {
                         } on ApiException catch (e) {
                           setDialogState(() => _isActionLoading = false);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(e.message), backgroundColor: Colors.red),
+                            SnackBar(content: Text(e.message), backgroundColor: AppColors.error),
                           );
                         } catch (e) {
                           setDialogState(() => _isActionLoading = false);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('Failed: $e'), backgroundColor: Colors.red),
+                            SnackBar(content: Text('Failed: $e'), backgroundColor: AppColors.error),
                           );
                         }
                       },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF2563EB),
+                  backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
@@ -171,7 +173,7 @@ class _WorkerSettingsScreenState extends State<WorkerSettingsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel', style: TextStyle(color: Color(0xFF64748B))),
+            child: const Text('Cancel', style: TextStyle(color: AppColors.slate500)),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -179,13 +181,13 @@ class _WorkerSettingsScreenState extends State<WorkerSettingsScreen> {
               await AuthService.instance.logoutAll();
               if (mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Logged out from all devices.'), backgroundColor: Color(0xFF16A34A)),
+                  const SnackBar(content: Text('Logged out from all devices.'), backgroundColor: AppColors.green600),
                 );
                 Navigator.pushNamedAndRemoveUntil(context, AppRoutes.workerLogin, (r) => false);
               }
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFEF4444),
+              backgroundColor: AppColors.error,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
@@ -206,9 +208,9 @@ class _WorkerSettingsScreenState extends State<WorkerSettingsScreen> {
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
             title: const Row(
               children: [
-                Icon(Icons.warning_amber_rounded, color: Color(0xFFEF4444)),
+                Icon(LucideIcons.triangleAlert, color: AppColors.error),
                 SizedBox(width: 8),
-                Text('Delete Partner Account', style: TextStyle(fontWeight: FontWeight.w800, color: Color(0xFFEF4444))),
+                Text('Delete Partner Account', style: TextStyle(fontWeight: FontWeight.w800, color: AppColors.error)),
               ],
             ),
             content: Form(
@@ -219,10 +221,10 @@ class _WorkerSettingsScreenState extends State<WorkerSettingsScreen> {
                 children: [
                   const Text(
                     'Deleting your partner account will remove all your professional ratings, job history, profile photos, and verification records permanently.',
-                    style: TextStyle(fontSize: 13, color: Color(0xFF475569)),
+                    style: TextStyle(fontSize: 13, color: AppColors.slate600),
                   ),
                   const SizedBox(height: 16),
-                  const Text('Enter your password to confirm:', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+                  const Text('Enter your password to confirm:', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.slate900)),
                   const SizedBox(height: 8),
                   TextFormField(
                     controller: _deletePasswordController,
@@ -239,7 +241,7 @@ class _WorkerSettingsScreenState extends State<WorkerSettingsScreen> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx),
-                child: const Text('Cancel', style: TextStyle(color: Color(0xFF64748B))),
+                child: const Text('Cancel', style: TextStyle(color: AppColors.slate500)),
               ),
               ElevatedButton(
                 onPressed: _isActionLoading
@@ -252,24 +254,24 @@ class _WorkerSettingsScreenState extends State<WorkerSettingsScreen> {
                           if (mounted) {
                             Navigator.pop(ctx);
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Partner account permanently deleted.'), backgroundColor: Color(0xFF16A34A)),
+                              const SnackBar(content: Text('Partner account permanently deleted.'), backgroundColor: AppColors.green600),
                             );
                             Navigator.pushNamedAndRemoveUntil(context, AppRoutes.workerLogin, (r) => false);
                           }
                         } on ApiException catch (e) {
                           setDialogState(() => _isActionLoading = false);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(e.message), backgroundColor: Colors.red),
+                            SnackBar(content: Text(e.message), backgroundColor: AppColors.error),
                           );
                         } catch (e) {
                           setDialogState(() => _isActionLoading = false);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('Account deletion failed: $e'), backgroundColor: Colors.red),
+                            SnackBar(content: Text('Account deletion failed: $e'), backgroundColor: AppColors.error),
                           );
                         }
                       },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFEF4444),
+                  backgroundColor: AppColors.error,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
@@ -306,7 +308,7 @@ class _WorkerSettingsScreenState extends State<WorkerSettingsScreen> {
         backgroundColor: AppColors.surface,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded),
+          icon: const Icon(LucideIcons.arrowLeft),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
@@ -317,7 +319,7 @@ class _WorkerSettingsScreenState extends State<WorkerSettingsScreen> {
       ),
       body: SafeArea(
         child: _isLoading
-            ? const Center(child: CircularProgressIndicator())
+            ? const AppLoader()
             : SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
           padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
@@ -325,15 +327,15 @@ class _WorkerSettingsScreenState extends State<WorkerSettingsScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // ── PARTNER ACCOUNT SECTION ─────────────────────────────
-              const Text('PARTNER ACCOUNT', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Color(0xFF94A3B8))),
+              const Text('Partner account', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.slate400)),
               const SizedBox(height: 10),
 
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF8FAFC),
+                  color: AppColors.slate50,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: Column(
                   children: [
@@ -341,10 +343,10 @@ class _WorkerSettingsScreenState extends State<WorkerSettingsScreen> {
                       children: [
                         CircleAvatar(
                           radius: 28,
-                          backgroundColor: const Color(0xFFDBEAFE),
+                          backgroundColor: AppColors.primaryTint,
                           backgroundImage: (photoUrl != null && photoUrl.isNotEmpty) ? NetworkImage(photoUrl) : null,
                           child: (photoUrl == null || photoUrl.isEmpty)
-                              ? const Icon(Icons.person_rounded, size: 32, color: Color(0xFF2563EB))
+                              ? const Icon(LucideIcons.user, size: 32, color: AppColors.primary)
                               : null,
                         ),
                         const SizedBox(width: 14),
@@ -352,22 +354,22 @@ class _WorkerSettingsScreenState extends State<WorkerSettingsScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(fullName, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+                              Text(fullName, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.slate900)),
                               const SizedBox(height: 2),
-                              Text(email, style: const TextStyle(fontSize: 12, color: Color(0xFF64748B))),
-                              Text(phone, style: const TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+                              Text(email, style: const TextStyle(fontSize: 12, color: AppColors.slate500)),
+                              Text(phone, style: const TextStyle(fontSize: 12, color: AppColors.slate500)),
                             ],
                           ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 14),
-                    const Divider(color: Color(0xFFE2E8F0), height: 1),
+                    const Divider(color: AppColors.slate200, height: 1),
                     const SizedBox(height: 10),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Profile Score: $completion%', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF2563EB))),
+                        Text('Profile Score: $completion%', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primary)),
                         TextButton(
                           onPressed: () => Navigator.pushNamed(context, AppRoutes.workerProfile),
                           child: const Text('View Partner Profile'),
@@ -381,33 +383,33 @@ class _WorkerSettingsScreenState extends State<WorkerSettingsScreen> {
               const SizedBox(height: 24),
 
               // ── SECURITY SECTION ────────────────────────────────────
-              const Text('SECURITY & SESSIONS', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Color(0xFF94A3B8))),
+              const Text('SECURITY & SESSIONS', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.slate400)),
               const SizedBox(height: 10),
 
               Container(
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: Column(
                   children: [
                     _SettingTile(
-                      icon: Icons.lock_reset_rounded,
+                      icon: LucideIcons.lockKeyhole,
                       title: 'Change Password',
                       subtitle: 'Update account login password',
                       onTap: _showChangePasswordDialog,
                     ),
-                    const Divider(color: Color(0xFFF1F5F9), height: 1),
+                    const Divider(color: AppColors.slate100, height: 1),
                     _SettingTile(
-                      icon: Icons.devices_rounded,
+                      icon: LucideIcons.smartphone,
                       title: 'Logout All Devices',
                       subtitle: 'Revoke active sessions across all devices',
                       onTap: _showLogoutAllDialog,
                     ),
-                    const Divider(color: Color(0xFFF1F5F9), height: 1),
+                    const Divider(color: AppColors.slate100, height: 1),
                     _SettingTile(
-                      icon: Icons.logout_rounded,
+                      icon: LucideIcons.logOut,
                       title: 'Logout Current Session',
                       subtitle: 'Sign out from this device',
                       isRed: true,
@@ -425,28 +427,28 @@ class _WorkerSettingsScreenState extends State<WorkerSettingsScreen> {
               const SizedBox(height: 24),
 
               // ── PREFERENCES SECTION ──────────────────────────────────
-              const Text('PARTNER PREFERENCES', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Color(0xFF94A3B8))),
+              const Text('Partner preferences', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.slate400)),
               const SizedBox(height: 10),
 
               Container(
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: Column(
                   children: [
                     SwitchListTile(
                       title: const Text('Job Request Notifications', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
                       value: _pushNotifications,
-                      activeThumbColor: const Color(0xFF2563EB),
+                      activeThumbColor: AppColors.primary,
                       onChanged: (val) => setState(() => _pushNotifications = val),
                     ),
-                    const Divider(color: Color(0xFFF1F5F9), height: 1),
+                    const Divider(color: AppColors.slate100, height: 1),
                     SwitchListTile(
                       title: const Text('Email Alerts & Payout Slips', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
                       value: _emailNotifications,
-                      activeThumbColor: const Color(0xFF2563EB),
+                      activeThumbColor: AppColors.primary,
                       onChanged: (val) => setState(() => _emailNotifications = val),
                     ),
                   ],
@@ -456,14 +458,14 @@ class _WorkerSettingsScreenState extends State<WorkerSettingsScreen> {
               const SizedBox(height: 24),
 
               // ── SUPPORT & LEGAL SECTION ─────────────────────────────
-              const Text('SUPPORT & LEGAL', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Color(0xFF94A3B8))),
+              const Text('SUPPORT & LEGAL', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.slate400)),
               const SizedBox(height: 10),
 
               Container(
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: Column(
                   children: [
@@ -472,21 +474,21 @@ class _WorkerSettingsScreenState extends State<WorkerSettingsScreen> {
                       title: 'Partner Support Center',
                       onTap: () => Navigator.pushNamed(context, AppRoutes.workerSupport),
                     ),
-                    const Divider(color: Color(0xFFF1F5F9), height: 1),
+                    const Divider(color: AppColors.slate100, height: 1),
                     _SettingTile(
-                      icon: Icons.policy_rounded,
+                      icon: LucideIcons.scrollText,
                       title: 'Privacy Policy',
                       onTap: () => Navigator.pushNamed(context, AppRoutes.workerPrivacy),
                     ),
-                    const Divider(color: Color(0xFFF1F5F9), height: 1),
+                    const Divider(color: AppColors.slate100, height: 1),
                     _SettingTile(
-                      icon: Icons.description_outlined,
+                      icon: LucideIcons.fileText,
                       title: 'Terms of Service',
                       onTap: () => Navigator.pushNamed(context, AppRoutes.workerTerms),
                     ),
-                    const Divider(color: Color(0xFFF1F5F9), height: 1),
+                    const Divider(color: AppColors.slate100, height: 1),
                     _SettingTile(
-                      icon: Icons.info_outline_rounded,
+                      icon: LucideIcons.info,
                       title: 'About Ally Partner',
                       subtitle: 'Version 1.0.0 (Build 2026.08)',
                       onTap: () => Navigator.pushNamed(context, AppRoutes.workerAbout),
@@ -498,17 +500,17 @@ class _WorkerSettingsScreenState extends State<WorkerSettingsScreen> {
               const SizedBox(height: 24),
 
               // ── DANGER ZONE ──────────────────────────────────────────
-              const Text('DANGER ZONE', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Color(0xFFEF4444))),
+              const Text('Danger zone', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.error)),
               const SizedBox(height: 10),
 
               Container(
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFFCA5A5)),
+                  border: Border.all(color: AppColors.red300),
                 ),
                 child: _SettingTile(
-                  icon: Icons.delete_forever_rounded,
+                  icon: LucideIcons.trash2,
                   title: 'Delete Partner Account',
                   subtitle: 'Permanently delete partner account & ratings',
                   isRed: true,
@@ -545,10 +547,10 @@ class _SettingTile extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       child: ListTile(
-        leading: Icon(icon, color: isRed ? const Color(0xFFEF4444) : const Color(0xFF2563EB)),
-        title: Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: isRed ? const Color(0xFFEF4444) : const Color(0xFF0F172A))),
-        subtitle: subtitle != null ? Text(subtitle!, style: const TextStyle(fontSize: 12, color: Color(0xFF64748B))) : null,
-        trailing: const Icon(Icons.chevron_right_rounded, color: Color(0xFF94A3B8)),
+        leading: Icon(icon, color: isRed ? AppColors.error : AppColors.primary),
+        title: Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: isRed ? AppColors.error : AppColors.slate900)),
+        subtitle: subtitle != null ? Text(subtitle!, style: const TextStyle(fontSize: 12, color: AppColors.slate500)) : null,
+        trailing: const Icon(LucideIcons.chevronRight, color: AppColors.slate400),
         onTap: onTap,
       ),
     );

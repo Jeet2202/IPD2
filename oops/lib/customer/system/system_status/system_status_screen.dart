@@ -1,6 +1,8 @@
 // File:
 // lib/customer/system/system_status/system_status_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/app_translations.dart';
 
@@ -36,8 +38,8 @@ class _SystemStatusScreenState extends State<SystemStatusScreen> {
     switch (_currentState) {
       case SystemState.maintenance:
         return {
-          'icon': Icons.engineering_rounded,
-          'color': const Color(0xFFD97706),
+          'icon': LucideIcons.hardHat,
+          'color': AppColors.warningDark,
           'title': 'Scheduled Maintenance',
           'desc': 'Ally is currently undergoing scheduled platform upgrades to serve you better. We will be back online shortly!',
           'primary': 'Check Status',
@@ -46,7 +48,7 @@ class _SystemStatusScreenState extends State<SystemStatusScreen> {
       case SystemState.serverError:
         return {
           'icon': Icons.dns_rounded,
-          'color': const Color(0xFFEF4444),
+          'color': AppColors.error,
           'title': '500 • Server Error',
           'desc': 'Something went wrong on our end. Our technical team has been notified.',
           'primary': 'Try Again',
@@ -54,8 +56,8 @@ class _SystemStatusScreenState extends State<SystemStatusScreen> {
         };
       case SystemState.notFound:
         return {
-          'icon': Icons.map_rounded,
-          'color': const Color(0xFF64748B),
+          'icon': LucideIcons.map,
+          'color': AppColors.slate500,
           'title': '404 • Page Not Found',
           'desc': 'The page or service screen you are looking for doesn\'t exist or has been moved.',
           'primary': 'Back to Home',
@@ -63,9 +65,9 @@ class _SystemStatusScreenState extends State<SystemStatusScreen> {
         };
       case SystemState.comingSoon:
         return {
-          'icon': Icons.auto_awesome_rounded,
-          'color': const Color(0xFF2563EB),
-          'title': 'Coming Soon! 🚀',
+          'icon': LucideIcons.sparkles,
+          'color': AppColors.primary,
+          'title': 'Coming Soon!',
           'desc': 'We are expanding our services to your locality very soon! Stay tuned for launch updates.',
           'primary': 'Notify Me',
           'secondary': 'Explore Other Services',
@@ -73,7 +75,7 @@ class _SystemStatusScreenState extends State<SystemStatusScreen> {
       case SystemState.forceUpdate:
         return {
           'icon': Icons.system_update_rounded,
-          'color': const Color(0xFF16A34A),
+          'color': AppColors.green600,
           'title': 'App Update Required',
           'desc': 'A brand new version of Ally is available with enhanced safety features & faster technician dispatch.',
           'primary': 'Update Now',
@@ -81,8 +83,8 @@ class _SystemStatusScreenState extends State<SystemStatusScreen> {
         };
       case SystemState.sessionExpired:
         return {
-          'icon': Icons.lock_clock_rounded,
-          'color': const Color(0xFF0EA5E9),
+          'icon': LucideIcons.clock,
+          'color': AppColors.accentSky,
           'title': 'Session Expired',
           'desc': 'Your security session has expired. Please log in again to manage your bookings.',
           'primary': 'Log In Now',
@@ -90,8 +92,8 @@ class _SystemStatusScreenState extends State<SystemStatusScreen> {
         };
       case SystemState.paymentFailed:
         return {
-          'icon': Icons.payment_rounded,
-          'color': const Color(0xFFEF4444),
+          'icon': LucideIcons.creditCard,
+          'color': AppColors.error,
           'title': 'Payment Failed',
           'desc': 'We were unable to charge your account. No money was deducted from your bank.',
           'primary': 'Retry Payment',
@@ -106,13 +108,13 @@ class _SystemStatusScreenState extends State<SystemStatusScreen> {
     final iconColor = cfg['color'] as Color;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
-        title: Text('system_status_demo'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+        title: Text('system_status_demo'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900)),
         centerTitle: true,
       ),
       body: SafeArea(
@@ -132,8 +134,8 @@ class _SystemStatusScreenState extends State<SystemStatusScreen> {
                       child: ChoiceChip(
                         label: Text(st.name),
                         selected: isSel,
-                        selectedColor: const Color(0xFF2563EB),
-                        labelStyle: TextStyle(fontSize: 10, fontWeight: isSel ? FontWeight.w800 : FontWeight.w500, color: isSel ? Colors.white : const Color(0xFF475569)),
+                        selectedColor: AppColors.primary,
+                        labelStyle: TextStyle(fontSize: 10, fontWeight: isSel ? FontWeight.w700 : FontWeight.w500, color: isSel ? Colors.white : AppColors.slate600),
                         onSelected: (_) => setState(() => _currentState = st),
                       ),
                     );
@@ -159,7 +161,7 @@ class _SystemStatusScreenState extends State<SystemStatusScreen> {
               Text(
                 cfg['title'] as String,
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Color(0xFF0F172A)),
+                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.slate900),
               ),
 
               const SizedBox(height: 8),
@@ -167,7 +169,7 @@ class _SystemStatusScreenState extends State<SystemStatusScreen> {
               Text(
                 cfg['desc'] as String,
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 13, color: Color(0xFF64748B), height: 1.4),
+                style: const TextStyle(fontSize: 13, color: AppColors.slate500, height: 1.4),
               ),
 
               const Spacer(),
@@ -179,12 +181,12 @@ class _SystemStatusScreenState extends State<SystemStatusScreen> {
                 child: ElevatedButton(
                   onPressed: () {},
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   ),
-                  child: Text(cfg['primary'] as String, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                  child: Text(cfg['primary'] as String, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                 ),
               ),
 
@@ -195,7 +197,7 @@ class _SystemStatusScreenState extends State<SystemStatusScreen> {
                   height: 48,
                   child: TextButton(
                     onPressed: () {},
-                    child: Text(cfg['secondary'] as String, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: Color(0xFF64748B))),
+                    child: Text(cfg['secondary'] as String, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate500)),
                   ),
                 ),
               ],

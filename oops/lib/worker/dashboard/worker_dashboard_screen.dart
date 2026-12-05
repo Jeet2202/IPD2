@@ -1,3 +1,7 @@
+import '../../utils/extensions.dart';
+import '../../widgets/ally_logo.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../app/routes/app_routes.dart';
@@ -11,6 +15,7 @@ import '../applications/worker_applications_screen.dart';
 import '../marketplace/widgets/marketplace_booking_card.dart';
 import '../marketplace/widgets/marketplace_booking_detail_modal.dart';
 import '../widgets/worker_bottom_navigation_bar.dart';
+import '../../widgets/app_loader.dart';
 
 class WorkerDashboardScreen extends StatefulWidget {
   final VoidCallback? onNavigateToMarketplace;
@@ -94,7 +99,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Failed to update availability: ${e.toString()}'),
-          backgroundColor: const Color(0xFFEF4444),
+          backgroundColor: AppColors.error,
         ),
       );
     } finally {
@@ -109,7 +114,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(
         elevation: 0,
         titleSpacing: 0,
@@ -117,15 +122,16 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             const SizedBox(width: 16),
-            const Icon(Icons.build_circle_rounded, color: Color(0xFF2563EB), size: 22),
-            const SizedBox(width: 8),
+            const AllyLogo(size: 30),
+            const SizedBox(width: 10),
             Flexible(
               child: Text(
-                'worker_dashboard'.tr(context),
+                'partner'.tr(context).humanized,
                 style: const TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: -0.3,
+                  color: AppColors.textPrimary,
                 ),
                 overflow: TextOverflow.ellipsis,
               ),
@@ -145,12 +151,12 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
             },
           ),
           IconButton(
-            icon: const Icon(Icons.language_rounded, color: Color(0xFF2563EB)),
+            icon: const Icon(LucideIcons.globe, color: AppColors.primary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
           IconButton(
-            icon: const Icon(Icons.refresh_rounded, color: Color(0xFF64748B)),
+            icon: const Icon(LucideIcons.refreshCw, color: AppColors.slate500),
             onPressed: _loadDashboardData,
             tooltip: 'Refresh Dashboard',
           ),
@@ -160,7 +166,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
       ),
       body: SafeArea(
         child: RefreshIndicator(
-          color: const Color(0xFF2563EB),
+          color: AppColors.primary,
           onRefresh: _loadDashboardData,
           child: _buildBody(),
         ),
@@ -171,9 +177,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
 
   Widget _buildBody() {
     if (_isLoading) {
-      return const Center(
-        child: CircularProgressIndicator(color: Color(0xFF2563EB)),
-      );
+      return const AppLoader();
     }
 
     if (_errorMessage != null) {
@@ -187,29 +191,29 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.cloud_off_rounded, size: 52, color: Color(0xFFEF4444)),
+                  const Icon(LucideIcons.cloudOff, size: 52, color: AppColors.error),
                   const SizedBox(height: 16),
                   Text(
                     'failed_to_load_dashboard'.tr(context),
                     style: const TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.slate900,
                     ),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     _errorMessage!,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                    style: const TextStyle(fontSize: 12, color: AppColors.slate500),
                   ),
                   const SizedBox(height: 20),
                   ElevatedButton.icon(
                     onPressed: _loadDashboardData,
-                    icon: const Icon(Icons.refresh_rounded, size: 18),
+                    icon: const Icon(LucideIcons.refreshCw, size: 18),
                     label: Text('retry_loading'.tr(context)),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF2563EB),
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                       shape: RoundedRectangleBorder(
@@ -276,7 +280,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
           style: const TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.w800,
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             letterSpacing: -0.4,
           ),
         ),
@@ -285,7 +289,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
           'discover_jobs_subtitle'.tr(context),
           style: const TextStyle(
             fontSize: 13,
-            color: Color(0xFF64748B),
+            color: AppColors.slate500,
           ),
         ),
       ],
@@ -298,10 +302,10 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: isAvailable ? const Color(0xFFEFF6FF) : const Color(0xFFFFF1F2),
+        color: isAvailable ? AppColors.primarySurface : const Color(0xFFFFF1F2),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: isAvailable ? const Color(0xFFBFDBFE) : const Color(0xFFFECDD3),
+          color: isAvailable ? AppColors.primaryBorder : const Color(0xFFFECDD3),
         ),
       ),
       child: Row(
@@ -310,11 +314,11 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(
               isAvailable ? Icons.sensors_rounded : Icons.sensors_off_rounded,
-              color: isAvailable ? const Color(0xFF2563EB) : const Color(0xFFE11D48),
+              color: isAvailable ? AppColors.primary : const Color(0xFFE11D48),
               size: 26,
             ),
           ),
@@ -330,7 +334,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
-                        color: isAvailable ? const Color(0xFF1E40AF) : const Color(0xFF9F1239),
+                        color: isAvailable ? AppColors.primaryDeep : const Color(0xFF9F1239),
                       ),
                     ),
                   ],
@@ -341,7 +345,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFF64748B),
+                    color: AppColors.slate500,
                   ),
                 ),
               ],
@@ -350,7 +354,6 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
           Switch(
             value: isAvailable,
             onChanged: _isTogglingAvailability ? null : _handleAvailabilityToggle,
-            activeColor: const Color(0xFF2563EB),
           ),
         ],
       ),
@@ -364,8 +367,8 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
           child: _buildStatCard(
             title: 'available_jobs'.tr(context),
             value: data.stats.availableJobs.toString(),
-            icon: Icons.work_outline_rounded,
-            color: const Color(0xFF2563EB),
+            icon: LucideIcons.briefcase,
+            color: AppColors.primary,
           ),
         ),
         const SizedBox(width: 12),
@@ -374,7 +377,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
             title: 'recommended'.tr(context),
             value: data.stats.recommendedJobs.toString(),
             icon: Icons.star_rounded,
-            color: const Color(0xFFD97706),
+            color: AppColors.warningDark,
           ),
         ),
         const SizedBox(width: 12),
@@ -382,8 +385,8 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
           child: _buildStatCard(
             title: 'applications'.tr(context),
             value: data.stats.activeApplications.toString(),
-            icon: Icons.assignment_outlined,
-            color: const Color(0xFF059669),
+            icon: LucideIcons.clipboardList,
+            color: AppColors.successDark,
           ),
         ),
       ],
@@ -401,7 +404,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -413,19 +416,20 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
             style: const TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w800,
-              color: Color(0xFF0F172A),
+              color: AppColors.slate900,
             ),
           ),
           const SizedBox(height: 2),
           Text(
             title,
             style: const TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
-              color: Color(0xFF64748B),
+              fontSize: 12,
+              height: 1.25,
+              fontWeight: FontWeight.w500,
+              color: AppColors.textSecondary,
             ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+            maxLines: 2,
+            overflow: TextOverflow.visible,
           ),
         ],
       ),
@@ -440,14 +444,14 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
       children: [
         Row(
           children: [
-            const Icon(Icons.auto_awesome_rounded, color: Color(0xFFD97706), size: 20),
+            const Icon(LucideIcons.sparkles, color: AppColors.warningDark, size: 20),
             const SizedBox(width: 8),
             Text(
               'recommended_for_you'.tr(context),
               style: const TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF0F172A),
+                color: AppColors.slate900,
               ),
             ),
           ],
@@ -460,11 +464,11 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFE2E8F0)),
+              border: Border.all(color: AppColors.slate200),
             ),
             child: Text(
               'no_recommended_jobs'.tr(context),
-              style: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+              style: const TextStyle(fontSize: 13, color: AppColors.slate500),
             ),
           )
         else
@@ -488,7 +492,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -498,14 +502,14 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
             children: [
               Row(
                 children: [
-                  const Icon(Icons.assignment_rounded, color: Color(0xFF2563EB), size: 20),
+                  const Icon(LucideIcons.clipboardList, color: AppColors.primary, size: 20),
                   const SizedBox(width: 8),
                   Text(
                     'my_applications'.tr(context),
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.slate900,
                     ),
                   ),
                 ],
@@ -527,10 +531,10 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _buildAppCountTile('total'.tr(context), appSummary.total, const Color(0xFF3B82F6)),
-              _buildAppCountTile('pending'.tr(context), appSummary.pending, const Color(0xFFD97706)),
-              _buildAppCountTile('accepted'.tr(context), appSummary.accepted, const Color(0xFF059669)),
-              _buildAppCountTile('rejected'.tr(context), appSummary.rejected, const Color(0xFFDC2626)),
+              _buildAppCountTile('total'.tr(context), appSummary.total, AppColors.primaryLight),
+              _buildAppCountTile('pending'.tr(context), appSummary.pending, AppColors.warningDark),
+              _buildAppCountTile('accepted'.tr(context), appSummary.accepted, AppColors.successDark),
+              _buildAppCountTile('rejected'.tr(context), appSummary.rejected, AppColors.errorDark),
             ],
           ),
         ],
@@ -555,7 +559,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
           style: const TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w600,
-            color: Color(0xFF64748B),
+            color: AppColors.slate500,
           ),
         ),
       ],
@@ -576,7 +580,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
               style: const TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF0F172A),
+                color: AppColors.slate900,
               ),
             ),
             TextButton(
@@ -599,11 +603,11 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFE2E8F0)),
+              border: Border.all(color: AppColors.slate200),
             ),
             child: Text(
               'no_marketplace_jobs'.tr(context),
-              style: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+              style: const TextStyle(fontSize: 13, color: AppColors.slate500),
             ),
           )
         else

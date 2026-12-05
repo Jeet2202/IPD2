@@ -1,5 +1,6 @@
 // File: lib/worker/widgets/worker_bottom_navigation_bar.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import '../../app/routes/app_routes.dart';
 import '../../app/theme/app_colors.dart';
@@ -8,10 +9,7 @@ import '../../l10n/app_translations.dart';
 class WorkerBottomNavigationBar extends StatelessWidget {
   final int currentIndex;
 
-  const WorkerBottomNavigationBar({
-    super.key,
-    required this.currentIndex,
-  });
+  const WorkerBottomNavigationBar({super.key, required this.currentIndex});
 
   void _onTabTapped(BuildContext context, int index) {
     if (index == currentIndex) return;
@@ -37,36 +35,53 @@ class WorkerBottomNavigationBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BottomNavigationBar(
-      currentIndex: currentIndex,
-      selectedItemColor: AppColors.primary,
-      unselectedItemColor: AppColors.slate400,
-      type: BottomNavigationBarType.fixed,
-      backgroundColor: AppColors.surface,
-      elevation: 12,
-      onTap: (index) => _onTabTapped(context, index),
-      items: [
-        BottomNavigationBarItem(
-          icon: const Icon(Icons.dashboard_rounded),
-          label: 'home'.tr(context),
+    return Container(
+      decoration: const BoxDecoration(
+        color: AppColors.surface,
+        border: Border(top: BorderSide(color: AppColors.divider)),
+      ),
+      child: BottomNavigationBar(
+        currentIndex: currentIndex,
+        selectedItemColor: AppColors.primary,
+        unselectedItemColor: AppColors.textSecondary,
+        type: BottomNavigationBarType.fixed,
+        backgroundColor: AppColors.surface,
+        elevation: 0,
+        selectedFontSize: 11,
+        unselectedFontSize: 11,
+        iconSize: 22,
+        selectedLabelStyle: const TextStyle(
+          fontWeight: FontWeight.w700,
+          fontSize: 11,
         ),
-        BottomNavigationBarItem(
-          icon: const Icon(Icons.storefront_rounded),
-          label: 'marketplace'.tr(context),
+        unselectedLabelStyle: const TextStyle(
+          fontWeight: FontWeight.w500,
+          fontSize: 11,
         ),
-        BottomNavigationBarItem(
-          icon: const Icon(Icons.work_rounded),
-          label: 'work'.tr(context),
-        ),
-        BottomNavigationBarItem(
-          icon: const Icon(Icons.account_balance_wallet_rounded),
-          label: 'earnings'.tr(context),
-        ),
-        BottomNavigationBarItem(
-          icon: const Icon(Icons.person_rounded),
-          label: 'profile'.tr(context),
-        ),
-      ],
+        onTap: (index) => _onTabTapped(context, index),
+        items: [
+          BottomNavigationBarItem(
+            icon: const Icon(LucideIcons.layoutDashboard),
+            label: 'home'.tr(context),
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(LucideIcons.store),
+            label: 'marketplace'.tr(context),
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(LucideIcons.briefcase),
+            label: 'work'.tr(context),
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(LucideIcons.wallet),
+            label: 'earnings'.tr(context),
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(LucideIcons.user),
+            label: 'profile'.tr(context),
+          ),
+        ],
+      ),
     );
   }
 }

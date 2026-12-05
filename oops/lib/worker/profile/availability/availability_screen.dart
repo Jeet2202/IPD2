@@ -1,5 +1,7 @@
 // File: lib/worker/profile/availability/availability_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/app_translations.dart';
 import '../../../widgets/language_selector_widget.dart';
@@ -44,13 +46,13 @@ class _WorkerAvailabilityScreenState extends State<WorkerAvailabilityScreen> {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'availability_settings'.tr(context),
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -58,7 +60,7 @@ class _WorkerAvailabilityScreenState extends State<WorkerAvailabilityScreen> {
         centerTitle: true,
         actions: [
           IconButton(
-            icon: Icon(Icons.language_rounded, color: Color(0xFF0F172A)),
+            icon: Icon(LucideIcons.globe, color: AppColors.slate900),
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
         ],
@@ -75,14 +77,14 @@ class _WorkerAvailabilityScreenState extends State<WorkerAvailabilityScreen> {
                 padding: EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   color: _isOnline
-                      ? const Color(0xFF2563EB)
-                      : const Color(0xFF64748B),
+                      ? AppColors.primary
+                      : AppColors.slate500,
                   borderRadius: BorderRadius.circular(24),
                   boxShadow: [
                     BoxShadow(
                       color: (_isOnline
-                              ? const Color(0xFF2563EB)
-                              : const Color(0xFF64748B))
+                              ? AppColors.primary
+                              : AppColors.slate500)
                           .withOpacity(0.25),
                       blurRadius: 20,
                       offset: const Offset(0, 8),
@@ -135,8 +137,6 @@ class _WorkerAvailabilityScreenState extends State<WorkerAvailabilityScreen> {
                     ),
                     Switch(
                       value: _isOnline,
-                      activeColor: Colors.white,
-                      activeTrackColor: const Color(0xFF0EA5E9),
                       inactiveThumbColor: Colors.white,
                       inactiveTrackColor: Colors.white.withOpacity(0.3),
                       onChanged: (val) {
@@ -161,7 +161,7 @@ class _WorkerAvailabilityScreenState extends State<WorkerAvailabilityScreen> {
                       'select_days_open_service'.tr(context),
                       style: TextStyle(
                         fontSize: 13,
-                        color: Color(0xFF64748B),
+                        color: AppColors.slate500,
                       ),
                     ),
                     SizedBox(height: 14),
@@ -174,22 +174,22 @@ class _WorkerAvailabilityScreenState extends State<WorkerAvailabilityScreen> {
                         return FilterChip(
                           label: Text(dayKey.tr(context)),
                           selected: isSelected,
-                          selectedColor: const Color(0xFFEFF6FF),
-                          backgroundColor: const Color(0xFFF8FAFC),
+                          selectedColor: AppColors.primarySurface,
+                          backgroundColor: AppColors.slate50,
                           labelStyle: TextStyle(
                             fontSize: 13,
                             fontWeight: isSelected
                                 ? FontWeight.w700
                                 : FontWeight.w500,
                             color: isSelected
-                                ? const Color(0xFF2563EB)
-                                : const Color(0xFF475569),
+                                ? AppColors.primary
+                                : AppColors.slate600,
                           ),
-                          checkmarkColor: const Color(0xFF2563EB),
+                          checkmarkColor: AppColors.primary,
                           side: BorderSide(
                             color: isSelected
-                                ? const Color(0xFF2563EB)
-                                : const Color(0xFFE2E8F0),
+                                ? AppColors.primary
+                                : AppColors.slate200,
                           ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
@@ -259,14 +259,14 @@ class _WorkerAvailabilityScreenState extends State<WorkerAvailabilityScreen> {
                         Row(
                           children: [
                             Icon(Icons.free_breakfast_outlined,
-                                size: 18, color: Color(0xFF64748B)),
+                                size: 18, color: AppColors.slate500),
                             SizedBox(width: 8),
                             Text(
                               'break_time_slot'.tr(context),
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
-                                color: Color(0xFF334155),
+                                color: AppColors.slate700,
                               ),
                             ),
                           ],
@@ -275,16 +275,16 @@ class _WorkerAvailabilityScreenState extends State<WorkerAvailabilityScreen> {
                           padding: EdgeInsets.symmetric(
                               horizontal: 12, vertical: 6),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF8FAFC),
+                            color: AppColors.slate50,
                             borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: AppColors.slate200),
                           ),
                           child: Text(
                             _breakTime,
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF0F172A),
+                              color: AppColors.slate900,
                             ),
                           ),
                         ),
@@ -307,14 +307,14 @@ class _WorkerAvailabilityScreenState extends State<WorkerAvailabilityScreen> {
                       value: _instantBooking,
                       onChanged: (val) => setState(() => _instantBooking = val),
                     ),
-                    Divider(height: 24, color: Color(0xFFF1F5F9)),
+                    Divider(height: 24, color: AppColors.slate100),
                     _buildSwitchTile(
                       title: 'emergency_after_hours_jobs'.tr(context),
                       subtitle: 'receive_urgent_jobs_higher_earnings'.tr(context),
                       value: _emergencyJobs,
                       onChanged: (val) => setState(() => _emergencyJobs = val),
                     ),
-                    Divider(height: 24, color: Color(0xFFF1F5F9)),
+                    Divider(height: 24, color: AppColors.slate100),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -326,7 +326,7 @@ class _WorkerAvailabilityScreenState extends State<WorkerAvailabilityScreen> {
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
-                                color: Color(0xFF0F172A),
+                                color: AppColors.slate900,
                               ),
                             ),
                             SizedBox(height: 2),
@@ -334,7 +334,7 @@ class _WorkerAvailabilityScreenState extends State<WorkerAvailabilityScreen> {
                               'daily_job_capacity_limit'.tr(context),
                               style: TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF64748B),
+                                color: AppColors.slate500,
                               ),
                             ),
                           ],
@@ -346,22 +346,22 @@ class _WorkerAvailabilityScreenState extends State<WorkerAvailabilityScreen> {
                                   ? () => setState(() => _maxJobsPerDay--)
                                   : null,
                               icon: Icon(Icons.remove_circle_outline),
-                              color: const Color(0xFF2563EB),
+                              color: AppColors.primary,
                             ),
                             Text(
                               '$_maxJobsPerDay',
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF0F172A),
+                                color: AppColors.slate900,
                               ),
                             ),
                             IconButton(
                               onPressed: _maxJobsPerDay < 15
                                   ? () => setState(() => _maxJobsPerDay++)
                                   : null,
-                              icon: Icon(Icons.add_circle_outline),
-                              color: const Color(0xFF2563EB),
+                              icon: Icon(LucideIcons.circlePlus),
+                              color: AppColors.primary,
                             ),
                           ],
                         ),
@@ -382,12 +382,12 @@ class _WorkerAvailabilityScreenState extends State<WorkerAvailabilityScreen> {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text('availability_settings_updated_success'.tr(context)),
-                        backgroundColor: const Color(0xFF10B981),
+                        backgroundColor: AppColors.success,
                       ),
                     );
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -421,7 +421,7 @@ class _WorkerAvailabilityScreenState extends State<WorkerAvailabilityScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+        border: Border.all(color: AppColors.slate100, width: 1.5),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.04),
@@ -438,7 +438,7 @@ class _WorkerAvailabilityScreenState extends State<WorkerAvailabilityScreen> {
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF0F172A),
+              color: AppColors.slate900,
             ),
           ),
           SizedBox(height: 14),
@@ -458,9 +458,9 @@ class _WorkerAvailabilityScreenState extends State<WorkerAvailabilityScreen> {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
-          color: const Color(0xFFF8FAFC),
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: const Color(0xFFE2E8F0)),
+          color: AppColors.slate50,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: AppColors.slate200),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -470,7 +470,7 @@ class _WorkerAvailabilityScreenState extends State<WorkerAvailabilityScreen> {
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF64748B),
+                color: AppColors.slate500,
               ),
             ),
             SizedBox(height: 4),
@@ -482,11 +482,11 @@ class _WorkerAvailabilityScreenState extends State<WorkerAvailabilityScreen> {
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.slate900,
                   ),
                 ),
-                Icon(Icons.access_time_rounded,
-                    size: 16, color: Color(0xFF2563EB)),
+                Icon(LucideIcons.clock,
+                    size: 16, color: AppColors.primary),
               ],
             ),
           ],
@@ -512,7 +512,7 @@ class _WorkerAvailabilityScreenState extends State<WorkerAvailabilityScreen> {
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                 ),
               ),
               SizedBox(height: 3),
@@ -520,7 +520,7 @@ class _WorkerAvailabilityScreenState extends State<WorkerAvailabilityScreen> {
                 subtitle,
                 style: TextStyle(
                   fontSize: 12,
-                  color: Color(0xFF64748B),
+                  color: AppColors.slate500,
                 ),
               ),
             ],
@@ -528,7 +528,6 @@ class _WorkerAvailabilityScreenState extends State<WorkerAvailabilityScreen> {
         ),
         Switch(
           value: value,
-          activeColor: const Color(0xFF2563EB),
           onChanged: onChanged,
         ),
       ],

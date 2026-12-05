@@ -1,6 +1,8 @@
 // File:
 // lib/customer/legal/privacy_policy/privacy_policy_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/app_translations.dart';
 
@@ -29,14 +31,14 @@ class PrivacyPolicyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('privacy_policy'.tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
       ),
@@ -50,21 +52,21 @@ class PrivacyPolicyScreen extends StatelessWidget {
               Container(
                 padding: EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFDCFCE7),
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: const Color(0xFF86EFAC)),
+                  color: AppColors.green100,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: AppColors.green300),
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.shield_outlined, color: Color(0xFF16A34A)),
+                    Icon(LucideIcons.shield, color: AppColors.green600),
                     SizedBox(width: 12),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('your_privacy_is_protected'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF14532D))),
+                          Text('your_privacy_is_protected'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.green900)),
                           SizedBox(height: 2),
-                          Text('last_updated_july_15_2026'.tr(context), style: TextStyle(fontSize: 11, color: Color(0xFF15803D))),
+                          Text('last_updated_july_15_2026'.tr(context), style: TextStyle(fontSize: 11, color: AppColors.green700)),
                         ],
                       ),
                     ),
@@ -81,13 +83,13 @@ class PrivacyPolicyScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                      border: Border.all(color: AppColors.slate200),
                     ),
                     child: ExpansionTile(
-                      title: Text(sec['title']!, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                      title: Text(sec['title']!, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                       childrenPadding: EdgeInsets.fromLTRB(16, 0, 16, 16),
                       children: [
-                        Text(sec['body']!, style: TextStyle(fontSize: 13, color: Color(0xFF64748B), height: 1.5)),
+                        Text(sec['body']!, style: TextStyle(fontSize: 13, color: AppColors.slate500, height: 1.5)),
                       ],
                     ),
                   );
@@ -101,11 +103,11 @@ class PrivacyPolicyScreen extends StatelessWidget {
                 height: 52,
                 child: OutlinedButton.icon(
                   onPressed: () {},
-                  icon: Icon(Icons.download_rounded, size: 18),
-                  label: Text('download_policy_pdf'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+                  icon: Icon(LucideIcons.download, size: 18),
+                  label: Text('download_policy_pdf'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
                   style: OutlinedButton.styleFrom(
-                    side: BorderSide(color: Color(0xFF2563EB)),
-                    foregroundColor: const Color(0xFF2563EB),
+                    side: BorderSide(color: AppColors.primary),
+                    foregroundColor: AppColors.primary,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   ),
                 ),

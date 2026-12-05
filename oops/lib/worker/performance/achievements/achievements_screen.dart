@@ -1,5 +1,7 @@
 // File: lib/worker/performance/achievements/achievements_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class WorkerAchievementsScreen extends StatelessWidget {
@@ -9,13 +11,13 @@ class WorkerAchievementsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
           'Badges & Achievements',
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -33,15 +35,11 @@ class WorkerAchievementsScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: AppColors.primary,
                   borderRadius: BorderRadius.circular(24),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF2563EB).withOpacity(0.25),
+                      color: AppColors.black10,
                       blurRadius: 20,
                       offset: const Offset(0, 8),
                     ),
@@ -59,8 +57,8 @@ class WorkerAchievementsScreen extends StatelessWidget {
                             shape: BoxShape.circle,
                           ),
                           child: const Icon(
-                            Icons.stars_rounded,
-                            color: Color(0xFF2563EB),
+                            LucideIcons.sparkles,
+                            color: AppColors.primary,
                             size: 32,
                           ),
                         ),
@@ -74,7 +72,7 @@ class WorkerAchievementsScreen extends StatelessWidget {
                                 fontSize: 11,
                                 fontWeight: FontWeight.w800,
                                 color: Colors.white70,
-                                letterSpacing: 0.8,
+                                letterSpacing: 0.2,
                               ),
                             ),
                             SizedBox(height: 2),
@@ -117,7 +115,7 @@ class WorkerAchievementsScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                   letterSpacing: -0.4,
                 ),
               ),
@@ -127,31 +125,31 @@ class WorkerAchievementsScreen extends StatelessWidget {
                 title: '5-Star Specialist',
                 desc: 'Maintained 4.9+ rating for 3 consecutive months',
                 icon: Icons.star_rounded,
-                color: const Color(0xFFF59E0B),
+                color: AppColors.warning,
                 isUnlocked: true,
               ),
               const SizedBox(height: 10),
               _buildBadgeTile(
                 title: 'Punctuality Master',
                 desc: '100% on-time arrival for 50+ bookings',
-                icon: Icons.access_time_filled_rounded,
-                color: const Color(0xFF10B981),
+                icon: LucideIcons.clock,
+                color: AppColors.success,
                 isUnlocked: true,
               ),
               const SizedBox(height: 10),
               _buildBadgeTile(
                 title: '100 Club Tradesman',
                 desc: 'Successfully completed 100+ verified jobs',
-                icon: Icons.workspace_premium_rounded,
-                color: const Color(0xFF2563EB),
+                icon: LucideIcons.award,
+                color: AppColors.primary,
                 isUnlocked: true,
               ),
               const SizedBox(height: 10),
               _buildBadgeTile(
                 title: 'Top Rated Pro (Locked)',
                 desc: 'Reach 500 completed jobs to unlock Platinum badge',
-                icon: Icons.lock_rounded,
-                color: const Color(0xFF94A3B8),
+                icon: LucideIcons.lock,
+                color: AppColors.slate400,
                 isUnlocked: false,
               ),
 
@@ -174,11 +172,11 @@ class WorkerAchievementsScreen extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: isUnlocked
-              ? const Color(0xFFF1F5F9)
-              : const Color(0xFFE2E8F0),
+              ? AppColors.slate100
+              : AppColors.slate200,
           width: 1.5,
         ),
         boxShadow: [
@@ -209,8 +207,8 @@ class WorkerAchievementsScreen extends StatelessWidget {
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                     color: isUnlocked
-                        ? const Color(0xFF0F172A)
-                        : const Color(0xFF64748B),
+                        ? AppColors.slate900
+                        : AppColors.slate500,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -218,7 +216,7 @@ class WorkerAchievementsScreen extends StatelessWidget {
                   desc,
                   style: const TextStyle(
                     fontSize: 12,
-                    color: Color(0xFF64748B),
+                    color: AppColors.slate500,
                   ),
                 ),
               ],

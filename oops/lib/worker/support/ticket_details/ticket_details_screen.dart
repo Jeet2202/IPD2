@@ -1,5 +1,7 @@
 // File: lib/worker/support/ticket_details/ticket_details_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class WorkerTicketDetailsScreen extends StatelessWidget {
@@ -9,13 +11,13 @@ class WorkerTicketDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
           'Ticket #TCK-9902 Details',
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -33,10 +35,10 @@ class WorkerTicketDetailsScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEFF6FF),
+                  color: AppColors.primarySurface,
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                      color: const Color(0xFF2563EB).withOpacity(0.2)),
+                      color: AppColors.primary.withOpacity(0.2)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -49,14 +51,14 @@ class WorkerTicketDetailsScreen extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF2563EB),
+                            color: AppColors.primary,
                           ),
                         ),
                         Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF2563EB),
+                            color: AppColors.primary,
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: const Text(
@@ -76,7 +78,7 @@ class WorkerTicketDetailsScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.slate900,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -84,7 +86,7 @@ class WorkerTicketDetailsScreen extends StatelessWidget {
                       'Assigned Agent: Vikram (Partner Desk)',
                       style: TextStyle(
                         fontSize: 12,
-                        color: Color(0xFF64748B),
+                        color: AppColors.slate500,
                       ),
                     ),
                   ],
@@ -99,7 +101,7 @@ class WorkerTicketDetailsScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                 ),
               ),
               const SizedBox(height: 12),
@@ -125,9 +127,9 @@ class WorkerTicketDetailsScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF8FAFC),
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  color: AppColors.slate50,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: const Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -137,7 +139,7 @@ class WorkerTicketDetailsScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.slate900,
                       ),
                     ),
                     SizedBox(height: 4),
@@ -145,7 +147,7 @@ class WorkerTicketDetailsScreen extends StatelessWidget {
                       'Auto-settlement scheduled for 12:15 PM if customer does not dispute.',
                       style: TextStyle(
                         fontSize: 12,
-                        color: Color(0xFF64748B),
+                        color: AppColors.slate500,
                         height: 1.4,
                       ),
                     ),
@@ -164,7 +166,7 @@ class WorkerTicketDetailsScreen extends StatelessWidget {
                     Navigator.pushNamed(context, '/worker/support/live-chat');
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -174,7 +176,7 @@ class WorkerTicketDetailsScreen extends StatelessWidget {
                   child: const Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.chat_rounded, size: 18),
+                      Icon(LucideIcons.messageCircle, size: 18),
                       SizedBox(width: 8),
                       Text(
                         'Continue Live Chat with Agent',
@@ -206,10 +208,10 @@ class WorkerTicketDetailsScreen extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: isUser ? const Color(0xFFEFF6FF) : const Color(0xFFF8FAFC),
+        color: isUser ? AppColors.primarySurface : AppColors.slate50,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: isUser ? const Color(0xFF2563EB).withOpacity(0.3) : const Color(0xFFE2E8F0),
+          color: isUser ? AppColors.primary.withOpacity(0.3) : AppColors.slate200,
         ),
       ),
       child: Column(
@@ -223,19 +225,19 @@ class WorkerTicketDetailsScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w800,
-                  color: isUser ? const Color(0xFF2563EB) : const Color(0xFF0F172A),
+                  color: isUser ? AppColors.primary : AppColors.slate900,
                 ),
               ),
               Text(
                 time,
-                style: const TextStyle(fontSize: 10, color: Color(0xFF94A3B8)),
+                style: const TextStyle(fontSize: 10, color: AppColors.slate400),
               ),
             ],
           ),
           const SizedBox(height: 6),
           Text(
             text,
-            style: const TextStyle(fontSize: 13, color: Color(0xFF334155), height: 1.4),
+            style: const TextStyle(fontSize: 13, color: AppColors.slate700, height: 1.4),
           ),
         ],
       ),

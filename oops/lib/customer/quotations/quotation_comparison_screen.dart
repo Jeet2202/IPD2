@@ -1,5 +1,7 @@
 // File: lib/customer/quotations/quotation_comparison_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../models/quotation_model.dart';
 import '../../l10n/app_translations.dart';
@@ -17,10 +19,10 @@ class QuotationComparisonScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Column(
@@ -30,12 +32,12 @@ class QuotationComparisonScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF0F172A),
+                color: AppColors.slate900,
               ),
             ),
             Text(
               'Booking Ref: $bookingNumber',
-              style: const TextStyle(fontSize: 11, color: Color(0xFF64748B)),
+              style: const TextStyle(fontSize: 11, color: AppColors.slate500),
             ),
           ],
         ),
@@ -50,18 +52,18 @@ class QuotationComparisonScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEFF6FF),
+                  color: AppColors.primarySurface,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFBFDBFE)),
+                  border: Border.all(color: AppColors.primaryBorder),
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.info_outline_rounded, color: Color(0xFF2563EB), size: 20),
+                    const Icon(LucideIcons.info, color: AppColors.primary, size: 20),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
                         'Comparing ${quotations.length} professional quotations side-by-side.',
-                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF1E40AF)),
+                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primaryDeep),
                       ),
                     ),
                   ],
@@ -94,7 +96,7 @@ class QuotationComparisonScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFCBD5E1)),
+        border: Border.all(color: AppColors.slate300),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.04),
@@ -111,7 +113,7 @@ class QuotationComparisonScreen extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 20,
-                backgroundColor: const Color(0xFF2563EB),
+                backgroundColor: AppColors.primary,
                 backgroundImage: w.profilePhotoUrl != null ? NetworkImage(w.profilePhotoUrl!) : null,
                 child: w.profilePhotoUrl == null
                     ? Text(
@@ -127,17 +129,17 @@ class QuotationComparisonScreen extends StatelessWidget {
                   children: [
                     Text(
                       w.fullName,
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
                     Row(
                       children: [
-                        const Icon(Icons.star_rounded, size: 14, color: Color(0xFFEAB308)),
+                        const Icon(Icons.star_rounded, size: 14, color: AppColors.yellow500),
                         const SizedBox(width: 4),
                         Text(
                           '${w.rating.toStringAsFixed(1)} (${w.experienceYears.toStringAsFixed(0)} yrs)',
-                          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF64748B)),
+                          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.slate500),
                         ),
                       ],
                     ),
@@ -156,7 +158,7 @@ class QuotationComparisonScreen extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             width: double.infinity,
             decoration: BoxDecoration(
-              color: const Color(0xFF0F172A),
+              color: AppColors.slate900,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Column(
@@ -167,7 +169,7 @@ class QuotationComparisonScreen extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   '₹${q.totalAmount.toStringAsFixed(0)}',
-                  style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Color(0xFF38BDF8)),
+                  style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.sky400),
                 ),
               ],
             ),
@@ -198,12 +200,12 @@ class QuotationComparisonScreen extends StatelessWidget {
 
           // Scope of Work
           Text('scope_of_work'.tr(context),
-            style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Color(0xFF475569)),
+            style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.slate600),
           ),
           const SizedBox(height: 4),
           Text(
             q.workDescription ?? 'Standard service procedures',
-            style: const TextStyle(fontSize: 11, color: Color(0xFF64748B), height: 1.3),
+            style: const TextStyle(fontSize: 11, color: AppColors.slate500, height: 1.3),
             maxLines: 4,
             overflow: TextOverflow.ellipsis,
           ),
@@ -220,14 +222,14 @@ class QuotationComparisonScreen extends StatelessWidget {
         children: [
           Text(
             label,
-            style: const TextStyle(fontSize: 11, color: Color(0xFF64748B)),
+            style: const TextStyle(fontSize: 11, color: AppColors.slate500),
           ),
           Text(
             value,
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w700,
-              color: isDiscount ? const Color(0xFF059669) : const Color(0xFF0F172A),
+              color: isDiscount ? AppColors.successDark : AppColors.slate900,
             ),
           ),
         ],

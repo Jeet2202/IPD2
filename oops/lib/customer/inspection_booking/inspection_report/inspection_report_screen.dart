@@ -1,6 +1,8 @@
 // File:
 // lib/customer/inspection_booking/inspection_report/inspection_report_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../l10n/app_translations.dart';
@@ -11,19 +13,19 @@ class InspectionReportScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.close_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.x, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('inspection_report'.tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
         actions: [
           IconButton(
-            icon: Icon(Icons.download_rounded, color: Color(0xFF2563EB)),
+            icon: Icon(LucideIcons.download, color: AppColors.primary),
             onPressed: () {},
           ),
         ],
@@ -42,7 +44,7 @@ class InspectionReportScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.slate200),
                     boxShadow: [
                       BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 16, offset: const Offset(0, 4)),
                     ],
@@ -51,24 +53,24 @@ class InspectionReportScreen extends StatelessWidget {
                     children: [
                       Container(
                         padding: EdgeInsets.all(12),
-                        decoration: BoxDecoration(color: const Color(0xFFEFF6FF), borderRadius: BorderRadius.circular(16)),
-                        child: Icon(Icons.assessment_rounded, color: Color(0xFF2563EB), size: 30),
+                        decoration: BoxDecoration(color: AppColors.primarySurface, borderRadius: BorderRadius.circular(16)),
+                        child: Icon(Icons.assessment_rounded, color: AppColors.primary, size: 30),
                       ),
                       SizedBox(width: 14),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('diagnosis_complete'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Color(0xFF2563EB))),
+                            Text('diagnosis_complete'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary)),
                             SizedBox(height: 2),
-                            Text('main_electrical_db_box'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                            Text('main_electrical_db_box'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                           ],
                         ),
                       ),
                       Container(
                         padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                        decoration: BoxDecoration(color: const Color(0xFFFEF2F2), borderRadius: BorderRadius.circular(8)),
-                        child: Text('high_risk'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Color(0xFFEF4444))),
+                        decoration: BoxDecoration(color: AppColors.red50, borderRadius: BorderRadius.circular(8)),
+                        child: Text('high_risk'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.error)),
                       ),
                     ],
                   ),
@@ -77,7 +79,7 @@ class InspectionReportScreen extends StatelessWidget {
                 SizedBox(height: 24),
 
                 // ── Severity & Problem Details ────────────────────────
-                Text('problems_identified'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                Text('problems_identified'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                 SizedBox(height: 10),
 
                 Container(
@@ -85,7 +87,7 @@ class InspectionReportScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.slate200),
                   ),
                   child: Column(
                     children: [
@@ -113,7 +115,7 @@ class InspectionReportScreen extends StatelessWidget {
                 SizedBox(height: 24),
 
                 // ── Diagnostic Images Gallery ─────────────────────────
-                Text('diagnostic_proof_photos'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                Text('diagnostic_proof_photos'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                 SizedBox(height: 10),
 
                 Row(
@@ -122,15 +124,15 @@ class InspectionReportScreen extends StatelessWidget {
                       child: Container(
                         height: 100,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFE0F2FE),
+                          color: AppColors.sky100,
                           borderRadius: BorderRadius.circular(16),
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.camera_alt_rounded, color: Color(0xFF0EA5E9), size: 28),
+                            Icon(LucideIcons.camera, color: AppColors.accentSky, size: 28),
                             SizedBox(height: 4),
-                            Text('mcb_burn_mark'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF0284C7))),
+                            Text('mcb_burn_mark'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.sky600)),
                           ],
                         ),
                       ),
@@ -140,15 +142,15 @@ class InspectionReportScreen extends StatelessWidget {
                       child: Container(
                         height: 100,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFE0F2FE),
+                          color: AppColors.sky100,
                           borderRadius: BorderRadius.circular(16),
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.camera_alt_rounded, color: Color(0xFF0EA5E9), size: 28),
+                            Icon(LucideIcons.camera, color: AppColors.accentSky, size: 28),
                             SizedBox(height: 4),
-                            Text('multimeter_test'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF0284C7))),
+                            Text('multimeter_test'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.sky600)),
                           ],
                         ),
                       ),
@@ -159,7 +161,7 @@ class InspectionReportScreen extends StatelessWidget {
                 SizedBox(height: 24),
 
                 // ── Recommended Repairs ───────────────────────────────
-                Text('recommended_actions'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                Text('recommended_actions'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                 SizedBox(height: 10),
 
                 Container(
@@ -167,7 +169,7 @@ class InspectionReportScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.slate200),
                   ),
                   child: Column(
                     children: [
@@ -204,7 +206,7 @@ class InspectionReportScreen extends StatelessWidget {
                 child: ElevatedButton(
                   onPressed: () => Navigator.pushNamed(context, AppRoutes.priceComparison),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -214,7 +216,7 @@ class InspectionReportScreen extends StatelessWidget {
                     children: [
                       Text('view_price_audit_quotation'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                       SizedBox(width: 8),
-                      Icon(Icons.arrow_forward_rounded, size: 20),
+                      Icon(LucideIcons.arrowRight, size: 20),
                     ],
                   ),
                 ),
@@ -239,15 +241,15 @@ class _ProblemTile extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(Icons.warning_amber_rounded, color: Color(0xFFEF4444), size: 20),
+        Icon(LucideIcons.triangleAlert, color: AppColors.error, size: 20),
         SizedBox(width: 10),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+              Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900)),
               SizedBox(height: 2),
-              Text(desc, style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+              Text(desc, style: TextStyle(fontSize: 12, color: AppColors.slate500)),
             ],
           ),
         ),
@@ -264,9 +266,9 @@ class _ActionItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(Icons.check_circle_rounded, color: Color(0xFF16A34A), size: 18),
+        Icon(LucideIcons.circleCheck, color: AppColors.green600, size: 18),
         SizedBox(width: 10),
-        Expanded(child: Text(text, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF0F172A)))),
+        Expanded(child: Text(text, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.slate900))),
       ],
     );
   }

@@ -1,3 +1,5 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../app/theme/app_colors.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../services/location_service.dart';
@@ -100,10 +102,10 @@ class _LocationSearchBarState extends State<LocationSearchBar> {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: const Color(0xFFE2E8F0)),
+            border: Border.all(color: AppColors.slate200),
             boxShadow: const [
               BoxShadow(
-                color: Color(0x0A000000),
+                color: AppColors.black04,
                 blurRadius: 4,
                 offset: Offset(0, 2),
               ),
@@ -115,15 +117,20 @@ class _LocationSearchBarState extends State<LocationSearchBar> {
             onChanged: _onSearchChanged,
             decoration: InputDecoration(
               hintText: widget.hintText,
-              hintStyle: const TextStyle(color: Color(0xFF94A3B8)),
-              prefixIcon: const Icon(Icons.search, color: Color(0xFF64748B)),
+              hintStyle: const TextStyle(color: AppColors.slate400),
+              prefixIcon: const Icon(LucideIcons.search, color: AppColors.slate500),
               suffixIcon: _controller.text.isNotEmpty
                   ? IconButton(
-                      icon: const Icon(Icons.clear, color: Color(0xFF64748B)),
+                      icon: const Icon(LucideIcons.x, color: AppColors.slate500),
                       onPressed: _clearSearch,
                     )
                   : null,
               border: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              focusedBorder: InputBorder.none,
+              errorBorder: InputBorder.none,
+              disabledBorder: InputBorder.none,
+              filled: false,
               contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             ),
           ),
@@ -136,7 +143,7 @@ class _LocationSearchBarState extends State<LocationSearchBar> {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: const Color(0xFFE2E8F0)),
+              border: Border.all(color: AppColors.slate200),
               boxShadow: const [
                 BoxShadow(
                   color: Color(0x0F000000),
@@ -158,10 +165,10 @@ class _LocationSearchBarState extends State<LocationSearchBar> {
                     itemBuilder: (context, index) {
                       final result = _results[index];
                       return ListTile(
-                        leading: const Icon(Icons.location_on_outlined, color: Color(0xFF64748B)),
+                        leading: const Icon(LucideIcons.mapPin, color: AppColors.slate500),
                         title: Text(
                           result.displayName,
-                          style: const TextStyle(fontSize: 14, color: Color(0xFF0F172A)),
+                          style: const TextStyle(fontSize: 14, color: AppColors.slate900),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),

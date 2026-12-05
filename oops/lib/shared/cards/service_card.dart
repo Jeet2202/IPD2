@@ -1,9 +1,11 @@
+import '../../utils/extensions.dart';
 import 'package:flutter/material.dart';
 import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_dimensions.dart';
 import '../../widgets/app_card.dart';
 import '../utils/category_helper.dart';
 import '../../l10n/app_translations.dart';
+import '../../widgets/network_image_x.dart';
 
 class ServiceCard extends StatelessWidget {
   final String title;
@@ -70,7 +72,7 @@ class ServiceCard extends StatelessWidget {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
                   child: effectiveImageUrl.isNotEmpty
-                      ? Image.network(
+                      ? NetworkImageX(
                           effectiveImageUrl,
                           width: 64,
                           height: 64,
@@ -96,7 +98,7 @@ class ServiceCard extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF59E0B),
+                        color: AppColors.warning,
                         borderRadius: BorderRadius.only(
                           topLeft: Radius.circular(AppDimensions.radiusMd),
                           bottomRight: Radius.circular(AppDimensions.radiusSm),
@@ -118,12 +120,12 @@ class ServiceCard extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          category.toUpperCase(),
+                          category.humanized,
                           style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w700,
                             color: effectiveIconColor,
-                            letterSpacing: 0.5,
+                            letterSpacing: 0.2,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -133,14 +135,14 @@ class ServiceCard extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFEF3C7),
+                            color: AppColors.warningSurface,
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text('featured'.tr(context),
                             style: TextStyle(
                               fontSize: 9,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFFD97706),
+                              color: AppColors.warningDark,
                             ),
                           ),
                         ),

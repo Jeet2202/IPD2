@@ -1,5 +1,7 @@
 // File: lib/worker/jobs/accept_reject/accept_reject_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/app_translations.dart';
 
@@ -32,13 +34,13 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
 
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'confirm_decision'.tr(context),
           style: const TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -56,15 +58,11 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
               Container(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: AppColors.primary,
                   borderRadius: BorderRadius.circular(24),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF2563EB).withOpacity(0.25),
+                      color: AppColors.black10,
                       blurRadius: 20,
                       offset: const Offset(0, 8),
                     ),
@@ -110,7 +108,7 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
                 style: const TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                   letterSpacing: -0.4,
                 ),
               ),
@@ -151,10 +149,10 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
                         }
                       : null,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF10B981),
+                    backgroundColor: AppColors.success,
                     foregroundColor: Colors.white,
-                    disabledBackgroundColor: const Color(0xFFE2E8F0),
-                    disabledForegroundColor: const Color(0xFF94A3B8),
+                    disabledBackgroundColor: AppColors.slate200,
+                    disabledForegroundColor: AppColors.slate400,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
@@ -163,7 +161,7 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.check_circle_rounded, size: 22),
+                      const Icon(LucideIcons.circleCheck, size: 22),
                       const SizedBox(width: 8),
                       Text(
                         'confirm_accept_job'.tr(context),
@@ -185,7 +183,7 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
                   Expanded(
                     child: Container(
                       height: 1,
-                      color: const Color(0xFFE2E8F0),
+                      color: AppColors.slate200,
                     ),
                   ),
                   Padding(
@@ -195,15 +193,15 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
                       style: const TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF94A3B8),
-                        letterSpacing: 0.8,
+                        color: AppColors.slate400,
+                        letterSpacing: 0.2,
                       ),
                     ),
                   ),
                   Expanded(
                     child: Container(
                       height: 1,
-                      color: const Color(0xFFE2E8F0),
+                      color: AppColors.slate200,
                     ),
                   ),
                 ],
@@ -217,7 +215,7 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
                 style: const TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                 ),
               ),
               const SizedBox(height: 10),
@@ -226,23 +224,23 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
                 value: _selectedReason,
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.help_outline_rounded,
-                      color: Color(0xFF64748B)),
+                      color: AppColors.slate500),
                   filled: true,
-                  fillColor: const Color(0xFFF8FAFC),
+                  fillColor: AppColors.slate50,
                   contentPadding:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                    borderSide: const BorderSide(color: AppColors.slate200),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
                     borderSide:
-                        const BorderSide(color: Color(0xFF2563EB), width: 1.5),
+                        const BorderSide(color: AppColors.primary, width: 1.5),
                   ),
                 ),
-                icon: const Icon(Icons.keyboard_arrow_down_rounded,
-                    color: Color(0xFF64748B)),
+                icon: const Icon(LucideIcons.chevronDown,
+                    color: AppColors.slate500),
                 items: _declineReasons.map((r) {
                   return DropdownMenuItem(
                     value: r,
@@ -250,7 +248,7 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
                       r,
                       style: const TextStyle(
                         fontSize: 14,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.slate900,
                       ),
                     ),
                   );
@@ -275,7 +273,7 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
                     Navigator.pop(context);
                   },
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: Color(0xFFEF4444), width: 1.5),
+                    side: const BorderSide(color: AppColors.error, width: 1.5),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),
@@ -285,7 +283,7 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
                     style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFFEF4444),
+                      color: AppColors.error,
                     ),
                   ),
                 ),
@@ -309,7 +307,7 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
             fontSize: 10,
             fontWeight: FontWeight.w700,
             color: Colors.white.withOpacity(0.8),
-            letterSpacing: 0.6,
+            letterSpacing: 0.2,
           ),
         ),
         const SizedBox(height: 2),
@@ -334,10 +332,10 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: value ? const Color(0xFFEFF6FF) : const Color(0xFFF8FAFC),
+        color: value ? AppColors.primarySurface : AppColors.slate50,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: value ? const Color(0xFF2563EB) : const Color(0xFFE2E8F0),
+          color: value ? AppColors.primary : AppColors.slate200,
           width: value ? 1.5 : 1,
         ),
       ),
@@ -345,7 +343,7 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
         children: [
           Checkbox(
             value: value,
-            activeColor: const Color(0xFF2563EB),
+            activeColor: AppColors.primary,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(5),
             ),
@@ -361,7 +359,7 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.slate900,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -369,7 +367,7 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
                   subtitle,
                   style: const TextStyle(
                     fontSize: 12,
-                    color: Color(0xFF64748B),
+                    color: AppColors.slate500,
                   ),
                 ),
               ],
@@ -394,13 +392,13 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
               width: 80,
               height: 80,
               decoration: const BoxDecoration(
-                color: Color(0xFFD1FAE5),
+                color: AppColors.successSurface,
                 shape: BoxShape.circle,
               ),
               child: const Icon(
-                Icons.check_circle_rounded,
+                LucideIcons.circleCheck,
                 size: 52,
-                color: Color(0xFF10B981),
+                color: AppColors.success,
               ),
             ),
             const SizedBox(height: 20),
@@ -409,7 +407,7 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
               style: const TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF0F172A),
+                color: AppColors.slate900,
               ),
             ),
             const SizedBox(height: 10),
@@ -418,7 +416,7 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 14,
-                color: Color(0xFF64748B),
+                color: AppColors.slate500,
                 height: 1.5,
               ),
             ),
@@ -432,10 +430,10 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
                   Navigator.pushReplacementNamed(context, '/worker/jobs/active');
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF2563EB),
+                  backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                 ),
                 child: Text(

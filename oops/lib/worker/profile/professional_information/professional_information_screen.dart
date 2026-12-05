@@ -1,5 +1,7 @@
 // File: lib/worker/profile/professional_information/professional_information_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class WorkerProfessionalInformationScreen extends StatefulWidget {
@@ -49,13 +51,13 @@ class _WorkerProfessionalInformationScreenState
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
           'Professional Details',
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -76,7 +78,7 @@ class _WorkerProfessionalInformationScreenState
                     child: Container(
                       height: 6,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF2563EB),
+                        color: AppColors.primary,
                         borderRadius: BorderRadius.circular(3),
                       ),
                     ),
@@ -86,7 +88,7 @@ class _WorkerProfessionalInformationScreenState
                     child: Container(
                       height: 6,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF2563EB),
+                        color: AppColors.primary,
                         borderRadius: BorderRadius.circular(3),
                       ),
                     ),
@@ -96,7 +98,7 @@ class _WorkerProfessionalInformationScreenState
                     child: Container(
                       height: 6,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFE2E8F0),
+                        color: AppColors.slate200,
                         borderRadius: BorderRadius.circular(3),
                       ),
                     ),
@@ -109,7 +111,7 @@ class _WorkerProfessionalInformationScreenState
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF2563EB),
+                  color: AppColors.primary,
                 ),
               ),
 
@@ -121,24 +123,24 @@ class _WorkerProfessionalInformationScreenState
                 child: DropdownButtonFormField<String>(
                   value: _selectedProfession,
                   decoration: InputDecoration(
-                    prefixIcon: const Icon(Icons.work_outline_rounded,
-                        color: Color(0xFF64748B)),
+                    prefixIcon: const Icon(LucideIcons.briefcase,
+                        color: AppColors.slate500),
                     filled: true,
-                    fillColor: const Color(0xFFF8FAFC),
+                    fillColor: AppColors.slate50,
                     contentPadding: const EdgeInsets.symmetric(
                         horizontal: 16, vertical: 14),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
-                      borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                      borderSide: const BorderSide(color: AppColors.slate200),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
                       borderSide:
-                          const BorderSide(color: Color(0xFF2563EB), width: 1.5),
+                          const BorderSide(color: AppColors.primary, width: 1.5),
                     ),
                   ),
-                  icon: const Icon(Icons.keyboard_arrow_down_rounded,
-                      color: Color(0xFF64748B)),
+                  icon: const Icon(LucideIcons.chevronDown,
+                      color: AppColors.slate500),
                   items: _professions.map((prof) {
                     return DropdownMenuItem(
                       value: prof,
@@ -147,7 +149,7 @@ class _WorkerProfessionalInformationScreenState
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF0F172A),
+                          color: AppColors.slate900,
                         ),
                       ),
                     );
@@ -175,7 +177,7 @@ class _WorkerProfessionalInformationScreenState
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF64748B),
+                        color: AppColors.slate500,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -187,20 +189,20 @@ class _WorkerProfessionalInformationScreenState
                         return ChoiceChip(
                           label: Text(exp),
                           selected: selected,
-                          selectedColor: const Color(0xFFEFF6FF),
-                          backgroundColor: const Color(0xFFF8FAFC),
+                          selectedColor: AppColors.primarySurface,
+                          backgroundColor: AppColors.slate50,
                           labelStyle: TextStyle(
                             fontSize: 13,
                             fontWeight:
                                 selected ? FontWeight.w700 : FontWeight.w500,
                             color: selected
-                                ? const Color(0xFF2563EB)
-                                : const Color(0xFF475569),
+                                ? AppColors.primary
+                                : AppColors.slate600,
                           ),
                           side: BorderSide(
                             color: selected
-                                ? const Color(0xFF2563EB)
-                                : const Color(0xFFE2E8F0),
+                                ? AppColors.primary
+                                : AppColors.slate200,
                           ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
@@ -219,7 +221,7 @@ class _WorkerProfessionalInformationScreenState
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF64748B),
+                        color: AppColors.slate500,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -231,20 +233,20 @@ class _WorkerProfessionalInformationScreenState
                         return ChoiceChip(
                           label: Text(lvl),
                           selected: selected,
-                          selectedColor: const Color(0xFFE0F2FE),
-                          backgroundColor: const Color(0xFFF8FAFC),
+                          selectedColor: AppColors.sky100,
+                          backgroundColor: AppColors.slate50,
                           labelStyle: TextStyle(
                             fontSize: 13,
                             fontWeight:
                                 selected ? FontWeight.w700 : FontWeight.w500,
                             color: selected
-                                ? const Color(0xFF0EA5E9)
-                                : const Color(0xFF475569),
+                                ? AppColors.accentSky
+                                : AppColors.slate600,
                           ),
                           side: BorderSide(
                             color: selected
-                                ? const Color(0xFF0EA5E9)
-                                : const Color(0xFFE2E8F0),
+                                ? AppColors.accentSky
+                                : AppColors.slate200,
                           ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
@@ -274,21 +276,21 @@ class _WorkerProfessionalInformationScreenState
                     return FilterChip(
                       label: Text(lang),
                       selected: selected,
-                      selectedColor: const Color(0xFFEFF6FF),
-                      backgroundColor: const Color(0xFFF8FAFC),
+                      selectedColor: AppColors.primarySurface,
+                      backgroundColor: AppColors.slate50,
                       labelStyle: TextStyle(
                         fontSize: 13,
                         fontWeight:
                             selected ? FontWeight.w700 : FontWeight.w500,
                         color: selected
-                            ? const Color(0xFF2563EB)
-                            : const Color(0xFF475569),
+                            ? AppColors.primary
+                            : AppColors.slate600,
                       ),
-                      checkmarkColor: const Color(0xFF2563EB),
+                      checkmarkColor: AppColors.primary,
                       side: BorderSide(
                         color: selected
-                            ? const Color(0xFF2563EB)
-                            : const Color(0xFFE2E8F0),
+                            ? AppColors.primary
+                            : AppColors.slate200,
                       ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -323,14 +325,14 @@ class _WorkerProfessionalInformationScreenState
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w500,
-                            color: Color(0xFF64748B),
+                            color: AppColors.slate500,
                           ),
                         ),
                         Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEFF6FF),
+                            color: AppColors.primarySurface,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
@@ -338,7 +340,7 @@ class _WorkerProfessionalInformationScreenState
                             style: const TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF2563EB),
+                              color: AppColors.primary,
                             ),
                           ),
                         ),
@@ -346,10 +348,10 @@ class _WorkerProfessionalInformationScreenState
                     ),
                     SliderTheme(
                       data: SliderTheme.of(context).copyWith(
-                        activeTrackColor: const Color(0xFF2563EB),
-                        inactiveTrackColor: const Color(0xFFE2E8F0),
-                        thumbColor: const Color(0xFF2563EB),
-                        overlayColor: const Color(0xFF2563EB).withOpacity(0.12),
+                        activeTrackColor: AppColors.primary,
+                        inactiveTrackColor: AppColors.slate200,
+                        thumbColor: AppColors.primary,
+                        overlayColor: AppColors.primary.withOpacity(0.12),
                       ),
                       child: Slider(
                         value: _workingRadius,
@@ -380,14 +382,14 @@ class _WorkerProfessionalInformationScreenState
                       value: _ownVehicle,
                       onChanged: (val) => setState(() => _ownVehicle = val),
                     ),
-                    const Divider(height: 24, color: Color(0xFFF1F5F9)),
+                    const Divider(height: 24, color: AppColors.slate100),
                     _buildSwitchTile(
                       title: 'Own Toolkit & Equipment',
                       subtitle: 'Do you possess professional tools for jobs?',
                       value: _ownTools,
                       onChanged: (val) => setState(() => _ownTools = val),
                     ),
-                    const Divider(height: 24, color: Color(0xFFF1F5F9)),
+                    const Divider(height: 24, color: AppColors.slate100),
                     _buildSwitchTile(
                       title: 'Full-Time Daily Availability',
                       subtitle: 'Available to take bookings 6+ days a week?',
@@ -410,7 +412,7 @@ class _WorkerProfessionalInformationScreenState
                     Navigator.pushNamed(context, '/worker/verification/kyc');
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -428,7 +430,7 @@ class _WorkerProfessionalInformationScreenState
                         ),
                       ),
                       SizedBox(width: 8),
-                      Icon(Icons.arrow_forward_rounded, size: 20),
+                      Icon(LucideIcons.arrowRight, size: 20),
                     ],
                   ),
                 ),
@@ -451,7 +453,7 @@ class _WorkerProfessionalInformationScreenState
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+        border: Border.all(color: AppColors.slate100, width: 1.5),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.04),
@@ -468,7 +470,7 @@ class _WorkerProfessionalInformationScreenState
             style: const TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF0F172A),
+              color: AppColors.slate900,
             ),
           ),
           const SizedBox(height: 14),
@@ -495,7 +497,7 @@ class _WorkerProfessionalInformationScreenState
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                 ),
               ),
               const SizedBox(height: 3),
@@ -503,7 +505,7 @@ class _WorkerProfessionalInformationScreenState
                 subtitle,
                 style: const TextStyle(
                   fontSize: 12,
-                  color: Color(0xFF64748B),
+                  color: AppColors.slate500,
                 ),
               ),
             ],
@@ -511,7 +513,6 @@ class _WorkerProfessionalInformationScreenState
         ),
         Switch(
           value: value,
-          activeColor: const Color(0xFF2563EB),
           onChanged: onChanged,
         ),
       ],

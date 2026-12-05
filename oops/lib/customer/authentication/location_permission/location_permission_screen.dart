@@ -1,6 +1,8 @@
 // File:
 // lib/customer/authentication/location_permission/location_permission_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../l10n/app_translations.dart';
@@ -22,15 +24,11 @@ class LocationPermissionScreen extends StatelessWidget {
                 height: 280,
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFFF0F9FF), Color(0xFFE0F2FE)],
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                  ),
+                  color: AppColors.sky50,
                   borderRadius: BorderRadius.circular(32),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF0EA5E9).withOpacity(0.15),
+                      color: AppColors.accentSky.withOpacity(0.15),
                       blurRadius: 28,
                       offset: const Offset(0, 10),
                     ),
@@ -54,16 +52,16 @@ class LocationPermissionScreen extends StatelessWidget {
                         shape: BoxShape.circle,
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF2563EB).withOpacity(0.25),
+                            color: AppColors.black10,
                             blurRadius: 30,
                             offset: const Offset(0, 12),
                           ),
                         ],
                       ),
                       child: Icon(
-                        Icons.location_on_rounded,
+                        LucideIcons.mapPin,
                         size: 64,
-                        color: Color(0xFF2563EB),
+                        color: AppColors.primary,
                       ),
                     ),
 
@@ -86,13 +84,13 @@ class LocationPermissionScreen extends StatelessWidget {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.near_me_rounded, color: Color(0xFF10B981), size: 16),
+                            Icon(LucideIcons.navigation, color: AppColors.success, size: 16),
                             SizedBox(width: 6),
                             Text('120_verified_pros_nearby'.tr(context),
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFF0F172A),
+                                color: AppColors.slate900,
                               ),
                             ),
                           ],
@@ -111,7 +109,7 @@ class LocationPermissionScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                   letterSpacing: -0.6,
                 ),
               ),
@@ -124,7 +122,7 @@ class LocationPermissionScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w400,
-                  color: Color(0xFF64748B),
+                  color: AppColors.slate500,
                   height: 1.5,
                 ),
               ),
@@ -140,7 +138,7 @@ class LocationPermissionScreen extends StatelessWidget {
                     Navigator.pushReplacementNamed(context, AppRoutes.customerHome);
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -150,7 +148,7 @@ class LocationPermissionScreen extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.my_location_rounded, size: 20),
+                      Icon(LucideIcons.locateFixed, size: 20),
                       SizedBox(width: 10),
                       Text('allow_location_access'.tr(context),
                         style: TextStyle(
@@ -175,8 +173,8 @@ class LocationPermissionScreen extends StatelessWidget {
                     Navigator.pushReplacementNamed(context, AppRoutes.customerHome);
                   },
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: const Color(0xFF475569),
-                    side: BorderSide(color: Color(0xFFCBD5E1), width: 1.5),
+                    foregroundColor: AppColors.slate600,
+                    side: BorderSide(color: AppColors.slate300, width: 1.5),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),
@@ -204,7 +202,7 @@ class _MapPatternPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = const Color(0xFF0EA5E9).withOpacity(0.08)
+      ..color = AppColors.accentSky.withOpacity(0.08)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2;
 

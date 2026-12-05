@@ -1,3 +1,6 @@
+import '../../../shared/navigation/bottom_nav_bar.dart';
+import '../../../utils/extensions.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
@@ -9,6 +12,7 @@ import '../../../services/booking_service.dart';
 import '../../../services/job_application_service.dart';
 import '../../../l10n/app_translations.dart';
 import '../../../widgets/language_selector_widget.dart';
+import '../../../widgets/app_loader.dart';
 
 class MyBookingsScreen extends StatefulWidget {
   const MyBookingsScreen({super.key});
@@ -118,35 +122,42 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
   Color _getStatusColor(String status) {
     switch (status.toLowerCase()) {
       case 'pending':
-        return const Color(0xFFD97706); // Amber
+        return AppColors.warningDark; // Amber
       case 'assigned':
       case 'accepted':
-        return const Color(0xFF2563EB); // Blue
+        return AppColors.primary; // Blue
       case 'worker_en_route':
-        return const Color(0xFF6366F1); // Indigo
+        return AppColors.aiAccent; // Indigo
       case 'arrived':
-        return const Color(0xFF8B5CF6); // Purple
+        return AppColors.violet500; // Purple
       case 'in_progress':
-        return const Color(0xFF4F46E5); // Indigo
+        return AppColors.aiDark; // Indigo
       case 'work_completed':
-        return const Color(0xFF0D9488); // Teal
+        return AppColors.teal600; // Teal
       case 'customer_confirmed':
       case 'completed':
-        return const Color(0xFF16A34A); // Green
+        return AppColors.green600; // Green
       case 'cancelled':
-        return const Color(0xFFDC2626); // Red
+        return AppColors.errorDark; // Red
       default:
         return AppColors.textSecondary;
     }
   }
 
+  static String _prettyDate(String? d) {
+    final dt = d == null ? null : DateTime.tryParse(d);
+    if (dt == null) return d ?? 'ASAP';
+    const m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return '${dt.day} ${m[dt.month - 1]} ${dt.year}';
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () {
             if (Navigator.canPop(context)) {
               Navigator.pop(context);
@@ -156,12 +167,12 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
           },
         ),
         title: Text('mybookings'.tr(context).tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
         actions: [
           IconButton(
-            icon: Icon(Icons.language_rounded, color: Color(0xFF2563EB)),
+            icon: Icon(LucideIcons.globe, color: AppColors.primary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
@@ -169,10 +180,10 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
         bottom: TabBar(
           controller: _tabController,
           labelColor: AppColors.primary,
-          unselectedLabelColor: const Color(0xFF64748B),
+          unselectedLabelColor: AppColors.slate500,
           indicatorColor: AppColors.primary,
           indicatorWeight: 3,
-          labelStyle: TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
+          labelStyle: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
           tabs: [
             Tab(text: 'Direct Services'),
             Tab(text: 'Inspection Visits'),
@@ -200,11 +211,11 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                       label: Text(filter),
                       selected: isSelected,
                       selectedColor: AppColors.primary,
-                      backgroundColor: const Color(0xFFF1F5F9),
+                      backgroundColor: AppColors.slate100,
                       labelStyle: TextStyle(
                         fontSize: 12,
                         fontWeight: isSelected ? FontWeight.w800 : FontWeight.w500,
-                        color: isSelected ? Colors.white : const Color(0xFF475569),
+                        color: isSelected ? Colors.white : AppColors.slate600,
                       ),
                       onSelected: (_) {
                         setState(() => _selectedFilter = filter);
@@ -229,20 +240,9 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
           ),
         ],
       ),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.06),
-              blurRadius: 20,
-              offset: const Offset(0, -4),
-            ),
-          ],
-        ),
-        child: BottomNavigationBar(
-          currentIndex: 1,
-          onTap: (index) {
+      bottomNavigationBar: BottomNavBar(
+        currentIndex: 1,
+        onTap: (index) {
             if (index == 1) return;
             switch (index) {
               case 0:
@@ -260,30 +260,6 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                 break;
             }
           },
-          type: BottomNavigationBarType.fixed,          selectedItemColor: AppColors.primary,
-          unselectedItemColor: const Color(0xFF94A3B8),
-          selectedLabelStyle: TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
-          unselectedLabelStyle: TextStyle(fontWeight: FontWeight.w500, fontSize: 12),
-          elevation: 0,
-          items: [
-            BottomNavigationBarItem(
-              icon: Icon(Icons.home_rounded),
-              label: 'home'.tr(context),
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.calendar_today_rounded),
-              label: 'my_bookings'.tr(context),
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.headset_mic_rounded),
-              label: 'support'.tr(context),
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.person_rounded),
-              label: 'profile'.tr(context),
-            ),
-          ],
-        ),
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
@@ -296,7 +272,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
         },
         backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
-        icon: Icon(Icons.add_rounded),
+        icon: Icon(LucideIcons.plus),
         label: Text('book_new_service'.tr(context),
           style: TextStyle(fontWeight: FontWeight.w800),
         ),
@@ -354,7 +330,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('predefined_popular_services'.tr(context),
-                style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppColors.slate900),
               ),
               TextButton(
                 onPressed: () => Navigator.pushNamed(context, AppRoutes.customerCategories),
@@ -388,7 +364,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                      border: Border.all(color: AppColors.slate200),
                       boxShadow: [
                         BoxShadow(color: Colors.black.withValues(alpha: 0.03), blurRadius: 8, offset: const Offset(0, 2)),
                       ],
@@ -401,16 +377,16 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                           srv.name,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
+                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.slate900),
                         ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
                               '₹${srv.basePrice.toStringAsFixed(0)}',
-                              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.primary),
+                              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary),
                             ),
-                            Icon(Icons.arrow_forward_rounded, size: 16, color: AppColors.primary),
+                            Icon(LucideIcons.arrowRight, size: 16, color: AppColors.primary),
                           ],
                         ),
                       ],
@@ -438,19 +414,15 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
         margin: EdgeInsets.only(bottom: 20),
         padding: EdgeInsets.all(16),
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [Color(0xFF0F766E), Color(0xFF14B8A6)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          borderRadius: BorderRadius.circular(18),
+          color: AppColors.teal700,
+          borderRadius: BorderRadius.circular(20),
           boxShadow: [
-            BoxShadow(color: const Color(0xFF0F766E).withValues(alpha: 0.3), blurRadius: 10, offset: const Offset(0, 4)),
+            BoxShadow(color: AppColors.black10, blurRadius: 10, offset: const Offset(0, 4)),
           ],
         ),
         child: Row(
           children: [
-            Icon(Icons.shield_outlined, color: Colors.white, size: 32),
+            Icon(LucideIcons.shield, color: Colors.white, size: 32),
             SizedBox(width: 14),
             Expanded(
               child: Column(
@@ -462,7 +434,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                 ],
               ),
             ),
-            Icon(Icons.arrow_forward_ios_rounded, color: Colors.white, size: 16),
+            Icon(LucideIcons.chevronRight, color: Colors.white, size: 16),
           ],
         ),
       ),
@@ -471,9 +443,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
 
   Widget _buildTabBody(int tabIndex) {
     if (_isLoading) {
-      return Center(
-        child: CircularProgressIndicator(color: AppColors.primary),
-      );
+      return const AppLoader();
     }
 
     if (_errorMessage != null) {
@@ -483,7 +453,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.cloud_off_rounded, size: 56, color: Color(0xFF94A3B8)),
+              Icon(LucideIcons.cloudOff, size: 56, color: AppColors.slate400),
               SizedBox(height: 16),
               Text(
                 _errorMessage!,
@@ -493,7 +463,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
               SizedBox(height: 20),
               ElevatedButton.icon(
                 onPressed: _fetchBookings,
-                icon: Icon(Icons.refresh_rounded),
+                icon: Icon(LucideIcons.refreshCw),
                 label: Text('retry'.tr(context)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
@@ -525,10 +495,10 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                 Container(
                   padding: EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: Color(0xFFEFF6FF),
+                    color: AppColors.primarySurface,
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(Icons.calendar_today_outlined, size: 48, color: AppColors.primary),
+                  child: Icon(LucideIcons.calendar, size: 48, color: AppColors.primary),
                 ),
                 SizedBox(height: 20),
                 Text(
@@ -543,6 +513,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 13),
                 ),
+                if (tabIndex == 1) ...[
                 SizedBox(height: 24),
                 ElevatedButton(
                   onPressed: () {
@@ -557,7 +528,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                     }
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: tabIndex == 1 ? const Color(0xFF0F766E) : AppColors.primary,
+                    backgroundColor: tabIndex == 1 ? AppColors.teal700 : AppColors.primary,
                     foregroundColor: Colors.white,
                     padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -567,6 +538,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                 ),
+                ],
               ],
             ),
           ),
@@ -578,7 +550,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
       onRefresh: _fetchBookings,
       color: AppColors.primary,
       child: ListView.builder(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 104),
         physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
         itemCount: bookings.length + 1,
         itemBuilder: (context, index) {
@@ -594,8 +566,8 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
             padding: EdgeInsets.all(18),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(22),
-              border: Border.all(color: const Color(0xFFE2E8F0)),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: AppColors.slate200),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.03),
@@ -618,16 +590,16 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                         children: [
                           Text(
                             b.bookingNumber,
-                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.primary),
+                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary),
                           ),
                           Container(
                             padding: EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                             decoration: BoxDecoration(
                               color: b.bookingType == 'inspection_request'
-                                  ? const Color(0xFFFEF3C7)
+                                  ? AppColors.warningSurface
                                   : b.bookingType == 'custom_service'
-                                      ? const Color(0xFFFFF7ED)
-                                      : const Color(0xFFF1F5F9),
+                                      ? AppColors.orange50
+                                      : AppColors.slate100,
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
@@ -640,9 +612,9 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                                 fontSize: 10,
                                 fontWeight: FontWeight.bold,
                                 color: b.bookingType == 'inspection_request'
-                                    ? const Color(0xFFD97706)
+                                    ? AppColors.warningDark
                                     : b.bookingType == 'custom_service'
-                                        ? const Color(0xFFEA580C)
+                                        ? AppColors.orange600
                                         : AppColors.textSecondary,
                               ),
                             ),
@@ -660,8 +632,8 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                       child: Text(
                         b.isWorkCompleted
                             ? 'AWAITING CONFIRMATION'
-                            : b.status.toUpperCase().replaceAll('_', ' '),
-                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: statusColor),
+                            : b.status.humanized,
+                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: statusColor),
                       ),
                     ),
                   ],
@@ -669,27 +641,35 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                 SizedBox(height: 12),
                 Text(
                   b.serviceSnapshot.name,
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                 ),
                 SizedBox(height: 6),
                 Row(
                   children: [
-                    Icon(Icons.location_on_outlined, size: 16),
-                    SizedBox(width: 4),
+                    const Icon(LucideIcons.mapPin, size: 15, color: AppColors.textSecondary),
+                    const SizedBox(width: 6),
                     Expanded(
                       child: Text(
                         '${b.addressSnapshot.label} • ${b.addressSnapshot.city}',
-                        style: TextStyle(fontSize: 12),
+                        style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
                         overflow: TextOverflow.ellipsis,
                         maxLines: 1,
                       ),
                     ),
-                    SizedBox(width: 8),
-                    Icon(Icons.schedule_rounded, size: 16),
-                    SizedBox(width: 4),
-                    Text(
-                      '${b.scheduledDate ?? 'ASAP'} ${b.scheduledTime != null ? '• ${b.scheduledTime}' : ''}',
-                      style: TextStyle(fontSize: 12),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Row(
+                  children: [
+                    const Icon(LucideIcons.clock, size: 15, color: AppColors.textSecondary),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        '${_prettyDate(b.scheduledDate)}${b.scheduledTime != null ? ' • ${b.scheduledTime}' : ''}',
+                        style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
+                      ),
                     ),
                   ],
                 ),
@@ -698,17 +678,17 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                   Container(
                     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF0FDF4),
+                      color: AppColors.green50,
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: const Color(0xFF86EFAC)),
+                      border: Border.all(color: AppColors.green300),
                     ),
                     child: Row(
                       children: [
-                        Icon(Icons.verified_rounded, size: 16, color: Color(0xFF0D9488)),
+                        Icon(LucideIcons.badgeCheck, size: 16, color: AppColors.teal600),
                         SizedBox(width: 8),
                         Expanded(
                           child: Text('work_completed_by_worker_tap'.tr(context),
-                            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF115E59)),
+                            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.teal800),
                           ),
                         ),
                       ],
@@ -724,20 +704,20 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                     child: Container(
                       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEFF6FF),
+                        color: AppColors.primarySurface,
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: const Color(0xFFBFDBFE)),
+                        border: Border.all(color: AppColors.primaryBorder),
                       ),
                       child: Row(
                         children: [
-                          Icon(Icons.people_alt_rounded, size: 15, color: Color(0xFF2563EB)),
+                          Icon(LucideIcons.users, size: 15, color: AppColors.primary),
                           SizedBox(width: 8),
                           Text(
                             '${b.applicantCount} worker${b.applicantCount == 1 ? '' : 's'} have applied — View Applicants',
-                            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF1D4ED8)),
+                            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primaryDark),
                           ),
                           Spacer(),
-                          Icon(Icons.arrow_forward_ios_rounded, size: 12, color: Color(0xFF2563EB)),
+                          Icon(LucideIcons.chevronRight, size: 12, color: AppColors.primary),
                         ],
                       ),
                     ),
@@ -748,30 +728,30 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                   Container(
                     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFFFBEB),
+                      color: AppColors.amber50,
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: const Color(0xFFFDE68A)),
+                      border: Border.all(color: AppColors.amber200),
                     ),
                     child: Row(
                       children: [
-                        Icon(Icons.hourglass_empty_rounded, size: 15, color: Color(0xFFD97706)),
+                        Icon(LucideIcons.hourglass, size: 15, color: AppColors.warningDark),
                         SizedBox(width: 8),
                         Text('looking_for_available_workers_nearby'.tr(context),
-                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF92400E)),
+                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.amber800),
                         ),
                       ],
                     ),
                   ),
                 ],
                 SizedBox(height: 14),
-                Divider(color: Color(0xFFF1F5F9), height: 1),
+                Divider(color: AppColors.slate100, height: 1),
                 SizedBox(height: 12),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
                       '₹${b.estimatedPrice?.toStringAsFixed(0) ?? '0'}',
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppColors.primary),
+                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.primary),
                     ),
                     Row(
                       children: [
@@ -789,10 +769,10 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                                   _fetchBookings();
                                 }
                               },
-                              icon: const Icon(Icons.delete_outline_rounded, size: 16, color: Color(0xFFEF4444)),
-                              label: const Text('Cancel', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFFEF4444))),
+                              icon: const Icon(LucideIcons.trash2, size: 16, color: AppColors.error),
+                              label: const Text('Cancel', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.error)),
                               style: OutlinedButton.styleFrom(
-                                side: const BorderSide(color: Color(0xFFFCA5A5)),
+                                side: const BorderSide(color: AppColors.red300),
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                               ),
@@ -807,14 +787,14 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                             ).then((_) => _fetchBookings());
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: b.isWorkCompleted ? const Color(0xFF0D9488) : const Color(0xFFEFF6FF),
+                            backgroundColor: b.isWorkCompleted ? AppColors.teal600 : AppColors.primarySurface,
                             foregroundColor: b.isWorkCompleted ? Colors.white : AppColors.primary,
                             elevation: 0,
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           ),
                           child: Text(
                             b.isWorkCompleted ? 'Confirm Work' : 'View Details',
-                            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+                            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                           ),
                         ),
                       ],
@@ -900,7 +880,7 @@ class _CustomerApplicantsModalState extends State<_CustomerApplicantsModal> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Worker accepted successfully! Booking is now assigned.'),
-          backgroundColor: Color(0xFF10B981),
+          backgroundColor: AppColors.success,
         ),
       );
       widget.onAccepted();
@@ -910,7 +890,7 @@ class _CustomerApplicantsModalState extends State<_CustomerApplicantsModal> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Failed to accept worker: $e'),
-          backgroundColor: Color(0xFFEF4444),
+          backgroundColor: AppColors.error,
         ),
       );
       setState(() {
@@ -934,7 +914,7 @@ class _CustomerApplicantsModalState extends State<_CustomerApplicantsModal> {
             width: 40,
             height: 4,
             decoration: BoxDecoration(
-              color: Colors.grey.shade300,
+              color: AppColors.slate300,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -945,10 +925,10 @@ class _CustomerApplicantsModalState extends State<_CustomerApplicantsModal> {
               children: [
                 Text(
                   'Job Applicants',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF1F2937)),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.slate800),
                 ),
                 IconButton(
-                  icon: Icon(Icons.close, color: Colors.grey),
+                  icon: Icon(LucideIcons.x, color: AppColors.slate400),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
               ],
@@ -957,14 +937,14 @@ class _CustomerApplicantsModalState extends State<_CustomerApplicantsModal> {
           Divider(height: 1),
           Expanded(
             child: _loading
-                ? Center(child: CircularProgressIndicator())
+                ? const AppLoader()
                 : _error != null
                     ? Center(
                         child: Padding(
                           padding: EdgeInsets.all(16),
                           child: Text(
                             _error!,
-                            style: TextStyle(color: Colors.red),
+                            style: TextStyle(color: AppColors.error),
                             textAlign: TextAlign.center,
                           ),
                         ),
@@ -973,7 +953,7 @@ class _CustomerApplicantsModalState extends State<_CustomerApplicantsModal> {
                         ? Center(
                             child: Text(
                               'No applicants yet.',
-                              style: TextStyle(color: Colors.grey),
+                              style: TextStyle(color: AppColors.slate400),
                             ),
                           )
                         : ListView.separated(
@@ -993,10 +973,10 @@ class _CustomerApplicantsModalState extends State<_CustomerApplicantsModal> {
                               return Container(
                                 padding: EdgeInsets.all(14),
                                 decoration: BoxDecoration(
-                                  color: isAccepted ? Color(0xFFECFDF5) : Colors.white,
+                                  color: isAccepted ? AppColors.emerald50 : Colors.white,
                                   borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
-                                    color: isAccepted ? Color(0xFFA7F3D0) : Colors.grey.shade200,
+                                    color: isAccepted ? AppColors.emerald200 : AppColors.slate200,
                                   ),
                                 ),
                                 child: Column(
@@ -1005,7 +985,7 @@ class _CustomerApplicantsModalState extends State<_CustomerApplicantsModal> {
                                     Row(
                                       children: [
                                         CircleAvatar(
-                                          backgroundColor: Color(0xFF2563EB),
+                                          backgroundColor: AppColors.primary,
                                           child: Text(
                                             workerName.isNotEmpty ? workerName[0].toUpperCase() : 'W',
                                             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
@@ -1018,13 +998,13 @@ class _CustomerApplicantsModalState extends State<_CustomerApplicantsModal> {
                                             children: [
                                               Text(
                                                 workerName,
-                                                style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF1F2937)),
+                                                style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppColors.slate800),
                                               ),
                                               if (skills.isNotEmpty) ...[
                                                 SizedBox(height: 2),
                                                 Text(
                                                   'Skills: ${skills.join(', ')}',
-                                                  style: TextStyle(fontSize: 12, color: Color(0xFF6B7280)),
+                                                  style: TextStyle(fontSize: 12, color: AppColors.slate500),
                                                 ),
                                               ],
                                             ],
@@ -1034,22 +1014,22 @@ class _CustomerApplicantsModalState extends State<_CustomerApplicantsModal> {
                                           padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                           decoration: BoxDecoration(
                                             color: isAccepted
-                                                ? Color(0xFFD1FAE5)
+                                                ? AppColors.successSurface
                                                 : isPending
-                                                    ? Color(0xFFEFF6FF)
-                                                    : Color(0xFFF3F4F6),
+                                                    ? AppColors.primarySurface
+                                                    : AppColors.slate100,
                                             borderRadius: BorderRadius.circular(6),
                                           ),
                                           child: Text(
-                                            status.toUpperCase(),
+                                            status.humanized,
                                             style: TextStyle(
                                               fontSize: 10,
                                               fontWeight: FontWeight.bold,
                                               color: isAccepted
-                                                  ? Color(0xFF047857)
+                                                  ? AppColors.emerald700
                                                   : isPending
-                                                      ? Color(0xFF1D4ED8)
-                                                      : Color(0xFF6B7280),
+                                                      ? AppColors.primaryDark
+                                                      : AppColors.slate500,
                                             ),
                                           ),
                                         ),
@@ -1059,7 +1039,7 @@ class _CustomerApplicantsModalState extends State<_CustomerApplicantsModal> {
                                       SizedBox(height: 8),
                                       Text(
                                         'Note: ${app['cover_letter']}',
-                                        style: TextStyle(fontSize: 12, fontStyle: FontStyle.italic, color: Color(0xFF4B5563)),
+                                        style: TextStyle(fontSize: 12, fontStyle: FontStyle.italic, color: AppColors.slate600),
                                       ),
                                     ],
                                     if (isPending) ...[
@@ -1069,7 +1049,7 @@ class _CustomerApplicantsModalState extends State<_CustomerApplicantsModal> {
                                         child: ElevatedButton(
                                           onPressed: _acceptingAppId != null ? null : () => _handleAccept(appId),
                                           style: ElevatedButton.styleFrom(
-                                            backgroundColor: Color(0xFF10B981),
+                                            backgroundColor: AppColors.success,
                                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                                             padding: EdgeInsets.symmetric(vertical: 10),
                                           ),

@@ -1,6 +1,8 @@
 // File:
 // lib/customer/normal_booking/price_estimation/price_estimation_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../services/ai_service.dart';
@@ -57,16 +59,16 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
 
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Column(
           children: [
             Text('step_4_of_4'.tr(context),
-              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF2563EB)),
+              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary),
             ),
             Text('price_estimation'.tr(context),
-              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.slate900),
             ),
           ],
         ),
@@ -86,15 +88,15 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
                     margin: EdgeInsets.only(bottom: 16),
                     padding: EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF5F3FF),
+                      color: AppColors.aiSurface,
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: const Color(0xFFDDD6FE)),
+                      border: Border.all(color: AppColors.violet200),
                     ),
                     child: Row(
                       children: [
-                        SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF7C3AED))),
+                        SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.violet600)),
                         SizedBox(width: 10),
-                        Text('getting_ai_price_recommendation'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF7C3AED))),
+                        Text('getting_ai_price_recommendation'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.violet600)),
                       ],
                     ),
                   )
@@ -103,29 +105,25 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
                     margin: EdgeInsets.only(bottom: 16),
                     padding: EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFF7C3AED), Color(0xFF6D28D9)],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
+                      color: AppColors.violet600,
                       borderRadius: BorderRadius.circular(16),
                       boxShadow: [
-                        BoxShadow(color: const Color(0xFF7C3AED).withOpacity(0.25), blurRadius: 12, offset: const Offset(0, 4)),
+                        BoxShadow(color: AppColors.black10, blurRadius: 12, offset: const Offset(0, 4)),
                       ],
                     ),
                     child: Row(
                       children: [
-                        Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 20),
+                        Icon(LucideIcons.sparkles, color: Colors.white, size: 20),
                         SizedBox(width: 10),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('ai_smart_price'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFFEDE9FE))),
+                              Text('ai_smart_price'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.violet100)),
                               SizedBox(height: 2),
                               Text(
                                 '₹${(_aiEstimate!['estimated_price'] as num?)?.toStringAsFixed(0) ?? 'N/A'} — ₹${(_aiEstimate!['price_range_max'] as num?)?.toStringAsFixed(0) ?? 'N/A'}',
-                                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: Colors.white),
+                                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Colors.white),
                               ),
                             ],
                           ),
@@ -135,7 +133,7 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
                           decoration: BoxDecoration(color: Colors.white.withOpacity(0.2), borderRadius: BorderRadius.circular(8)),
                           child: Text(
                             '${(_aiEstimate!['confidence_score'] as num? ?? 0.0) * 100 >= 1 ? ((_aiEstimate!['confidence_score'] as num) * 100).toStringAsFixed(0) : '85'}% Conf.',
-                            style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Colors.white),
+                            style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white),
                           ),
                         ),
                       ],
@@ -147,15 +145,11 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
                 Container(
                   padding: EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF1E40AF), Color(0xFF2563EB)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
+                    color: AppColors.primaryDeep,
                     borderRadius: BorderRadius.circular(24),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF2563EB).withOpacity(0.28),
+                        color: AppColors.black10,
                         blurRadius: 16,
                         offset: const Offset(0, 8),
                       ),
@@ -168,16 +162,16 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('estimated_total'.tr(context),
-                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFFDBEAFE)),
+                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.primaryTint),
                           ),
                           SizedBox(height: 4),
                           Text(
                             '₹${totalEstimated.toStringAsFixed(0)}',
-                            style: TextStyle(fontSize: 32, fontWeight: FontWeight.w900, color: Colors.white),
+                            style: TextStyle(fontSize: 32, fontWeight: FontWeight.w700, color: Colors.white),
                           ),
                           SizedBox(height: 4),
                           Text('pay_after_service_completion'.tr(context),
-                            style: TextStyle(fontSize: 11, color: Color(0xFF93C5FD)),
+                            style: TextStyle(fontSize: 11, color: AppColors.blue300),
                           ),
                         ],
                       ),
@@ -187,7 +181,7 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
                           color: Colors.white.withOpacity(0.15),
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(Icons.account_balance_wallet_rounded, color: Colors.white, size: 36),
+                        child: Icon(LucideIcons.wallet, color: Colors.white, size: 36),
                       ),
                     ],
                   ),
@@ -197,28 +191,33 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
 
                 // ── Coupon / Promo Code Box ────────────────────────────
                 Text('discount_coupon_promo_code'.tr(context),
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFF0F172A)),
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900),
                 ),
                 SizedBox(height: 10),
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 14, vertical: 4),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF8FAFC),
+                    color: AppColors.slate50,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: const Color(0xFFE2E8F0), width: 1.5),
+                    border: Border.all(color: AppColors.slate200, width: 1.5),
                   ),
                   child: Row(
                     children: [
-                      Icon(Icons.local_offer_rounded, color: Color(0xFF2563EB), size: 20),
+                      Icon(LucideIcons.tag, color: AppColors.primary, size: 20),
                       SizedBox(width: 10),
                       Expanded(
                         child: TextField(
                           controller: _promoController,
-                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Color(0xFF0F172A)),
+                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900),
                           decoration: const InputDecoration(
                             hintText: 'Enter Coupon Code',
-                            hintStyle: TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
+                            hintStyle: TextStyle(fontSize: 13, color: AppColors.slate400),
                             border: InputBorder.none,
+                            enabledBorder: InputBorder.none,
+                            focusedBorder: InputBorder.none,
+                            errorBorder: InputBorder.none,
+                            disabledBorder: InputBorder.none,
+                            filled: false,
                           ),
                         ),
                       ),
@@ -227,7 +226,7 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
                           setState(() => _isCouponApplied = !_isCouponApplied);
                         },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: _isCouponApplied ? const Color(0xFFEF4444) : const Color(0xFF2563EB),
+                          backgroundColor: _isCouponApplied ? AppColors.error : AppColors.primary,
                           foregroundColor: Colors.white,
                           elevation: 0,
                           padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -247,7 +246,7 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
                   Padding(
                     padding: EdgeInsets.only(left: 4.0),
                     child: Text('ally50_applied_saved_100'.tr(context),
-                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF16A34A)),
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.green600),
                     ),
                   ),
                 ],
@@ -256,7 +255,7 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
 
                 // ── Detailed Price Breakdown ──────────────────────────
                 Text('price_breakdown'.tr(context),
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
                 ),
                 SizedBox(height: 14),
 
@@ -265,7 +264,7 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.slate200),
                   ),
                   child: Column(
                     children: [
@@ -281,7 +280,7 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
                         _buildPriceRow('Promo Discount (ALLY50)', '-₹$discount', isDiscount: true),
                       ],
                       SizedBox(height: 14),
-                      Divider(color: Color(0xFFF1F5F9), height: 1),
+                      Divider(color: AppColors.slate100, height: 1),
                       SizedBox(height: 14),
                       _buildPriceRow('Total Estimated Payable', '₹${totalEstimated.toStringAsFixed(0)}', isTotal: true),
                     ],
@@ -294,25 +293,25 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
                 Container(
                   padding: EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFFFBEB),
-                    borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: const Color(0xFFFCD34D)),
+                    color: AppColors.amber50,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: AppColors.amber300),
                   ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.warning_amber_rounded, color: Color(0xFFD97706), size: 22),
+                      Icon(LucideIcons.triangleAlert, color: AppColors.warningDark, size: 22),
                       SizedBox(width: 12),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text('important_notice'.tr(context),
-                              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: Color(0xFFB45309)),
+                              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.amber700),
                             ),
                             SizedBox(height: 4),
                             Text('final_price_may_vary_depending'.tr(context),
-                              style: TextStyle(fontSize: 12, color: Color(0xFF92400E), height: 1.4),
+                              style: TextStyle(fontSize: 12, color: AppColors.amber800, height: 1.4),
                             ),
                           ],
                         ),
@@ -345,7 +344,7 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
                 child: ElevatedButton(
                   onPressed: () => Navigator.pushNamed(context, AppRoutes.bookingAddress),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -357,7 +356,7 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
                         style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                       ),
                       SizedBox(width: 8),
-                      Icon(Icons.arrow_forward_rounded, size: 20),
+                      Icon(LucideIcons.arrowRight, size: 20),
                     ],
                   ),
                 ),
@@ -378,7 +377,7 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
           style: TextStyle(
             fontSize: isTotal ? 15 : 13,
             fontWeight: isTotal ? FontWeight.w800 : FontWeight.w500,
-            color: isTotal ? const Color(0xFF0F172A) : (isDiscount ? const Color(0xFF16A34A) : const Color(0xFF475569)),
+            color: isTotal ? AppColors.slate900 : (isDiscount ? AppColors.green600 : AppColors.slate600),
           ),
         ),
         Text(
@@ -387,8 +386,8 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
             fontSize: isTotal ? 18 : 14,
             fontWeight: isTotal || isDiscount ? FontWeight.w800 : FontWeight.w700,
             color: isTotal
-                ? const Color(0xFF2563EB)
-                : (isDiscount ? const Color(0xFF16A34A) : const Color(0xFF0F172A)),
+                ? AppColors.primary
+                : (isDiscount ? AppColors.green600 : AppColors.slate900),
           ),
         ),
       ],
