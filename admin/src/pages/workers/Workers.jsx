@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import Avatar from '../../components/common/Avatar';
 import { Link } from 'react-router-dom';
 import {
   Search,
@@ -131,15 +132,15 @@ export default function Workers() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => alert('Exporting worker database...')}
-            className="flex items-center gap-2 bg-white hover:bg-[#F8FAFC] text-[#0F172A] px-3.5 py-2 rounded-xl border border-[#E2E8F0] shadow-xs text-xs font-bold transition-colors"
+            className="flex items-center gap-2 bg-white hover:bg-n50 text-n900 px-3.5 py-2 rounded-xl border border-n200 shadow-xs text-xs font-bold transition-colors"
           >
-            <Download className="w-4 h-4 text-[#2563EB]" />
+            <Download className="w-4 h-4 text-primary" />
             <span>Export</span>
           </button>
 
           <button
             onClick={() => alert('Add Worker form modal placeholder.')}
-            className="flex items-center gap-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-4 py-2 rounded-xl shadow-xs text-xs font-bold transition-colors"
+            className="flex items-center gap-2 bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-xl shadow-xs text-xs font-bold transition-colors"
           >
             <UserPlus className="w-4 h-4" />
             <span>Add Worker</span>
@@ -149,7 +150,7 @@ export default function Workers() {
     >
       <div className="space-y-6">
         {/* ── Summary Cards ────────────────────────────────────────── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
           <StatCard
             title="Total Workers"
             value="3,240"
@@ -157,8 +158,8 @@ export default function Workers() {
             changeType="positive"
             description="Onboarded pros"
             icon={HardHat}
-            iconBg="bg-[#EFF6FF]"
-            iconColor="text-[#2563EB]"
+            iconBg="bg-primary-surface"
+            iconColor="text-primary"
           />
           <StatCard
             title="Verified"
@@ -167,8 +168,8 @@ export default function Workers() {
             changeType="positive"
             description="KYC approved"
             icon={BadgeCheck}
-            iconBg="bg-[#DCFCE7]"
-            iconColor="text-[#16A34A]"
+            iconBg="bg-success-surface"
+            iconColor="text-success"
           />
           <StatCard
             title="Pending KYC"
@@ -177,8 +178,8 @@ export default function Workers() {
             changeType="warning"
             description="In queue"
             icon={Clock}
-            iconBg="bg-[#FEF3C7]"
-            iconColor="text-[#D97706]"
+            iconBg="bg-warning-surface"
+            iconColor="text-warning"
           />
           <StatCard
             title="Suspended"
@@ -187,8 +188,8 @@ export default function Workers() {
             changeType="danger"
             description="Restricted"
             icon={UserMinus}
-            iconBg="bg-[#FEE2E2]"
-            iconColor="text-[#EF4444]"
+            iconBg="bg-danger-surface"
+            iconColor="text-danger"
           />
           <StatCard
             title="Online Now"
@@ -197,34 +198,34 @@ export default function Workers() {
             changeType="positive"
             description="Ready for jobs"
             icon={Circle}
-            iconBg="bg-[#ECFDF5]"
-            iconColor="text-[#10B981]"
+            iconBg="bg-success-surface"
+            iconColor="text-success"
           />
         </div>
 
         {/* ── Search & Filters Bar ──────────────────────────────────── */}
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-xs flex flex-col lg:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-n200 p-4 shadow-xs flex flex-col lg:flex-row items-center justify-between gap-4">
           {/* Search Input */}
           <div className="relative w-full lg:w-80">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8]" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-n400" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search worker by name, phone, profession..."
-              className="w-full pl-10 pr-4 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB]"
+              className="w-full pl-10 pr-4 py-2 bg-n50 border border-n200 rounded-xl text-xs text-n900 placeholder-n400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
             />
           </div>
 
           {/* Filters Grid */}
           <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
             {/* Profession */}
-            <div className="flex items-center gap-1.5 bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1.5 rounded-xl text-xs">
-              <span className="text-[#64748B] font-semibold">Trade:</span>
+            <div className="flex items-center gap-1.5 bg-n50 border border-n200 px-3 py-1.5 rounded-xl text-xs">
+              <span className="text-n500 font-semibold">Trade:</span>
               <select
                 value={professionFilter}
                 onChange={(e) => setProfessionFilter(e.target.value)}
-                className="bg-transparent font-bold text-[#0F172A] focus:outline-none cursor-pointer"
+                className="bg-transparent font-bold text-n900 focus:outline-none cursor-pointer"
               >
                 <option value="All">All Trades</option>
                 <option value="Electrician">Electrician</option>
@@ -238,12 +239,12 @@ export default function Workers() {
             </div>
 
             {/* Verification Status */}
-            <div className="flex items-center gap-1.5 bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1.5 rounded-xl text-xs">
-              <span className="text-[#64748B] font-semibold">KYC:</span>
+            <div className="flex items-center gap-1.5 bg-n50 border border-n200 px-3 py-1.5 rounded-xl text-xs">
+              <span className="text-n500 font-semibold">KYC:</span>
               <select
                 value={verificationFilter}
                 onChange={(e) => setVerificationFilter(e.target.value)}
-                className="bg-transparent font-bold text-[#0F172A] focus:outline-none cursor-pointer"
+                className="bg-transparent font-bold text-n900 focus:outline-none cursor-pointer"
               >
                 <option value="All">All Verification</option>
                 <option value="Verified">Verified</option>
@@ -253,12 +254,12 @@ export default function Workers() {
             </div>
 
             {/* Account Status */}
-            <div className="flex items-center gap-1.5 bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1.5 rounded-xl text-xs">
-              <span className="text-[#64748B] font-semibold">Account:</span>
+            <div className="flex items-center gap-1.5 bg-n50 border border-n200 px-3 py-1.5 rounded-xl text-xs">
+              <span className="text-n500 font-semibold">Account:</span>
               <select
                 value={accountStatusFilter}
                 onChange={(e) => setAccountStatusFilter(e.target.value)}
-                className="bg-transparent font-bold text-[#0F172A] focus:outline-none cursor-pointer"
+                className="bg-transparent font-bold text-n900 focus:outline-none cursor-pointer"
               >
                 <option value="All">All Statuses</option>
                 <option value="Active">Active</option>
@@ -268,12 +269,12 @@ export default function Workers() {
             </div>
 
             {/* Availability */}
-            <div className="flex items-center gap-1.5 bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1.5 rounded-xl text-xs">
-              <span className="text-[#64748B] font-semibold">Duty:</span>
+            <div className="flex items-center gap-1.5 bg-n50 border border-n200 px-3 py-1.5 rounded-xl text-xs">
+              <span className="text-n500 font-semibold">Duty:</span>
               <select
                 value={availabilityFilter}
                 onChange={(e) => setAvailabilityFilter(e.target.value)}
-                className="bg-transparent font-bold text-[#0F172A] focus:outline-none cursor-pointer"
+                className="bg-transparent font-bold text-n900 focus:outline-none cursor-pointer"
               >
                 <option value="All">All Duty</option>
                 <option value="Online">Online</option>
@@ -285,11 +286,11 @@ export default function Workers() {
 
         {/* ── Worker Table ──────────────────────────────────────────── */}
         {filteredWorkers.length > 0 ? (
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-xs overflow-hidden">
+          <div className="bg-white rounded-xl border border-n200 shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#64748B] font-bold uppercase tracking-wider">
+                  <tr className="bg-n50 border-b border-n200 text-n500 font-bold">
                     <th className="py-3.5 px-4">Worker</th>
                     <th className="py-3.5 px-4">Profession</th>
                     <th className="py-3.5 px-4">Service Area</th>
@@ -302,25 +303,21 @@ export default function Workers() {
                     <th className="py-3.5 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F1F5F9] font-medium text-[#0F172A]">
+                <tbody className="divide-y divide-n100 font-medium text-n900">
                   {filteredWorkers.map((worker) => (
                     <tr
                       key={worker.id}
-                      className="hover:bg-[#F8FAFC] transition-colors group"
+                      className="hover:bg-n50 transition-colors group"
                     >
                       {/* Worker Photo & Name */}
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
-                          <img
-                            src={worker.photo}
-                            alt={worker.name}
-                            className="w-9 h-9 rounded-xl object-cover ring-1 ring-[#E2E8F0]"
-                          />
+                          <Avatar src={worker.photo} name={worker.name} className="w-9 h-9 rounded-xl object-cover ring-1 ring-n200" />
                           <div>
-                            <p className="font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+                            <p className="font-bold text-n900 group-hover:text-primary transition-colors">
                               {worker.name}
                             </p>
-                            <p className="text-[10px] text-[#64748B] font-semibold">
+                            <p className="text-[11px] text-n500 font-semibold">
                               {worker.id}
                             </p>
                           </div>
@@ -328,21 +325,21 @@ export default function Workers() {
                       </td>
 
                       {/* Profession */}
-                      <td className="py-3.5 px-4 font-bold text-[#2563EB]">
+                      <td className="py-3.5 px-4 font-bold text-primary">
                         {worker.profession}
                       </td>
 
                       {/* Service Area */}
-                      <td className="py-3.5 px-4 text-[#475569]">
+                      <td className="py-3.5 px-4 text-n600">
                         {worker.serviceArea}
                       </td>
 
                       {/* Rating */}
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-1 font-bold">
-                          <Star className="w-3.5 h-3.5 fill-[#EAB308] text-[#EAB308]" />
+                          <Star className="w-3.5 h-3.5 fill-warning text-warning" />
                           <span>{worker.rating}</span>
-                          <span className="text-[10px] text-[#94A3B8] font-normal">
+                          <span className="text-[11px] text-n400 font-normal">
                             ({worker.reviewsCount})
                           </span>
                         </div>
@@ -350,13 +347,13 @@ export default function Workers() {
 
                       {/* Completed Jobs */}
                       <td className="py-3.5 px-4 text-center">
-                        <span className="px-2.5 py-1 rounded-lg bg-[#F1F5F9] text-[#0F172A] font-extrabold text-xs">
+                        <span className="px-2.5 py-1 rounded-lg bg-n100 text-n900 font-bold text-xs">
                           {worker.jobsCompleted}
                         </span>
                       </td>
 
                       {/* Lifetime Earnings */}
-                      <td className="py-3.5 px-4 font-black text-[#0F172A]">
+                      <td className="py-3.5 px-4 font-bold text-n900">
                         {worker.lifetimeEarnings != null ? `₹${worker.lifetimeEarnings.toLocaleString()}` : '—'}
                       </td>
 
@@ -391,7 +388,7 @@ export default function Workers() {
                             onClick={() =>
                               alert(`Reviewing KYC verification for ${worker.name}...`)
                             }
-                            className="p-1.5 rounded-lg text-[#2563EB] hover:bg-[#EFF6FF] transition-colors font-bold text-xs flex items-center gap-1"
+                            className="p-1.5 rounded-lg text-primary hover:bg-primary-surface transition-colors font-bold text-xs flex items-center gap-1"
                             title="Review Verification"
                           >
                             <BadgeCheck className="w-4 h-4" />
@@ -405,7 +402,7 @@ export default function Workers() {
                                   activeMenuId === worker.id ? null : worker.id
                                 )
                               }
-                              className="p-1.5 rounded-lg text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
+                              className="p-1.5 rounded-lg text-n500 hover:text-n900 hover:bg-n100"
                               aria-label="Actions"
                             >
                               <MoreVertical className="w-4 h-4" />
@@ -414,7 +411,7 @@ export default function Workers() {
                             {/* Dropdown Menu */}
                             {activeMenuId === worker.id && (
                               <div
-                                className="absolute right-0 mt-1 w-44 bg-white rounded-xl border border-[#E2E8F0] shadow-xl py-1 z-30 text-left animate-in fade-in zoom-in-95 duration-100"
+                                className="absolute right-0 mt-1 w-44 bg-white rounded-xl border border-n200 shadow-lift py-1 z-30 text-left animate-in fade-in zoom-in-95 duration-100"
                                 onMouseLeave={() => setActiveMenuId(null)}
                               >
                                 <button
@@ -422,9 +419,9 @@ export default function Workers() {
                                     setActiveMenuId(null);
                                     alert(`Viewing profile for ${worker.name}`);
                                   }}
-                                  className="w-full px-3 py-2 text-xs font-semibold text-[#475569] hover:bg-[#F8FAFC] flex items-center gap-2"
+                                  className="w-full px-3 py-2 text-xs font-semibold text-n600 hover:bg-n50 flex items-center gap-2"
                                 >
-                                  <Eye className="w-3.5 h-3.5 text-[#2563EB]" />
+                                  <Eye className="w-3.5 h-3.5 text-primary" />
                                   View Details
                                 </button>
 
@@ -434,7 +431,7 @@ export default function Workers() {
                                       setActiveMenuId(null);
                                       handleUpdateAccountStatus(worker.id, 'Active');
                                     }}
-                                    className="w-full px-3 py-2 text-xs font-semibold text-[#16A34A] hover:bg-[#DCFCE7] flex items-center gap-2"
+                                    className="w-full px-3 py-2 text-xs font-semibold text-success hover:bg-success-surface flex items-center gap-2"
                                   >
                                     <CheckCircle2 className="w-3.5 h-3.5" />
                                     Unsuspend Worker
@@ -454,7 +451,7 @@ export default function Workers() {
                                           handleUpdateAccountStatus(worker.id, 'Suspended'),
                                       });
                                     }}
-                                    className="w-full px-3 py-2 text-xs font-semibold text-[#D97706] hover:bg-[#FEF3C7] flex items-center gap-2"
+                                    className="w-full px-3 py-2 text-xs font-semibold text-warning hover:bg-warning-surface flex items-center gap-2"
                                   >
                                     <UserMinus className="w-3.5 h-3.5" />
                                     Suspend Worker
@@ -467,7 +464,7 @@ export default function Workers() {
                                       setActiveMenuId(null);
                                       handleUpdateAccountStatus(worker.id, 'Active');
                                     }}
-                                    className="w-full px-3 py-2 text-xs font-semibold text-[#16A34A] hover:bg-[#DCFCE7] flex items-center gap-2"
+                                    className="w-full px-3 py-2 text-xs font-semibold text-success hover:bg-success-surface flex items-center gap-2"
                                   >
                                     <CheckCircle2 className="w-3.5 h-3.5" />
                                     Unblock Worker
@@ -487,7 +484,7 @@ export default function Workers() {
                                           handleUpdateAccountStatus(worker.id, 'Blocked'),
                                       });
                                     }}
-                                    className="w-full px-3 py-2 text-xs font-semibold text-[#EF4444] hover:bg-[#FEF2F2] flex items-center gap-2"
+                                    className="w-full px-3 py-2 text-xs font-semibold text-danger hover:bg-danger-surface flex items-center gap-2"
                                   >
                                     <UserX className="w-3.5 h-3.5" />
                                     Block Worker
@@ -505,25 +502,25 @@ export default function Workers() {
             </div>
 
             {/* Pagination Footer */}
-            <div className="p-4 border-t border-[#F1F5F9] bg-[#F8FAFC] flex items-center justify-between text-xs text-[#64748B]">
+            <div className="p-4 border-t border-n100 bg-n50 flex items-center justify-between text-xs text-n500">
               <span>
-                Showing <strong className="text-[#0F172A]">1-{filteredWorkers.length}</strong> of{' '}
-                <strong className="text-[#0F172A]">{filteredWorkers.length}</strong> workers
+                Showing <strong className="text-n900">1-{filteredWorkers.length}</strong> of{' '}
+                <strong className="text-n900">{filteredWorkers.length}</strong> workers
               </span>
 
               <div className="flex items-center gap-1.5 font-bold">
                 <button
                   disabled
-                  className="px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-[#94A3B8] cursor-not-allowed"
+                  className="px-3 py-1.5 rounded-lg border border-n200 bg-white text-n400 cursor-not-allowed"
                 >
                   Previous
                 </button>
-                <button className="px-3 py-1.5 rounded-lg bg-[#2563EB] text-white">
+                <button className="px-3 py-1.5 rounded-lg bg-primary text-white">
                   1
                 </button>
                 <button
                   disabled
-                  className="px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-[#94A3B8] cursor-not-allowed"
+                  className="px-3 py-1.5 rounded-lg border border-n200 bg-white text-n400 cursor-not-allowed"
                 >
                   Next
                 </button>
@@ -543,7 +540,7 @@ export default function Workers() {
                   setAccountStatusFilter('All');
                   setAvailabilityFilter('All');
                 }}
-                className="px-4 py-2 bg-[#2563EB] text-white text-xs font-bold rounded-xl shadow-xs"
+                className="px-4 py-2 bg-primary text-white text-xs font-bold rounded-xl shadow-xs"
               >
                 Reset Filters
               </button>

@@ -251,14 +251,14 @@ export default function Complaints() {
         <div className="flex items-center gap-2">
           <button
             onClick={handleResetFilters}
-            className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#64748B] hover:text-[#0F172A] bg-white border border-[#E2E8F0] rounded-xl hover:bg-[#F8FAFC] transition-colors"
+            className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-n500 hover:text-n900 bg-white border border-n200 rounded-xl hover:bg-n50 transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Refresh
           </button>
           <button
             onClick={handleExport}
-            className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-xl shadow-sm transition-colors"
+            className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-primary hover:bg-primary-dark rounded-xl shadow-sm transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
             Export Data
@@ -268,51 +268,51 @@ export default function Complaints() {
     >
       <div className="space-y-6">
         {/* SUMMARY CARDS */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
           <StatCard
             title="Open Complaints"
             value={metrics.open}
             subtitle="Awaiting review"
             icon={MessageSquareWarning}
-            iconBg="bg-[#FEF3C7]"
-            iconColor="text-[#D97706]"
+            iconBg="bg-warning-surface"
+            iconColor="text-warning"
           />
           <StatCard
             title="Under Review"
             value={metrics.underReview}
             subtitle="Active investigation"
             icon={Clock}
-            iconBg="bg-[#EFF6FF]"
-            iconColor="text-[#2563EB]"
+            iconBg="bg-primary-surface"
+            iconColor="text-primary"
           />
           <StatCard
             title="High / Urgent"
             value={metrics.highPriority}
             subtitle="Requires priority action"
             icon={AlertTriangle}
-            iconBg="bg-[#FEE2E2]"
-            iconColor="text-[#DC2626]"
+            iconBg="bg-danger-surface"
+            iconColor="text-danger-dark"
           />
           <StatCard
             title="Resolved Today"
             value={metrics.resolvedToday}
             subtitle="Cases closed"
             icon={CheckCircle2}
-            iconBg="bg-[#DCFCE7]"
-            iconColor="text-[#16A34A]"
+            iconBg="bg-success-surface"
+            iconColor="text-success"
           />
           <StatCard
             title="Overdue SLA"
             value={metrics.overdue}
             subtitle="Pending over threshold"
             icon={AlertCircle}
-            iconBg="bg-[#FFF7ED]"
-            iconColor="text-[#EA580C]"
+            iconBg="bg-orange-surface"
+            iconColor="text-orange"
           />
         </div>
 
         {/* COMPLAINT TABS */}
-        <div className="bg-white rounded-2xl p-2 border border-[#E2E8F0] shadow-2xs flex flex-wrap gap-1">
+        <div className="bg-white rounded-xl p-2 border border-n200 shadow-2xs flex flex-wrap gap-1">
           {[
             'All',
             'Customer Complaints',
@@ -325,8 +325,8 @@ export default function Complaints() {
               onClick={() => setActiveTab(tab)}
               className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
                 activeTab === tab
-                  ? 'bg-[#2563EB] text-white shadow-sm'
-                  : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
+                  ? 'bg-primary-surface text-primary font-semibold'
+                  : 'text-n500 hover:text-n900 hover:bg-n50'
               }`}
             >
               {tab}
@@ -335,22 +335,22 @@ export default function Complaints() {
         </div>
 
         {/* SEARCH & FILTER CONTROLS */}
-        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E2E8F0] shadow-2xs space-y-4">
+        <div className="bg-white rounded-xl p-4 sm:p-5 border border-n200 shadow-2xs space-y-4">
           <div className="flex flex-col lg:flex-row lg:items-center gap-4">
             {/* Search Input */}
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-n400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search complaint, customer, worker or booking ID..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 text-xs font-medium bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB]"
+                className="w-full pl-10 pr-4 py-2.5 text-xs font-medium bg-n50 border border-n200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#0F172A]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-n400 hover:text-n900"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -359,16 +359,16 @@ export default function Complaints() {
           </div>
 
           {/* Filters Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-2 border-t border-[#F1F5F9]">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-2 border-t border-n100">
             {/* Status Filter */}
             <div>
-              <label className="block text-[11px] font-bold text-[#64748B] uppercase tracking-wider mb-1">
+              <label className="block text-[11px] font-bold text-n500 mb-1">
                 Status
               </label>
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-full px-3 py-2 text-xs font-semibold bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl focus:outline-none focus:border-[#2563EB]"
+                className="w-full px-3 py-2 text-xs font-semibold bg-n50 border border-n200 rounded-xl focus:outline-none focus:border-primary"
               >
                 <option value="All">All Statuses</option>
                 <option value="Open">Open</option>
@@ -383,13 +383,13 @@ export default function Complaints() {
 
             {/* Priority Filter */}
             <div>
-              <label className="block text-[11px] font-bold text-[#64748B] uppercase tracking-wider mb-1">
+              <label className="block text-[11px] font-bold text-n500 mb-1">
                 Priority
               </label>
               <select
                 value={priorityFilter}
                 onChange={(e) => setPriorityFilter(e.target.value)}
-                className="w-full px-3 py-2 text-xs font-semibold bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl focus:outline-none focus:border-[#2563EB]"
+                className="w-full px-3 py-2 text-xs font-semibold bg-n50 border border-n200 rounded-xl focus:outline-none focus:border-primary"
               >
                 <option value="All">All Priorities</option>
                 <option value="Low">Low</option>
@@ -401,13 +401,13 @@ export default function Complaints() {
 
             {/* Type Filter */}
             <div>
-              <label className="block text-[11px] font-bold text-[#64748B] uppercase tracking-wider mb-1">
+              <label className="block text-[11px] font-bold text-n500 mb-1">
                 Complaint Type
               </label>
               <select
                 value={typeFilter}
                 onChange={(e) => setTypeFilter(e.target.value)}
-                className="w-full px-3 py-2 text-xs font-semibold bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl focus:outline-none focus:border-[#2563EB]"
+                className="w-full px-3 py-2 text-xs font-semibold bg-n50 border border-n200 rounded-xl focus:outline-none focus:border-primary"
               >
                 <option value="All">All Types</option>
                 <option value="Service Quality">Service Quality</option>
@@ -427,13 +427,13 @@ export default function Complaints() {
 
             {/* Reference Filter */}
             <div>
-              <label className="block text-[11px] font-bold text-[#64748B] uppercase tracking-wider mb-1">
+              <label className="block text-[11px] font-bold text-n500 mb-1">
                 Reference
               </label>
               <select
                 value={referenceFilter}
                 onChange={(e) => setReferenceFilter(e.target.value)}
-                className="w-full px-3 py-2 text-xs font-semibold bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl focus:outline-none focus:border-[#2563EB]"
+                className="w-full px-3 py-2 text-xs font-semibold bg-n50 border border-n200 rounded-xl focus:outline-none focus:border-primary"
               >
                 <option value="All">All References</option>
                 <option value="Job">Job</option>
@@ -447,13 +447,13 @@ export default function Complaints() {
 
             {/* Date Filter */}
             <div>
-              <label className="block text-[11px] font-bold text-[#64748B] uppercase tracking-wider mb-1">
+              <label className="block text-[11px] font-bold text-n500 mb-1">
                 Timeframe
               </label>
               <select
                 value={dateFilter}
                 onChange={(e) => setDateFilter(e.target.value)}
-                className="w-full px-3 py-2 text-xs font-semibold bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl focus:outline-none focus:border-[#2563EB]"
+                className="w-full px-3 py-2 text-xs font-semibold bg-n50 border border-n200 rounded-xl focus:outline-none focus:border-primary"
               >
                 <option value="Today">Today</option>
                 <option value="Last 7 Days">Last 7 Days</option>
@@ -465,11 +465,11 @@ export default function Complaints() {
         </div>
 
         {/* COMPLAINTS TABLE */}
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-2xs overflow-hidden">
+        <div className="bg-white rounded-xl border border-n200 shadow-2xs overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[1000px]">
               <thead>
-                <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[11px] font-extrabold text-[#64748B] uppercase tracking-wider">
+                <tr className="bg-n50 border-b border-n200 text-[11px] font-bold text-n500">
                   <th className="py-3.5 px-4">Complaint ID</th>
                   <th className="py-3.5 px-4">Raised By</th>
                   <th className="py-3.5 px-4">Against</th>
@@ -482,7 +482,7 @@ export default function Complaints() {
                   <th className="py-3.5 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F1F5F9] text-xs">
+              <tbody className="divide-y divide-n100 text-xs">
                 {filteredComplaints.length === 0 ? (
                   <tr>
                     <td colSpan={10} className="py-12 text-center">
@@ -497,13 +497,13 @@ export default function Complaints() {
                   filteredComplaints.map((item) => (
                     <tr
                       key={item.id}
-                      className="hover:bg-[#F8FAFC] transition-colors group"
+                      className="hover:bg-n50 transition-colors group"
                     >
                       {/* ID */}
                       <td className="py-4 px-4">
                         <button
                           onClick={() => navigate(`/admin/complaints/${item.id}`)}
-                          className="font-extrabold text-[#2563EB] hover:underline"
+                          className="font-bold text-primary hover:underline"
                         >
                           {item.id}
                         </button>
@@ -512,7 +512,7 @@ export default function Complaints() {
                       {/* Raised By */}
                       <td className="py-4 px-4">
                         <div className="flex flex-col gap-1">
-                          <span className="font-bold text-[#0F172A]">
+                          <span className="font-bold text-n900">
                             {item.raisedByName}
                           </span>
                           <PersonRoleBadge role={item.raisedByType} />
@@ -522,7 +522,7 @@ export default function Complaints() {
                       {/* Against */}
                       <td className="py-4 px-4">
                         <div className="flex flex-col gap-1">
-                          <span className="font-bold text-[#0F172A]">
+                          <span className="font-bold text-n900">
                             {item.againstName}
                           </span>
                           <PersonRoleBadge role={item.againstType} />
@@ -531,7 +531,7 @@ export default function Complaints() {
 
                       {/* Type */}
                       <td className="py-4 px-4">
-                        <span className="font-semibold text-[#334155] bg-[#F1F5F9] px-2.5 py-1 rounded-lg">
+                        <span className="font-semibold text-n700 bg-n100 px-2.5 py-1 rounded-lg">
                           {item.type}
                         </span>
                       </td>
@@ -539,12 +539,12 @@ export default function Complaints() {
                       {/* Reference */}
                       <td className="py-4 px-4">
                         {item.referenceId ? (
-                          <span className="inline-flex items-center gap-1 font-mono font-bold text-[11px] text-[#0F172A] bg-[#F8FAFC] border border-[#E2E8F0] px-2 py-0.5 rounded">
-                            <Tag className="w-3 h-3 text-[#64748B]" />
+                          <span className="inline-flex items-center gap-1 font-mono font-bold text-[11px] text-n900 bg-n50 border border-n200 px-2 py-0.5 rounded">
+                            <Tag className="w-3 h-3 text-n500" />
                             {item.referenceId}
                           </span>
                         ) : (
-                          <span className="text-[#94A3B8] italic">None</span>
+                          <span className="text-n400 italic">None</span>
                         )}
                       </td>
 
@@ -556,16 +556,16 @@ export default function Complaints() {
                       {/* Created / Age SLA */}
                       <td className="py-4 px-4">
                         <div className="flex flex-col gap-0.5">
-                          <span className="text-[#0F172A] font-semibold">
+                          <span className="text-n900 font-semibold">
                             {item.createdAt}
                           </span>
                           <div className="flex items-center gap-1">
-                            <Clock className="w-3 h-3 text-[#94A3B8]" />
-                            <span className="text-[11px] text-[#64748B]">
+                            <Clock className="w-3 h-3 text-n400" />
+                            <span className="text-[11px] text-n500">
                               {item.ageString}
                             </span>
                             {item.isOverdue && item.status !== 'Resolved' && (
-                              <span className="px-1.5 py-0.2 rounded bg-[#FEE2E2] text-[#DC2626] text-[9px] font-extrabold uppercase">
+                              <span className="px-1.5 py-0.2 rounded bg-danger-surface text-danger-dark text-[11px] font-bold">
                                 Overdue
                               </span>
                             )}
@@ -575,7 +575,7 @@ export default function Complaints() {
 
                       {/* Assigned To */}
                       <td className="py-4 px-4">
-                        <span className="text-[#475569] font-medium">
+                        <span className="text-n600 font-medium">
                           {item.assignedAdmin || 'Unassigned'}
                         </span>
                       </td>
@@ -590,7 +590,7 @@ export default function Complaints() {
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             onClick={() => navigate(`/admin/complaints/${item.id}`)}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold rounded-lg text-xs transition-colors shadow-2xs"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 bg-primary hover:bg-primary-dark text-white font-bold rounded-lg text-xs transition-colors shadow-2xs"
                           >
                             <Eye className="w-3.5 h-3.5" />
                             Review
@@ -600,7 +600,7 @@ export default function Complaints() {
                           <div className="relative group/menu inline-block">
                             <button
                               onClick={() => openActionModal(item, 'status')}
-                              className="p-1.5 text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] rounded-lg transition-colors"
+                              className="p-1.5 text-n500 hover:text-n900 hover:bg-n100 rounded-lg transition-colors"
                               title="Update Status / Assign"
                             >
                               <ChevronDown className="w-4 h-4" />
@@ -625,13 +625,13 @@ export default function Complaints() {
       >
         <div className="space-y-4 py-2">
           {/* Action Tabs */}
-          <div className="flex gap-2 border-b border-[#E2E8F0] pb-3">
+          <div className="flex gap-2 border-b border-n200 pb-3">
             <button
               onClick={() => setModalActionType('assign')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 modalActionType === 'assign'
-                  ? 'bg-[#2563EB] text-white'
-                  : 'text-[#64748B] bg-[#F1F5F9]'
+                  ? 'bg-primary-surface text-primary font-semibold'
+                  : 'text-n500 bg-n100'
               }`}
             >
               Assign Admin
@@ -640,8 +640,8 @@ export default function Complaints() {
               onClick={() => setModalActionType('status')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 modalActionType === 'status'
-                  ? 'bg-[#2563EB] text-white'
-                  : 'text-[#64748B] bg-[#F1F5F9]'
+                  ? 'bg-primary-surface text-primary font-semibold'
+                  : 'text-n500 bg-n100'
               }`}
             >
               Change Status
@@ -650,8 +650,8 @@ export default function Complaints() {
               onClick={() => setModalActionType('priority')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 modalActionType === 'priority'
-                  ? 'bg-[#2563EB] text-white'
-                  : 'text-[#64748B] bg-[#F1F5F9]'
+                  ? 'bg-primary-surface text-primary font-semibold'
+                  : 'text-n500 bg-n100'
               }`}
             >
               Change Priority
@@ -660,8 +660,8 @@ export default function Complaints() {
               onClick={() => setModalActionType('note')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 modalActionType === 'note'
-                  ? 'bg-[#2563EB] text-white'
-                  : 'text-[#64748B] bg-[#F1F5F9]'
+                  ? 'bg-primary-surface text-primary font-semibold'
+                  : 'text-n500 bg-n100'
               }`}
             >
               Add Internal Note
@@ -670,13 +670,13 @@ export default function Complaints() {
 
           {modalActionType === 'assign' && (
             <div>
-              <label className="block text-xs font-bold text-[#0F172A] mb-1">
+              <label className="block text-xs font-bold text-n900 mb-1">
                 Select Assignee
               </label>
               <select
                 value={adminValue}
                 onChange={(e) => setAdminValue(e.target.value)}
-                className="w-full p-2.5 text-xs font-semibold bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl"
+                className="w-full p-2.5 text-xs font-semibold bg-n50 border border-n200 rounded-xl"
               >
                 <option value="Suresh Mehta">Suresh Mehta (Senior Admin)</option>
                 <option value="Priya Sharma">Priya Sharma (Pricing Lead)</option>
@@ -689,13 +689,13 @@ export default function Complaints() {
 
           {modalActionType === 'status' && (
             <div>
-              <label className="block text-xs font-bold text-[#0F172A] mb-1">
+              <label className="block text-xs font-bold text-n900 mb-1">
                 Select Complaint Status
               </label>
               <select
                 value={statusValue}
                 onChange={(e) => setStatusValue(e.target.value)}
-                className="w-full p-2.5 text-xs font-semibold bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl"
+                className="w-full p-2.5 text-xs font-semibold bg-n50 border border-n200 rounded-xl"
               >
                 <option value="Open">Open</option>
                 <option value="Under Review">Under Review</option>
@@ -710,13 +710,13 @@ export default function Complaints() {
 
           {modalActionType === 'priority' && (
             <div>
-              <label className="block text-xs font-bold text-[#0F172A] mb-1">
+              <label className="block text-xs font-bold text-n900 mb-1">
                 Select Priority
               </label>
               <select
                 value={priorityValue}
                 onChange={(e) => setPriorityValue(e.target.value)}
-                className="w-full p-2.5 text-xs font-semibold bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl"
+                className="w-full p-2.5 text-xs font-semibold bg-n50 border border-n200 rounded-xl"
               >
                 <option value="Low">Low</option>
                 <option value="Medium">Medium</option>
@@ -728,7 +728,7 @@ export default function Complaints() {
 
           {modalActionType === 'note' && (
             <div>
-              <label className="block text-xs font-bold text-[#0F172A] mb-1">
+              <label className="block text-xs font-bold text-n900 mb-1">
                 Internal Note (Visible to Admins Only)
               </label>
               <textarea
@@ -736,21 +736,21 @@ export default function Complaints() {
                 placeholder="Enter confidential investigation note..."
                 value={noteValue}
                 onChange={(e) => setNoteValue(e.target.value)}
-                className="w-full p-3 text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
+                className="w-full p-3 text-xs bg-n50 border border-n200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20"
               />
             </div>
           )}
 
-          <div className="flex justify-end gap-2 pt-3 border-t border-[#E2E8F0]">
+          <div className="flex justify-end gap-2 pt-3 border-t border-n200">
             <button
               onClick={() => setActionModalOpen(false)}
-              className="px-4 py-2 text-xs font-bold text-[#64748B] hover:text-[#0F172A] bg-[#F1F5F9] rounded-xl"
+              className="px-4 py-2 text-xs font-bold text-n500 hover:text-n900 bg-n100 rounded-xl"
             >
               Cancel
             </button>
             <button
               onClick={handleSaveAction}
-              className="px-4 py-2 text-xs font-bold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-xl shadow-sm"
+              className="px-4 py-2 text-xs font-bold text-white bg-primary hover:bg-primary-dark rounded-xl shadow-sm"
             >
               Save Changes
             </button>

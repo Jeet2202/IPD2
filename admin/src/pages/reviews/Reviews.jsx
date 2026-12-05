@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import Avatar from '../../components/common/Avatar';
 import { useNavigate } from 'react-router-dom';
 import {
   Star,
@@ -200,52 +201,52 @@ export default function Reviews() {
     >
       <div className="space-y-6">
         {/* SUMMARY CARDS */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
           <StatCard
             title="Total Reviews"
             value={summary.totalReviews}
             subtitle="MongoDB lifetime"
             icon={MessageSquare}
-            iconBg="bg-[#EFF6FF]"
-            iconColor="text-[#2563EB]"
+            iconBg="bg-primary-surface"
+            iconColor="text-primary"
           />
           <StatCard
             title="Average Rating"
-            value={`${summary.averageRating} ★`}
+            value={summary.averageRating}
             subtitle="Customer satisfaction"
             icon={Star}
-            iconBg="bg-[#FEF3C7]"
-            iconColor="text-[#D97706]"
+            iconBg="bg-warning-surface"
+            iconColor="text-warning"
           />
           <StatCard
             title="5-Star Reviews"
             value={summary.fiveStarReviews}
             subtitle={`${summary.totalReviews > 0 ? Math.round((summary.fiveStarReviews / summary.totalReviews) * 100) : 0}% of total`}
             icon={CheckCircle2}
-            iconBg="bg-[#DCFCE7]"
-            iconColor="text-[#16A34A]"
+            iconBg="bg-success-surface"
+            iconColor="text-success"
           />
           <StatCard
-            title="Low Ratings (1–2★)"
+            title="Low ratings (1–2 stars)"
             value={summary.lowRatings}
             subtitle="Requires attention"
             icon={AlertTriangle}
-            iconBg="bg-[#FEE2E2]"
-            iconColor="text-[#DC2626]"
+            iconBg="bg-danger-surface"
+            iconColor="text-danger-dark"
           />
           <StatCard
             title="Flagged Reviews"
             value={summary.flaggedReviews}
             subtitle="Moderation queue"
             icon={Flag}
-            iconBg="bg-[#FFF7ED]"
-            iconColor="text-[#EA580C]"
+            iconBg="bg-orange-surface"
+            iconColor="text-orange"
           />
         </div>
 
         {/* RATING DISTRIBUTION BREAKDOWN */}
-        <div className="bg-white rounded-2xl p-5 border border-[#E2E8F0] shadow-2xs space-y-4">
-          <h3 className="text-xs font-extrabold text-[#64748B] uppercase tracking-wider">
+        <div className="bg-white rounded-xl p-5 border border-n200 shadow-2xs space-y-4">
+          <h3 className="text-xs font-bold text-n500">
             Overall Rating Distribution
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
@@ -253,26 +254,26 @@ export default function Reviews() {
               <div
                 key={item.stars}
                 onClick={() => setRatingFilter(item.stars.toString())}
-                className="cursor-pointer p-3 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0] hover:border-[#2563EB] transition-all space-y-2 group"
+                className="cursor-pointer p-3 bg-n50 rounded-xl border border-n200 hover:border-primary transition-all space-y-2 group"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1 font-bold text-xs text-[#0F172A]">
+                  <div className="flex items-center gap-1 font-bold text-xs text-n900">
                     <span>{item.stars}</span>
-                    <Star className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
+                    <Star className="w-3.5 h-3.5 fill-warning text-warning" />
                   </div>
-                  <span className="text-[11px] font-extrabold text-[#64748B] group-hover:text-[#2563EB]">
+                  <span className="text-[11px] font-bold text-n500 group-hover:text-primary">
                     {item.count} ({item.percentage}%)
                   </span>
                 </div>
                 {/* Progress Bar */}
-                <div className="w-full h-2 bg-[#E2E8F0] rounded-full overflow-hidden">
+                <div className="w-full h-2 bg-n200 rounded-full overflow-hidden">
                   <div
                     className={`h-full rounded-full ${
                       item.stars >= 4
-                        ? 'bg-[#16A34A]'
+                        ? 'bg-success'
                         : item.stars === 3
-                        ? 'bg-[#F59E0B]'
-                        : 'bg-[#EF4444]'
+                        ? 'bg-warning'
+                        : 'bg-danger'
                     }`}
                     style={{ width: `${item.percentage}%` }}
                   />
@@ -283,22 +284,22 @@ export default function Reviews() {
         </div>
 
         {/* SEARCH & FILTERS CONTROLS */}
-        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E2E8F0] shadow-2xs space-y-4">
+        <div className="bg-white rounded-xl p-4 sm:p-5 border border-n200 shadow-2xs space-y-4">
           <div className="flex flex-col lg:flex-row lg:items-center gap-4">
             {/* Search Input */}
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-n400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search customer, worker, review content or job ID..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 text-xs font-medium bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB]"
+                className="w-full pl-10 pr-4 py-2.5 text-xs font-medium bg-n50 border border-n200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#0F172A]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-n400 hover:text-n900"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -311,7 +312,7 @@ export default function Reviews() {
                 <select
                   value={ratingFilter}
                   onChange={(e) => setRatingFilter(e.target.value)}
-                  className="w-full px-3 py-2.5 text-xs font-semibold bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl focus:outline-none focus:border-[#2563EB]"
+                  className="w-full px-3 py-2.5 text-xs font-semibold bg-n50 border border-n200 rounded-xl focus:outline-none focus:border-primary"
                 >
                   <option value="All">All Ratings</option>
                   <option value="5">5 Stars</option>
@@ -326,7 +327,7 @@ export default function Reviews() {
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="w-full px-3 py-2.5 text-xs font-semibold bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl focus:outline-none focus:border-[#2563EB]"
+                  className="w-full px-3 py-2.5 text-xs font-semibold bg-n50 border border-n200 rounded-xl focus:outline-none focus:border-primary"
                 >
                   <option value="All">All Statuses</option>
                   <option value="Published">Published</option>
@@ -340,7 +341,7 @@ export default function Reviews() {
                 <select
                   value={categoryFilter}
                   onChange={(e) => setCategoryFilter(e.target.value)}
-                  className="w-full px-3 py-2.5 text-xs font-semibold bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl focus:outline-none focus:border-[#2563EB]"
+                  className="w-full px-3 py-2.5 text-xs font-semibold bg-n50 border border-n200 rounded-xl focus:outline-none focus:border-primary"
                 >
                   <option value="All">All Categories</option>
                   {categoryOptions.map((cat) => (
@@ -355,11 +356,11 @@ export default function Reviews() {
         </div>
 
         {/* REVIEWS TABLE */}
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-2xs overflow-hidden">
+        <div className="bg-white rounded-xl border border-n200 shadow-2xs overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[1000px]">
               <thead>
-                <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[11px] font-extrabold text-[#64748B] uppercase tracking-wider">
+                <tr className="bg-n50 border-b border-n200 text-[11px] font-bold text-n500">
                   <th className="py-3.5 px-4">Review ID</th>
                   <th className="py-3.5 px-4">Customer</th>
                   <th className="py-3.5 px-4">Worker</th>
@@ -371,12 +372,12 @@ export default function Reviews() {
                   <th className="py-3.5 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F1F5F9] text-xs">
+              <tbody className="divide-y divide-n100 text-xs">
                 {loading ? (
                   <tr>
                     <td colSpan={9} className="py-12 text-center">
-                      <div className="flex flex-col items-center justify-center gap-2 text-[#64748B]">
-                        <Loader2 className="w-6 h-6 animate-spin text-[#2563EB]" />
+                      <div className="flex flex-col items-center justify-center gap-2 text-n500">
+                        <Loader2 className="w-6 h-6 animate-spin text-primary" />
                         <span className="font-semibold text-xs">Loading reviews from MongoDB...</span>
                       </div>
                     </td>
@@ -399,24 +400,20 @@ export default function Reviews() {
                         key={r.id || r._id}
                         className={`transition-colors ${
                           isLowRating
-                            ? 'bg-[#FEF2F2]/30 hover:bg-[#FEF2F2]/60'
-                            : 'hover:bg-[#F8FAFC]'
+                            ? 'bg-danger-surface/30 hover:bg-danger-surface/60'
+                            : 'hover:bg-n50'
                         }`}
                       >
                         {/* ID */}
-                        <td className="py-4 px-4 font-mono font-bold text-[#0F172A]">
+                        <td className="py-4 px-4 font-mono font-bold text-n900">
                           {r.id}
                         </td>
 
                         {/* Customer */}
                         <td className="py-4 px-4">
                           <div className="flex items-center gap-2">
-                            <img
-                              src={r.customerAvatar || 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150'}
-                              alt={r.customerName}
-                              className="w-7 h-7 rounded-full object-cover border border-[#E2E8F0]"
-                            />
-                            <span className="font-bold text-[#0F172A]">
+                            <Avatar src={r.customerAvatar || 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150'} name={r.customerName} className="w-7 h-7 rounded-full object-cover border border-n200" />
+                            <span className="font-bold text-n900">
                               {r.customerName}
                             </span>
                           </div>
@@ -425,16 +422,12 @@ export default function Reviews() {
                         {/* Worker */}
                         <td className="py-4 px-4">
                           <div className="flex items-center gap-2">
-                            <img
-                              src={r.workerAvatar || 'https://images.unsplash.com/photo-1540569014015-19a7be504e3a?auto=format&fit=crop&q=80&w=150'}
-                              alt={r.workerName}
-                              className="w-7 h-7 rounded-full object-cover border border-[#E2E8F0]"
-                            />
+                            <Avatar src={r.workerAvatar || 'https://images.unsplash.com/photo-1540569014015-19a7be504e3a?auto=format&fit=crop&q=80&w=150'} name={r.workerName} className="w-7 h-7 rounded-full object-cover border border-n200" />
                             <div className="flex flex-col">
-                              <span className="font-bold text-[#0F172A]">
+                              <span className="font-bold text-n900">
                                 {r.workerName}
                               </span>
-                              <span className="text-[10px] text-[#64748B]">
+                              <span className="text-[11px] text-n500">
                                 {r.workerProfession}
                               </span>
                             </div>
@@ -444,10 +437,10 @@ export default function Reviews() {
                         {/* Service / Job */}
                         <td className="py-4 px-4">
                           <div className="flex flex-col gap-0.5">
-                            <span className="font-semibold text-[#334155]">
+                            <span className="font-semibold text-n700">
                               {r.service}
                             </span>
-                            <span className="font-mono text-[10px] text-[#2563EB]">
+                            <span className="font-mono text-[11px] text-primary">
                               {r.jobId}
                             </span>
                           </div>
@@ -460,40 +453,40 @@ export default function Reviews() {
 
                         {/* Excerpt Text */}
                         <td className="py-4 px-4 max-w-xs">
-                          <p className="line-clamp-2 text-[#334155] leading-relaxed">
+                          <p className="line-clamp-2 text-n700 leading-relaxed">
                             "{r.reviewText}"
                           </p>
                           {r.workerResponse && (
-                            <span className="text-[10px] text-[#2563EB] font-bold block mt-1">
+                            <span className="text-[11px] text-primary font-bold block mt-1">
                               ✓ Worker Responded
                             </span>
                           )}
                         </td>
 
                         {/* Date */}
-                        <td className="py-4 px-4 text-[#64748B] font-medium">
+                        <td className="py-4 px-4 text-n500 font-medium">
                           {r.createdAt ? r.createdAt.split(' ')[0] : 'Just now'}
                         </td>
 
                         {/* Status */}
                         <td className="py-4 px-4">
                           {r.status === 'Published' && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#16A34A] text-[11px] font-bold">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-surface text-success text-[11px] font-bold">
                               Published
                             </span>
                           )}
                           {r.status === 'Flagged' && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#D97706] text-[11px] font-bold">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning-surface text-warning text-[11px] font-bold">
                               Flagged {r.flagReason ? `(${r.flagReason})` : ''}
                             </span>
                           )}
                           {r.status === 'Hidden' && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F1F5F9] text-[#64748B] text-[11px] font-bold">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-n100 text-n500 text-[11px] font-bold">
                               Hidden
                             </span>
                           )}
                           {r.status === 'Under Review' && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#2563EB] text-[11px] font-bold">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-surface text-primary text-[11px] font-bold">
                               Under Review
                             </span>
                           )}
@@ -504,7 +497,7 @@ export default function Reviews() {
                           <div className="flex items-center justify-end gap-1.5">
                             <button
                               onClick={() => handleOpenDrawer(r)}
-                              className="p-1.5 text-[#2563EB] hover:bg-[#EFF6FF] rounded-lg transition-colors"
+                              className="p-1.5 text-primary hover:bg-primary-surface rounded-lg transition-colors"
                               title="View Full Details"
                             >
                               <Eye className="w-4 h-4" />
@@ -513,7 +506,7 @@ export default function Reviews() {
                             {r.status === 'Published' && (
                               <button
                                 onClick={() => handlePromptFlag(r)}
-                                className="p-1.5 text-[#D97706] hover:bg-[#FEF3C7] rounded-lg transition-colors"
+                                className="p-1.5 text-warning hover:bg-warning-surface rounded-lg transition-colors"
                                 title="Flag Review"
                               >
                                 <Flag className="w-4 h-4" />
@@ -523,7 +516,7 @@ export default function Reviews() {
                             {r.status !== 'Hidden' ? (
                               <button
                                 onClick={() => handlePromptHide(r)}
-                                className="p-1.5 text-[#DC2626] hover:bg-[#FEE2E2] rounded-lg transition-colors"
+                                className="p-1.5 text-danger-dark hover:bg-danger-surface rounded-lg transition-colors"
                                 title="Hide Review"
                               >
                                 <EyeOff className="w-4 h-4" />
@@ -531,7 +524,7 @@ export default function Reviews() {
                             ) : (
                               <button
                                 onClick={() => handlePromptRestore(r)}
-                                className="p-1.5 text-[#16A34A] hover:bg-[#DCFCE7] rounded-lg transition-colors"
+                                className="p-1.5 text-success hover:bg-success-surface rounded-lg transition-colors"
                                 title="Restore Review"
                               >
                                 <RotateCcw className="w-4 h-4" />
@@ -558,13 +551,13 @@ export default function Reviews() {
         {selectedReview && (
           <div className="space-y-5 py-2">
             {/* Header info */}
-            <div className="flex items-center justify-between bg-[#F8FAFC] p-4 rounded-xl border border-[#E2E8F0]">
+            <div className="flex items-center justify-between bg-n50 p-4 rounded-xl border border-n200">
               <ReviewRating rating={selectedReview.rating} size="md" />
               <div className="flex items-center gap-2">
-                <span className="text-xs text-[#64748B] font-bold">
+                <span className="text-xs text-n500 font-bold">
                   Status:
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white border border-[#E2E8F0] text-[#0F172A]">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white border border-n200 text-n900">
                   {selectedReview.status}
                 </span>
               </div>
@@ -573,47 +566,47 @@ export default function Reviews() {
             {/* Original Customer Review Text */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold text-[#64748B] uppercase tracking-wider">
+                <span className="text-xs font-bold text-n500">
                   Original Customer Written Content
                 </span>
-                <span className="text-[10px] text-[#94A3B8] italic font-semibold">
+                <span className="text-[11px] text-n400 italic font-semibold">
                   (Strictly read-only — admin editing disabled)
                 </span>
               </div>
-              <p className="text-xs text-[#0F172A] bg-[#F8FAFC] p-4 rounded-xl border border-[#E2E8F0] leading-relaxed font-medium">
+              <p className="text-xs text-n900 bg-n50 p-4 rounded-xl border border-n200 leading-relaxed font-medium">
                 "{selectedReview.reviewText}"
               </p>
             </div>
 
             {/* Worker Response if available */}
             {selectedReview.workerResponse && (
-              <div className="space-y-1.5 bg-[#EFF6FF] p-4 rounded-xl border border-[#BFDBFE]">
-                <div className="flex items-center justify-between text-xs font-bold text-[#2563EB]">
+              <div className="space-y-1.5 bg-primary-surface p-4 rounded-xl border border-primary-border">
+                <div className="flex items-center justify-between text-xs font-bold text-primary">
                   <span>Worker Public Response</span>
                   <span>{selectedReview.workerResponseDate}</span>
                 </div>
-                <p className="text-xs text-[#1E3A8A] italic">
+                <p className="text-xs text-primary-deep italic">
                   "{selectedReview.workerResponse}"
                 </p>
               </div>
             )}
 
             {/* Metadata Links */}
-            <div className="grid grid-cols-2 gap-3 pt-2 text-xs border-t border-[#F1F5F9]">
+            <div className="grid grid-cols-2 gap-3 pt-2 text-xs border-t border-n100">
               <div className="space-y-1">
-                <span className="text-[#64748B] font-semibold block">Customer</span>
+                <span className="text-n500 font-semibold block">Customer</span>
                 <button
                   onClick={() => navigate(`/admin/customers/${selectedReview.customerId}`)}
-                  className="font-bold text-[#2563EB] hover:underline flex items-center gap-1"
+                  className="font-bold text-primary hover:underline flex items-center gap-1"
                 >
                   {selectedReview.customerName} ({selectedReview.customerId})
                 </button>
               </div>
               <div className="space-y-1">
-                <span className="text-[#64748B] font-semibold block">Professional</span>
+                <span className="text-n500 font-semibold block">Professional</span>
                 <button
                   onClick={() => navigate(`/admin/workers/${selectedReview.workerId}`)}
-                  className="font-bold text-[#2563EB] hover:underline flex items-center gap-1"
+                  className="font-bold text-primary hover:underline flex items-center gap-1"
                 >
                   {selectedReview.workerName} ({selectedReview.workerId})
                 </button>
@@ -621,10 +614,10 @@ export default function Reviews() {
             </div>
 
             {/* Actions Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-[#E2E8F0]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-n200">
               <button
                 onClick={() => navigate(`/admin/jobs/${selectedReview.jobId}`)}
-                className="px-3.5 py-2 text-xs font-bold text-[#2563EB] bg-[#EFF6FF] hover:bg-[#DBEAFE] rounded-xl transition-colors flex items-center gap-1"
+                className="px-3.5 py-2 text-xs font-bold text-primary bg-primary-surface hover:bg-primary-tint rounded-xl transition-colors flex items-center gap-1"
               >
                 Inspect Related Job {selectedReview.jobId}
               </button>
@@ -633,14 +626,14 @@ export default function Reviews() {
                 {selectedReview.status !== 'Hidden' ? (
                   <button
                     onClick={() => handlePromptHide(selectedReview)}
-                    className="px-4 py-2 text-xs font-bold text-white bg-[#DC2626] hover:bg-[#B91C1C] rounded-xl transition-colors shadow-2xs"
+                    className="px-4 py-2 text-xs font-bold text-white bg-danger-dark hover:bg-danger-deep rounded-xl transition-colors shadow-2xs"
                   >
                     Hide Review
                   </button>
                 ) : (
                   <button
                     onClick={() => handlePromptRestore(selectedReview)}
-                    className="px-4 py-2 text-xs font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors shadow-2xs"
+                    className="px-4 py-2 text-xs font-bold text-white bg-success hover:bg-success-dark rounded-xl transition-colors shadow-2xs"
                   >
                     Restore to Published
                   </button>
@@ -664,7 +657,7 @@ export default function Reviews() {
         }
       >
         <div className="space-y-4 py-2 text-xs">
-          <p className="text-[#475569] leading-relaxed">
+          <p className="text-n600 leading-relaxed">
             {confirmModal.type === 'hide'
               ? `Are you sure you want to hide review ${confirmModal.review?.id}? It will no longer be visible on worker profile.`
               : confirmModal.type === 'restore'
@@ -674,7 +667,7 @@ export default function Reviews() {
 
           {(confirmModal.type === 'hide' || confirmModal.type === 'flag') && (
             <div>
-              <label className="block font-bold text-[#0F172A] mb-1">
+              <label className="block font-bold text-n900 mb-1">
                 Moderation Reason
               </label>
               <select
@@ -682,7 +675,7 @@ export default function Reviews() {
                 onChange={(e) =>
                   setConfirmModal((prev) => ({ ...prev, flagReason: e.target.value }))
                 }
-                className="w-full p-2.5 font-semibold bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl"
+                className="w-full p-2.5 font-semibold bg-n50 border border-n200 rounded-xl"
               >
                 <option value="Abusive Language">Abusive Language</option>
                 <option value="Personal Information">Personal Information</option>
@@ -695,10 +688,10 @@ export default function Reviews() {
             </div>
           )}
 
-          <div className="flex justify-end gap-2 pt-3 border-t border-[#E2E8F0]">
+          <div className="flex justify-end gap-2 pt-3 border-t border-n200">
             <button
               onClick={() => setConfirmModal((prev) => ({ ...prev, open: false }))}
-              className="px-4 py-2 font-bold text-[#64748B] hover:text-[#0F172A] bg-[#F1F5F9] rounded-xl"
+              className="px-4 py-2 font-bold text-n500 hover:text-n900 bg-n100 rounded-xl"
             >
               Cancel
             </button>
@@ -706,10 +699,10 @@ export default function Reviews() {
               onClick={handleExecuteAction}
               className={`px-4 py-2 font-bold text-white rounded-xl shadow-sm ${
                 confirmModal.type === 'hide'
-                  ? 'bg-[#DC2626] hover:bg-[#B91C1C]'
+                  ? 'bg-danger-dark hover:bg-danger-deep'
                   : confirmModal.type === 'restore'
-                  ? 'bg-[#16A34A] hover:bg-[#15803D]'
-                  : 'bg-[#D97706] hover:bg-[#B45309]'
+                  ? 'bg-success hover:bg-success-dark'
+                  : 'bg-warning hover:bg-warning-dark'
               }`}
             >
               Confirm

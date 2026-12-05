@@ -4,20 +4,20 @@ export default function AuditSeverityBadge({ severity }) {
   const getStyle = (s) => {
     switch (s?.toLowerCase()) {
       case 'critical':
-        return 'bg-[#FEE2E2] text-[#991B1B] border-[#FECACA]';
+        return 'bg-danger-surface text-danger-deep border-danger-border';
       case 'high':
-        return 'bg-[#FFEDD5] text-[#C2410C] border-[#FED7AA]';
+        return 'bg-orange-surface text-orange-dark border-orange-border';
       case 'medium':
-        return 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]';
+        return 'bg-warning-surface text-warning-deep border-warning-border';
       case 'low':
       default:
-        return 'bg-[#F1F5F9] text-[#475569] border-[#E2E8F0]';
+        return 'bg-n100 text-n600 border-n200';
     }
   };
 
   return (
     <span
-      className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-bold border ${getStyle(
+      className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-semibold border ${getStyle(
         severity
       )}`}
     >

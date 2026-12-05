@@ -45,33 +45,33 @@ export default function Transactions() {
     <PageContainer title="Transactions" subtitle="View customer payments and platform financial transactions.">
       <div className="space-y-6">
         {/* Summary Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <StatCard title="Total Transactions" value="512" change="This month" changeType="positive" icon={IndianRupee} iconBg="bg-[#EFF6FF]" iconColor="text-[#2563EB]" />
-          <StatCard title="Successful" value="486" change="94.9%" changeType="positive" icon={CheckCircle2} iconBg="bg-[#DCFCE7]" iconColor="text-[#16A34A]" />
-          <StatCard title="Pending" value="12" change="Active" changeType="warning" icon={Clock} iconBg="bg-[#FEF3C7]" iconColor="text-[#D97706]" />
-          <StatCard title="Failed" value="6" change="1.2%" changeType="danger" icon={XCircle} iconBg="bg-[#FEE2E2]" iconColor="text-[#EF4444]" />
-          <StatCard title="Refunded" value="8" change="Processed" changeType="positive" icon={RotateCcw} iconBg="bg-[#E0F2FE]" iconColor="text-[#0EA5E9]" />
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+          <StatCard title="Total Transactions" value="512" change="This month" changeType="positive" icon={IndianRupee} iconBg="bg-primary-surface" iconColor="text-primary" />
+          <StatCard title="Successful" value="486" change="94.9%" changeType="positive" icon={CheckCircle2} iconBg="bg-success-surface" iconColor="text-success" />
+          <StatCard title="Pending" value="12" change="Active" changeType="warning" icon={Clock} iconBg="bg-warning-surface" iconColor="text-warning" />
+          <StatCard title="Failed" value="6" change="1.2%" changeType="danger" icon={XCircle} iconBg="bg-danger-surface" iconColor="text-danger" />
+          <StatCard title="Refunded" value="8" change="Processed" changeType="positive" icon={RotateCcw} iconBg="bg-info-surface" iconColor="text-sky" />
         </div>
 
         {/* Search & Filters */}
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-xs flex flex-col lg:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-n200 p-4 shadow-xs flex flex-col lg:flex-row items-center justify-between gap-4">
           <div className="relative w-full lg:w-80">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8]" />
-            <input type="text" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search transaction, customer, job or inspection..." className="w-full pl-10 pr-4 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-n400" />
+            <input type="text" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search transaction, customer, job or inspection..." className="w-full pl-10 pr-4 py-2 bg-n50 border border-n200 rounded-xl text-xs text-n900 placeholder-n400 focus:outline-none focus:ring-2 focus:ring-primary/20" />
           </div>
           <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
-            <div className="flex items-center gap-2 bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1.5 rounded-xl text-xs">
-              <span className="text-[#64748B] font-semibold">Type:</span>
-              <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className="bg-transparent font-bold text-[#0F172A] focus:outline-none cursor-pointer">
+            <div className="flex items-center gap-2 bg-n50 border border-n200 px-3 py-1.5 rounded-xl text-xs">
+              <span className="text-n500 font-semibold">Type:</span>
+              <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className="bg-transparent font-bold text-n900 focus:outline-none cursor-pointer">
                 <option value="All">All Types</option>
                 <option value="Normal Job Payment">Normal Job</option>
                 <option value="Inspection Visiting Charge">Visiting Charge</option>
                 <option value="Inspection Repair Payment">Inspection Repair</option>
               </select>
             </div>
-            <div className="flex items-center gap-2 bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1.5 rounded-xl text-xs">
-              <span className="text-[#64748B] font-semibold">Status:</span>
-              <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="bg-transparent font-bold text-[#0F172A] focus:outline-none cursor-pointer">
+            <div className="flex items-center gap-2 bg-n50 border border-n200 px-3 py-1.5 rounded-xl text-xs">
+              <span className="text-n500 font-semibold">Status:</span>
+              <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="bg-transparent font-bold text-n900 focus:outline-none cursor-pointer">
                 <option value="All">All Statuses</option>
                 <option value="Successful">Successful</option>
                 <option value="Pending">Pending</option>
@@ -83,11 +83,11 @@ export default function Transactions() {
 
         {/* Transactions Table */}
         {filtered.length > 0 ? (
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-xs overflow-hidden">
+          <div className="bg-white rounded-xl border border-n200 shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#64748B] font-bold uppercase tracking-wider">
+                  <tr className="bg-n50 border-b border-n200 text-n500 font-bold">
                     <th className="py-3.5 px-4">Transaction ID</th>
                     <th className="py-3.5 px-4">Customer</th>
                     <th className="py-3.5 px-4">Type</th>
@@ -99,25 +99,25 @@ export default function Transactions() {
                     <th className="py-3.5 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F1F5F9] font-medium text-[#0F172A]">
+                <tbody className="divide-y divide-n100 font-medium text-n900">
                   {filtered.map((t) => (
-                    <tr key={t.id} className="hover:bg-[#F8FAFC] transition-colors">
-                      <td className="py-3.5 px-4 font-bold text-[#2563EB]">{t.id}</td>
+                    <tr key={t.id} className="hover:bg-n50 transition-colors">
+                      <td className="py-3.5 px-4 font-bold text-primary">{t.id}</td>
                       <td className="py-3.5 px-4 font-semibold">{t.customerName}</td>
                       <td className="py-3.5 px-4">
-                        <span className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold ${t.type === 'Normal Job Payment' ? 'bg-[#EFF6FF] text-[#2563EB]' : t.type === 'Inspection Visiting Charge' ? 'bg-[#E0F2FE] text-[#0EA5E9]' : 'bg-[#F3E8FF] text-[#9333EA]'}`}>{t.type}</span>
+                        <span className={`px-2 py-0.5 rounded-md text-[11px] font-bold ${t.type === 'Normal Job Payment' ? 'bg-primary-surface text-primary' : t.type === 'Inspection Visiting Charge' ? 'bg-info-surface text-sky' : 'bg-purple-surface text-purple'}`}>{t.type}</span>
                       </td>
                       <td className="py-3.5 px-4">
-                        <Link to={refRoute(t)} className="font-bold text-[#0EA5E9] hover:underline">{t.referenceId}</Link>
+                        <Link to={refRoute(t)} className="font-bold text-sky hover:underline">{t.referenceId}</Link>
                       </td>
-                      <td className="py-3.5 px-4 font-black">{fmt(t.amount)}</td>
-                      <td className="py-3.5 px-4 text-[#475569]">{t.paymentMethod}</td>
-                      <td className="py-3.5 px-4 text-[#64748B]">{t.createdAt}</td>
+                      <td className="py-3.5 px-4 font-bold">{fmt(t.amount)}</td>
+                      <td className="py-3.5 px-4 text-n600">{t.paymentMethod}</td>
+                      <td className="py-3.5 px-4 text-n500">{t.createdAt}</td>
                       <td className="py-3.5 px-4">
-                        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${t.status === 'Successful' ? 'bg-[#DCFCE7] text-[#16A34A]' : t.status === 'Failed' ? 'bg-[#FEE2E2] text-[#EF4444]' : 'bg-[#FEF3C7] text-[#D97706]'}`}>{t.status}</span>
+                        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${t.status === 'Successful' ? 'bg-success-surface text-success' : t.status === 'Failed' ? 'bg-danger-surface text-danger' : 'bg-warning-surface text-warning'}`}>{t.status}</span>
                       </td>
                       <td className="py-3.5 px-4 text-right">
-                        <button onClick={() => setSelectedTxn(t)} className="p-1.5 rounded-lg text-[#2563EB] hover:bg-[#EFF6FF] font-bold text-xs flex items-center gap-1"><Eye className="w-4 h-4" /><span>Details</span></button>
+                        <button onClick={() => setSelectedTxn(t)} className="p-1.5 rounded-lg text-primary hover:bg-primary-surface font-bold text-xs flex items-center gap-1"><Eye className="w-4 h-4" /><span>Details</span></button>
                       </td>
                     </tr>
                   ))}
@@ -132,11 +132,11 @@ export default function Transactions() {
 
       {/* Transaction Details Modal */}
       {selectedTxn && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/50 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-2xl max-w-md w-full p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-3">
-              <h3 className="text-base font-extrabold text-[#0F172A]">Transaction Details</h3>
-              <button onClick={() => setSelectedTxn(null)} className="text-[#94A3B8] hover:text-[#0F172A]"><X className="w-5 h-5" /></button>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-n900/50 backdrop-blur-xs">
+          <div className="bg-white rounded-xl border border-n200 shadow-lift max-w-md w-full p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-n100 pb-3">
+              <h3 className="text-base font-bold text-n900">Transaction Details</h3>
+              <button onClick={() => setSelectedTxn(null)} className="text-n400 hover:text-n900"><X className="w-5 h-5" /></button>
             </div>
             <div className="space-y-2 text-xs">
               {[
@@ -151,13 +151,13 @@ export default function Transactions() {
                 ['Refund Status', selectedTxn.refundStatus],
                 ['Created At', selectedTxn.createdAt],
               ].map(([k, v]) => (
-                <div key={k} className="flex justify-between py-1 border-b border-[#F1F5F9]">
-                  <span className="text-[#64748B] font-semibold">{k}</span>
-                  <span className="font-bold text-[#0F172A]">{v}</span>
+                <div key={k} className="flex justify-between py-1 border-b border-n100">
+                  <span className="text-n500 font-semibold">{k}</span>
+                  <span className="font-bold text-n900">{v}</span>
                 </div>
               ))}
             </div>
-            <Link to={refRoute(selectedTxn)} className="block text-center w-full px-4 py-2 bg-[#2563EB] text-white text-xs font-bold rounded-xl hover:bg-[#1D4ED8]">
+            <Link to={refRoute(selectedTxn)} className="block text-center w-full px-4 py-2 bg-primary text-white text-xs font-bold rounded-xl hover:bg-primary-dark">
               View {selectedTxn.referenceType} ({selectedTxn.referenceId})
             </Link>
           </div>

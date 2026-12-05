@@ -28,7 +28,7 @@ export default function PricingNavTabs() {
   ];
 
   return (
-    <div className="bg-white rounded-2xl border border-[#E2E8F0] p-1.5 shadow-xs mb-6 overflow-x-auto">
+    <div className="bg-white rounded-xl border border-n200 p-1.5 shadow-xs mb-6 overflow-x-auto">
       <div className="flex items-center gap-1.5 min-w-max">
         {navTabs.map((tab) => {
           const Icon = tab.icon;
@@ -40,8 +40,8 @@ export default function PricingNavTabs() {
               className={({ isActive }) =>
                 `flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all duration-150 ${
                   isActive
-                    ? 'bg-[#2563EB] text-white shadow-xs'
-                    : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
+                    ? 'bg-primary-surface text-primary font-semibold'
+                    : 'text-n500 hover:text-n900 hover:bg-n50'
                 }`
               }
             >

@@ -62,28 +62,28 @@ export default function MarketPriceForm() {
         <div className="flex items-center justify-between">
           <button
             onClick={() => navigate('/admin/pricing')}
-            className="inline-flex items-center gap-2 text-xs font-extrabold text-[#64748B] hover:text-[#0F172A] transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-bold text-n500 hover:text-n900 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Market Price Guide</span>
           </button>
 
-          <span className="text-xs font-semibold text-[#64748B]">
-            {formData.categoryName} → <strong className="text-[#0F172A]">{formData.serviceName}</strong>
+          <span className="text-xs font-semibold text-n500">
+            {formData.categoryName} → <strong className="text-n900">{formData.serviceName}</strong>
           </span>
         </div>
 
         {/* ── Main Form Header ─────────────────────────────────────── */}
-        <div className="bg-white rounded-3xl border border-[#E2E8F0] p-6 shadow-xs flex items-center justify-between">
+        <div className="bg-white rounded-xl border border-n200 p-6 shadow-xs flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center font-bold">
+            <div className="w-12 h-12 rounded-xl bg-primary-surface text-primary flex items-center justify-center font-bold">
               <IndianRupee className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-xl font-black text-[#0F172A] tracking-tight">
+              <h1 className="text-xl font-bold text-n900 tracking-tight">
                 {isEditMode ? 'Edit Market Price Rule' : 'Add New Market Price Rule'}
               </h1>
-              <p className="text-xs text-[#64748B] font-medium">
+              <p className="text-xs text-n500 font-medium">
                 Configure standard price boundaries for customer and worker matching
               </p>
             </div>
@@ -92,14 +92,14 @@ export default function MarketPriceForm() {
 
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* ── Service Selection Card ──────────────────────────────── */}
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
-            <h3 className="text-base font-extrabold text-[#0F172A] border-b border-[#F1F5F9] pb-3">
+          <div className="bg-white rounded-xl border border-n200 p-6 shadow-xs space-y-4">
+            <h3 className="text-base font-bold text-n900 border-b border-n100 pb-3">
               Service Task Identification
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div className="space-y-1">
-                <label className="block font-bold text-[#0F172A]">Category</label>
+                <label className="block font-bold text-n900">Category</label>
                 <select
                   value={formData.categoryId}
                   onChange={(e) => {
@@ -110,7 +110,7 @@ export default function MarketPriceForm() {
                       categoryName: catObj ? catObj.name : '',
                     });
                   }}
-                  className="w-full p-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl font-bold focus:outline-none cursor-pointer"
+                  className="w-full p-2.5 bg-n50 border border-n200 rounded-xl font-bold focus:outline-none cursor-pointer"
                 >
                   {SERVICE_CATEGORIES.map((cat) => (
                     <option key={cat.id} value={cat.id}>
@@ -121,7 +121,7 @@ export default function MarketPriceForm() {
               </div>
 
               <div className="space-y-1">
-                <label className="block font-bold text-[#0F172A]">Service Task</label>
+                <label className="block font-bold text-n900">Service Task</label>
                 <select
                   value={formData.serviceId}
                   onChange={(e) => {
@@ -133,7 +133,7 @@ export default function MarketPriceForm() {
                       requestType: svcObj ? svcObj.requestType : 'Normal',
                     });
                   }}
-                  className="w-full p-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl font-bold focus:outline-none cursor-pointer"
+                  className="w-full p-2.5 bg-n50 border border-n200 rounded-xl font-bold focus:outline-none cursor-pointer"
                 >
                   {SERVICES_DATA.map((svc) => (
                     <option key={svc.id} value={svc.id}>
@@ -146,15 +146,15 @@ export default function MarketPriceForm() {
           </div>
 
           {/* ── Pricing Configuration Card ──────────────────────────── */}
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
-            <h3 className="text-base font-extrabold text-[#0F172A] border-b border-[#F1F5F9] pb-3">
+          <div className="bg-white rounded-xl border border-n200 p-6 shadow-xs space-y-4">
+            <h3 className="text-base font-bold text-n900 border-b border-n100 pb-3">
               Market Price Boundaries (₹)
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
               {/* Minimum Price */}
               <div className="space-y-1">
-                <label className="block font-bold text-[#0F172A]">
+                <label className="block font-bold text-n900">
                   Minimum Market Price (₹) *
                 </label>
                 <input
@@ -163,18 +163,18 @@ export default function MarketPriceForm() {
                   onChange={(e) =>
                     setFormData({ ...formData, minimumPrice: Number(e.target.value) })
                   }
-                  className={`w-full p-2.5 bg-[#F8FAFC] border rounded-xl font-black text-[#0F172A] focus:outline-none ${
-                    errors.minimumPrice ? 'border-[#EF4444]' : 'border-[#E2E8F0]'
+                  className={`w-full p-2.5 bg-n50 border rounded-xl font-bold text-n900 focus:outline-none ${
+                    errors.minimumPrice ? 'border-danger' : 'border-n200'
                   }`}
                 />
                 {errors.minimumPrice && (
-                  <p className="text-[11px] font-bold text-[#EF4444]">{errors.minimumPrice}</p>
+                  <p className="text-[11px] font-bold text-danger">{errors.minimumPrice}</p>
                 )}
               </div>
 
               {/* Recommended Price */}
               <div className="space-y-1">
-                <label className="block font-bold text-[#2563EB]">
+                <label className="block font-bold text-primary">
                   Recommended Market Price (₹) *
                 </label>
                 <input
@@ -183,18 +183,18 @@ export default function MarketPriceForm() {
                   onChange={(e) =>
                     setFormData({ ...formData, recommendedPrice: Number(e.target.value) })
                   }
-                  className={`w-full p-2.5 bg-[#EFF6FF] border rounded-xl font-black text-[#2563EB] focus:outline-none ${
-                    errors.recommendedPrice ? 'border-[#EF4444]' : 'border-[#BFDBFE]'
+                  className={`w-full p-2.5 bg-primary-surface border rounded-xl font-bold text-primary focus:outline-none ${
+                    errors.recommendedPrice ? 'border-danger' : 'border-primary-border'
                   }`}
                 />
                 {errors.recommendedPrice && (
-                  <p className="text-[11px] font-bold text-[#EF4444]">{errors.recommendedPrice}</p>
+                  <p className="text-[11px] font-bold text-danger">{errors.recommendedPrice}</p>
                 )}
               </div>
 
               {/* Maximum Price */}
               <div className="space-y-1">
-                <label className="block font-bold text-[#0F172A]">
+                <label className="block font-bold text-n900">
                   Maximum Market Price (₹) *
                 </label>
                 <input
@@ -203,12 +203,12 @@ export default function MarketPriceForm() {
                   onChange={(e) =>
                     setFormData({ ...formData, maximumPrice: Number(e.target.value) })
                   }
-                  className={`w-full p-2.5 bg-[#F8FAFC] border rounded-xl font-black text-[#0F172A] focus:outline-none ${
-                    errors.maximumPrice ? 'border-[#EF4444]' : 'border-[#E2E8F0]'
+                  className={`w-full p-2.5 bg-n50 border rounded-xl font-bold text-n900 focus:outline-none ${
+                    errors.maximumPrice ? 'border-danger' : 'border-n200'
                   }`}
                 />
                 {errors.maximumPrice && (
-                  <p className="text-[11px] font-bold text-[#EF4444]">{errors.maximumPrice}</p>
+                  <p className="text-[11px] font-bold text-danger">{errors.maximumPrice}</p>
                 )}
               </div>
             </div>
@@ -216,11 +216,11 @@ export default function MarketPriceForm() {
             {/* Price Basis Unit */}
             <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div className="space-y-1">
-                <label className="block font-bold text-[#0F172A]">Price Unit Basis</label>
+                <label className="block font-bold text-n900">Price Unit Basis</label>
                 <select
                   value={formData.priceUnit}
                   onChange={(e) => setFormData({ ...formData, priceUnit: e.target.value })}
-                  className="w-full p-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl font-bold focus:outline-none cursor-pointer"
+                  className="w-full p-2.5 bg-n50 border border-n200 rounded-xl font-bold focus:outline-none cursor-pointer"
                 >
                   <option value="Per Job">Per Job</option>
                   <option value="Per Visit">Per Visit</option>
@@ -232,56 +232,56 @@ export default function MarketPriceForm() {
               </div>
 
               <div className="space-y-1">
-                <label className="block font-bold text-[#0F172A]">Effective From Date</label>
+                <label className="block font-bold text-n900">Effective From Date</label>
                 <input
                   type="date"
                   value={formData.effectiveFrom}
                   onChange={(e) => setFormData({ ...formData, effectiveFrom: e.target.value })}
-                  className="w-full p-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl font-bold focus:outline-none"
+                  className="w-full p-2.5 bg-n50 border border-n200 rounded-xl font-bold focus:outline-none"
                 />
               </div>
             </div>
           </div>
 
           {/* ── Live Price Range Visual Preview Card ─────────────────── */}
-          <div className="bg-white rounded-2xl border border-[#2563EB]/30 p-6 shadow-md space-y-4">
+          <div className="bg-white rounded-xl border border-primary/30 p-6 shadow-md space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-extrabold text-[#0F172A]">
+              <h3 className="text-base font-bold text-n900">
                 Live Price Range Visual Preview
               </h3>
-              <span className="px-2.5 py-0.5 rounded-md bg-[#EFF6FF] text-[#2563EB] text-xs font-extrabold">
+              <span className="px-2.5 py-0.5 rounded-md bg-primary-surface text-primary text-xs font-bold">
                 {formData.priceUnit}
               </span>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-4">
-              <div className="flex items-center justify-between text-xs font-black">
+            <div className="p-4 rounded-xl bg-n50 border border-n200 space-y-4">
+              <div className="flex items-center justify-between text-xs font-bold">
                 <div className="text-center">
-                  <p className="text-[#64748B]">MINIMUM</p>
-                  <p className="text-lg text-[#0F172A]">₹{formData.minimumPrice || 0}</p>
+                  <p className="text-n500">MINIMUM</p>
+                  <p className="text-lg text-n900">₹{formData.minimumPrice || 0}</p>
                 </div>
                 <div className="text-center">
-                  <p className="text-[#2563EB]">RECOMMENDED</p>
-                  <p className="text-2xl text-[#2563EB] font-black">
+                  <p className="text-primary">RECOMMENDED</p>
+                  <p className="text-2xl text-primary font-bold">
                     ₹{formData.recommendedPrice || 0}
                   </p>
                 </div>
                 <div className="text-center">
-                  <p className="text-[#0F172A]">MAXIMUM</p>
-                  <p className="text-lg text-[#0F172A]">₹{formData.maximumPrice || 0}</p>
+                  <p className="text-n900">MAXIMUM</p>
+                  <p className="text-lg text-n900">₹{formData.maximumPrice || 0}</p>
                 </div>
               </div>
 
-              <div className="w-full bg-[#E2E8F0] h-3 rounded-full relative overflow-hidden">
-                <div className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#64748B] via-[#2563EB] to-[#0F172A] w-full rounded-full" />
+              <div className="w-full bg-n200 h-3 rounded-full relative overflow-hidden">
+                <div className="absolute inset-y-0 left-0 bg-primary w-full rounded-full" />
               </div>
             </div>
           </div>
 
           {/* ── Internal Notes & Save Buttons ────────────────────────── */}
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
+          <div className="bg-white rounded-xl border border-n200 p-6 shadow-xs space-y-4">
             <div className="space-y-1">
-              <label className="block text-xs font-bold text-[#0F172A]">
+              <label className="block text-xs font-bold text-n900">
                 Internal Pricing Guidance Notes
               </label>
               <textarea
@@ -289,21 +289,21 @@ export default function MarketPriceForm() {
                 value={formData.notes}
                 onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                 placeholder="Notes regarding material inclusions, standard residential assumptions..."
-                className="w-full p-3 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
+                className="w-full p-3 bg-n50 border border-n200 rounded-xl text-xs text-n900 focus:outline-none focus:ring-2 focus:ring-primary/20"
               />
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#F1F5F9]">
+            <div className="flex items-center justify-end gap-3 pt-3 border-t border-n100">
               <button
                 type="button"
                 onClick={() => navigate('/admin/pricing')}
-                className="px-5 py-2.5 text-xs font-bold text-[#64748B] hover:bg-[#F1F5F9] rounded-xl transition-colors"
+                className="px-5 py-2.5 text-xs font-bold text-n500 hover:bg-n100 rounded-xl transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-6 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-black rounded-xl shadow-xs transition-colors flex items-center gap-2"
+                className="px-6 py-2.5 bg-primary hover:bg-primary-dark text-white text-xs font-bold rounded-xl shadow-xs transition-colors flex items-center gap-2"
               >
                 <Save className="w-4 h-4" />
                 <span>Save & Activate Rule</span>

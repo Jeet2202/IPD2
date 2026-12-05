@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Wrench, Mail, Lock, Eye, EyeOff, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff, ShieldCheck, ArrowRight } from 'lucide-react';
 
 export default function AdminLogin() {
   const navigate = useNavigate();
@@ -80,41 +80,38 @@ export default function AdminLogin() {
     <div className="space-y-6">
       {/* Brand Header */}
       <div className="text-center space-y-2">
-        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#0EA5E9] text-white flex items-center justify-center mx-auto shadow-lg shadow-[#2563EB]/25">
-          <Wrench className="w-7 h-7" />
-        </div>
-        <h1 className="text-2xl font-black text-[#0F172A] tracking-tight">
-          Welcome to KaamSetu Admin
+        <h1 className="text-[26px] font-semibold text-n900 tracking-tight">
+          Welcome back
         </h1>
-        <p className="text-xs text-[#64748B] font-medium">
+        <p className="text-sm text-n500">
           Sign in to manage platform operations
         </p>
       </div>
 
       {/* Main Login Card */}
-      <div className="bg-white rounded-3xl border border-[#E2E8F0] p-6 sm:p-8 shadow-xl space-y-6">
+      <div className="bg-white rounded-xl border border-n200 p-6 sm:p-8 shadow-lift space-y-6">
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Email Input */}
           <div className="space-y-1">
-            <label className="block text-xs font-bold text-[#0F172A]">
+            <label className="block text-xs font-bold text-n900">
               Email Address
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8]" />
+              <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-n400" />
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@kaamsetu.com"
-                className={`w-full pl-10 pr-4 py-2.5 bg-[#F8FAFC] border rounded-xl text-xs text-[#0F172A] font-medium placeholder-[#94A3B8] focus:outline-none focus:ring-2 transition-all ${
+                className={`w-full pl-10 pr-4 py-2.5 bg-n50 border rounded-xl text-xs text-n900 font-medium placeholder-n400 focus:outline-none focus:ring-2 transition-all ${
                   errors.email
-                    ? 'border-[#EF4444] focus:ring-[#EF4444]/20'
-                    : 'border-[#E2E8F0] focus:ring-[#2563EB]/20 focus:border-[#2563EB]'
+                    ? 'border-danger focus:ring-danger/20'
+                    : 'border-n200 focus:ring-primary/20 focus:border-primary'
                 }`}
               />
             </div>
             {errors.email && (
-              <p className="text-[11px] font-bold text-[#EF4444] mt-1">
+              <p className="text-[11px] font-bold text-danger mt-1">
                 {errors.email}
               </p>
             )}
@@ -122,26 +119,26 @@ export default function AdminLogin() {
 
           {/* Password Input */}
           <div className="space-y-1">
-            <label className="block text-xs font-bold text-[#0F172A]">
+            <label className="block text-xs font-bold text-n900">
               Password
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8]" />
+              <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-n400" />
               <input
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className={`w-full pl-10 pr-10 py-2.5 bg-[#F8FAFC] border rounded-xl text-xs text-[#0F172A] font-medium placeholder-[#94A3B8] focus:outline-none focus:ring-2 transition-all ${
+                className={`w-full pl-10 pr-10 py-2.5 bg-n50 border rounded-xl text-xs text-n900 font-medium placeholder-n400 focus:outline-none focus:ring-2 transition-all ${
                   errors.password
-                    ? 'border-[#EF4444] focus:ring-[#EF4444]/20'
-                    : 'border-[#E2E8F0] focus:ring-[#2563EB]/20 focus:border-[#2563EB]'
+                    ? 'border-danger focus:ring-danger/20'
+                    : 'border-n200 focus:ring-primary/20 focus:border-primary'
                 }`}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#0F172A]"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-n400 hover:text-n900"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? (
@@ -152,7 +149,7 @@ export default function AdminLogin() {
               </button>
             </div>
             {errors.password && (
-              <p className="text-[11px] font-bold text-[#EF4444] mt-1">
+              <p className="text-[11px] font-bold text-danger mt-1">
                 {errors.password}
               </p>
             )}
@@ -165,9 +162,9 @@ export default function AdminLogin() {
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="w-4 h-4 rounded border-[#E2E8F0] text-[#2563EB] focus:ring-[#2563EB]/20"
+                className="w-4 h-4 rounded border-n200 text-primary focus:ring-primary/20"
               />
-              <span className="font-semibold text-[#64748B]">Remember Me</span>
+              <span className="font-semibold text-n500">Remember Me</span>
             </label>
             <a
               href="#forgot"
@@ -175,7 +172,7 @@ export default function AdminLogin() {
                 e.preventDefault();
                 alert('Contact system administrator for password resets.');
               }}
-              className="font-bold text-[#2563EB] hover:underline"
+              className="font-bold text-primary hover:underline"
             >
               Forgot Password?
             </a>
@@ -183,7 +180,7 @@ export default function AdminLogin() {
 
           {/* Server Error Banner */}
           {errors.server && (
-            <div className="p-3 rounded-xl bg-[#FEE2E2] border border-[#FCA5A5] text-[#DC2626] text-[11px] font-semibold">
+            <div className="p-3 rounded-xl bg-danger-surface border border-danger-border text-danger-dark text-[11px] font-semibold">
               {errors.server}
             </div>
           )}
@@ -192,7 +189,7 @@ export default function AdminLogin() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full py-3 bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-60 disabled:cursor-not-allowed text-white font-extrabold text-xs rounded-xl shadow-md shadow-[#2563EB]/30 transition-all flex items-center justify-center gap-2"
+            className="w-full py-3 bg-primary hover:bg-primary-dark disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-xs rounded-xl shadow-sm transition-all flex items-center justify-center gap-2"
           >
             {isLoading ? (
               <>
@@ -209,11 +206,11 @@ export default function AdminLogin() {
         </form>
 
         {/* Security Info Badge */}
-        <div className="p-3 bg-[#EFF6FF] rounded-2xl border border-[#BFDBFE] flex items-center gap-3">
-          <ShieldCheck className="w-5 h-5 text-[#2563EB] shrink-0" />
+        <div className="p-3 bg-primary-surface rounded-xl border border-primary-border flex items-center gap-3">
+          <ShieldCheck className="w-5 h-5 text-primary shrink-0" />
           <div className="text-[11px]">
-            <p className="font-extrabold text-[#1E40AF]">Secure Admin Access</p>
-            <p className="text-[#3B82F6]">Authorized personnel only</p>
+            <p className="font-bold text-primary-deep">Secure Admin Access</p>
+            <p className="text-primary-light">Authorized personnel only</p>
           </div>
         </div>
       </div>
