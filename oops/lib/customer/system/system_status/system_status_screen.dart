@@ -65,7 +65,7 @@ class _SystemStatusScreenState extends State<SystemStatusScreen> {
         };
       case SystemState.comingSoon:
         return {
-          'icon': LucideIcons.sparkles,
+          'icon': LucideIcons.clock,
           'color': AppColors.primary,
           'title': 'Coming Soon!',
           'desc': 'We are expanding our services to your locality very soon! Stay tuned for launch updates.',

@@ -60,7 +60,7 @@ export default function Navbar({ onOpenMobileSidebar }) {
         </div>
       </div>
 
-      {/* Center: AI-Powered Global Search Bar */}
+      {/* Center: Global search bar */}
       <div className="hidden md:flex flex-1 max-w-md mx-4">
         <AISearchBar />
       </div>

@@ -444,7 +444,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
       children: [
         Row(
           children: [
-            const Icon(LucideIcons.sparkles, color: AppColors.warningDark, size: 20),
+            const Icon(LucideIcons.briefcase, color: AppColors.primary, size: 20),
             const SizedBox(width: 8),
             Text(
               'recommended_for_you'.tr(context),

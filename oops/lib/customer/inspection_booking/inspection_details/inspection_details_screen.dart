@@ -333,7 +333,7 @@ class _InspectionDetailsScreenState extends State<InspectionDetailsScreen> {
                       return Padding(
                         padding: EdgeInsets.only(right: 8),
                         child: ChoiceChip(
-                          label: Text('${item['icon']} ${item['name']}'),
+                          label: Text('${item['name']}'),
                           selected: isSelected,
                           selectedColor: AppColors.primary,
                           labelStyle: TextStyle(

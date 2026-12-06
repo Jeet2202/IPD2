@@ -57,7 +57,7 @@ class WorkerAchievementsScreen extends StatelessWidget {
                             shape: BoxShape.circle,
                           ),
                           child: const Icon(
-                            LucideIcons.sparkles,
+                            LucideIcons.trophy,
                             color: AppColors.primary,
                             size: 32,
                           ),

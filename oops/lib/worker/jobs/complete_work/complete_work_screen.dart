@@ -445,7 +445,7 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
                 shape: BoxShape.circle,
               ),
               child: Icon(
-                LucideIcons.sparkles,
+                LucideIcons.circleCheckBig,
                 size: 52,
                 color: AppColors.success,
               ),

@@ -40,22 +40,22 @@ class _HomeScreenState extends State<HomeScreen> {
       'titleKey': 'summer_ac_offer',
       'subKey': 'summer_ac_sub',
       'code': 'USE: COOL30',
-      'bgGradient': [AppColors.primaryDeep, AppColors.primaryLight],
+      'bg': AppColors.primaryDeep,
       'icon': LucideIcons.snowflake,
     },
     {
       'titleKey': 'inspection_before_repair',
       'subKey': 'diagnosis_at_99',
       'code': 'Book now',
-      'bgGradient': [AppColors.teal700, const Color(0xFF14B8A6)],
+      'bg': AppColors.teal700,
       'icon': LucideIcons.badgeCheck,
     },
     {
       'titleKey': 'home_deep_cleaning_offer',
       'subKey': 'home_deep_cleaning_sub',
       'code': '20% DISCOUNT',
-      'bgGradient': [const Color(0xFF6D28D9), AppColors.violet500],
-      'icon': LucideIcons.sparkles,
+      'bg': AppColors.slate900,
+      'icon': LucideIcons.badgePercent,
     },
   ];
 
@@ -398,11 +398,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 margin: EdgeInsets.symmetric(horizontal: 20),
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: banner['bgGradient'] as List<Color>,
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: banner['bg'] as Color,
                   borderRadius: BorderRadius.circular(24),
                 ),
                 child: Row(

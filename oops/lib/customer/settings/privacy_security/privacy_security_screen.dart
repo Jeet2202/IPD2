@@ -162,7 +162,7 @@ class _PrivacySecurityScreenState extends State<PrivacySecurityScreen> {
                     ),
                     Divider(color: AppColors.slate100, height: 1),
                     ListTile(
-                      leading: Icon(LucideIcons.sparkles, color: AppColors.primary, size: 22),
+                      leading: Icon(LucideIcons.history, color: AppColors.primary, size: 22),
                       title: Text('clear_search_browsing_history'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                       onTap: () {},
                     ),

@@ -140,7 +140,7 @@ export default function AISearchBar({ placeholder = 'AI Search — services, wor
           {/* AI Badge */}
           <div className="flex items-center gap-1.5 px-3 py-2 border-b border-n100 bg-n50">
             <Sparkles className="w-3 h-3 text-ai" />
-            <span className="text-[11px] font-bold text-ai">AI-Powered Intelligent Search</span>
+            <span className="text-[11px] font-bold text-ai">Smart search suggestions</span>
           </div>
 
           {/* Suggestions */}

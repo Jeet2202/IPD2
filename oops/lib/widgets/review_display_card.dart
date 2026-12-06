@@ -95,7 +95,7 @@ class ReviewDisplayCard extends StatelessWidget {
                       color: AppColors.warningSurface,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: Icon(LucideIcons.sparkles, color: AppColors.amber800, size: 22),
+                    child: Icon(LucideIcons.star, color: AppColors.amber800, size: 22),
                   ),
                   SizedBox(width: 12),
                   Text(

@@ -261,15 +261,15 @@ class _ReviewScreenState extends State<ReviewScreen> {
   String _getRatingLabel(int rating) {
     switch (rating) {
       case 5:
-        return 'Excellent! 🌟🌟🌟🌟🌟';
+        return 'Excellent';
       case 4:
-        return 'Very Good! 👍';
+        return 'Very good';
       case 3:
-        return 'Average 😐';
+        return 'Average';
       case 2:
-        return 'Poor 👎';
+        return 'Poor';
       default:
-        return 'Very Bad 😡';
+        return 'Very bad';
     }
   }
 }

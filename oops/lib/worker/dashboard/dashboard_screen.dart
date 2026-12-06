@@ -158,9 +158,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                       subtext: 'tips_subtext'.tr(context),
                       icon: LucideIcons.wallet,
                       color: AppColors.primary,
-                      bgGradient: const LinearGradient(
-                        colors: [AppColors.primary, AppColors.primaryDark],
-                      ),
+                      bgColor: AppColors.primary,
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -171,9 +169,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                       subtext: 'target_today'.tr(context),
                       icon: LucideIcons.circleCheck,
                       color: AppColors.accentSky,
-                      bgGradient: const LinearGradient(
-                        colors: [AppColors.accentSky, AppColors.sky600],
-                      ),
+                      bgColor: AppColors.accentSky,
                     ),
                   ),
                 ],
@@ -440,12 +436,12 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
     required String subtext,
     required IconData icon,
     required Color color,
-    required Gradient bgGradient,
+    required Color bgColor,
   }) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        gradient: bgGradient,
+        color: bgColor,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(

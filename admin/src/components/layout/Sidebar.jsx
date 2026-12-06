@@ -91,7 +91,7 @@ export default function Sidebar({
               isCollapsed && !isMobileOpen ? 'justify-center p-2' : ''
             }`}
           >
-            <div className="w-2.5 h-2.5 rounded-full bg-success animate-pulse shrink-0" />
+            <div className="w-2.5 h-2.5 rounded-full bg-success shrink-0" />
             {(!isCollapsed || isMobileOpen) && (
               <div className="flex flex-col truncate">
                 <span className="text-[11px] font-bold text-n900">
