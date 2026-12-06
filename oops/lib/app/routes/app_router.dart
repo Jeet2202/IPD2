@@ -1,3 +1,5 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 import 'app_routes.dart';
@@ -675,13 +677,13 @@ class AppRouter {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.map_outlined, size: 48, color: Color(0xFFCBD5E1)),
+                    const Icon(LucideIcons.map, size: 48, color: AppColors.slate300),
                     const SizedBox(height: 16),
                     Text('page_not_found'.tr(context),
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.slate900,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -689,7 +691,7 @@ class AppRouter {
                       'No route for "${settings.name}"',
                       style: const TextStyle(
                         fontSize: 13,
-                        color: Color(0xFF64748B),
+                        color: AppColors.slate500,
                       ),
                     ),
                   ],

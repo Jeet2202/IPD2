@@ -1,9 +1,12 @@
 // File: lib/worker/notifications/notifications_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../models/notification_model.dart';
 import '../../services/notification_service.dart';
+import '../../widgets/app_loader.dart';
 
 class WorkerNotificationsScreen extends StatefulWidget {
   const WorkerNotificationsScreen({super.key});
@@ -143,13 +146,13 @@ class _WorkerNotificationsScreenState extends State<WorkerNotificationsScreen>
       appBar: AppBar(
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
           'Notifications Center',
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -163,9 +166,9 @@ class _WorkerNotificationsScreenState extends State<WorkerNotificationsScreen>
         ],
         bottom: TabBar(
           controller: _tabController,
-          labelColor: const Color(0xFF2563EB),
-          unselectedLabelColor: const Color(0xFF64748B),
-          indicatorColor: const Color(0xFF2563EB),
+          labelColor: AppColors.primary,
+          unselectedLabelColor: AppColors.slate500,
+          indicatorColor: AppColors.primary,
           indicatorWeight: 3,
           labelStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
           tabs: const [
@@ -192,9 +195,7 @@ class _WorkerNotificationsScreenState extends State<WorkerNotificationsScreen>
 
   Widget _buildNotificationList({String? filterCategory}) {
     if (_isLoading) {
-      return const Center(
-        child: CircularProgressIndicator(color: Color(0xFF2563EB)),
-      );
+      return const AppLoader();
     }
 
     if (_errorMessage != null) {
@@ -202,7 +203,7 @@ class _WorkerNotificationsScreenState extends State<WorkerNotificationsScreen>
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.error_outline_rounded, size: 48, color: Colors.redAccent),
+            const Icon(LucideIcons.circleAlert, size: 48, color: Colors.redAccent),
             const SizedBox(height: 12),
             Text(
               'Failed to load notifications',
@@ -211,7 +212,7 @@ class _WorkerNotificationsScreenState extends State<WorkerNotificationsScreen>
             const SizedBox(height: 8),
             ElevatedButton(
               onPressed: _loadNotifications,
-              style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF2563EB)),
+              style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary),
               child: const Text('Retry', style: TextStyle(color: Colors.white)),
             ),
           ],
@@ -233,7 +234,7 @@ class _WorkerNotificationsScreenState extends State<WorkerNotificationsScreen>
 
     return RefreshIndicator(
       onRefresh: _loadNotifications,
-      color: const Color(0xFF2563EB),
+      color: AppColors.primary,
       child: ListView.builder(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
         itemCount: filtered.length,
@@ -248,12 +249,12 @@ class _WorkerNotificationsScreenState extends State<WorkerNotificationsScreen>
               margin: const EdgeInsets.only(bottom: 12),
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: isUnread ? const Color(0xFFEFF6FF) : Colors.white,
-                borderRadius: BorderRadius.circular(18),
+                color: isUnread ? AppColors.primarySurface : Colors.white,
+                borderRadius: BorderRadius.circular(20),
                 border: Border.all(
                   color: isUnread
-                      ? const Color(0xFF2563EB).withValues(alpha: 0.3)
-                      : const Color(0xFFF1F5F9),
+                      ? AppColors.primary.withValues(alpha: 0.3)
+                      : AppColors.slate100,
                   width: 1.5,
                 ),
               ),
@@ -264,17 +265,17 @@ class _WorkerNotificationsScreenState extends State<WorkerNotificationsScreen>
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
                       color: isUnread
-                          ? const Color(0xFF2563EB)
-                          : const Color(0xFFF1F5F9),
+                          ? AppColors.primary
+                          : AppColors.slate100,
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
                       cat == 'Jobs'
-                          ? Icons.work_outline_rounded
+                          ? LucideIcons.briefcase
                           : cat == 'Payments'
-                              ? Icons.account_balance_wallet_outlined
-                              : Icons.notifications_active_outlined,
-                      color: isUnread ? Colors.white : const Color(0xFF64748B),
+                              ? LucideIcons.wallet
+                              : LucideIcons.bellRing,
+                      color: isUnread ? Colors.white : AppColors.slate500,
                       size: 20,
                     ),
                   ),
@@ -293,7 +294,7 @@ class _WorkerNotificationsScreenState extends State<WorkerNotificationsScreen>
                                   fontSize: 14,
                                   fontWeight:
                                       isUnread ? FontWeight.w800 : FontWeight.w700,
-                                  color: const Color(0xFF0F172A),
+                                  color: AppColors.slate900,
                                 ),
                               ),
                             ),
@@ -301,7 +302,7 @@ class _WorkerNotificationsScreenState extends State<WorkerNotificationsScreen>
                               _formatTime(notif.createdAt),
                               style: const TextStyle(
                                 fontSize: 10,
-                                color: Color(0xFF94A3B8),
+                                color: AppColors.slate400,
                               ),
                             ),
                           ],
@@ -311,7 +312,7 @@ class _WorkerNotificationsScreenState extends State<WorkerNotificationsScreen>
                           notif.body,
                           style: const TextStyle(
                             fontSize: 12,
-                            color: Color(0xFF64748B),
+                            color: AppColors.slate500,
                             height: 1.4,
                           ),
                         ),
@@ -332,14 +333,14 @@ class _WorkerNotificationsScreenState extends State<WorkerNotificationsScreen>
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.notifications_off_outlined,
-              size: 54, color: Colors.grey.shade300),
+          Icon(LucideIcons.bellOff,
+              size: 54, color: AppColors.slate300),
           const SizedBox(height: 12),
           Text(
             msg,
             style: const TextStyle(
               fontSize: 14,
-              color: Color(0xFF64748B),
+              color: AppColors.slate500,
               fontWeight: FontWeight.w500,
             ),
           ),

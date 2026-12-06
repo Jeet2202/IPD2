@@ -1,6 +1,8 @@
 // File:
 // lib/customer/authentication/complete_profile/complete_profile_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../l10n/app_translations.dart';
@@ -40,9 +42,9 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
         return Theme(
           data: Theme.of(context).copyWith(
             colorScheme: const ColorScheme.light(
-              primary: Color(0xFF2563EB),
+              primary: AppColors.primary,
               onPrimary: Colors.white,
-              onSurface: Color(0xFF0F172A),
+              onSurface: AppColors.slate900,
             ),
           ),
           child: child!,
@@ -63,12 +65,12 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w700,
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
           ),
         ),
         centerTitle: true,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () {
             if (Navigator.canPop(context)) {
               Navigator.pop(context);
@@ -94,22 +96,22 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                       height: 110,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: const Color(0xFFF1F5F9),
-                        border: Border.all(color: const Color(0xFF2563EB), width: 2.5),
+                        color: AppColors.slate100,
+                        border: Border.all(color: AppColors.primary, width: 2.5),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF2563EB).withOpacity(0.15),
+                            color: AppColors.primary.withOpacity(0.15),
                             blurRadius: 16,
                             offset: const Offset(0, 6),
                           ),
                         ],
                       ),
                       child: const CircleAvatar(
-                        backgroundColor: Color(0xFFEFF6FF),
+                        backgroundColor: AppColors.primarySurface,
                         child: Icon(
-                          Icons.person_rounded,
+                          LucideIcons.user,
                           size: 60,
-                          color: Color(0xFF2563EB),
+                          color: AppColors.primary,
                         ),
                       ),
                     ),
@@ -119,7 +121,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                       child: Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF2563EB),
+                          color: AppColors.primary,
                           shape: BoxShape.circle,
                           border: Border.all(color: Colors.white, width: 2),
                           boxShadow: [
@@ -130,7 +132,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                           ],
                         ),
                         child: const Icon(
-                          Icons.camera_alt_rounded,
+                          LucideIcons.camera,
                           size: 16,
                           color: Colors.white,
                         ),
@@ -145,7 +147,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF64748B),
+                  color: AppColors.slate500,
                 ),
               ),
 
@@ -156,10 +158,10 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
               const SizedBox(height: 8),
               TextFormField(
                 controller: _fullNameController,
-                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: Color(0xFF0F172A)),
+                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: AppColors.slate900),
                 decoration: _buildInputDecoration(
                   hintText: 'Enter full name',
-                  prefixIcon: Icons.person_outline_rounded,
+                  prefixIcon: LucideIcons.user,
                 ),
               ),
 
@@ -171,10 +173,10 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
               TextFormField(
                 controller: _emailController,
                 keyboardType: TextInputType.emailAddress,
-                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: Color(0xFF0F172A)),
+                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: AppColors.slate900),
                 decoration: _buildInputDecoration(
                   hintText: 'Enter email address',
-                  prefixIcon: Icons.email_outlined,
+                  prefixIcon: LucideIcons.mail,
                 ),
               ),
 
@@ -188,11 +190,11 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                 items: _genders.map((gender) {
                   return DropdownMenuItem(
                     value: gender,
-                    child: Text(gender, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: Color(0xFF0F172A))),
+                    child: Text(gender, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: AppColors.slate900)),
                   );
                 }).toList(),
                 onChanged: (val) => setState(() => _selectedGender = val),
-                icon: const Icon(Icons.keyboard_arrow_down_rounded, color: Color(0xFF94A3B8)),
+                icon: const Icon(LucideIcons.chevronDown, color: AppColors.slate400),
                 decoration: _buildInputDecoration(
                   hintText: 'Select gender',
                   prefixIcon: Icons.wc_rounded,
@@ -208,11 +210,11 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                 controller: _dobController,
                 readOnly: true,
                 onTap: () => _selectDateOfBirth(context),
-                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: Color(0xFF0F172A)),
+                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: AppColors.slate900),
                 decoration: _buildInputDecoration(
                   hintText: 'DD/MM/YYYY',
-                  prefixIcon: Icons.calendar_today_rounded,
-                  suffixIcon: const Icon(Icons.arrow_drop_down_rounded, color: Color(0xFF94A3B8)),
+                  prefixIcon: LucideIcons.calendar,
+                  suffixIcon: const Icon(LucideIcons.chevronDown, color: AppColors.slate400),
                 ),
               ),
 
@@ -223,10 +225,10 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
               const SizedBox(height: 8),
               TextFormField(
                 controller: _referralController,
-                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: Color(0xFF0F172A)),
+                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: AppColors.slate900),
                 decoration: _buildInputDecoration(
                   hintText: 'Enter referral code',
-                  prefixIcon: Icons.card_giftcard_rounded,
+                  prefixIcon: LucideIcons.gift,
                 ),
               ),
 
@@ -241,7 +243,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                     Navigator.pushNamed(context, AppRoutes.customerLocationPerm);
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -274,7 +276,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
         style: const TextStyle(
           fontSize: 13,
           fontWeight: FontWeight.w600,
-          color: Color(0xFF334155),
+          color: AppColors.slate700,
         ),
       ),
     );
@@ -289,21 +291,21 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
       hintText: hintText,
       hintStyle: const TextStyle(
         fontSize: 14,
-        color: Color(0xFF94A3B8),
+        color: AppColors.slate400,
         fontWeight: FontWeight.w400,
       ),
-      prefixIcon: Icon(prefixIcon, color: const Color(0xFF94A3B8), size: 20),
+      prefixIcon: Icon(prefixIcon, color: AppColors.slate400, size: 20),
       suffixIcon: suffixIcon,
       filled: true,
-      fillColor: const Color(0xFFF8FAFC),
+      fillColor: AppColors.slate50,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(color: Color(0xFFE2E8F0), width: 1.5),
+        borderSide: const BorderSide(color: AppColors.slate200, width: 1.5),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(color: Color(0xFF2563EB), width: 1.5),
+        borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
       ),
     );
   }

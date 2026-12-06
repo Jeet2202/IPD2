@@ -1,3 +1,5 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../l10n/app_translations.dart';
 
@@ -171,7 +173,7 @@ class _PhoneInputWidgetState extends State<PhoneInputWidget> {
         hintText: '9876543210',
         hintStyle: const TextStyle(
           fontSize: 14,
-          color: Color(0xFF94A3B8),
+          color: AppColors.slate400,
           fontWeight: FontWeight.w400,
         ),
         errorText: widget.errorText,
@@ -194,42 +196,42 @@ class _PhoneInputWidgetState extends State<PhoneInputWidget> {
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.slate900,
                   ),
                 ),
                 const Icon(
-                  Icons.keyboard_arrow_down_rounded,
-                  color: Color(0xFF64748B),
+                  LucideIcons.chevronDown,
+                  color: AppColors.slate500,
                   size: 20,
                 ),
                 const SizedBox(width: 8),
                 Container(
                   height: 20,
                   width: 1,
-                  color: const Color(0xFFCBD5E1),
+                  color: AppColors.slate300,
                 ),
               ],
             ),
           ),
         ),
         filled: true,
-        fillColor: const Color(0xFFF8FAFC),
+        fillColor: AppColors.slate50,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: Color(0xFFE2E8F0), width: 1.5),
+          borderSide: const BorderSide(color: AppColors.slate200, width: 1.5),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: Color(0xFF2563EB), width: 1.5),
+          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: Colors.red, width: 1.5),
+          borderSide: const BorderSide(color: AppColors.error, width: 1.5),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: Colors.red, width: 1.5),
+          borderSide: const BorderSide(color: AppColors.error, width: 1.5),
         ),
       ),
       validator: (val) {
@@ -303,7 +305,7 @@ class _CountryPickerBottomSheetState extends State<_CountryPickerBottomSheet> {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: const Color(0xFFCBD5E1),
+                color: AppColors.slate300,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -312,7 +314,7 @@ class _CountryPickerBottomSheetState extends State<_CountryPickerBottomSheet> {
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF0F172A),
+                color: AppColors.slate900,
               ),
             ),
             const SizedBox(height: 14),
@@ -321,13 +323,13 @@ class _CountryPickerBottomSheetState extends State<_CountryPickerBottomSheet> {
               onChanged: _filter,
               decoration: InputDecoration(
                 hintText: 'Search country or dial code (e.g. India, +91)',
-                prefixIcon: const Icon(Icons.search_rounded, color: Color(0xFF94A3B8)),
+                prefixIcon: const Icon(LucideIcons.search, color: AppColors.slate400),
                 filled: true,
-                fillColor: const Color(0xFFF8FAFC),
+                fillColor: AppColors.slate50,
                 contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14),
-                  borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(color: AppColors.slate200),
                 ),
               ),
             ),
@@ -335,7 +337,7 @@ class _CountryPickerBottomSheetState extends State<_CountryPickerBottomSheet> {
             Expanded(
               child: ListView.separated(
                 itemCount: _filtered.length,
-                separatorBuilder: (ctx, i) => const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                separatorBuilder: (ctx, i) => const Divider(height: 1, color: AppColors.slate100),
                 itemBuilder: (ctx, idx) {
                   final country = _filtered[idx];
                   final isSelected = country.code == widget.selected.code;
@@ -345,7 +347,7 @@ class _CountryPickerBottomSheetState extends State<_CountryPickerBottomSheet> {
                       country.name,
                       style: TextStyle(
                         fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                        color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF0F172A),
+                        color: isSelected ? AppColors.primary : AppColors.slate900,
                       ),
                     ),
                     trailing: Row(
@@ -355,12 +357,12 @@ class _CountryPickerBottomSheetState extends State<_CountryPickerBottomSheet> {
                           country.dialCode,
                           style: TextStyle(
                             fontWeight: FontWeight.w700,
-                            color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF64748B),
+                            color: isSelected ? AppColors.primary : AppColors.slate500,
                           ),
                         ),
                         if (isSelected) ...[
                           const SizedBox(width: 8),
-                          const Icon(Icons.check_circle_rounded, color: Color(0xFF2563EB), size: 20),
+                          const Icon(LucideIcons.circleCheck, color: AppColors.primary, size: 20),
                         ],
                       ],
                     ),

@@ -1,5 +1,7 @@
 // File: lib/worker/system/system_status/system_status_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 enum WorkerSystemStatusType {
@@ -55,7 +57,7 @@ class WorkerSystemStatusScreen extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                   letterSpacing: -0.5,
                 ),
               ),
@@ -66,7 +68,7 @@ class WorkerSystemStatusScreen extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w400,
-                  color: Color(0xFF64748B),
+                  color: AppColors.slate500,
                   height: 1.5,
                 ),
               ),
@@ -83,7 +85,7 @@ class WorkerSystemStatusScreen extends StatelessWidget {
                         context, '/worker/dashboard');
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -112,7 +114,7 @@ class WorkerSystemStatusScreen extends StatelessWidget {
                         context, '/worker/support/help-center');
                   },
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: Color(0xFFCBD5E1), width: 1.5),
+                    side: const BorderSide(color: AppColors.slate300, width: 1.5),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),
@@ -122,7 +124,7 @@ class WorkerSystemStatusScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF475569),
+                      color: AppColors.slate600,
                     ),
                   ),
                 ),
@@ -141,9 +143,9 @@ class WorkerSystemStatusScreen extends StatelessWidget {
           title: 'Scheduled System Maintenance',
           description:
               'Ally Partner Desk is currently undergoing scheduled server upgrades. Services will resume shortly.',
-          icon: Icons.engineering_rounded,
-          iconBgColor: const Color(0xFFEFF6FF),
-          iconColor: const Color(0xFF2563EB),
+          icon: LucideIcons.hardHat,
+          iconBgColor: AppColors.primarySurface,
+          iconColor: AppColors.primary,
           primaryBtnText: 'Refresh Status',
         );
       case WorkerSystemStatusType.forceUpdate:
@@ -152,8 +154,8 @@ class WorkerSystemStatusScreen extends StatelessWidget {
           description:
               'A critical new version of Ally Partner App is available with new job dispatch features.',
           icon: Icons.system_update_rounded,
-          iconBgColor: const Color(0xFFD1FAE5),
-          iconColor: const Color(0xFF10B981),
+          iconBgColor: AppColors.successSurface,
+          iconColor: AppColors.success,
           primaryBtnText: 'Update Now on Play Store',
         );
       case WorkerSystemStatusType.verificationRejected:
@@ -161,9 +163,9 @@ class WorkerSystemStatusScreen extends StatelessWidget {
           title: 'KYC Document Re-upload Needed',
           description:
               'Your uploaded ID proof was unreadable. Please re-upload clear photos of Aadhaar & PAN card.',
-          icon: Icons.error_outline_rounded,
-          iconBgColor: const Color(0xFFFEF3C7),
-          iconColor: const Color(0xFFD97706),
+          icon: LucideIcons.circleAlert,
+          iconBgColor: AppColors.warningSurface,
+          iconColor: AppColors.warningDark,
           primaryBtnText: 'Re-upload KYC Documents',
         );
       case WorkerSystemStatusType.accountSuspended:
@@ -171,18 +173,18 @@ class WorkerSystemStatusScreen extends StatelessWidget {
           title: 'Partner Account Flagged',
           description:
               'Your account has been temporarily flagged due to unverified cancellations. Please reach out to support.',
-          icon: Icons.block_rounded,
-          iconBgColor: const Color(0xFFFEE2E2),
-          iconColor: const Color(0xFFEF4444),
+          icon: LucideIcons.ban,
+          iconBgColor: AppColors.errorSurface,
+          iconColor: AppColors.error,
           primaryBtnText: 'Appeal Account Review',
         );
       default:
         return _StatusConfig(
           title: 'System Notice',
           description: 'Temporary system status notice for Ally Partner.',
-          icon: Icons.info_outline_rounded,
-          iconBgColor: const Color(0xFFEFF6FF),
-          iconColor: const Color(0xFF2563EB),
+          icon: LucideIcons.info,
+          iconBgColor: AppColors.primarySurface,
+          iconColor: AppColors.primary,
           primaryBtnText: 'Return to Dashboard',
         );
     }

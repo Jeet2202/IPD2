@@ -1,11 +1,15 @@
 // File: lib/customer/quotations/customer_quotation_detail_screen.dart
 
+import '../../utils/extensions.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../models/quotation_model.dart';
 import '../../services/quotation_service.dart';
 
 import 'quotation_history_timeline_screen.dart';
 import '../../l10n/app_translations.dart';
+import '../../widgets/app_loader.dart';
 
 class CustomerQuotationDetailScreen extends StatefulWidget {
   final String quotationId;
@@ -60,10 +64,10 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Column(
@@ -73,18 +77,18 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF0F172A),
+                color: AppColors.slate900,
               ),
             ),
             Text(
               'Ref: ${widget.bookingNumber}',
-              style: TextStyle(fontSize: 11, color: Color(0xFF64748B)),
+              style: TextStyle(fontSize: 11, color: AppColors.slate500),
             ),
           ],
         ),
         actions: [
           IconButton(
-            icon: Icon(Icons.history_rounded, color: Color(0xFF2563EB)),
+            icon: Icon(LucideIcons.history, color: AppColors.primary),
             tooltip: 'View Audit Trail',
             onPressed: () {
               Navigator.push(
@@ -102,7 +106,7 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
         ],
       ),
       body: _isLoading
-          ? Center(child: CircularProgressIndicator(color: Color(0xFF2563EB)))
+          ? const AppLoader()
           : _errorMessage != null
               ? _buildErrorView()
               : _item == null
@@ -158,24 +162,24 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Row(
           children: [
-            Icon(Icons.check_circle_outline_rounded, color: Color(0xFF059669)),
+            Icon(LucideIcons.circleCheck, color: AppColors.successDark),
             SizedBox(width: 8),
             Text('accept_quotation'.tr(context), style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
           ],
         ),
         content: Text(
           'Are you sure you want to accept this quotation from ${_item!.worker.fullName} for ₹${_item!.quotation.totalAmount.toStringAsFixed(0)}?\n\nThis will assign ${_item!.worker.fullName} to your booking.',
-          style: TextStyle(fontSize: 13, color: Color(0xFF475569), height: 1.4),
+          style: TextStyle(fontSize: 13, color: AppColors.slate600, height: 1.4),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: Text('cancel'.tr(context), style: TextStyle(color: Color(0xFF64748B))),
+            child: Text('cancel'.tr(context), style: TextStyle(color: AppColors.slate500)),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF059669),
+              backgroundColor: AppColors.successDark,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             ),
@@ -198,7 +202,7 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Quotation Accepted! ${_item!.worker.fullName} assigned successfully.'),
-          backgroundColor: const Color(0xFF059669),
+          backgroundColor: AppColors.successDark,
         ),
       );
       Navigator.pop(context, true);
@@ -208,7 +212,7 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Failed to accept quotation: ${e.toString()}'),
-          backgroundColor: const Color(0xFFDC2626),
+          backgroundColor: AppColors.errorDark,
         ),
       );
     }
@@ -225,13 +229,13 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
                 height: 18,
                 child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
               )
-            : Icon(Icons.check_circle_rounded, size: 20),
+            : Icon(LucideIcons.circleCheck, size: 20),
         label: Text(
           _isAccepting ? 'Processing...' : 'Accept Quotation & Assign Worker',
-          style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+          style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
         ),
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF059669),
+          backgroundColor: AppColors.successDark,
           foregroundColor: Colors.white,
           padding: EdgeInsets.symmetric(vertical: 14),
           shape: RoundedRectangleBorder(
@@ -247,22 +251,22 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
     final isRejected = q.isRejected;
 
     final bgColor = isAccepted
-        ? const Color(0xFFECFDF5)
+        ? AppColors.emerald50
         : isRejected
-            ? const Color(0xFFFEE2E2)
-            : const Color(0xFFF1F5F9);
+            ? AppColors.errorSurface
+            : AppColors.slate100;
 
     final fgColor = isAccepted
-        ? const Color(0xFF059669)
+        ? AppColors.successDark
         : isRejected
-            ? const Color(0xFFDC2626)
-            : const Color(0xFF475569);
+            ? AppColors.errorDark
+            : AppColors.slate600;
 
     final text = isAccepted
         ? 'ACCEPTED QUOTATION — WORKER ASSIGNED'
         : isRejected
             ? 'REJECTED QUOTATION'
-            : q.quotationStatus.toUpperCase();
+            : q.quotationStatus.humanized;
 
     return Container(
       padding: EdgeInsets.all(14),
@@ -274,7 +278,7 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
       ),
       child: Text(
         text,
-        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: fgColor),
+        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: fgColor),
       ),
     );
   }
@@ -286,17 +290,17 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.error_outline_rounded, size: 56, color: Color(0xFFDC2626)),
+            Icon(LucideIcons.circleAlert, size: 56, color: AppColors.errorDark),
             SizedBox(height: 16),
             Text(
               _errorMessage!,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 14, color: Color(0xFF64748B)),
+              style: TextStyle(fontSize: 14, color: AppColors.slate500),
             ),
             SizedBox(height: 20),
             ElevatedButton(
               onPressed: _loadDetail,
-              style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF2563EB), foregroundColor: Colors.white),
+              style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary, foregroundColor: Colors.white),
               child: Text('retry'.tr(context)),
             ),
           ],
@@ -311,7 +315,7 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -320,12 +324,12 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
             children: [
               CircleAvatar(
                 radius: 26,
-                backgroundColor: const Color(0xFFEFF6FF),
+                backgroundColor: AppColors.primarySurface,
                 backgroundImage: w.profilePhotoUrl != null ? NetworkImage(w.profilePhotoUrl!) : null,
                 child: w.profilePhotoUrl == null
                     ? Text(
                         w.fullName.isNotEmpty ? w.fullName[0].toUpperCase() : 'W',
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF2563EB)),
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.primary),
                       )
                     : null,
               ),
@@ -336,21 +340,21 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
                   children: [
                     Text(
                       w.fullName,
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900),
                     ),
                     SizedBox(height: 4),
                     Row(
                       children: [
-                        Icon(Icons.star_rounded, size: 16, color: Color(0xFFEAB308)),
+                        Icon(Icons.star_rounded, size: 16, color: AppColors.yellow500),
                         SizedBox(width: 4),
                         Text(
                           w.rating.toStringAsFixed(1),
-                          style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
+                          style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.slate900),
                         ),
                         SizedBox(width: 8),
                         Text(
                           '•  ${w.experienceYears.toStringAsFixed(0)} Years Experience',
-                          style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                          style: TextStyle(fontSize: 13, color: AppColors.slate500),
                         ),
                       ],
                     ),
@@ -368,12 +372,12 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
                 return Container(
                   padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF1F5F9),
+                    color: AppColors.slate100,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
                     skill,
-                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF475569)),
+                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.slate600),
                   ),
                 );
               }).toList(),
@@ -388,11 +392,7 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
     return Container(
       padding: EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF1E293B), Color(0xFF0F172A)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        color: AppColors.slate800,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
@@ -417,7 +417,7 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
           ),
           Text(
             '₹${q.totalAmount.toStringAsFixed(0)}',
-            style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: Color(0xFF38BDF8)),
+            style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: AppColors.sky400),
           ),
         ],
       ),
@@ -432,17 +432,17 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(Icons.receipt_long_rounded, size: 18, color: Color(0xFF2563EB)),
+              Icon(LucideIcons.receipt, size: 18, color: AppColors.primary),
               SizedBox(width: 8),
               Text('itemized_pricing_breakdown'.tr(context),
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900),
               ),
             ],
           ),
@@ -451,7 +451,7 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
           _buildBreakdownRow('Material Cost', '₹${q.materialCost.toStringAsFixed(0)}'),
           _buildBreakdownRow('Inspection Charge', '₹${q.inspectionCharge.toStringAsFixed(0)}'),
           _buildBreakdownRow('Additional Charges', '₹${q.additionalCharges.toStringAsFixed(0)}'),
-          Divider(height: 18, color: Color(0xFFE2E8F0)),
+          Divider(height: 18, color: AppColors.slate200),
           _buildBreakdownRow('Subtotal', '₹${subtotal.toStringAsFixed(0)}', isBold: true),
           _buildBreakdownRow('Taxes & Levies', '+ ₹${q.taxAmount.toStringAsFixed(0)}'),
           _buildBreakdownRow('Discount Offered', '- ₹${q.discountAmount.toStringAsFixed(0)}', isHighlight: true),
@@ -471,7 +471,7 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
             style: TextStyle(
               fontSize: 13,
               fontWeight: isBold ? FontWeight.w700 : FontWeight.w500,
-              color: isBold ? const Color(0xFF0F172A) : const Color(0xFF64748B),
+              color: isBold ? AppColors.slate900 : AppColors.slate500,
             ),
           ),
           Text(
@@ -480,10 +480,10 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
               fontSize: 13,
               fontWeight: isBold || isHighlight ? FontWeight.w800 : FontWeight.w600,
               color: isHighlight
-                  ? const Color(0xFF059669)
+                  ? AppColors.successDark
                   : isBold
-                      ? const Color(0xFF0F172A)
-                      : const Color(0xFF334155),
+                      ? AppColors.slate900
+                      : AppColors.slate700,
             ),
           ),
         ],
@@ -497,17 +497,17 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(Icons.date_range_rounded, size: 18, color: Color(0xFF2563EB)),
+              Icon(LucideIcons.calendarRange, size: 18, color: AppColors.primary),
               SizedBox(width: 8),
               Text('schedule_validity'.tr(context),
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900),
               ),
             ],
           ),
@@ -526,34 +526,34 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(Icons.description_outlined, size: 18, color: Color(0xFF2563EB)),
+              Icon(LucideIcons.fileText, size: 18, color: AppColors.primary),
               SizedBox(width: 8),
               Text('scope_of_work_terms'.tr(context),
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900),
               ),
             ],
           ),
           SizedBox(height: 12),
-          Text('work_description'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF475569))),
+          Text('work_description'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.slate600)),
           SizedBox(height: 4),
           Text(
             q.workDescription ?? 'No specific scope description provided.',
-            style: TextStyle(fontSize: 13, color: Color(0xFF334155), height: 1.4),
+            style: TextStyle(fontSize: 13, color: AppColors.slate700, height: 1.4),
           ),
           if (q.termsAndConditions != null && q.termsAndConditions!.isNotEmpty) ...[
             SizedBox(height: 14),
-            Text('terms_conditions_2'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF475569))),
+            Text('terms_conditions_2'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.slate600)),
             SizedBox(height: 4),
             Text(
               q.termsAndConditions!,
-              style: TextStyle(fontSize: 13, color: Color(0xFF334155), height: 1.4),
+              style: TextStyle(fontSize: 13, color: AppColors.slate700, height: 1.4),
             ),
           ],
         ],

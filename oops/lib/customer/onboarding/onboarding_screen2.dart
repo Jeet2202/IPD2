@@ -1,5 +1,7 @@
 // File: lib/customer/onboarding/onboarding_screen2.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../app/routes/app_routes.dart';
 import 'onboarding_widgets.dart';
@@ -31,11 +33,7 @@ class OnboardingPage2 extends StatelessWidget {
                       height: 270,
                       width: double.infinity,
                       decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFFF0F9FF), Color(0xFFE0F2FE)],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
+                        color: AppColors.sky50,
                         borderRadius: BorderRadius.circular(28),
                       ),
                       child: Stack(
@@ -45,8 +43,8 @@ class OnboardingPage2 extends StatelessWidget {
                             top: 22,
                             left: 24,
                             child: OnboardingFloatingBadge(
-                              icon: Icons.check_circle_rounded,
-                              iconColor: const Color(0xFF10B981),
+                              icon: LucideIcons.circleCheck,
+                              iconColor: AppColors.success,
                               label: 'Zero Hidden Cost',
                             ),
                           ),
@@ -54,8 +52,8 @@ class OnboardingPage2 extends StatelessWidget {
                             bottom: 24,
                             right: 24,
                             child: OnboardingFloatingBadge(
-                              icon: Icons.shield_rounded,
-                              iconColor: const Color(0xFF2563EB),
+                              icon: LucideIcons.shield,
+                              iconColor: AppColors.primary,
                               label: 'Price Guarantee',
                             ),
                           ),
@@ -69,7 +67,7 @@ class OnboardingPage2 extends StatelessWidget {
                                   shape: BoxShape.circle,
                                   boxShadow: [
                                     BoxShadow(
-                                      color: const Color(0xFF0EA5E9)
+                                      color: AppColors.accentSky
                                           .withOpacity(0.18),
                                       blurRadius: 28,
                                       offset: const Offset(0, 10),
@@ -77,9 +75,9 @@ class OnboardingPage2 extends StatelessWidget {
                                   ],
                                 ),
                                 child: Icon(
-                                  Icons.receipt_long_rounded,
+                                  LucideIcons.receipt,
                                   size: 62,
-                                  color: Color(0xFF0EA5E9),
+                                  color: AppColors.accentSky,
                                 ),
                               ),
                               SizedBox(height: 16),
@@ -88,9 +86,9 @@ class OnboardingPage2 extends StatelessWidget {
                                     horizontal: 18, vertical: 9),
                                 decoration: BoxDecoration(
                                   color: Colors.white,
-                                  borderRadius: BorderRadius.circular(14),
+                                  borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
-                                      color: const Color(0xFFBAE6FD),
+                                      color: AppColors.sky200,
                                       width: 1.5),
                                 ),
                                 child: Row(
@@ -99,12 +97,12 @@ class OnboardingPage2 extends StatelessWidget {
                                     Text('estimated'.tr(context),
                                         style: TextStyle(
                                             fontSize: 13,
-                                            color: Color(0xFF64748B))),
+                                            color: AppColors.slate500)),
                                     Text('299'.tr(context),
                                         style: TextStyle(
                                           fontSize: 16,
                                           fontWeight: FontWeight.w800,
-                                          color: Color(0xFF2563EB),
+                                          color: AppColors.primary,
                                         )),
                                   ],
                                 ),
@@ -122,7 +120,7 @@ class OnboardingPage2 extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.slate900,
                         letterSpacing: -0.6,
                         height: 1.25,
                       ),
@@ -135,7 +133,7 @@ class OnboardingPage2 extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w400,
-                        color: Color(0xFF64748B),
+                        color: AppColors.slate500,
                         height: 1.6,
                       ),
                     ),

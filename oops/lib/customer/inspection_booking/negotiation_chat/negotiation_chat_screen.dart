@@ -1,6 +1,8 @@
 // File:
 // lib/customer/inspection_booking/negotiation_chat/negotiation_chat_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../l10n/app_translations.dart';
@@ -49,25 +51,25 @@ class _NegotiationChatScreenState extends State<NegotiationChatScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Row(
           children: [
             CircleAvatar(
               radius: 18,
-              backgroundColor: Color(0xFFDBEAFE),
-              child: Icon(Icons.engineering_rounded, color: Color(0xFF2563EB), size: 22),
+              backgroundColor: AppColors.primaryTint,
+              child: Icon(LucideIcons.hardHat, color: AppColors.primary, size: 22),
             ),
             SizedBox(width: 10),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('sunil_verma'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
-                Text('online_price_negotiation'.tr(context), style: TextStyle(fontSize: 11, color: Color(0xFF16A34A), fontWeight: FontWeight.w600)),
+                Text('sunil_verma'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
+                Text('online_price_negotiation'.tr(context), style: TextStyle(fontSize: 11, color: AppColors.green600, fontWeight: FontWeight.w600)),
               ],
             ),
           ],
@@ -96,14 +98,14 @@ class _NegotiationChatScreenState extends State<NegotiationChatScreen> {
                     margin: EdgeInsets.only(bottom: 12),
                     padding: EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: isMe ? const Color(0xFF2563EB) : Colors.white,
+                      color: isMe ? AppColors.primary : Colors.white,
                       borderRadius: BorderRadius.only(
-                        topLeft: const Radius.circular(18),
-                        topRight: const Radius.circular(18),
+                        topLeft: const Radius.circular(20),
+                        topRight: const Radius.circular(20),
                         bottomLeft: Radius.circular(isMe ? 18 : 4),
                         bottomRight: Radius.circular(isMe ? 4 : 18),
                       ),
-                      border: isMe ? null : Border.all(color: const Color(0xFFE2E8F0)),
+                      border: isMe ? null : Border.all(color: AppColors.slate200),
                       boxShadow: [
                         BoxShadow(color: Colors.black.withOpacity(0.03), blurRadius: 8, offset: const Offset(0, 2)),
                       ],
@@ -113,12 +115,12 @@ class _NegotiationChatScreenState extends State<NegotiationChatScreen> {
                       children: [
                         Text(
                           msg['text'] as String,
-                          style: TextStyle(fontSize: 13, color: isMe ? Colors.white : const Color(0xFF0F172A), height: 1.4),
+                          style: TextStyle(fontSize: 13, color: isMe ? Colors.white : AppColors.slate900, height: 1.4),
                         ),
                         SizedBox(height: 4),
                         Text(
                           msg['time'] as String,
-                          style: TextStyle(fontSize: 10, color: isMe ? const Color(0xFFDBEAFE) : const Color(0xFF94A3B8)),
+                          style: TextStyle(fontSize: 10, color: isMe ? AppColors.primaryTint : AppColors.slate400),
                         ),
                       ],
                     ),
@@ -146,10 +148,10 @@ class _NegotiationChatScreenState extends State<NegotiationChatScreen> {
                       });
                     },
                     style: OutlinedButton.styleFrom(
-                      side: BorderSide(color: Color(0xFF2563EB)),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                      side: BorderSide(color: AppColors.primary),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     ),
-                    child: Text('counter_4700'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF2563EB))),
+                    child: Text('counter_4700'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
                   ),
                 ),
                 SizedBox(width: 10),
@@ -157,10 +159,10 @@ class _NegotiationChatScreenState extends State<NegotiationChatScreen> {
                   child: ElevatedButton(
                     onPressed: () => Navigator.pushNamed(context, AppRoutes.repairConfirmation),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF16A34A),
+                      backgroundColor: AppColors.green600,
                       foregroundColor: Colors.white,
                       elevation: 0,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     ),
                     child: Text('accept_4850'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
                   ),
@@ -176,31 +178,36 @@ class _NegotiationChatScreenState extends State<NegotiationChatScreen> {
             child: Row(
               children: [
                 IconButton(
-                  icon: Icon(Icons.attach_file_rounded, color: Color(0xFF64748B)),
+                  icon: Icon(LucideIcons.paperclip, color: AppColors.slate500),
                   onPressed: () {},
                 ),
                 Expanded(
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: 14),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF1F5F9),
+                      color: AppColors.slate100,
                       borderRadius: BorderRadius.circular(24),
                     ),
                     child: TextField(
                       controller: _msgController,
                       decoration: const InputDecoration(
                         hintText: 'Type your message or offer...',
-                        hintStyle: TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
+                        hintStyle: TextStyle(fontSize: 13, color: AppColors.slate400),
                         border: InputBorder.none,
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        errorBorder: InputBorder.none,
+                        disabledBorder: InputBorder.none,
+                        filled: false,
                       ),
                     ),
                   ),
                 ),
                 SizedBox(width: 8),
                 CircleAvatar(
-                  backgroundColor: const Color(0xFF2563EB),
+                  backgroundColor: AppColors.primary,
                   child: IconButton(
-                    icon: Icon(Icons.send_rounded, color: Colors.white, size: 18),
+                    icon: Icon(LucideIcons.send, color: Colors.white, size: 18),
                     onPressed: () {
                       final text = _msgController.text.trim();
                       if (text.isNotEmpty) {
@@ -232,9 +239,9 @@ class _NegotiationChatScreenState extends State<NegotiationChatScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFBFDBFE)),
+        border: Border.all(color: AppColors.primaryBorder),
         boxShadow: [
-          BoxShadow(color: const Color(0xFF2563EB).withOpacity(0.06), blurRadius: 12),
+          BoxShadow(color: AppColors.primary.withOpacity(0.06), blurRadius: 12),
         ],
       ),
       child: Column(
@@ -242,17 +249,17 @@ class _NegotiationChatScreenState extends State<NegotiationChatScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('negotiation_status'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Color(0xFF2563EB))),
-              Text(msg['time'] as String, style: TextStyle(fontSize: 10, color: Color(0xFF94A3B8))),
+              Text('negotiation_status'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary)),
+              Text(msg['time'] as String, style: TextStyle(fontSize: 10, color: AppColors.slate400)),
             ],
           ),
           SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _buildPriceColumn('Your Offer', msg['customerOffer'] as String, const Color(0xFF0F172A)),
-              _buildPriceColumn('Sunil\'s Offer', msg['workerOffer'] as String, const Color(0xFFEF4444)),
-              _buildPriceColumn('Fair Estimate', msg['platformEstimate'] as String, const Color(0xFF16A34A)),
+              _buildPriceColumn('Your Offer', msg['customerOffer'] as String, AppColors.slate900),
+              _buildPriceColumn('Sunil\'s Offer', msg['workerOffer'] as String, AppColors.error),
+              _buildPriceColumn('Fair Estimate', msg['platformEstimate'] as String, AppColors.green600),
             ],
           ),
           SizedBox(height: 14),
@@ -261,10 +268,10 @@ class _NegotiationChatScreenState extends State<NegotiationChatScreen> {
             height: 44,
             child: ElevatedButton.icon(
               onPressed: () => Navigator.pushNamed(context, AppRoutes.repairConfirmation),
-              icon: Icon(Icons.check_circle_rounded, size: 18),
-              label: Text('accept_offer_start_repair'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800)),
+              icon: Icon(LucideIcons.circleCheck, size: 18),
+              label: Text('accept_offer_start_repair'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF16A34A),
+                backgroundColor: AppColors.green600,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
@@ -278,9 +285,9 @@ class _NegotiationChatScreenState extends State<NegotiationChatScreen> {
   Widget _buildPriceColumn(String label, String val, Color color) {
     return Column(
       children: [
-        Text(label, style: TextStyle(fontSize: 11, color: Color(0xFF64748B))),
+        Text(label, style: TextStyle(fontSize: 11, color: AppColors.slate500)),
         SizedBox(height: 4),
-        Text(val, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: color)),
+        Text(val, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: color)),
       ],
     );
   }

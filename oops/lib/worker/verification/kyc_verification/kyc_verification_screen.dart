@@ -1,10 +1,13 @@
 // File: lib/worker/verification/kyc_verification/kyc_verification_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../services/api_service.dart';
 import '../../../services/auth_service.dart';
+import '../../../widgets/app_loader.dart';
 
 class WorkerKycVerificationScreen extends StatefulWidget {
   const WorkerKycVerificationScreen({super.key});
@@ -142,7 +145,7 @@ class _WorkerKycVerificationScreenState
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text('Identity document uploaded successfully!'),
-              backgroundColor: Color(0xFF10B981),
+              backgroundColor: AppColors.success,
               behavior: SnackBarBehavior.floating,
             ),
           );
@@ -153,7 +156,7 @@ class _WorkerKycVerificationScreenState
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(e.message),
-            backgroundColor: const Color(0xFFEF4444),
+            backgroundColor: AppColors.error,
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -163,7 +166,7 @@ class _WorkerKycVerificationScreenState
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Failed to upload image: $e'),
-            backgroundColor: const Color(0xFFEF4444),
+            backgroundColor: AppColors.error,
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -180,7 +183,7 @@ class _WorkerKycVerificationScreenState
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Please upload your identity document before submitting.'),
-          backgroundColor: Color(0xFFEF4444),
+          backgroundColor: AppColors.error,
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -215,7 +218,7 @@ class _WorkerKycVerificationScreenState
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(e.message),
-            backgroundColor: const Color(0xFFEF4444),
+            backgroundColor: AppColors.error,
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -225,7 +228,7 @@ class _WorkerKycVerificationScreenState
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Failed to submit verification: $e'),
-            backgroundColor: const Color(0xFFEF4444),
+            backgroundColor: AppColors.error,
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -238,18 +241,18 @@ class _WorkerKycVerificationScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(
         elevation: 0,
         backgroundColor: Colors.white,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
           'Verify Worker Account',
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w800,
             fontSize: 18,
           ),
@@ -257,7 +260,7 @@ class _WorkerKycVerificationScreenState
         centerTitle: true,
       ),
       body: _isLoadingStatus
-          ? const Center(child: CircularProgressIndicator(color: Color(0xFF2563EB)))
+          ? const AppLoader()
           : SafeArea(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(24.0),
@@ -291,23 +294,23 @@ class _WorkerKycVerificationScreenState
       width: double.infinity,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: const Color(0xFFECFDF5),
+        color: AppColors.emerald50,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFA7F3D0)),
+        border: Border.all(color: AppColors.emerald200),
       ),
       child: Column(
         children: [
-          const Icon(Icons.verified_rounded, size: 56, color: Color(0xFF10B981)),
+          const Icon(LucideIcons.badgeCheck, size: 56, color: AppColors.success),
           const SizedBox(height: 12),
           const Text(
             'Your Account is Verified!',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF065F46)),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.emerald800),
           ),
           const SizedBox(height: 8),
           const Text(
             'You are fully eligible to receive job dispatches and apply for bookings on the marketplace.',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 13, color: Color(0xFF047857), height: 1.4),
+            style: TextStyle(fontSize: 13, color: AppColors.emerald700, height: 1.4),
           ),
         ],
       ),
@@ -319,23 +322,23 @@ class _WorkerKycVerificationScreenState
       width: double.infinity,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFFBEB),
+        color: AppColors.amber50,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFFDE68A)),
+        border: Border.all(color: AppColors.amber200),
       ),
       child: Column(
         children: [
-          const Icon(Icons.hourglass_top_rounded, size: 56, color: Color(0xFFD97706)),
+          const Icon(LucideIcons.hourglass, size: 56, color: AppColors.warningDark),
           const SizedBox(height: 12),
           const Text(
             'Verification Under Review',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF92400E)),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.amber800),
           ),
           const SizedBox(height: 8),
           const Text(
             'Your identity verification request has been submitted and is currently being reviewed by our admin team. Check back soon!',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 13, color: Color(0xFFB45309), height: 1.4),
+            style: TextStyle(fontSize: 13, color: AppColors.amber700, height: 1.4),
           ),
         ],
       ),
@@ -347,13 +350,13 @@ class _WorkerKycVerificationScreenState
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: const Color(0xFFFEF2F2),
+        color: AppColors.red50,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFFECACA)),
+        border: Border.all(color: AppColors.red200),
       ),
       child: Row(
         children: [
-          const Icon(Icons.error_outline_rounded, size: 28, color: Color(0xFFEF4444)),
+          const Icon(LucideIcons.circleAlert, size: 28, color: AppColors.error),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -361,14 +364,14 @@ class _WorkerKycVerificationScreenState
               children: [
                 const Text(
                   'Verification Rejected',
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF991B1B)),
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.red800),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   _rejectionReason != null && _rejectionReason!.isNotEmpty
                       ? 'Reason: $_rejectionReason. Please resubmit clear document photo.'
                       : 'Your previous verification attempt was rejected. Please upload valid document details.',
-                  style: const TextStyle(fontSize: 12, color: Color(0xFFB91C1C)),
+                  style: const TextStyle(fontSize: 12, color: AppColors.red700),
                 ),
               ],
             ),
@@ -386,7 +389,7 @@ class _WorkerKycVerificationScreenState
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: const Color(0xFFE2E8F0)),
+          border: Border.all(color: AppColors.slate200),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.03),
@@ -400,33 +403,33 @@ class _WorkerKycVerificationScreenState
           children: [
             const Text(
               'Identity Verification Details',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900),
             ),
             const SizedBox(height: 6),
             const Text(
               'Provide your government identity details for verification.',
-              style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+              style: TextStyle(fontSize: 12, color: AppColors.slate500),
             ),
             const SizedBox(height: 20),
 
             // Legal Full Name
-            const Text('Full Legal Name', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF334155))),
+            const Text('Full Legal Name', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate700)),
             const SizedBox(height: 6),
             TextFormField(
               controller: _nameController,
               decoration: InputDecoration(
                 hintText: 'Enter name as shown on ID card',
                 filled: true,
-                fillColor: const Color(0xFFF8FAFC),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
-                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
+                fillColor: AppColors.slate50,
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.slate200)),
+                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.slate200)),
               ),
               validator: (v) => (v == null || v.trim().isEmpty) ? 'Please enter your full legal name' : null,
             ),
             const SizedBox(height: 16),
 
             // Government ID Type Dropdown
-            const Text('Government ID Type', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF334155))),
+            const Text('Government ID Type', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate700)),
             const SizedBox(height: 6),
             DropdownButtonFormField<String>(
               initialValue: _selectedIdType,
@@ -436,31 +439,31 @@ class _WorkerKycVerificationScreenState
               },
               decoration: InputDecoration(
                 filled: true,
-                fillColor: const Color(0xFFF8FAFC),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
-                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
+                fillColor: AppColors.slate50,
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.slate200)),
+                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.slate200)),
               ),
             ),
             const SizedBox(height: 16),
 
             // Government ID Number
-            const Text('Government ID Number', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF334155))),
+            const Text('Government ID Number', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate700)),
             const SizedBox(height: 6),
             TextFormField(
               controller: _idNumberController,
               decoration: InputDecoration(
                 hintText: 'e.g. 1234 5678 9012',
                 filled: true,
-                fillColor: const Color(0xFFF8FAFC),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
-                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
+                fillColor: AppColors.slate50,
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.slate200)),
+                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.slate200)),
               ),
               validator: (v) => (v == null || v.trim().isEmpty) ? 'Please enter your ID number' : null,
             ),
             const SizedBox(height: 20),
 
             // Upload Document Card
-            const Text('Identity Document Photo', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF334155))),
+            const Text('Identity Document Photo', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate700)),
             const SizedBox(height: 8),
             InkWell(
               onTap: _isUploadingDocument ? null : _pickAndUploadDocument,
@@ -469,26 +472,26 @@ class _WorkerKycVerificationScreenState
                 width: double.infinity,
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: _uploadedDocId != null ? const Color(0xFFECFDF5) : const Color(0xFFF8FAFC),
+                  color: _uploadedDocId != null ? AppColors.emerald50 : AppColors.slate50,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                    color: _uploadedDocId != null ? const Color(0xFF10B981) : const Color(0xFFCBD5E1),
+                    color: _uploadedDocId != null ? AppColors.success : AppColors.slate300,
                     width: 1.5,
                   ),
                 ),
                 child: Row(
                   children: [
                     if (_isUploadingDocument) ...[
-                      const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5, color: Color(0xFF2563EB))),
+                      const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.primary)),
                     ] else if (_selectedImageFile != null) ...[
                       ClipRRect(
                         borderRadius: BorderRadius.circular(8),
                         child: Image.file(_selectedImageFile!, width: 36, height: 36, fit: BoxFit.cover),
                       ),
                     ] else if (_uploadedDocId != null) ...[
-                      const Icon(Icons.check_circle_rounded, color: Color(0xFF10B981), size: 28),
+                      const Icon(LucideIcons.circleCheck, color: AppColors.success, size: 28),
                     ] else ...[
-                      const Icon(Icons.cloud_upload_outlined, color: Color(0xFF2563EB), size: 28),
+                      const Icon(LucideIcons.cloudUpload, color: AppColors.primary, size: 28),
                     ],
                     const SizedBox(width: 14),
                     Expanded(
@@ -500,7 +503,7 @@ class _WorkerKycVerificationScreenState
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
-                              color: _uploadedDocId != null ? const Color(0xFF065F46) : const Color(0xFF0F172A),
+                              color: _uploadedDocId != null ? AppColors.emerald800 : AppColors.slate900,
                             ),
                           ),
                           const SizedBox(height: 2),
@@ -508,7 +511,7 @@ class _WorkerKycVerificationScreenState
                             _uploadedDocName ?? 'PNG, JPG or WebP image under 5MB',
                             style: TextStyle(
                               fontSize: 11,
-                              color: _uploadedDocId != null ? const Color(0xFF047857) : const Color(0xFF64748B),
+                              color: _uploadedDocId != null ? AppColors.emerald700 : AppColors.slate500,
                             ),
                           ),
                         ],
@@ -527,13 +530,13 @@ class _WorkerKycVerificationScreenState
               child: ElevatedButton(
                 onPressed: _isSubmitting ? null : _submitVerificationRequest,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF2563EB),
+                  backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                 ),
                 child: _isSubmitting
                     ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white))
-                    : const Text('Submit Verification Request', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+                    : const Text('Submit Verification Request', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
               ),
             ),
           ],
@@ -556,13 +559,13 @@ class _WorkerKycVerificationScreenState
               width: 72,
               height: 72,
               decoration: const BoxDecoration(
-                color: Color(0xFFD1FAE5),
+                color: AppColors.successSurface,
                 shape: BoxShape.circle,
               ),
               child: const Icon(
-                Icons.verified_rounded,
+                LucideIcons.badgeCheck,
                 size: 40,
-                color: Color(0xFF10B981),
+                color: AppColors.success,
               ),
             ),
             const SizedBox(height: 20),
@@ -571,7 +574,7 @@ class _WorkerKycVerificationScreenState
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF0F172A),
+                color: AppColors.slate900,
               ),
             ),
             const SizedBox(height: 10),
@@ -580,7 +583,7 @@ class _WorkerKycVerificationScreenState
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 13,
-                color: Color(0xFF64748B),
+                color: AppColors.slate500,
                 height: 1.5,
               ),
             ),
@@ -594,10 +597,10 @@ class _WorkerKycVerificationScreenState
                   Navigator.pop(context);
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF2563EB),
+                  backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                 ),
                 child: const Text(

@@ -95,7 +95,7 @@ export default function Settings() {
       action={
         <button
           onClick={handleSave}
-          className="flex items-center gap-2 px-4 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold rounded-xl transition-colors shadow-xs"
+          className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary-dark text-white text-xs font-bold rounded-xl transition-colors shadow-xs"
         >
           {savedSuccess ? (
             <>
@@ -114,9 +114,9 @@ export default function Settings() {
       <div className="space-y-6">
         {/* Success Toast Banner */}
         {savedSuccess && (
-          <div className="p-4 rounded-xl bg-[#DCFCE7] border border-[#BBF7D0] flex items-center justify-between text-xs font-bold text-[#166534] animate-fadeIn">
+          <div className="p-4 rounded-xl bg-success-surface border border-success-border flex items-center justify-between text-xs font-bold text-success-deep animate-fadeIn">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#16A34A]" />
+              <CheckCircle2 className="w-4 h-4 text-success" />
               <span>Platform configuration updated successfully. All parameters applied.</span>
             </div>
           </div>
@@ -125,7 +125,7 @@ export default function Settings() {
         {/* ── SETTINGS TABS & CONTENT ───────────────────────────── */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           {/* Sidebar Tabs */}
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-3 shadow-xs space-y-1 h-fit">
+          <div className="bg-white rounded-xl border border-n200 p-3 shadow-xs space-y-1 h-fit">
             {sections.map((sec) => {
               const Icon = sec.icon;
               const isActive = activeTab === sec.id;
@@ -135,8 +135,8 @@ export default function Settings() {
                   onClick={() => setActiveTab(sec.id)}
                   className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
                     isActive
-                      ? 'bg-[#2563EB] text-white shadow-xs'
-                      : 'text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
+                      ? 'bg-primary-surface text-primary font-semibold'
+                      : 'text-n500 hover:bg-n50 hover:text-n900'
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
@@ -147,18 +147,18 @@ export default function Settings() {
           </div>
 
           {/* Main Form Content */}
-          <div className="lg:col-span-3 bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs">
+          <div className="lg:col-span-3 bg-white rounded-xl border border-n200 p-6 shadow-xs">
             {/* 1. GENERAL SECTION */}
             {activeTab === 'general' && (
               <form onSubmit={handleSave} className="space-y-5 text-xs">
-                <div className="border-b border-[#F1F5F9] pb-3">
-                  <h3 className="text-base font-extrabold text-[#0F172A]">General Settings</h3>
-                  <p className="text-xs text-[#64748B]">Core identity, brand branding & contact details</p>
+                <div className="border-b border-n100 pb-3">
+                  <h3 className="text-base font-bold text-n900">General Settings</h3>
+                  <p className="text-xs text-n500">Core identity, brand branding & contact details</p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-[#0F172A] mb-1">Platform Name</label>
+                    <label className="block text-xs font-bold text-n900 mb-1">Platform Name</label>
                     <input
                       type="text"
                       value={settings.general.platformName}
@@ -168,12 +168,12 @@ export default function Settings() {
                           general: { ...settings.general, platformName: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] focus:border-[#2563EB] outline-none"
+                      className="w-full px-3 py-2 rounded-xl border border-n200 focus:border-primary outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0F172A] mb-1">Timezone</label>
+                    <label className="block text-xs font-bold text-n900 mb-1">Timezone</label>
                     <input
                       type="text"
                       value={settings.general.timezone}
@@ -183,12 +183,12 @@ export default function Settings() {
                           general: { ...settings.general, timezone: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] focus:border-[#2563EB] outline-none"
+                      className="w-full px-3 py-2 rounded-xl border border-n200 focus:border-primary outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0F172A] mb-1">Support Email</label>
+                    <label className="block text-xs font-bold text-n900 mb-1">Support Email</label>
                     <input
                       type="email"
                       value={settings.general.supportEmail}
@@ -198,12 +198,12 @@ export default function Settings() {
                           general: { ...settings.general, supportEmail: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] focus:border-[#2563EB] outline-none"
+                      className="w-full px-3 py-2 rounded-xl border border-n200 focus:border-primary outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0F172A] mb-1">Support Phone</label>
+                    <label className="block text-xs font-bold text-n900 mb-1">Support Phone</label>
                     <input
                       type="text"
                       value={settings.general.supportPhone}
@@ -213,12 +213,12 @@ export default function Settings() {
                           general: { ...settings.general, supportPhone: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] focus:border-[#2563EB] outline-none"
+                      className="w-full px-3 py-2 rounded-xl border border-n200 focus:border-primary outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0F172A] mb-1">Currency Symbol</label>
+                    <label className="block text-xs font-bold text-n900 mb-1">Currency Symbol</label>
                     <input
                       type="text"
                       value={settings.general.currency}
@@ -228,12 +228,12 @@ export default function Settings() {
                           general: { ...settings.general, currency: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] focus:border-[#2563EB] outline-none"
+                      className="w-full px-3 py-2 rounded-xl border border-n200 focus:border-primary outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0F172A] mb-1">System Language</label>
+                    <label className="block text-xs font-bold text-n900 mb-1">System Language</label>
                     <input
                       type="text"
                       value={settings.general.language}
@@ -243,7 +243,7 @@ export default function Settings() {
                           general: { ...settings.general, language: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] focus:border-[#2563EB] outline-none"
+                      className="w-full px-3 py-2 rounded-xl border border-n200 focus:border-primary outline-none"
                     />
                   </div>
                 </div>
@@ -253,14 +253,14 @@ export default function Settings() {
             {/* 2. BUSINESS SECTION */}
             {activeTab === 'business' && (
               <form onSubmit={handleSave} className="space-y-5 text-xs">
-                <div className="border-b border-[#F1F5F9] pb-3">
-                  <h3 className="text-base font-extrabold text-[#0F172A]">Business Profile</h3>
-                  <p className="text-xs text-[#64748B]">Legal corporate registration & operational details</p>
+                <div className="border-b border-n100 pb-3">
+                  <h3 className="text-base font-bold text-n900">Business Profile</h3>
+                  <p className="text-xs text-n500">Legal corporate registration & operational details</p>
                 </div>
 
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-xs font-bold text-[#0F172A] mb-1">Business Registered Name</label>
+                    <label className="block text-xs font-bold text-n900 mb-1">Business Registered Name</label>
                     <input
                       type="text"
                       value={settings.business.businessName}
@@ -270,12 +270,12 @@ export default function Settings() {
                           business: { ...settings.business, businessName: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] focus:border-[#2563EB] outline-none"
+                      className="w-full px-3 py-2 rounded-xl border border-n200 focus:border-primary outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0F172A] mb-1">GST Registration Number</label>
+                    <label className="block text-xs font-bold text-n900 mb-1">GST Registration Number</label>
                     <input
                       type="text"
                       value={settings.business.gstNumber}
@@ -285,12 +285,12 @@ export default function Settings() {
                           business: { ...settings.business, gstNumber: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] focus:border-[#2563EB] outline-none font-mono"
+                      className="w-full px-3 py-2 rounded-xl border border-n200 focus:border-primary outline-none font-mono"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0F172A] mb-1">Registered HQ Address</label>
+                    <label className="block text-xs font-bold text-n900 mb-1">Registered HQ Address</label>
                     <textarea
                       rows={3}
                       value={settings.business.registeredAddress}
@@ -300,12 +300,12 @@ export default function Settings() {
                           business: { ...settings.business, registeredAddress: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] focus:border-[#2563EB] outline-none"
+                      className="w-full px-3 py-2 rounded-xl border border-n200 focus:border-primary outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0F172A] mb-1">Customer Support Operating Hours</label>
+                    <label className="block text-xs font-bold text-n900 mb-1">Customer Support Operating Hours</label>
                     <input
                       type="text"
                       value={settings.business.supportHours}
@@ -315,7 +315,7 @@ export default function Settings() {
                           business: { ...settings.business, supportHours: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] focus:border-[#2563EB] outline-none"
+                      className="w-full px-3 py-2 rounded-xl border border-n200 focus:border-primary outline-none"
                     />
                   </div>
                 </div>
@@ -325,14 +325,14 @@ export default function Settings() {
             {/* 3. PRICING SECTION */}
             {activeTab === 'pricing' && (
               <form onSubmit={handleSave} className="space-y-5 text-xs">
-                <div className="border-b border-[#F1F5F9] pb-3">
-                  <h3 className="text-base font-extrabold text-[#0F172A]">Pricing & Fee Defaults</h3>
-                  <p className="text-xs text-[#64748B]">Platform commissions, GST tax rates & inspection defaults</p>
+                <div className="border-b border-n100 pb-3">
+                  <h3 className="text-base font-bold text-n900">Pricing & Fee Defaults</h3>
+                  <p className="text-xs text-n500">Platform commissions, GST tax rates & inspection defaults</p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-[#0F172A] mb-1">Default Tax Rate (GST %)</label>
+                    <label className="block text-xs font-bold text-n900 mb-1">Default Tax Rate (GST %)</label>
                     <input
                       type="number"
                       step="0.1"
@@ -343,12 +343,12 @@ export default function Settings() {
                           pricing: { ...settings.pricing, defaultTaxRate: parseFloat(e.target.value) },
                         })
                       }
-                      className="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] focus:border-[#2563EB] outline-none"
+                      className="w-full px-3 py-2 rounded-xl border border-n200 focus:border-primary outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0F172A] mb-1">Platform Commission Fee (%)</label>
+                    <label className="block text-xs font-bold text-n900 mb-1">Platform Commission Fee (%)</label>
                     <input
                       type="number"
                       step="0.1"
@@ -359,12 +359,12 @@ export default function Settings() {
                           pricing: { ...settings.pricing, defaultPlatformCommission: parseFloat(e.target.value) },
                         })
                       }
-                      className="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] focus:border-[#2563EB] outline-none"
+                      className="w-full px-3 py-2 rounded-xl border border-n200 focus:border-primary outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0F172A] mb-1">Default Inspection Fee (₹)</label>
+                    <label className="block text-xs font-bold text-n900 mb-1">Default Inspection Fee (₹)</label>
                     <input
                       type="number"
                       value={settings.pricing.inspectionFeeDefault}
@@ -374,7 +374,7 @@ export default function Settings() {
                           pricing: { ...settings.pricing, inspectionFeeDefault: parseInt(e.target.value, 10) },
                         })
                       }
-                      className="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] focus:border-[#2563EB] outline-none"
+                      className="w-full px-3 py-2 rounded-xl border border-n200 focus:border-primary outline-none"
                     />
                   </div>
                 </div>
@@ -397,9 +397,9 @@ export default function Settings() {
             {/* 4. NOTIFICATIONS SECTION */}
             {activeTab === 'notifications' && (
               <div className="space-y-4">
-                <div className="border-b border-[#F1F5F9] pb-3">
-                  <h3 className="text-base font-extrabold text-[#0F172A]">Notification Toggles</h3>
-                  <p className="text-xs text-[#64748B]">Channel dispatch preferences & alert rules</p>
+                <div className="border-b border-n100 pb-3">
+                  <h3 className="text-base font-bold text-n900">Notification Toggles</h3>
+                  <p className="text-xs text-n500">Channel dispatch preferences & alert rules</p>
                 </div>
 
                 <div className="space-y-3">
@@ -461,14 +461,14 @@ export default function Settings() {
             {/* 5. SECURITY SECTION */}
             {activeTab === 'security' && (
               <form onSubmit={handleSave} className="space-y-5 text-xs">
-                <div className="border-b border-[#F1F5F9] pb-3">
-                  <h3 className="text-base font-extrabold text-[#0F172A]">Security Controls</h3>
-                  <p className="text-xs text-[#64748B]">Session timeouts, 2FA & password policies</p>
+                <div className="border-b border-n100 pb-3">
+                  <h3 className="text-base font-bold text-n900">Security Controls</h3>
+                  <p className="text-xs text-n500">Session timeouts, 2FA & password policies</p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-[#0F172A] mb-1">Session Idle Timeout (Minutes)</label>
+                    <label className="block text-xs font-bold text-n900 mb-1">Session Idle Timeout (Minutes)</label>
                     <input
                       type="number"
                       value={settings.security.sessionTimeoutMinutes}
@@ -478,12 +478,12 @@ export default function Settings() {
                           security: { ...settings.security, sessionTimeoutMinutes: parseInt(e.target.value, 10) },
                         })
                       }
-                      className="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] focus:border-[#2563EB] outline-none"
+                      className="w-full px-3 py-2 rounded-xl border border-n200 focus:border-primary outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0F172A] mb-1">Max Failed Login Attempts</label>
+                    <label className="block text-xs font-bold text-n900 mb-1">Max Failed Login Attempts</label>
                     <input
                       type="number"
                       value={settings.security.maxLoginAttempts}
@@ -493,7 +493,7 @@ export default function Settings() {
                           security: { ...settings.security, maxLoginAttempts: parseInt(e.target.value, 10) },
                         })
                       }
-                      className="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] focus:border-[#2563EB] outline-none"
+                      className="w-full px-3 py-2 rounded-xl border border-n200 focus:border-primary outline-none"
                     />
                   </div>
                 </div>
@@ -516,9 +516,9 @@ export default function Settings() {
             {/* 6. MAINTENANCE SECTION */}
             {activeTab === 'maintenance' && (
               <div className="space-y-5 text-xs">
-                <div className="border-b border-[#F1F5F9] pb-3">
-                  <h3 className="text-base font-extrabold text-[#0F172A]">Platform Maintenance Mode</h3>
-                  <p className="text-xs text-[#64748B]">Emergency downtime switch & scheduled banner messages</p>
+                <div className="border-b border-n100 pb-3">
+                  <h3 className="text-base font-bold text-n900">Platform Maintenance Mode</h3>
+                  <p className="text-xs text-n500">Emergency downtime switch & scheduled banner messages</p>
                 </div>
 
                 <ToggleCard
@@ -535,7 +535,7 @@ export default function Settings() {
                 />
 
                 <div>
-                  <label className="block text-xs font-bold text-[#0F172A] mb-1">Maintenance Banner Message</label>
+                  <label className="block text-xs font-bold text-n900 mb-1">Maintenance Banner Message</label>
                   <textarea
                     rows={3}
                     value={settings.maintenance.maintenanceMessage}
@@ -545,7 +545,7 @@ export default function Settings() {
                         maintenance: { ...settings.maintenance, maintenanceMessage: e.target.value },
                       })
                     }
-                    className="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] focus:border-[#2563EB] outline-none"
+                    className="w-full px-3 py-2 rounded-xl border border-n200 focus:border-primary outline-none"
                   />
                 </div>
               </div>
@@ -554,13 +554,13 @@ export default function Settings() {
             {/* 7. APPEARANCE SECTION */}
             {activeTab === 'appearance' && (
               <div className="space-y-5 text-xs">
-                <div className="border-b border-[#F1F5F9] pb-3">
-                  <h3 className="text-base font-extrabold text-[#0F172A]">Appearance & UI Theme</h3>
-                  <p className="text-xs text-[#64748B]">Admin dashboard visual preferences</p>
+                <div className="border-b border-n100 pb-3">
+                  <h3 className="text-base font-bold text-n900">Appearance & UI Theme</h3>
+                  <p className="text-xs text-n500">Admin dashboard visual preferences</p>
                 </div>
 
                 <div className="space-y-3">
-                  <label className="block text-xs font-bold text-[#0F172A]">Color Theme</label>
+                  <label className="block text-xs font-bold text-n900">Color Theme</label>
                   <div className="grid grid-cols-3 gap-3">
                     {['light', 'dark', 'system'].map((th) => (
                       <button
@@ -573,8 +573,8 @@ export default function Settings() {
                         }
                         className={`p-3 rounded-xl border text-center capitalize font-bold text-xs transition-all ${
                           settings.appearance.theme === th
-                            ? 'border-[#2563EB] bg-[#EFF6FF] text-[#2563EB]'
-                            : 'border-[#E2E8F0] bg-white text-[#475569] hover:bg-[#F8FAFC]'
+                            ? 'border-primary bg-primary-surface text-primary'
+                            : 'border-n200 bg-white text-n600 hover:bg-n50'
                         }`}
                       >
                         {th} Theme
@@ -584,7 +584,7 @@ export default function Settings() {
                 </div>
 
                 <div className="space-y-3">
-                  <label className="block text-xs font-bold text-[#0F172A]">Sidebar Layout</label>
+                  <label className="block text-xs font-bold text-n900">Sidebar Layout</label>
                   <div className="grid grid-cols-2 gap-3">
                     {['default', 'compact'].map((st) => (
                       <button
@@ -597,8 +597,8 @@ export default function Settings() {
                         }
                         className={`p-3 rounded-xl border text-center capitalize font-bold text-xs transition-all ${
                           settings.appearance.sidebarStyle === st
-                            ? 'border-[#2563EB] bg-[#EFF6FF] text-[#2563EB]'
-                            : 'border-[#E2E8F0] bg-white text-[#475569] hover:bg-[#F8FAFC]'
+                            ? 'border-primary bg-primary-surface text-primary'
+                            : 'border-n200 bg-white text-n600 hover:bg-n50'
                         }`}
                       >
                         {st} Sidebar

@@ -20,6 +20,7 @@ import Modal from '../../components/common/Modal';
 import EmptyState from '../../components/common/EmptyState';
 import Pagination from '../../components/common/Pagination';
 import { adminService } from '../../services/adminService';
+import { AUDIT_LOGS_SUMMARY } from '../../data/auditLogs';
 
 export default function AuditLogs() {
   const [logsList, setLogsList] = useState([]);
@@ -111,14 +112,14 @@ export default function AuditLogs() {
     >
       <div className="space-y-6">
         {/* ── SUMMARY CARDS ───────────────────────────────────────── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <StatCard
             title="Total Audit Logs"
             value={AUDIT_LOGS_SUMMARY.totalLogs.toLocaleString()}
             description="Historical system actions"
             icon={ScrollText}
-            iconBg="bg-[#EFF6FF]"
-            iconColor="text-[#2563EB]"
+            iconBg="bg-primary-surface"
+            iconColor="text-primary"
           />
           <StatCard
             title="Today's Activities"
@@ -127,8 +128,8 @@ export default function AuditLogs() {
             changeType="positive"
             description="Logged today"
             icon={Activity}
-            iconBg="bg-[#E0F2FE]"
-            iconColor="text-[#0EA5E9]"
+            iconBg="bg-info-surface"
+            iconColor="text-sky"
           />
           <StatCard
             title="Critical Actions"
@@ -137,8 +138,8 @@ export default function AuditLogs() {
             changeType="warning"
             description="Settings/Role changes"
             icon={ShieldAlert}
-            iconBg="bg-[#FEF3C7]"
-            iconColor="text-[#D97706]"
+            iconBg="bg-warning-surface"
+            iconColor="text-warning"
           />
           <StatCard
             title="Failed Operations"
@@ -147,17 +148,17 @@ export default function AuditLogs() {
             changeType="negative"
             description="Gateway / System timeouts"
             icon={AlertTriangle}
-            iconBg="bg-[#FEE2E2]"
-            iconColor="text-[#EF4444]"
+            iconBg="bg-danger-surface"
+            iconColor="text-danger"
           />
         </div>
 
         {/* ── SEARCH & FILTERS BAR ────────────────────────────────── */}
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-xs space-y-3">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="bg-white rounded-xl border border-n200 p-4 shadow-xs space-y-3">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {/* Search */}
             <div className="relative">
-              <Search className="w-4 h-4 text-[#94A3B8] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-n400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search Admin, Reference, Action..."
@@ -166,20 +167,20 @@ export default function AuditLogs() {
                   setSearchQuery(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#E2E8F0] text-xs focus:outline-none focus:border-[#2563EB]"
+                className="w-full pl-9 pr-3 py-2 rounded-xl border border-n200 text-xs focus:outline-none focus:border-primary"
               />
             </div>
 
             {/* Admin Filter */}
-            <div className="flex items-center gap-2 bg-[#F8FAFC] px-3 py-2 rounded-xl border border-[#E2E8F0] text-xs">
-              <span className="text-[#64748B] font-medium">Admin:</span>
+            <div className="flex items-center gap-2 bg-n50 px-3 py-2 rounded-xl border border-n200 text-xs">
+              <span className="text-n500 font-medium">Admin:</span>
               <select
                 value={selectedAdmin}
                 onChange={(e) => {
                   setSelectedAdmin(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="bg-transparent focus:outline-none cursor-pointer text-[#0F172A] font-bold w-full truncate"
+                className="bg-transparent focus:outline-none cursor-pointer text-n900 font-bold w-full truncate"
               >
                 {adminList.map((adm) => (
                   <option key={adm} value={adm}>
@@ -190,15 +191,15 @@ export default function AuditLogs() {
             </div>
 
             {/* Action Type Filter */}
-            <div className="flex items-center gap-2 bg-[#F8FAFC] px-3 py-2 rounded-xl border border-[#E2E8F0] text-xs">
-              <span className="text-[#64748B] font-medium">Action:</span>
+            <div className="flex items-center gap-2 bg-n50 px-3 py-2 rounded-xl border border-n200 text-xs">
+              <span className="text-n500 font-medium">Action:</span>
               <select
                 value={selectedAction}
                 onChange={(e) => {
                   setSelectedAction(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="bg-transparent focus:outline-none cursor-pointer text-[#0F172A] font-bold w-full truncate"
+                className="bg-transparent focus:outline-none cursor-pointer text-n900 font-bold w-full truncate"
               >
                 {actionTypes.map((act) => (
                   <option key={act} value={act}>
@@ -209,15 +210,15 @@ export default function AuditLogs() {
             </div>
 
             {/* Severity Filter */}
-            <div className="flex items-center gap-2 bg-[#F8FAFC] px-3 py-2 rounded-xl border border-[#E2E8F0] text-xs">
-              <span className="text-[#64748B] font-medium">Severity:</span>
+            <div className="flex items-center gap-2 bg-n50 px-3 py-2 rounded-xl border border-n200 text-xs">
+              <span className="text-n500 font-medium">Severity:</span>
               <select
                 value={selectedSeverity}
                 onChange={(e) => {
                   setSelectedSeverity(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="bg-transparent focus:outline-none cursor-pointer text-[#0F172A] font-bold w-full"
+                className="bg-transparent focus:outline-none cursor-pointer text-n900 font-bold w-full"
               >
                 <option value="All Severities">All Severities</option>
                 <option value="Low">Low</option>
@@ -230,9 +231,9 @@ export default function AuditLogs() {
         </div>
 
         {/* ── AUDIT LOGS TABLE ────────────────────────────────────── */}
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
+        <div className="bg-white rounded-xl border border-n200 p-6 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-extrabold text-[#0F172A]">
+            <h3 className="text-base font-bold text-n900">
               Audit Log Records ({filteredLogs.length})
             </h3>
           </div>
@@ -249,7 +250,7 @@ export default function AuditLogs() {
                     setSelectedAction('All Actions');
                     setSelectedSeverity('All Severities');
                   }}
-                  className="px-4 py-2 bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] font-bold rounded-xl text-xs"
+                  className="px-4 py-2 bg-n100 hover:bg-n200 text-n900 font-bold rounded-xl text-xs"
                 >
                   Reset Search Filters
                 </button>
@@ -260,7 +261,7 @@ export default function AuditLogs() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="border-b border-[#F1F5F9] text-[#94A3B8] font-bold uppercase tracking-wider">
+                    <tr className="border-b border-n100 text-n400 font-bold">
                       <th className="pb-3 px-3">Log ID</th>
                       <th className="pb-3 px-3">Admin</th>
                       <th className="pb-3 px-3">Action</th>
@@ -272,40 +273,40 @@ export default function AuditLogs() {
                       <th className="pb-3 px-3 text-right">Details</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#F1F5F9] font-medium text-[#0F172A]">
+                  <tbody className="divide-y divide-n100 font-medium text-n900">
                     {paginatedLogs.map((log) => (
-                      <tr key={log.id} className="hover:bg-[#F8FAFC] transition-colors">
-                        <td className="py-3 px-3 font-bold text-[#2563EB]">{log.id}</td>
-                        <td className="py-3 px-3 font-semibold text-[#0F172A]">
+                      <tr key={log.id} className="hover:bg-n50 transition-colors">
+                        <td className="py-3 px-3 font-bold text-primary">{log.id}</td>
+                        <td className="py-3 px-3 font-semibold text-n900">
                           <div>
                             <span>{log.admin}</span>
-                            <p className="text-[10px] text-[#64748B] font-normal">{log.adminEmail}</p>
+                            <p className="text-[11px] text-n500 font-normal">{log.adminEmail}</p>
                           </div>
                         </td>
                         <td className="py-3 px-3">
-                          <span className="font-bold text-[#0F172A]">{log.action}</span>
+                          <span className="font-bold text-n900">{log.action}</span>
                         </td>
-                        <td className="py-3 px-3 text-[#475569]">{log.module}</td>
-                        <td className="py-3 px-3 font-mono font-bold text-[#0EA5E9]">{log.reference}</td>
+                        <td className="py-3 px-3 text-n600">{log.module}</td>
+                        <td className="py-3 px-3 font-mono font-bold text-sky">{log.reference}</td>
                         <td className="py-3 px-3">
                           <AuditSeverityBadge severity={log.severity} />
                         </td>
-                        <td className="py-3 px-3 text-[#64748B] whitespace-nowrap">{log.date}</td>
+                        <td className="py-3 px-3 text-n500 whitespace-nowrap">{log.date}</td>
                         <td className="py-3 px-3">
                           {log.status === 'Success' ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#DCFCE7] text-[#166534]">
-                              <CheckCircle2 className="w-3 h-3 text-[#16A34A]" /> Success
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-success-surface text-success-deep">
+                              <CheckCircle2 className="w-3 h-3 text-success" /> Success
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#FEE2E2] text-[#991B1B]">
-                              <XCircle className="w-3 h-3 text-[#DC2626]" /> Failed
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-danger-surface text-danger-deep">
+                              <XCircle className="w-3 h-3 text-danger-dark" /> Failed
                             </span>
                           )}
                         </td>
                         <td className="py-3 px-3 text-right">
                           <button
                             onClick={() => setSelectedLogDetails(log)}
-                            className="p-1.5 rounded-lg bg-[#F8FAFC] hover:bg-[#F1F5F9] text-[#64748B] hover:text-[#0F172A] transition-colors"
+                            className="p-1.5 rounded-lg bg-n50 hover:bg-n100 text-n500 hover:text-n900 transition-colors"
                             title="View Detailed Log"
                           >
                             <Eye className="w-4 h-4" />
@@ -342,7 +343,7 @@ export default function AuditLogs() {
         footer={
           <button
             onClick={() => setSelectedLogDetails(null)}
-            className="px-4 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold rounded-xl text-xs transition-colors"
+            className="px-4 py-2 bg-primary hover:bg-primary-dark text-white font-bold rounded-xl text-xs transition-colors"
           >
             Close Record
           </button>
@@ -352,35 +353,35 @@ export default function AuditLogs() {
           <div className="space-y-3 text-xs">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <p className="text-[11px] font-bold text-[#94A3B8] uppercase">Admin Operator</p>
-                <p className="font-bold text-[#0F172A] mt-0.5">{selectedLogDetails.admin}</p>
-                <p className="text-[10px] text-[#64748B]">{selectedLogDetails.adminEmail}</p>
+                <p className="text-[11px] font-bold text-n400">Admin Operator</p>
+                <p className="font-bold text-n900 mt-0.5">{selectedLogDetails.admin}</p>
+                <p className="text-[11px] text-n500">{selectedLogDetails.adminEmail}</p>
               </div>
               <div>
-                <p className="text-[11px] font-bold text-[#94A3B8] uppercase">IP Address</p>
-                <p className="font-mono font-bold text-[#475569] mt-0.5">{selectedLogDetails.ipAddress}</p>
+                <p className="text-[11px] font-bold text-n400">IP Address</p>
+                <p className="font-mono font-bold text-n600 mt-0.5">{selectedLogDetails.ipAddress}</p>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <p className="text-[11px] font-bold text-[#94A3B8] uppercase">Module / System</p>
-                <p className="font-bold text-[#0F172A] mt-0.5">{selectedLogDetails.module}</p>
+                <p className="text-[11px] font-bold text-n400">Module / System</p>
+                <p className="font-bold text-n900 mt-0.5">{selectedLogDetails.module}</p>
               </div>
               <div>
-                <p className="text-[11px] font-bold text-[#94A3B8] uppercase">Reference Code</p>
-                <p className="font-mono font-bold text-[#0EA5E9] mt-0.5">{selectedLogDetails.reference}</p>
+                <p className="text-[11px] font-bold text-n400">Reference Code</p>
+                <p className="font-mono font-bold text-sky mt-0.5">{selectedLogDetails.reference}</p>
               </div>
             </div>
 
             <div>
-              <p className="text-[11px] font-bold text-[#94A3B8] uppercase">Action Description</p>
-              <p className="font-extrabold text-[#0F172A] mt-0.5">{selectedLogDetails.action}</p>
+              <p className="text-[11px] font-bold text-n400">Action Description</p>
+              <p className="font-bold text-n900 mt-0.5">{selectedLogDetails.action}</p>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1">
-              <p className="text-[11px] font-bold text-[#64748B] uppercase">Execution Details</p>
-              <p className="text-xs text-[#0F172A] font-medium leading-relaxed">
+            <div className="p-3.5 rounded-xl bg-n50 border border-n200 space-y-1">
+              <p className="text-[11px] font-bold text-n500">Execution Details</p>
+              <p className="text-xs text-n900 font-medium leading-relaxed">
                 {selectedLogDetails.details}
               </p>
             </div>

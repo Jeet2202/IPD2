@@ -1,5 +1,9 @@
 // File: lib/worker/authentication/login/login_screen.dart
 
+import '../../../widgets/ally_logo.dart';
+import '../../../utils/extensions.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../services/api_service.dart';
@@ -49,7 +53,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('${'welcome_back_partner'.tr(context)}, ${user.name}!'),
-          backgroundColor: const Color(0xFF2563EB),
+          backgroundColor: AppColors.primary,
         ),
       );
 
@@ -61,7 +65,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(msg),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.error,
         ),
       );
     } finally {
@@ -75,7 +79,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
       appBar: AppBar(
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () {
             if (Navigator.canPop(context)) {
               Navigator.pop(context);
@@ -86,7 +90,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
         ),
         actions: [
           IconButton(
-            icon: Icon(Icons.language_rounded, color: Color(0xFF0F172A)),
+            icon: Icon(LucideIcons.globe, color: AppColors.slate900),
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
         ],
@@ -104,30 +108,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
                 Center(
                   child: Column(
                     children: [
-                      Container(
-                        width: 72,
-                        height: 72,
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
-                          borderRadius: BorderRadius.circular(22),
-                          boxShadow: [
-                            BoxShadow(
-                              color: const Color(0xFF2563EB).withValues(alpha: 0.25),
-                              blurRadius: 20,
-                              offset: const Offset(0, 8),
-                            ),
-                          ],
-                        ),
-                        child: Icon(
-                          Icons.engineering_rounded,
-                          size: 38,
-                          color: Colors.white,
-                        ),
-                      ),
+                      const AllyLogo(size: 72),
                       SizedBox(height: 16),
                       Row(
                         mainAxisSize: MainAxisSize.min,
@@ -137,22 +118,22 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
                             style: TextStyle(
                               fontSize: 22,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF2563EB),
+                              color: AppColors.primary,
                             ),
                           ),
                           SizedBox(width: 6),
                           Container(
                             padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF0EA5E9).withValues(alpha: 0.12),
+                              color: AppColors.accentSky.withValues(alpha: 0.12),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
-                              'partner'.tr(context).toUpperCase(),
+                              'partner'.tr(context).humanized,
                               style: TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF0EA5E9),
+                                color: AppColors.accentSky,
                               ),
                             ),
                           ),
@@ -163,7 +144,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
                         'partner_sign_in'.tr(context),
                         style: TextStyle(
                           fontSize: 14,
-                          color: Color(0xFF64748B),
+                          color: AppColors.slate500,
                         ),
                       ),
                     ],
@@ -179,7 +160,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
                   keyboardType: TextInputType.emailAddress,
                   decoration: _buildInputDecoration(
                     hintText: 'enter_email_or_phone'.tr(context),
-                    prefixIcon: Icons.person_outline_rounded,
+                    prefixIcon: LucideIcons.user,
                   ),
                   validator: (v) => (v == null || v.trim().isEmpty) ? 'please_enter_email_or_phone'.tr(context) : null,
                 ),
@@ -193,9 +174,9 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
                   obscureText: _obscurePassword,
                   decoration: _buildInputDecoration(
                     hintText: 'enter_password'.tr(context),
-                    prefixIcon: Icons.lock_outline_rounded,
+                    prefixIcon: LucideIcons.lock,
                     suffixIcon: IconButton(
-                      icon: Icon(_obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+                      icon: Icon(_obscurePassword ? LucideIcons.eyeOff : LucideIcons.eye),
                       onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
                     ),
                   ),
@@ -215,13 +196,13 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
                           child: Checkbox(
                             value: _rememberMe,
                             onChanged: (val) => setState(() => _rememberMe = val ?? false),
-                            activeColor: const Color(0xFF2563EB),
+                            activeColor: AppColors.primary,
                           ),
                         ),
                         SizedBox(width: 8),
                         Text(
                           'remember_me'.tr(context),
-                          style: TextStyle(fontSize: 13, color: Color(0xFF475569)),
+                          style: TextStyle(fontSize: 13, color: AppColors.slate600),
                         ),
                       ],
                     ),
@@ -229,7 +210,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
                       onTap: () => Navigator.pushNamed(context, '/worker/auth/forgot-password'),
                       child: Text(
                         'forgot_password'.tr(context),
-                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF2563EB)),
+                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary),
                       ),
                     ),
                   ],
@@ -243,7 +224,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
                   child: ElevatedButton(
                     onPressed: _isLoading ? null : _handleLogin,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF2563EB),
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
@@ -268,12 +249,12 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text('dont_have_partner_account'.tr(context), style: TextStyle(color: Color(0xFF64748B))),
+                    Text('dont_have_partner_account'.tr(context), style: TextStyle(color: AppColors.slate500)),
                     GestureDetector(
                       onTap: () => Navigator.pushNamed(context, '/worker/auth/register'),
                       child: Text(
                         'register_now'.tr(context),
-                        style: TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF2563EB)),
+                        style: TextStyle(fontWeight: FontWeight.w800, color: AppColors.primary),
                       ),
                     ),
                   ],
@@ -289,7 +270,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
   Widget _buildFieldLabel(String label) {
     return Text(
       label,
-      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF334155)),
+      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.slate700),
     );
   }
 
@@ -300,18 +281,18 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
   }) {
     return InputDecoration(
       hintText: hintText,
-      prefixIcon: Icon(prefixIcon, color: const Color(0xFF94A3B8), size: 20),
+      prefixIcon: Icon(prefixIcon, color: AppColors.slate400, size: 20),
       suffixIcon: suffixIcon,
       filled: true,
-      fillColor: const Color(0xFFF8FAFC),
+      fillColor: AppColors.slate50,
       contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: Color(0xFFE2E8F0), width: 1.5),
+        borderSide: BorderSide(color: AppColors.slate200, width: 1.5),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: Color(0xFF2563EB), width: 1.5),
+        borderSide: BorderSide(color: AppColors.primary, width: 1.5),
       ),
     );
   }

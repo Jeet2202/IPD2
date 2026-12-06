@@ -22,8 +22,10 @@ import ConfirmModal from '../../components/common/ConfirmModal';
 import PricingNavTabs from '../../components/pricing/PricingNavTabs';
 import { MARKET_PRICES_DATA } from '../../data/marketPrices';
 import { SERVICES_DATA } from '../../data/services';
+import { useToast } from '../../components/common/ToastContext';
 
 export default function MarketPriceGuide() {
+  const { addToast } = useToast();
   const navigate = useNavigate();
   const [prices, setPrices] = useState(MARKET_PRICES_DATA);
   const [searchTerm, setSearchTerm] = useState('');
@@ -72,24 +74,24 @@ export default function MarketPriceGuide() {
       action={
         <div className="flex items-center gap-3">
           <button
-            onClick={() => alert('Import CSV pricing sheet placeholder...')}
-            className="flex items-center gap-2 bg-white hover:bg-[#F8FAFC] text-[#0F172A] px-3.5 py-2 rounded-xl border border-[#E2E8F0] shadow-xs text-xs font-bold transition-colors"
+            onClick={() => addToast({ title: 'Notice', message: 'Import CSV pricing sheet placeholder...', type: 'info' })}
+            className="flex items-center gap-2 bg-white hover:bg-n50 text-n900 px-3.5 py-2 rounded-xl border border-n200 shadow-xs text-xs font-bold transition-colors"
           >
-            <Upload className="w-4 h-4 text-[#64748B]" />
+            <Upload className="w-4 h-4 text-n500" />
             <span>Import</span>
           </button>
 
           <button
-            onClick={() => alert('Exporting active pricing catalog...')}
-            className="flex items-center gap-2 bg-white hover:bg-[#F8FAFC] text-[#0F172A] px-3.5 py-2 rounded-xl border border-[#E2E8F0] shadow-xs text-xs font-bold transition-colors"
+            onClick={() => addToast({ title: 'Notice', message: 'Exporting active pricing catalog...', type: 'info' })}
+            className="flex items-center gap-2 bg-white hover:bg-n50 text-n900 px-3.5 py-2 rounded-xl border border-n200 shadow-xs text-xs font-bold transition-colors"
           >
-            <Download className="w-4 h-4 text-[#2563EB]" />
+            <Download className="w-4 h-4 text-primary" />
             <span>Export</span>
           </button>
 
           <Link
             to="/admin/pricing/new"
-            className="flex items-center gap-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-4 py-2 rounded-xl shadow-xs text-xs font-bold transition-colors"
+            className="flex items-center gap-2 bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-xl shadow-xs text-xs font-bold transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Add Market Price</span>
@@ -102,7 +104,7 @@ export default function MarketPriceGuide() {
 
       <div className="space-y-6">
         {/* ── Summary Cards ────────────────────────────────────────── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <StatCard
             title="Services With Pricing"
             value="88"
@@ -110,8 +112,8 @@ export default function MarketPriceGuide() {
             changeType="positive"
             description="Active in guide"
             icon={IndianRupee}
-            iconBg="bg-[#EFF6FF]"
-            iconColor="text-[#2563EB]"
+            iconBg="bg-primary-surface"
+            iconColor="text-primary"
           />
           <StatCard
             title="Services Missing Pricing"
@@ -120,8 +122,8 @@ export default function MarketPriceGuide() {
             changeType="warning"
             description="Needs pricing config"
             icon={AlertTriangle}
-            iconBg="bg-[#FEF3C7]"
-            iconColor="text-[#D97706]"
+            iconBg="bg-warning-surface"
+            iconColor="text-warning"
           />
           <StatCard
             title="Active Price Rules"
@@ -130,8 +132,8 @@ export default function MarketPriceGuide() {
             changeType="positive"
             description="Enforced on platform"
             icon={CheckCircle2}
-            iconBg="bg-[#DCFCE7]"
-            iconColor="text-[#16A34A]"
+            iconBg="bg-success-surface"
+            iconColor="text-success"
           />
           <StatCard
             title="Updated This Month"
@@ -140,32 +142,32 @@ export default function MarketPriceGuide() {
             changeType="positive"
             description="Catalog revisions"
             icon={Clock}
-            iconBg="bg-[#E0F2FE]"
-            iconColor="text-[#0EA5E9]"
+            iconBg="bg-info-surface"
+            iconColor="text-sky"
           />
         </div>
 
         {/* ── Search & Filter Controls ──────────────────────────────── */}
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-xs flex flex-col lg:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-n200 p-4 shadow-xs flex flex-col lg:flex-row items-center justify-between gap-4">
           <div className="relative w-full lg:w-80">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8]" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-n400" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search service or category..."
-              className="w-full pl-10 pr-4 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB]"
+              className="w-full pl-10 pr-4 py-2 bg-n50 border border-n200 rounded-xl text-xs text-n900 placeholder-n400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
             {/* Category Filter */}
-            <div className="flex items-center gap-2 bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1.5 rounded-xl text-xs">
-              <span className="text-[#64748B] font-semibold">Category:</span>
+            <div className="flex items-center gap-2 bg-n50 border border-n200 px-3 py-1.5 rounded-xl text-xs">
+              <span className="text-n500 font-semibold">Category:</span>
               <select
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
-                className="bg-transparent font-bold text-[#0F172A] focus:outline-none cursor-pointer"
+                className="bg-transparent font-bold text-n900 focus:outline-none cursor-pointer"
               >
                 <option value="All">All Categories</option>
                 <option value="Electrical">Electrical</option>
@@ -177,12 +179,12 @@ export default function MarketPriceGuide() {
             </div>
 
             {/* Request Type */}
-            <div className="flex items-center gap-2 bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1.5 rounded-xl text-xs">
-              <span className="text-[#64748B] font-semibold">Type:</span>
+            <div className="flex items-center gap-2 bg-n50 border border-n200 px-3 py-1.5 rounded-xl text-xs">
+              <span className="text-n500 font-semibold">Type:</span>
               <select
                 value={requestTypeFilter}
                 onChange={(e) => setRequestTypeFilter(e.target.value)}
-                className="bg-transparent font-bold text-[#0F172A] focus:outline-none cursor-pointer"
+                className="bg-transparent font-bold text-n900 focus:outline-none cursor-pointer"
               >
                 <option value="All">All Request Types</option>
                 <option value="Normal">Normal Request</option>
@@ -192,12 +194,12 @@ export default function MarketPriceGuide() {
             </div>
 
             {/* Status */}
-            <div className="flex items-center gap-2 bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1.5 rounded-xl text-xs">
-              <span className="text-[#64748B] font-semibold">Status:</span>
+            <div className="flex items-center gap-2 bg-n50 border border-n200 px-3 py-1.5 rounded-xl text-xs">
+              <span className="text-n500 font-semibold">Status:</span>
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="bg-transparent font-bold text-[#0F172A] focus:outline-none cursor-pointer"
+                className="bg-transparent font-bold text-n900 focus:outline-none cursor-pointer"
               >
                 <option value="All">All Statuses</option>
                 <option value="Active">Active</option>
@@ -209,11 +211,11 @@ export default function MarketPriceGuide() {
 
         {/* ── Market Price Guide Table ──────────────────────────────── */}
         {filteredPrices.length > 0 ? (
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-xs overflow-hidden">
+          <div className="bg-white rounded-xl border border-n200 shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#64748B] font-bold uppercase tracking-wider">
+                  <tr className="bg-n50 border-b border-n200 text-n500 font-bold">
                     <th className="py-3.5 px-4">Service Task</th>
                     <th className="py-3.5 px-4">Category</th>
                     <th className="py-3.5 px-4">Workflow Type</th>
@@ -224,31 +226,31 @@ export default function MarketPriceGuide() {
                     <th className="py-3.5 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F1F5F9] font-medium text-[#0F172A]">
+                <tbody className="divide-y divide-n100 font-medium text-n900">
                   {filteredPrices.map((item) => (
-                    <tr key={item.id} className="hover:bg-[#F8FAFC] transition-colors">
+                    <tr key={item.id} className="hover:bg-n50 transition-colors">
                       {/* Service Task */}
                       <td className="py-3.5 px-4">
                         <div>
-                          <p className="font-bold text-[#0F172A]">{item.serviceName}</p>
-                          <p className="text-[10px] text-[#64748B]">{item.id}</p>
+                          <p className="font-bold text-n900">{item.serviceName}</p>
+                          <p className="text-[11px] text-n500">{item.id}</p>
                         </div>
                       </td>
 
                       {/* Category */}
-                      <td className="py-3.5 px-4 font-semibold text-[#475569]">
+                      <td className="py-3.5 px-4 font-semibold text-n600">
                         {item.categoryName}
                       </td>
 
                       {/* Request Type */}
                       <td className="py-3.5 px-4">
                         <span
-                          className={`px-2.5 py-1 rounded-md text-[10px] font-extrabold ${
+                          className={`px-2.5 py-1 rounded-md text-[11px] font-bold ${
                             item.requestType === 'Normal'
-                              ? 'bg-[#EFF6FF] text-[#2563EB]'
+                              ? 'bg-primary-surface text-primary'
                               : item.requestType === 'Inspection'
-                              ? 'bg-[#E0F2FE] text-[#0EA5E9]'
-                              : 'bg-[#F3E8FF] text-[#9333EA]'
+                              ? 'bg-info-surface text-sky'
+                              : 'bg-purple-surface text-purple'
                           }`}
                         >
                           {item.requestType}
@@ -258,40 +260,40 @@ export default function MarketPriceGuide() {
                       {/* Visual Price Range Indicator */}
                       <td className="py-3.5 px-4">
                         <div className="flex flex-col items-center gap-1 min-w-[200px]">
-                          <div className="flex items-center justify-between w-full text-[11px] font-black">
-                            <span className="text-[#64748B]">
+                          <div className="flex items-center justify-between w-full text-[11px] font-bold">
+                            <span className="text-n500">
                               Min: ₹{item.minimumPrice.toLocaleString()}
                             </span>
-                            <span className="text-[#2563EB] font-black">
+                            <span className="text-primary font-bold">
                               Rec: ₹{item.recommendedPrice.toLocaleString()}
                             </span>
-                            <span className="text-[#0F172A]">
+                            <span className="text-n900">
                               Max: ₹{item.maximumPrice.toLocaleString()}
                             </span>
                           </div>
-                          <div className="w-full bg-[#F1F5F9] h-2 rounded-full relative overflow-hidden">
-                            <div className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#64748B] via-[#2563EB] to-[#0F172A] w-full rounded-full" />
+                          <div className="w-full bg-n100 h-2 rounded-full relative overflow-hidden">
+                            <div className="absolute inset-y-0 left-0 bg-primary w-full rounded-full" />
                           </div>
                         </div>
                       </td>
 
                       {/* Price Basis Unit */}
-                      <td className="py-3.5 px-4 font-semibold text-[#64748B]">
+                      <td className="py-3.5 px-4 font-semibold text-n500">
                         {item.priceUnit}
                       </td>
 
                       {/* Last Updated */}
-                      <td className="py-3.5 px-4 text-[#64748B]">
+                      <td className="py-3.5 px-4 text-n500">
                         {item.updatedAt}
                       </td>
 
                       {/* Status */}
                       <td className="py-3.5 px-4">
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${
+                          className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                             item.status === 'Active'
-                              ? 'bg-[#DCFCE7] text-[#16A34A]'
-                              : 'bg-[#F1F5F9] text-[#64748B]'
+                              ? 'bg-success-surface text-success'
+                              : 'bg-n100 text-n500'
                           }`}
                         >
                           {item.status}
@@ -303,7 +305,7 @@ export default function MarketPriceGuide() {
                         <div className="inline-flex items-center gap-1.5">
                           <Link
                             to={`/admin/pricing/${item.id}/edit`}
-                            className="p-1.5 rounded-lg text-[#2563EB] hover:bg-[#EFF6FF] font-bold text-xs flex items-center gap-1"
+                            className="p-1.5 rounded-lg text-primary hover:bg-primary-surface font-bold text-xs flex items-center gap-1"
                             title="Edit Pricing"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
@@ -312,7 +314,7 @@ export default function MarketPriceGuide() {
 
                           <button
                             onClick={() => handleToggleStatus(item.id)}
-                            className="px-2 py-1 text-[11px] font-bold text-[#64748B] hover:text-[#0F172A] bg-[#F1F5F9] hover:bg-[#E2E8F0] rounded-lg transition-colors"
+                            className="px-2 py-1 text-[11px] font-bold text-n500 hover:text-n900 bg-n100 hover:bg-n200 rounded-lg transition-colors"
                           >
                             {item.status === 'Active' ? 'Disable' : 'Enable'}
                           </button>

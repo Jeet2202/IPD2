@@ -4,19 +4,19 @@ export default function RoleBadge({ role }) {
   const getRoleStyle = (r) => {
     switch (r) {
       case 'Super Admin':
-        return 'bg-[#FEE2E2] text-[#991B1B] border-[#FECACA]';
+        return 'bg-danger-surface text-danger-deep border-danger-border';
       case 'Operations Admin':
-        return 'bg-[#EFF6FF] text-[#1E40AF] border-[#BFDBFE]';
+        return 'bg-primary-surface text-primary-deep border-primary-border';
       case 'Verification Admin':
-        return 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]';
+        return 'bg-warning-surface text-warning-deep border-warning-border';
       case 'Finance Admin':
-        return 'bg-[#DCFCE7] text-[#166534] border-[#BBF7D0]';
+        return 'bg-success-surface text-success-deep border-success-border';
       case 'Support Admin':
-        return 'bg-[#F3E8FF] text-[#6B21A8] border-[#E9D5FF]';
+        return 'bg-purple-surface text-purple-dark border-purple-border';
       case 'Analytics Admin':
-        return 'bg-[#E0F2FE] text-[#075985] border-[#BAE6FD]';
+        return 'bg-info-surface text-info-dark border-info-border';
       default:
-        return 'bg-[#F1F5F9] text-[#475569] border-[#E2E8F0]';
+        return 'bg-n100 text-n600 border-n200';
     }
   };
 

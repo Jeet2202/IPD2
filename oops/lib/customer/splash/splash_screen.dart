@@ -1,10 +1,12 @@
 // File: lib/customer/splash/splash_screen.dart
 
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../app/routes/app_routes.dart';
 import '../../services/auth_service.dart';
 import '../../utils/token_storage.dart';
 import '../../l10n/app_translations.dart';
+import '../../widgets/ally_logo.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -63,96 +65,66 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(      body: FadeTransition(
+    return Scaffold(
+      backgroundColor: AppColors.surface,
+      body: FadeTransition(
         opacity: _fadeAnim,
         child: Stack(
           children: [
-            // ── Centered main content ──────────────────────────────
+            // ── Brand lockup ────────────────────────────────────────
             Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  // Logo
                   ScaleTransition(
                     scale: _scaleAnim,
-                    child: Container(
-                      width: 100,
-                      height: 100,
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
-                        borderRadius: BorderRadius.circular(28),
-                        boxShadow: [
-                          BoxShadow(
-                            color: const Color(0xFF2563EB).withOpacity(0.28),
-                            blurRadius: 32,
-                            offset: const Offset(0, 14),
-                          ),
-                        ],
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(28),
-                        child: Image.asset(
-                          'assets/images/logos/ally_logo.png',
-                          width: 100,
-                          height: 100,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
+                    child: const AllyLogo(size: 92),
+                  ),
+                  const SizedBox(height: 22),
+                  const Text(
+                    'Ally',
+                    style: TextStyle(
+                      fontSize: 30,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.8,
+                      color: AppColors.textPrimary,
                     ),
                   ),
-
-                  // Tagline / Subtitle
-                  const SizedBox(height: 16),
-                  Text('trusted_professionals_at_your_doorstep'.tr(context),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xFF64748B),
-                      height: 1.5,
+                  const SizedBox(height: 6),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 40),
+                    child: Text(
+                      'trusted_professionals_at_your_doorstep'.tr(context),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.textSecondary,
+                        height: 1.5,
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
 
-            // ── Bottom: loader + version ────────────────────────────
+            // ── Bottom: branded loader + version ───────────────────
             Positioned(
               left: 0,
               right: 0,
-              bottom: 40,
+              bottom: 44,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const SizedBox(
-                    width: 24,
-                    height: 24,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2.5,
-                      valueColor:
-                          AlwaysStoppedAnimation<Color>(Color(0xFF2563EB)),
-                      backgroundColor: Color(0xFFE2E8F0),
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 14, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFF1F5F9),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text('v_100'.tr(context),
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
-                        color: Color(0xFF94A3B8),
-                        letterSpacing: 0.6,
-                      ),
+                  const AllyLoader(size: 34),
+                  const SizedBox(height: 16),
+                  Text(
+                    'v_100'.tr(context),
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.textHint,
+                      letterSpacing: 0.4,
                     ),
                   ),
                 ],

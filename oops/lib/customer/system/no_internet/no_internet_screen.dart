@@ -1,6 +1,8 @@
 // File:
 // lib/customer/system/no_internet/no_internet_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/app_translations.dart';
 
@@ -10,7 +12,7 @@ class NoInternetScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(24.0),
@@ -24,24 +26,24 @@ class NoInternetScreen extends StatelessWidget {
                 width: 120,
                 height: 120,
                 decoration: BoxDecoration(
-                  color: Color(0xFFEFF6FF),
+                  color: AppColors.primarySurface,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(Icons.wifi_off_rounded, color: Color(0xFF2563EB), size: 56),
+                child: Icon(LucideIcons.wifiOff, color: AppColors.primary, size: 56),
               ),
 
               SizedBox(height: 28),
 
               Text('no_internet_connection'.tr(context),
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Color(0xFF0F172A)),
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.slate900),
               ),
 
               SizedBox(height: 8),
 
               Text('${'we_couldn'.tr(context)}t connect to Ally servers. Please check your cellular data or Wi-Fi network and try again.',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 13, color: Color(0xFF64748B), height: 1.4),
+                style: TextStyle(fontSize: 13, color: AppColors.slate500, height: 1.4),
               ),
 
               SizedBox(height: 32),
@@ -52,7 +54,7 @@ class NoInternetScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: Column(
                   children: [
@@ -73,10 +75,10 @@ class NoInternetScreen extends StatelessWidget {
                 height: 52,
                 child: ElevatedButton.icon(
                   onPressed: () {},
-                  icon: Icon(Icons.refresh_rounded, size: 20),
-                  label: Text('retry_connection'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                  icon: Icon(LucideIcons.refreshCw, size: 20),
+                  label: Text('retry_connection'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -91,7 +93,7 @@ class NoInternetScreen extends StatelessWidget {
                 height: 50,
                 child: TextButton(
                   onPressed: () {},
-                  child: Text('open_network_settings'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF64748B))),
+                  child: Text('open_network_settings'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate500)),
                 ),
               ),
 
@@ -113,10 +115,10 @@ class _TipItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(Icons.check_circle_outline_rounded, color: Color(0xFF16A34A), size: 18),
+        Icon(LucideIcons.circleCheck, color: AppColors.green600, size: 18),
         SizedBox(width: 10),
         Expanded(
-          child: Text(text, style: TextStyle(fontSize: 12, color: Color(0xFF475569), fontWeight: FontWeight.w500)),
+          child: Text(text, style: TextStyle(fontSize: 12, color: AppColors.slate600, fontWeight: FontWeight.w500)),
         ),
       ],
     );

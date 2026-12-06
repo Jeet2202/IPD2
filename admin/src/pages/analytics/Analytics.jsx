@@ -37,6 +37,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from 'recharts';
+import ChartTooltip, { CHART_CURSOR, CHART_COLORS } from '../../components/charts/ChartTooltip';
 
 import PageContainer from '../../components/layout/PageContainer';
 import StatCard from '../../components/cards/StatCard';
@@ -54,7 +55,7 @@ import {
   BOOKING_ANALYTICS,
 } from '../../data/analytics';
 
-const COLORS = ['#2563EB', '#0EA5E9', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899', '#6366F1'];
+const COLORS = CHART_COLORS;
 
 export default function Analytics() {
   const { addToast } = useToast();
@@ -90,8 +91,8 @@ export default function Analytics() {
       action={
         <div className="flex items-center gap-3">
           {/* Date Range Selector */}
-          <div className="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-[#E2E8F0] shadow-xs text-xs font-semibold text-[#0F172A]">
-            <Calendar className="w-4 h-4 text-[#64748B]" />
+          <div className="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-n200 shadow-xs text-xs font-semibold text-n900">
+            <Calendar className="w-4 h-4 text-n500" />
             <select
               value={dateRange}
               onChange={(e) => setDateRange(e.target.value)}
@@ -108,21 +109,21 @@ export default function Analytics() {
           {/* Export Button */}
           <button
             onClick={handleExport}
-            className="flex items-center gap-2 px-3 py-2 bg-white hover:bg-[#F8FAFC] text-[#0F172A] rounded-xl border border-[#E2E8F0] shadow-xs text-xs font-bold transition-colors"
+            className="flex items-center gap-2 px-3 py-2 bg-white hover:bg-n50 text-n900 rounded-xl border border-n200 shadow-xs text-xs font-bold transition-colors"
           >
-            <Download className="w-4 h-4 text-[#64748B]" />
+            <Download className="w-4 h-4 text-n500" />
             <span>Export</span>
           </button>
 
           {/* Refresh Button */}
           <button
             onClick={handleRefresh}
-            className="p-2 bg-white hover:bg-[#F8FAFC] text-[#64748B] hover:text-[#0F172A] rounded-xl border border-[#E2E8F0] shadow-xs transition-colors"
+            className="p-2 bg-white hover:bg-n50 text-n500 hover:text-n900 rounded-xl border border-n200 shadow-xs transition-colors"
             title="Refresh Analytics Data"
             aria-label="Refresh Analytics Data"
           >
             <RotateCw
-              className={`w-4 h-4 ${isRefreshing ? 'animate-spin text-[#2563EB]' : ''}`}
+              className={`w-4 h-4 ${isRefreshing ? 'animate-spin text-primary' : ''}`}
             />
           </button>
         </div>
@@ -130,7 +131,7 @@ export default function Analytics() {
     >
       <div className="space-y-6">
         {/* ── TOP KPI CARDS (8 Cards Grid) ─────────────────────────── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <StatCard
             title="Total Customers"
             value={ANALYTICS_KPIS.totalCustomers.toLocaleString()}
@@ -138,8 +139,8 @@ export default function Analytics() {
             changeType="positive"
             description="vs previous period"
             icon={Users}
-            iconBg="bg-[#EFF6FF]"
-            iconColor="text-[#2563EB]"
+            iconBg="bg-primary-surface"
+            iconColor="text-primary"
           />
           <StatCard
             title="Total Workers"
@@ -148,8 +149,8 @@ export default function Analytics() {
             changeType="positive"
             description="registered partners"
             icon={HardHat}
-            iconBg="bg-[#E0F2FE]"
-            iconColor="text-[#0EA5E9]"
+            iconBg="bg-info-surface"
+            iconColor="text-sky"
           />
           <StatCard
             title="Verified Workers"
@@ -158,8 +159,8 @@ export default function Analytics() {
             changeType="positive"
             description="KYC & badge approved"
             icon={BadgeCheck}
-            iconBg="bg-[#FEF3C7]"
-            iconColor="text-[#D97706]"
+            iconBg="bg-warning-surface"
+            iconColor="text-warning"
           />
           <StatCard
             title="Active Jobs"
@@ -168,8 +169,8 @@ export default function Analytics() {
             changeType="positive"
             description="currently in progress"
             icon={ClipboardList}
-            iconBg="bg-[#ECFDF5]"
-            iconColor="text-[#10B981]"
+            iconBg="bg-success-surface"
+            iconColor="text-success"
           />
           <StatCard
             title="Completed Jobs"
@@ -178,8 +179,8 @@ export default function Analytics() {
             changeType="positive"
             description="all-time fulfilled"
             icon={CheckCircle2}
-            iconBg="bg-[#F0FDF4]"
-            iconColor="text-[#16A34A]"
+            iconBg="bg-success-surface"
+            iconColor="text-success"
           />
           <StatCard
             title="Inspection Requests"
@@ -188,8 +189,8 @@ export default function Analytics() {
             changeType="positive"
             description="expert evaluations"
             icon={SearchCheck}
-            iconBg="bg-[#F3E8FF]"
-            iconColor="text-[#9333EA]"
+            iconBg="bg-purple-surface"
+            iconColor="text-purple"
           />
           <StatCard
             title="Total Revenue"
@@ -198,8 +199,8 @@ export default function Analytics() {
             changeType="positive"
             description="gross platform volume"
             icon={IndianRupee}
-            iconBg="bg-[#DCFCE7]"
-            iconColor="text-[#15803D]"
+            iconBg="bg-success-surface"
+            iconColor="text-success-dark"
           />
           <StatCard
             title="Average Rating"
@@ -208,23 +209,23 @@ export default function Analytics() {
             changeType="positive"
             description="platform-wide score"
             icon={Star}
-            iconBg="bg-[#FEF9C3]"
-            iconColor="text-[#CA8A04]"
+            iconBg="bg-warning-surface"
+            iconColor="text-warning"
           />
         </div>
 
         {/* ── CHARTS SECTION 1 ────────────────────────────────────── */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Customer Growth Line Chart */}
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
+          <div className="bg-white rounded-xl border border-n200 p-6 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-base font-extrabold text-[#0F172A]">
+                <h3 className="text-base font-bold text-n900">
                   Customer Growth
                 </h3>
-                <p className="text-xs text-[#64748B]">Cumulative user acquisitions over time</p>
+                <p className="text-xs text-n500">Cumulative user acquisitions over time</p>
               </div>
-              <span className="px-2.5 py-1 bg-[#EFF6FF] text-[#2563EB] text-xs font-bold rounded-lg">
+              <span className="px-2.5 py-1 bg-primary-surface text-primary text-xs font-bold rounded-lg">
                 +14.2% MoM
               </span>
             </div>
@@ -232,25 +233,18 @@ export default function Analytics() {
             <div className="h-64 w-full pt-2">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={CUSTOMER_GROWTH_DATA} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F1F5F9" />
-                  <XAxis dataKey="month" stroke="#94A3B8" fontSize={11} tickLine={false} axisLine={false} />
-                  <YAxis stroke="#94A3B8" fontSize={11} tickLine={false} axisLine={false} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#FFFFFF',
-                      borderColor: '#E2E8F0',
-                      borderRadius: '12px',
-                      fontSize: '12px',
-                      boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)',
-                    }}
-                  />
+                  <CartesianGrid vertical={false} stroke="#EFEFEF" />
+                  <XAxis dataKey="month" stroke="#9B9B9B" fontSize={11} tickLine={false} axisLine={false} />
+                  <YAxis stroke="#9B9B9B" fontSize={11} tickLine={false} axisLine={false} />
+                  <Tooltip content={<ChartTooltip />} cursor={CHART_CURSOR}
+                    />
                   <Line
                     type="monotone"
                     dataKey="customers"
                     name="Total Customers"
-                    stroke="#2563EB"
+                    stroke="#0B5CFF"
                     strokeWidth={3}
-                    dot={{ fill: '#2563EB', r: 4 }}
+                    dot={{ fill: '#0B5CFF', r: 4 }}
                     activeDot={{ r: 6 }}
                   />
                 </LineChart>
@@ -259,20 +253,20 @@ export default function Analytics() {
           </div>
 
           {/* Worker Growth Line Chart */}
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
+          <div className="bg-white rounded-xl border border-n200 p-6 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-base font-extrabold text-[#0F172A]">
+                <h3 className="text-base font-bold text-n900">
                   Worker Growth & Verification
                 </h3>
-                <p className="text-xs text-[#64748B]">Registered vs Verified worker onboarding</p>
+                <p className="text-xs text-n500">Registered vs Verified worker onboarding</p>
               </div>
               <div className="flex items-center gap-3 text-xs font-semibold">
-                <span className="inline-flex items-center gap-1 text-[#0EA5E9]">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#0EA5E9]" /> Total
+                <span className="inline-flex items-center gap-1 text-sky">
+                  <span className="w-2.5 h-2.5 rounded-full bg-sky" /> Total
                 </span>
-                <span className="inline-flex items-center gap-1 text-[#10B981]">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#10B981]" /> Verified
+                <span className="inline-flex items-center gap-1 text-success">
+                  <span className="w-2.5 h-2.5 rounded-full bg-success" /> Verified
                 </span>
               </div>
             </div>
@@ -280,32 +274,25 @@ export default function Analytics() {
             <div className="h-64 w-full pt-2">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={WORKER_GROWTH_DATA} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F1F5F9" />
-                  <XAxis dataKey="month" stroke="#94A3B8" fontSize={11} tickLine={false} axisLine={false} />
-                  <YAxis stroke="#94A3B8" fontSize={11} tickLine={false} axisLine={false} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#FFFFFF',
-                      borderColor: '#E2E8F0',
-                      borderRadius: '12px',
-                      fontSize: '12px',
-                      boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)',
-                    }}
-                  />
+                  <CartesianGrid vertical={false} stroke="#EFEFEF" />
+                  <XAxis dataKey="month" stroke="#9B9B9B" fontSize={11} tickLine={false} axisLine={false} />
+                  <YAxis stroke="#9B9B9B" fontSize={11} tickLine={false} axisLine={false} />
+                  <Tooltip content={<ChartTooltip />} cursor={CHART_CURSOR}
+                    />
                   <Line
                     type="monotone"
                     dataKey="total"
                     name="Total Registered"
-                    stroke="#0EA5E9"
-                    strokeWidth={2.5}
-                    dot={{ fill: '#0EA5E9', r: 3 }}
+                    stroke="#2FA8FF"
+                    strokeWidth={2}
+                    dot={{ fill: '#2FA8FF', r: 3 }}
                   />
                   <Line
                     type="monotone"
                     dataKey="verified"
                     name="Verified Workers"
                     stroke="#10B981"
-                    strokeWidth={2.5}
+                    strokeWidth={2}
                     dot={{ fill: '#10B981', r: 3 }}
                   />
                 </LineChart>
@@ -317,20 +304,20 @@ export default function Analytics() {
         {/* ── CHARTS SECTION 2 ────────────────────────────────────── */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Revenue Trend Area Chart (2 Cols) */}
-          <div className="lg:col-span-2 bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
+          <div className="lg:col-span-2 bg-white rounded-xl border border-n200 p-6 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-base font-extrabold text-[#0F172A]">
+                <h3 className="text-base font-bold text-n900">
                   Revenue Trend
                 </h3>
-                <p className="text-xs text-[#64748B]">Platform commission fee + inspection revenue split</p>
+                <p className="text-xs text-n500">Platform commission fee + inspection revenue split</p>
               </div>
               <div className="flex items-center gap-3 text-xs font-semibold">
-                <span className="inline-flex items-center gap-1 text-[#2563EB]">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#2563EB]" /> Platform Fee
+                <span className="inline-flex items-center gap-1 text-primary">
+                  <span className="w-2.5 h-2.5 rounded-full bg-primary" /> Platform Fee
                 </span>
-                <span className="inline-flex items-center gap-1 text-[#9333EA]">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#9333EA]" /> Inspection Fee
+                <span className="inline-flex items-center gap-1 text-purple">
+                  <span className="w-2.5 h-2.5 rounded-full bg-purple" /> Inspection Fee
                 </span>
               </div>
             </div>
@@ -340,39 +327,32 @@ export default function Analytics() {
                 <AreaChart data={REVENUE_TREND_DATA} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
                   <defs>
                     <linearGradient id="colorPlatform" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#2563EB" stopOpacity={0.3} />
-                      <stop offset="95%" stopColor="#2563EB" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#0B5CFF" stopOpacity={0.14} />
+                      <stop offset="95%" stopColor="#0B5CFF" stopOpacity={0} />
                     </linearGradient>
                     <linearGradient id="colorInsp" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#9333EA" stopOpacity={0.3} />
+                      <stop offset="5%" stopColor="#9333EA" stopOpacity={0.14} />
                       <stop offset="95%" stopColor="#9333EA" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F1F5F9" />
-                  <XAxis dataKey="month" stroke="#94A3B8" fontSize={11} tickLine={false} axisLine={false} />
+                  <CartesianGrid vertical={false} stroke="#EFEFEF" />
+                  <XAxis dataKey="month" stroke="#9B9B9B" fontSize={11} tickLine={false} axisLine={false} />
                   <YAxis
-                    stroke="#94A3B8"
+                    stroke="#9B9B9B"
                     fontSize={11}
                     tickLine={false}
                     axisLine={false}
                     tickFormatter={(val) => `₹${val / 1000}k`}
                   />
-                  <Tooltip
+                  <Tooltip content={<ChartTooltip />} cursor={CHART_CURSOR}
                     formatter={(value) => [`₹${value.toLocaleString()}`, '']}
-                    contentStyle={{
-                      backgroundColor: '#FFFFFF',
-                      borderColor: '#E2E8F0',
-                      borderRadius: '12px',
-                      fontSize: '12px',
-                      boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)',
-                    }}
-                  />
+                    />
                   <Area
                     type="monotone"
                     dataKey="platformFee"
                     name="Platform Fee"
-                    stroke="#2563EB"
-                    strokeWidth={2.5}
+                    stroke="#0B5CFF"
+                    strokeWidth={2}
                     fillOpacity={1}
                     fill="url(#colorPlatform)"
                   />
@@ -381,7 +361,7 @@ export default function Analytics() {
                     dataKey="inspectionFee"
                     name="Inspection Fee"
                     stroke="#9333EA"
-                    strokeWidth={2.5}
+                    strokeWidth={2}
                     fillOpacity={1}
                     fill="url(#colorInsp)"
                   />
@@ -391,12 +371,12 @@ export default function Analytics() {
           </div>
 
           {/* Service Category Pie Chart (1 Col) */}
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
+          <div className="bg-white rounded-xl border border-n200 p-6 shadow-xs space-y-4">
             <div>
-              <h3 className="text-base font-extrabold text-[#0F172A]">
+              <h3 className="text-base font-bold text-n900">
                 Category Distribution
               </h3>
-              <p className="text-xs text-[#64748B]">Share of total completed service bookings</p>
+              <p className="text-xs text-n500">Share of total completed service bookings</p>
             </div>
 
             <div className="h-56 w-full flex items-center justify-center">
@@ -415,22 +395,16 @@ export default function Analytics() {
                       <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                     ))}
                   </Pie>
-                  <Tooltip
+                  <Tooltip content={<ChartTooltip />} cursor={CHART_CURSOR}
                     formatter={(val) => [`${val}%`, 'Share']}
-                    contentStyle={{
-                      backgroundColor: '#FFFFFF',
-                      borderColor: '#E2E8F0',
-                      borderRadius: '12px',
-                      fontSize: '12px',
-                    }}
-                  />
+                    />
                 </PieChart>
               </ResponsiveContainer>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 text-[11px] pt-2 border-t border-[#F1F5F9]">
+            <div className="grid grid-cols-2 gap-2 text-[11px] pt-2 border-t border-n100">
               {SERVICE_CATEGORY_DISTRIBUTION.slice(0, 6).map((cat, idx) => (
-                <div key={cat.name} className="flex items-center gap-1.5 font-medium text-[#475569]">
+                <div key={cat.name} className="flex items-center gap-1.5 font-medium text-n600">
                   <span
                     className="w-2.5 h-2.5 rounded-full shrink-0"
                     style={{ backgroundColor: COLORS[idx % COLORS.length] }}
@@ -445,62 +419,50 @@ export default function Analytics() {
         {/* ── CHARTS SECTION 3: DAILY BOOKINGS & JOBS BY CITY ───────── */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Daily Bookings Bar Chart */}
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
+          <div className="bg-white rounded-xl border border-n200 p-6 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-base font-extrabold text-[#0F172A]">
+                <h3 className="text-base font-bold text-n900">
                   Daily Bookings Breakdown
                 </h3>
-                <p className="text-xs text-[#64748B]">Normal direct jobs vs Inspection requests per day</p>
+                <p className="text-xs text-n500">Normal direct jobs vs Inspection requests per day</p>
               </div>
             </div>
 
             <div className="h-64 w-full pt-2">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={DAILY_BOOKINGS_DATA} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F1F5F9" />
-                  <XAxis dataKey="day" stroke="#94A3B8" fontSize={11} tickLine={false} axisLine={false} />
-                  <YAxis stroke="#94A3B8" fontSize={11} tickLine={false} axisLine={false} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#FFFFFF',
-                      borderColor: '#E2E8F0',
-                      borderRadius: '12px',
-                      fontSize: '12px',
-                    }}
-                  />
-                  <Bar dataKey="normal" name="Normal Jobs" fill="#2563EB" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="inspection" name="Inspection Requests" fill="#0EA5E9" radius={[4, 4, 0, 0]} />
+                  <CartesianGrid vertical={false} stroke="#EFEFEF" />
+                  <XAxis dataKey="day" stroke="#9B9B9B" fontSize={11} tickLine={false} axisLine={false} />
+                  <YAxis stroke="#9B9B9B" fontSize={11} tickLine={false} axisLine={false} />
+                  <Tooltip content={<ChartTooltip />} cursor={CHART_CURSOR}
+                    />
+                  <Bar dataKey="normal" name="Normal Jobs" fill="#0B5CFF" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="inspection" name="Inspection Requests" fill="#2FA8FF" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
           </div>
 
           {/* Jobs by City Bar Chart */}
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
+          <div className="bg-white rounded-xl border border-n200 p-6 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-base font-extrabold text-[#0F172A]">
+                <h3 className="text-base font-bold text-n900">
                   Jobs by City Volume
                 </h3>
-                <p className="text-xs text-[#64748B]">Top active operational cities in Maharashtra</p>
+                <p className="text-xs text-n500">Top active operational cities in Maharashtra</p>
               </div>
             </div>
 
             <div className="h-64 w-full pt-2">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={JOBS_BY_CITY} layout="vertical" margin={{ top: 10, right: 20, left: 10, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#F1F5F9" />
-                  <XAxis type="number" stroke="#94A3B8" fontSize={11} tickLine={false} axisLine={false} />
-                  <YAxis dataKey="city" type="category" stroke="#94A3B8" fontSize={11} tickLine={false} axisLine={false} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#FFFFFF',
-                      borderColor: '#E2E8F0',
-                      borderRadius: '12px',
-                      fontSize: '12px',
-                    }}
-                  />
+                  <CartesianGrid vertical={false} stroke="#EFEFEF" />
+                  <XAxis type="number" stroke="#9B9B9B" fontSize={11} tickLine={false} axisLine={false} />
+                  <YAxis dataKey="city" type="category" stroke="#9B9B9B" fontSize={11} tickLine={false} axisLine={false} />
+                  <Tooltip content={<ChartTooltip />} cursor={CHART_CURSOR}
+                    />
                   <Bar dataKey="jobs" name="Total Jobs" fill="#10B981" radius={[0, 6, 6, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -509,15 +471,15 @@ export default function Analytics() {
         </div>
 
         {/* ── CATEGORY ANALYTICS TABLE ─────────────────────────────── */}
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
+        <div className="bg-white rounded-xl border border-n200 p-6 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Wrench className="w-5 h-5 text-[#2563EB]" />
+              <Wrench className="w-5 h-5 text-primary" />
               <div>
-                <h3 className="text-base font-extrabold text-[#0F172A]">
+                <h3 className="text-base font-bold text-n900">
                   Category Analytics Performance
                 </h3>
-                <p className="text-xs text-[#64748B]">Detailed breakdown per service vertical</p>
+                <p className="text-xs text-n500">Detailed breakdown per service vertical</p>
               </div>
             </div>
           </div>
@@ -525,7 +487,7 @@ export default function Analytics() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-[#F1F5F9] text-[#94A3B8] font-bold uppercase tracking-wider">
+                <tr className="border-b border-n100 text-n400 font-bold">
                   <th className="pb-3 px-3">Service Category</th>
                   <th className="pb-3 px-3">Total Jobs</th>
                   <th className="pb-3 px-3">Gross Revenue</th>
@@ -533,16 +495,16 @@ export default function Analytics() {
                   <th className="pb-3 px-3">Average Rating</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F1F5F9] font-medium text-[#0F172A]">
+              <tbody className="divide-y divide-n100 font-medium text-n900">
                 {SERVICE_CATEGORY_DISTRIBUTION.map((cat) => (
-                  <tr key={cat.name} className="hover:bg-[#F8FAFC] transition-colors">
-                    <td className="py-3 px-3 font-bold text-[#0F172A]">{cat.name}</td>
+                  <tr key={cat.name} className="hover:bg-n50 transition-colors">
+                    <td className="py-3 px-3 font-bold text-n900">{cat.name}</td>
                     <td className="py-3 px-3">{cat.jobs.toLocaleString()}</td>
-                    <td className="py-3 px-3 font-bold text-[#15803D]">₹{cat.revenue.toLocaleString()}</td>
+                    <td className="py-3 px-3 font-bold text-success-dark">₹{cat.revenue.toLocaleString()}</td>
                     <td className="py-3 px-3">{cat.workers}</td>
                     <td className="py-3 px-3">
-                      <span className="inline-flex items-center gap-1 font-bold text-[#CA8A04]">
-                        <Star className="w-3.5 h-3.5 fill-[#CA8A04]" />
+                      <span className="inline-flex items-center gap-1 font-bold text-warning">
+                        <Star className="w-3.5 h-3.5 fill-warning" />
                         {cat.rating}
                       </span>
                     </td>
@@ -554,15 +516,15 @@ export default function Analytics() {
         </div>
 
         {/* ── CITY ANALYTICS TABLE ─────────────────────────────────── */}
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
+        <div className="bg-white rounded-xl border border-n200 p-6 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <MapPin className="w-5 h-5 text-[#0EA5E9]" />
+              <MapPin className="w-5 h-5 text-sky" />
               <div>
-                <h3 className="text-base font-extrabold text-[#0F172A]">
+                <h3 className="text-base font-bold text-n900">
                   City Analytics & Regional Metrics
                 </h3>
-                <p className="text-xs text-[#64748B]">Key parameters across registered operational cities</p>
+                <p className="text-xs text-n500">Key parameters across registered operational cities</p>
               </div>
             </div>
           </div>
@@ -570,7 +532,7 @@ export default function Analytics() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-[#F1F5F9] text-[#94A3B8] font-bold uppercase tracking-wider">
+                <tr className="border-b border-n100 text-n400 font-bold">
                   <th className="pb-3 px-3">City</th>
                   <th className="pb-3 px-3">Registered Customers</th>
                   <th className="pb-3 px-3">Active Workers</th>
@@ -578,14 +540,14 @@ export default function Analytics() {
                   <th className="pb-3 px-3">City Revenue</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F1F5F9] font-medium text-[#0F172A]">
+              <tbody className="divide-y divide-n100 font-medium text-n900">
                 {JOBS_BY_CITY.map((city) => (
-                  <tr key={city.city} className="hover:bg-[#F8FAFC] transition-colors">
-                    <td className="py-3 px-3 font-bold text-[#0F172A]">{city.city}</td>
+                  <tr key={city.city} className="hover:bg-n50 transition-colors">
+                    <td className="py-3 px-3 font-bold text-n900">{city.city}</td>
                     <td className="py-3 px-3">{city.customers.toLocaleString()}</td>
                     <td className="py-3 px-3">{city.workers.toLocaleString()}</td>
                     <td className="py-3 px-3 font-semibold">{city.jobs.toLocaleString()}</td>
-                    <td className="py-3 px-3 font-bold text-[#2563EB]">₹{city.revenue.toLocaleString()}</td>
+                    <td className="py-3 px-3 font-bold text-primary">₹{city.revenue.toLocaleString()}</td>
                   </tr>
                 ))}
               </tbody>
@@ -596,24 +558,24 @@ export default function Analytics() {
         {/* ── WORKER & CUSTOMER ANALYTICS TABS SECTION ───────────── */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Worker Analytics Card */}
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
+          <div className="bg-white rounded-xl border border-n200 p-6 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-base font-extrabold text-[#0F172A]">
+                <h3 className="text-base font-bold text-n900">
                   Worker Performance Analytics
                 </h3>
-                <p className="text-xs text-[#64748B]">Top performers, lowest ratings & cancellations</p>
+                <p className="text-xs text-n500">Top performers, lowest ratings & cancellations</p>
               </div>
             </div>
 
             {/* Sub Tabs */}
-            <div className="flex items-center gap-2 border-b border-[#E2E8F0] pb-2 text-xs font-semibold">
+            <div className="flex items-center gap-2 border-b border-n200 pb-2 text-xs font-semibold">
               <button
                 onClick={() => setActiveWorkerTab('top')}
                 className={`px-3 py-1.5 rounded-lg transition-colors ${
                   activeWorkerTab === 'top'
-                    ? 'bg-[#2563EB] text-white font-bold'
-                    : 'text-[#64748B] hover:bg-[#F1F5F9]'
+                    ? 'bg-primary text-white font-bold'
+                    : 'text-n500 hover:bg-n100'
                 }`}
               >
                 Top Workers
@@ -622,8 +584,8 @@ export default function Analytics() {
                 onClick={() => setActiveWorkerTab('lowest')}
                 className={`px-3 py-1.5 rounded-lg transition-colors ${
                   activeWorkerTab === 'lowest'
-                    ? 'bg-[#EF4444] text-white font-bold'
-                    : 'text-[#64748B] hover:bg-[#F1F5F9]'
+                    ? 'bg-danger text-white font-bold'
+                    : 'text-n500 hover:bg-n100'
                 }`}
               >
                 Lowest Rated
@@ -632,8 +594,8 @@ export default function Analytics() {
                 onClick={() => setActiveWorkerTab('active')}
                 className={`px-3 py-1.5 rounded-lg transition-colors ${
                   activeWorkerTab === 'active'
-                    ? 'bg-[#0EA5E9] text-white font-bold'
-                    : 'text-[#64748B] hover:bg-[#F1F5F9]'
+                    ? 'bg-sky text-white font-bold'
+                    : 'text-n500 hover:bg-n100'
                 }`}
               >
                 Most Active
@@ -642,8 +604,8 @@ export default function Analytics() {
                 onClick={() => setActiveWorkerTab('cancellations')}
                 className={`px-3 py-1.5 rounded-lg transition-colors ${
                   activeWorkerTab === 'cancellations'
-                    ? 'bg-[#F59E0B] text-white font-bold'
-                    : 'text-[#64748B] hover:bg-[#F1F5F9]'
+                    ? 'bg-warning text-white font-bold'
+                    : 'text-n500 hover:bg-n100'
                 }`}
               >
                 Cancelled Jobs
@@ -655,17 +617,17 @@ export default function Analytics() {
                 WORKER_PERFORMANCE_METRICS.topWorkers.map((w) => (
                   <div
                     key={w.id}
-                    className="flex items-center justify-between p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]"
+                    className="flex items-center justify-between p-3 rounded-xl bg-n50 border border-n200"
                   >
                     <div>
-                      <p className="text-xs font-bold text-[#0F172A]">{w.name} ({w.id})</p>
-                      <p className="text-[11px] text-[#64748B]">{w.category} • {w.jobs} completed jobs</p>
+                      <p className="text-xs font-bold text-n900">{w.name} ({w.id})</p>
+                      <p className="text-[11px] text-n500">{w.category} • {w.jobs} completed jobs</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-xs font-extrabold text-[#CA8A04] flex items-center justify-end gap-1">
-                        <Star className="w-3.5 h-3.5 fill-[#CA8A04]" /> {w.rating}
+                      <p className="text-xs font-bold text-warning flex items-center justify-end gap-1">
+                        <Star className="w-3.5 h-3.5 fill-warning" /> {w.rating}
                       </p>
-                      <p className="text-[11px] font-bold text-[#16A34A]">{w.earnings}</p>
+                      <p className="text-[11px] font-bold text-success">{w.earnings}</p>
                     </div>
                   </div>
                 ))}
@@ -674,15 +636,15 @@ export default function Analytics() {
                 WORKER_PERFORMANCE_METRICS.lowestRatedWorkers.map((w) => (
                   <div
                     key={w.id}
-                    className="flex items-center justify-between p-3 rounded-xl bg-[#FEF2F2] border border-[#FCA5A5]"
+                    className="flex items-center justify-between p-3 rounded-xl bg-danger-surface border border-danger-border"
                   >
                     <div>
-                      <p className="text-xs font-bold text-[#991B1B]">{w.name} ({w.id})</p>
-                      <p className="text-[11px] text-[#7F1D1D]">{w.category} • {w.warnings} official warnings</p>
+                      <p className="text-xs font-bold text-danger-deep">{w.name} ({w.id})</p>
+                      <p className="text-[11px] text-danger-deep">{w.category} • {w.warnings} official warnings</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-xs font-black text-[#DC2626] flex items-center justify-end gap-1">
-                        <Star className="w-3.5 h-3.5 fill-[#DC2626]" /> {w.rating}
+                      <p className="text-xs font-bold text-danger-dark flex items-center justify-end gap-1">
+                        <Star className="w-3.5 h-3.5 fill-danger-dark" /> {w.rating}
                       </p>
                     </div>
                   </div>
@@ -692,13 +654,13 @@ export default function Analytics() {
                 WORKER_PERFORMANCE_METRICS.mostActiveWorkers.map((w) => (
                   <div
                     key={w.id}
-                    className="flex items-center justify-between p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]"
+                    className="flex items-center justify-between p-3 rounded-xl bg-n50 border border-n200"
                   >
                     <div>
-                      <p className="text-xs font-bold text-[#0F172A]">{w.name} ({w.id})</p>
-                      <p className="text-[11px] text-[#64748B]">Active: {w.activeHours}</p>
+                      <p className="text-xs font-bold text-n900">{w.name} ({w.id})</p>
+                      <p className="text-[11px] text-n500">Active: {w.activeHours}</p>
                     </div>
-                    <span className="px-2.5 py-1 bg-[#E0F2FE] text-[#0369A1] text-xs font-bold rounded-lg">
+                    <span className="px-2.5 py-1 bg-info-surface text-info-dark text-xs font-bold rounded-lg">
                       {w.completedThisMonth} jobs this month
                     </span>
                   </div>
@@ -708,13 +670,13 @@ export default function Analytics() {
                 WORKER_PERFORMANCE_METRICS.mostCancelledJobs.map((w) => (
                   <div
                     key={w.id}
-                    className="flex items-center justify-between p-3 rounded-xl bg-[#FFFBEB] border border-[#FDE68A]"
+                    className="flex items-center justify-between p-3 rounded-xl bg-warning-surface border border-warning-border"
                   >
                     <div>
-                      <p className="text-xs font-bold text-[#92400E]">{w.name} ({w.id})</p>
-                      <p className="text-[11px] text-[#B45309]">Primary reason: {w.reason}</p>
+                      <p className="text-xs font-bold text-warning-deep">{w.name} ({w.id})</p>
+                      <p className="text-[11px] text-warning-dark">Primary reason: {w.reason}</p>
                     </div>
-                    <span className="px-2.5 py-1 bg-[#FEE2E2] text-[#991B1B] text-xs font-bold rounded-lg">
+                    <span className="px-2.5 py-1 bg-danger-surface text-danger-deep text-xs font-bold rounded-lg">
                       {w.cancellations} cancellations
                     </span>
                   </div>
@@ -723,24 +685,24 @@ export default function Analytics() {
           </div>
 
           {/* Customer Analytics Card */}
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
+          <div className="bg-white rounded-xl border border-n200 p-6 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-base font-extrabold text-[#0F172A]">
+                <h3 className="text-base font-bold text-n900">
                   Customer Behavior Analytics
                 </h3>
-                <p className="text-xs text-[#64748B]">Most active, repeat, and inspection power users</p>
+                <p className="text-xs text-n500">Most active, repeat, and inspection power users</p>
               </div>
             </div>
 
             {/* Sub Tabs */}
-            <div className="flex items-center gap-2 border-b border-[#E2E8F0] pb-2 text-xs font-semibold">
+            <div className="flex items-center gap-2 border-b border-n200 pb-2 text-xs font-semibold">
               <button
                 onClick={() => setActiveCustomerTab('active')}
                 className={`px-3 py-1.5 rounded-lg transition-colors ${
                   activeCustomerTab === 'active'
-                    ? 'bg-[#2563EB] text-white font-bold'
-                    : 'text-[#64748B] hover:bg-[#F1F5F9]'
+                    ? 'bg-primary text-white font-bold'
+                    : 'text-n500 hover:bg-n100'
                 }`}
               >
                 Most Active
@@ -749,8 +711,8 @@ export default function Analytics() {
                 onClick={() => setActiveCustomerTab('repeat')}
                 className={`px-3 py-1.5 rounded-lg transition-colors ${
                   activeCustomerTab === 'repeat'
-                    ? 'bg-[#10B981] text-white font-bold'
-                    : 'text-[#64748B] hover:bg-[#F1F5F9]'
+                    ? 'bg-success text-white font-bold'
+                    : 'text-n500 hover:bg-n100'
                 }`}
               >
                 Repeat Rate
@@ -759,8 +721,8 @@ export default function Analytics() {
                 onClick={() => setActiveCustomerTab('inspections')}
                 className={`px-3 py-1.5 rounded-lg transition-colors ${
                   activeCustomerTab === 'inspections'
-                    ? 'bg-[#9333EA] text-white font-bold'
-                    : 'text-[#64748B] hover:bg-[#F1F5F9]'
+                    ? 'bg-purple text-white font-bold'
+                    : 'text-n500 hover:bg-n100'
                 }`}
               >
                 Inspection Users
@@ -772,25 +734,25 @@ export default function Analytics() {
                 CUSTOMER_ANALYTICS_DATA.mostActiveCustomers.map((c) => (
                   <div
                     key={c.id}
-                    className="flex items-center justify-between p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]"
+                    className="flex items-center justify-between p-3 rounded-xl bg-n50 border border-n200"
                   >
                     <div>
-                      <p className="text-xs font-bold text-[#0F172A]">{c.name} ({c.id})</p>
-                      <p className="text-[11px] text-[#64748B]">{c.city} • {c.bookings} total bookings</p>
+                      <p className="text-xs font-bold text-n900">{c.name} ({c.id})</p>
+                      <p className="text-[11px] text-n500">{c.city} • {c.bookings} total bookings</p>
                     </div>
-                    <span className="text-xs font-bold text-[#2563EB]">{c.totalSpent}</span>
+                    <span className="text-xs font-bold text-primary">{c.totalSpent}</span>
                   </div>
                 ))}
 
               {activeCustomerTab === 'repeat' && (
-                <div className="p-5 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] space-y-3">
+                <div className="p-5 rounded-xl bg-success-surface border border-success-border space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-bold text-[#065F46]">Repeat Customer Volume</span>
-                    <span className="text-xl font-black text-[#047857]">
+                    <span className="text-sm font-bold text-success-deep">Repeat Customer Volume</span>
+                    <span className="text-xl font-bold text-success-dark">
                       {CUSTOMER_ANALYTICS_DATA.repeatCustomersRate}
                     </span>
                   </div>
-                  <p className="text-xs text-[#065F46] leading-relaxed">
+                  <p className="text-xs text-success-deep leading-relaxed">
                     Over {CUSTOMER_ANALYTICS_DATA.repeatCustomersCount.toLocaleString()} customers have booked 2 or more services through KaamSetu.
                   </p>
                 </div>
@@ -800,13 +762,13 @@ export default function Analytics() {
                 CUSTOMER_ANALYTICS_DATA.inspectionHeavyCustomers.map((c) => (
                   <div
                     key={c.id}
-                    className="flex items-center justify-between p-3 rounded-xl bg-[#F3E8FF] border border-[#E9D5FF]"
+                    className="flex items-center justify-between p-3 rounded-xl bg-purple-surface border border-purple-border"
                   >
                     <div>
-                      <p className="text-xs font-bold text-[#581C87]">{c.name} ({c.id})</p>
-                      <p className="text-[11px] text-[#6B21A8]">{c.city} • {c.inspections} requested inspections</p>
+                      <p className="text-xs font-bold text-purple-dark">{c.name} ({c.id})</p>
+                      <p className="text-[11px] text-purple-dark">{c.city} • {c.inspections} requested inspections</p>
                     </div>
-                    <span className="px-2.5 py-1 bg-[#9333EA] text-white text-xs font-bold rounded-lg">
+                    <span className="px-2.5 py-1 bg-purple text-white text-xs font-bold rounded-lg">
                       {c.convertedJobs} converted
                     </span>
                   </div>
@@ -816,43 +778,43 @@ export default function Analytics() {
         </div>
 
         {/* ── BOOKING ANALYTICS BREAKDOWN ──────────────────────────── */}
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
-          <h3 className="text-base font-extrabold text-[#0F172A]">
+        <div className="bg-white rounded-xl border border-n200 p-6 shadow-xs space-y-4">
+          <h3 className="text-base font-bold text-n900">
             Booking Pipeline & Completion Metrics
           </h3>
 
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 text-center">
-            <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
-              <p className="text-xs text-[#64748B] font-bold">Normal Requests</p>
-              <p className="text-lg font-black text-[#0F172A] mt-1">
+            <div className="p-4 rounded-xl bg-n50 border border-n200">
+              <p className="text-xs text-n500 font-bold">Normal Requests</p>
+              <p className="text-lg font-bold text-n900 mt-1">
                 {BOOKING_ANALYTICS.normalRequests.toLocaleString()}
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE]">
-              <p className="text-xs text-[#1E40AF] font-bold">Inspection Requests</p>
-              <p className="text-lg font-black text-[#1D4ED8] mt-1">
+            <div className="p-4 rounded-xl bg-primary-surface border border-primary-border">
+              <p className="text-xs text-primary-deep font-bold">Inspection Requests</p>
+              <p className="text-lg font-bold text-primary-dark mt-1">
                 {BOOKING_ANALYTICS.inspectionRequests.toLocaleString()}
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0]">
-              <p className="text-xs text-[#065F46] font-bold">Completed Jobs</p>
-              <p className="text-lg font-black text-[#047857] mt-1">
+            <div className="p-4 rounded-xl bg-success-surface border border-success-border">
+              <p className="text-xs text-success-deep font-bold">Completed Jobs</p>
+              <p className="text-lg font-bold text-success-dark mt-1">
                 {BOOKING_ANALYTICS.completed.toLocaleString()}
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#FFFBEB] border border-[#FDE68A]">
-              <p className="text-xs text-[#92400E] font-bold">Pending Jobs</p>
-              <p className="text-lg font-black text-[#B45309] mt-1">
+            <div className="p-4 rounded-xl bg-warning-surface border border-warning-border">
+              <p className="text-xs text-warning-deep font-bold">Pending Jobs</p>
+              <p className="text-lg font-bold text-warning-dark mt-1">
                 {BOOKING_ANALYTICS.pending.toLocaleString()}
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#FEF2F2] border border-[#FCA5A5]">
-              <p className="text-xs text-[#991B1B] font-bold">Cancelled Jobs</p>
-              <p className="text-lg font-black text-[#DC2626] mt-1">
+            <div className="p-4 rounded-xl bg-danger-surface border border-danger-border">
+              <p className="text-xs text-danger-deep font-bold">Cancelled Jobs</p>
+              <p className="text-lg font-bold text-danger-dark mt-1">
                 {BOOKING_ANALYTICS.cancelled.toLocaleString()}
               </p>
             </div>

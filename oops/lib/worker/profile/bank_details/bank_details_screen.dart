@@ -1,5 +1,7 @@
 // File: lib/worker/profile/bank_details/bank_details_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/app_translations.dart';
 import '../../../widgets/language_selector_widget.dart';
@@ -14,7 +16,7 @@ class WorkerBankDetailsScreen extends StatefulWidget {
 
 class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
   final _accountHolderController =
-      TextEditingController(text: 'RAMESH KUMAR');
+      TextEditingController(text: 'Ramesh kumar');
   final _bankNameController =
       TextEditingController(text: 'State Bank of India');
   final _accountNumberController =
@@ -43,13 +45,13 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'bank_details_payouts'.tr(context),
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -57,7 +59,7 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
         centerTitle: true,
         actions: [
           IconButton(
-            icon: Icon(Icons.language_rounded, color: Color(0xFF0F172A)),
+            icon: Icon(LucideIcons.globe, color: AppColors.slate900),
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
         ],
@@ -73,15 +75,11 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
               Container(
                 padding: EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: AppColors.primary,
                   borderRadius: BorderRadius.circular(24),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF2563EB).withOpacity(0.25),
+                      color: AppColors.black10,
                       blurRadius: 20,
                       offset: const Offset(0, 8),
                     ),
@@ -96,7 +94,7 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
-                        Icons.account_balance_rounded,
+                        LucideIcons.landmark,
                         color: Colors.white,
                         size: 32,
                       ),
@@ -136,22 +134,22 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
                 Container(
                   padding: EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFD1FAE5),
+                    color: AppColors.successSurface,
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
-                        color: const Color(0xFF10B981).withOpacity(0.3)),
+                        color: AppColors.success.withOpacity(0.3)),
                   ),
                   child: Row(
                     children: [
-                      Icon(Icons.verified_rounded,
-                          color: Color(0xFF10B981), size: 20),
+                      Icon(LucideIcons.badgeCheck,
+                          color: AppColors.success, size: 20),
                       SizedBox(width: 10),
                       Text(
                         'account_status_verified'.tr(context),
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF065F46),
+                          color: AppColors.emerald800,
                         ),
                       ),
                     ],
@@ -168,7 +166,7 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
                   Expanded(
                     child: _buildSelectCard(
                       title: 'bank_transfer'.tr(context),
-                      icon: Icons.account_balance_rounded,
+                      icon: LucideIcons.landmark,
                       isSelected: _preferredMethod == 'Bank Transfer',
                       onTap: () =>
                           setState(() => _preferredMethod = 'Bank Transfer'),
@@ -178,7 +176,7 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
                   Expanded(
                     child: _buildSelectCard(
                       title: 'upi_vpa'.tr(context),
-                      icon: Icons.qr_code_rounded,
+                      icon: LucideIcons.qrCode,
                       isSelected: _preferredMethod == 'UPI / VPA',
                       onTap: () =>
                           setState(() => _preferredMethod = 'UPI / VPA'),
@@ -195,7 +193,7 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
               _buildTextField(
                 controller: _accountHolderController,
                 hintText: 'as_per_bank_records'.tr(context),
-                icon: Icons.person_outline_rounded,
+                icon: LucideIcons.user,
               ),
 
               SizedBox(height: 18),
@@ -206,7 +204,7 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
               _buildTextField(
                 controller: _bankNameController,
                 hintText: 'eg_sbi_hdfc'.tr(context),
-                icon: Icons.account_balance_outlined,
+                icon: LucideIcons.landmark,
               ),
 
               SizedBox(height: 18),
@@ -230,7 +228,7 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
               _buildTextField(
                 controller: _confirmAccountNumberController,
                 hintText: 're_enter_account_number'.tr(context),
-                icon: Icons.lock_outline_rounded,
+                icon: LucideIcons.lock,
                 keyboardType: TextInputType.number,
               ),
 
@@ -245,7 +243,7 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
                     child: _buildTextField(
                       controller: _ifscController,
                       hintText: 'eg_sbin'.tr(context),
-                      icon: Icons.code_rounded,
+                      icon: LucideIcons.code,
                     ),
                   ),
                   SizedBox(width: 10),
@@ -254,12 +252,12 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text('ifsc_verified_success'.tr(context)),
-                          backgroundColor: const Color(0xFF10B981),
+                          backgroundColor: AppColors.success,
                         ),
                       );
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF0EA5E9),
+                      backgroundColor: AppColors.accentSky,
                       foregroundColor: Colors.white,
                       padding: EdgeInsets.symmetric(
                           horizontal: 16, vertical: 16),
@@ -289,9 +287,9 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
               Container(
                 padding: EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF8FAFC),
+                  color: AppColors.slate50,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -301,7 +299,7 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.slate900,
                       ),
                     ),
                     SizedBox(height: 4),
@@ -309,7 +307,7 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
                       'choose_how_often_transferred'.tr(context),
                       style: TextStyle(
                         fontSize: 12,
-                        color: Color(0xFF64748B),
+                        color: AppColors.slate500,
                       ),
                     ),
                     SizedBox(height: 14),
@@ -328,13 +326,13 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
                               padding: EdgeInsets.symmetric(vertical: 12),
                               decoration: BoxDecoration(
                                 color: selected
-                                    ? const Color(0xFF2563EB)
+                                    ? AppColors.primary
                                     : Colors.white,
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(12),
                                 border: Border.all(
                                   color: selected
-                                      ? const Color(0xFF2563EB)
-                                      : const Color(0xFFCBD5E1),
+                                      ? AppColors.primary
+                                      : AppColors.slate300,
                                 ),
                               ),
                               child: Center(
@@ -349,7 +347,7 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
                                         : FontWeight.w500,
                                     color: selected
                                         ? Colors.white
-                                        : const Color(0xFF475569),
+                                        : AppColors.slate600,
                                   ),
                                 ),
                               ),
@@ -373,12 +371,12 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text('bank_details_saved'.tr(context)),
-                        backgroundColor: const Color(0xFF10B981),
+                        backgroundColor: AppColors.success,
                       ),
                     );
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -409,7 +407,7 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
       style: TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w600,
-        color: Color(0xFF334155),
+        color: AppColors.slate700,
       ),
     );
   }
@@ -427,19 +425,19 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
       keyboardType: keyboardType,
       decoration: InputDecoration(
         hintText: hintText,
-        hintStyle: TextStyle(color: Color(0xFF94A3B8)),
-        prefixIcon: Icon(icon, color: const Color(0xFF64748B)),
+        hintStyle: TextStyle(color: AppColors.slate400),
+        prefixIcon: Icon(icon, color: AppColors.slate500),
         filled: true,
-        fillColor: const Color(0xFFF8FAFC),
+        fillColor: AppColors.slate50,
         contentPadding:
             EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: Color(0xFFE2E8F0)),
+          borderSide: BorderSide(color: AppColors.slate200),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: Color(0xFF2563EB), width: 1.5),
+          borderSide: BorderSide(color: AppColors.primary, width: 1.5),
         ),
       ),
     );
@@ -456,10 +454,10 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 14, horizontal: 12),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFEFF6FF) : const Color(0xFFF8FAFC),
+          color: isSelected ? AppColors.primarySurface : AppColors.slate50,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? const Color(0xFF2563EB) : const Color(0xFFE2E8F0),
+            color: isSelected ? AppColors.primary : AppColors.slate200,
             width: isSelected ? 1.5 : 1,
           ),
         ),
@@ -469,8 +467,8 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
             Icon(icon,
                 size: 20,
                 color: isSelected
-                    ? const Color(0xFF2563EB)
-                    : const Color(0xFF64748B)),
+                    ? AppColors.primary
+                    : AppColors.slate500),
             SizedBox(width: 8),
             Text(
               title,
@@ -478,8 +476,8 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
                 fontSize: 13,
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                 color: isSelected
-                    ? const Color(0xFF2563EB)
-                    : const Color(0xFF475569),
+                    ? AppColors.primary
+                    : AppColors.slate600,
               ),
             ),
           ],

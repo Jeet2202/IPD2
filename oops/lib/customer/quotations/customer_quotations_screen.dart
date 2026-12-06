@@ -1,3 +1,5 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../models/quotation_model.dart';
@@ -6,6 +8,7 @@ import '../../l10n/app_translations.dart';
 import '../../widgets/language_selector_widget.dart';
 import 'customer_quotation_detail_screen.dart';
 import 'quotation_comparison_screen.dart';
+import '../../widgets/app_loader.dart';
 
 class CustomerQuotationsScreen extends StatefulWidget {
   final String bookingId;
@@ -70,10 +73,10 @@ class _CustomerQuotationsScreenState extends State<CustomerQuotationsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Column(
@@ -83,18 +86,18 @@ class _CustomerQuotationsScreenState extends State<CustomerQuotationsScreen> {
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF0F172A),
+                color: AppColors.slate900,
               ),
             ),
             Text(
               'Booking Ref: ${widget.bookingNumber}',
-              style: TextStyle(fontSize: 11, color: Color(0xFF64748B)),
+              style: TextStyle(fontSize: 11, color: AppColors.slate500),
             ),
           ],
         ),
         actions: [
           IconButton(
-            icon: Icon(Icons.language_rounded, color: Color(0xFF2563EB)),
+            icon: Icon(LucideIcons.globe, color: AppColors.primary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
@@ -116,7 +119,7 @@ class _CustomerQuotationsScreenState extends State<CustomerQuotationsScreen> {
                 icon: Icon(Icons.compare_arrows_rounded, size: 16),
                 label: Text('compare'.tr(context).tr(context)),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF2563EB),
+                  backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
                   padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   shape: RoundedRectangleBorder(
@@ -130,9 +133,9 @@ class _CustomerQuotationsScreenState extends State<CustomerQuotationsScreen> {
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: _loadQuotations,
-          color: const Color(0xFF2563EB),
+          color: AppColors.primary,
           child: _isLoading
-              ? Center(child: CircularProgressIndicator(color: Color(0xFF2563EB)))
+              ? const AppLoader()
               : _errorMessage != null
                   ? _buildErrorView()
                   : _quotations.isEmpty
@@ -162,18 +165,18 @@ class _CustomerQuotationsScreenState extends State<CustomerQuotationsScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.error_outline_rounded, size: 56, color: Color(0xFFDC2626)),
+            Icon(LucideIcons.circleAlert, size: 56, color: AppColors.errorDark),
             SizedBox(height: 16),
             Text(
               _errorMessage!,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 14, color: Color(0xFF64748B)),
+              style: TextStyle(fontSize: 14, color: AppColors.slate500),
             ),
             SizedBox(height: 20),
             ElevatedButton(
               onPressed: _loadQuotations,
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF2563EB),
+                backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
               ),
               child: Text('retry'.tr(context)),
@@ -194,15 +197,15 @@ class _CustomerQuotationsScreenState extends State<CustomerQuotationsScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.request_quote_outlined, size: 64, color: Color(0xFF94A3B8)),
+            Icon(LucideIcons.fileText, size: 64, color: AppColors.slate400),
             SizedBox(height: 16),
             Text('no_quotations_received_yet'.tr(context),
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF0F172A)),
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900),
             ),
             SizedBox(height: 8),
             Text('workers_who_applied_for_your'.tr(context),
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+              style: TextStyle(fontSize: 13, color: AppColors.slate500),
             ),
           ],
         ),
@@ -220,7 +223,7 @@ class _CustomerQuotationsScreenState extends State<CustomerQuotationsScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.03),
@@ -237,12 +240,12 @@ class _CustomerQuotationsScreenState extends State<CustomerQuotationsScreen> {
             children: [
               CircleAvatar(
                 radius: 22,
-                backgroundColor: const Color(0xFFEFF6FF),
+                backgroundColor: AppColors.primarySurface,
                 backgroundImage: w.profilePhotoUrl != null ? NetworkImage(w.profilePhotoUrl!) : null,
                 child: w.profilePhotoUrl == null
                     ? Text(
                         w.fullName.isNotEmpty ? w.fullName[0].toUpperCase() : 'W',
-                        style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF2563EB)),
+                        style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary),
                       )
                     : null,
               ),
@@ -256,22 +259,22 @@ class _CustomerQuotationsScreenState extends State<CustomerQuotationsScreen> {
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.slate900,
                       ),
                     ),
                     SizedBox(height: 2),
                     Row(
                       children: [
-                        Icon(Icons.star_rounded, size: 14, color: Color(0xFFEAB308)),
+                        Icon(Icons.star_rounded, size: 14, color: AppColors.yellow500),
                         SizedBox(width: 4),
                         Text(
                           w.rating.toStringAsFixed(1),
-                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
+                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.slate900),
                         ),
                         SizedBox(width: 8),
                         Text(
                           '•  ${w.experienceYears.toStringAsFixed(0)} yrs exp',
-                          style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                          style: TextStyle(fontSize: 12, color: AppColors.slate500),
                         ),
                       ],
                     ),
@@ -281,12 +284,12 @@ class _CustomerQuotationsScreenState extends State<CustomerQuotationsScreen> {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF1F5F9),
+                  color: AppColors.slate100,
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
                   q.quotationNumber,
-                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF475569)),
+                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.slate600),
                 ),
               ),
             ],
@@ -298,9 +301,9 @@ class _CustomerQuotationsScreenState extends State<CustomerQuotationsScreen> {
           Container(
             padding: EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: const Color(0xFFF0FDF4),
+              color: AppColors.green50,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: const Color(0xFFBBF7D0)),
+              border: Border.all(color: AppColors.green200),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -309,14 +312,14 @@ class _CustomerQuotationsScreenState extends State<CustomerQuotationsScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('total_price'.tr(context),
-                      style: TextStyle(fontSize: 11, color: Color(0xFF166534)),
+                      style: TextStyle(fontSize: 11, color: AppColors.green800),
                     ),
                     Text(
                       '₹${q.totalAmount.toStringAsFixed(0)}',
                       style: TextStyle(
                         fontSize: 20,
-                        fontWeight: FontWeight.w900,
-                        color: Color(0xFF15803D),
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.green700,
                       ),
                     ),
                   ],
@@ -326,12 +329,12 @@ class _CustomerQuotationsScreenState extends State<CustomerQuotationsScreen> {
                   children: [
                     Text(
                       'Est. Duration: ${q.estimatedDuration}',
-                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF166534)),
+                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.green800),
                     ),
                     SizedBox(height: 2),
                     Text(
                       'Valid: ${q.validityDate}',
-                      style: TextStyle(fontSize: 11, color: Color(0xFF15803D)),
+                      style: TextStyle(fontSize: 11, color: AppColors.green700),
                     ),
                   ],
                 ),
@@ -345,7 +348,7 @@ class _CustomerQuotationsScreenState extends State<CustomerQuotationsScreen> {
               q.workDescription!,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 12, color: Color(0xFF475569), height: 1.4),
+              style: TextStyle(fontSize: 12, color: AppColors.slate600, height: 1.4),
             ),
           ],
 
@@ -373,14 +376,14 @@ class _CustomerQuotationsScreenState extends State<CustomerQuotationsScreen> {
                 }
               },
               style: OutlinedButton.styleFrom(
-                side: BorderSide(color: Color(0xFF2563EB)),
+                side: BorderSide(color: AppColors.primary),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
                 padding: EdgeInsets.symmetric(vertical: 10),
               ),
               child: Text('view_detailed_quotation'.tr(context),
-                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF2563EB)),
+                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary),
               ),
             ),
           ),

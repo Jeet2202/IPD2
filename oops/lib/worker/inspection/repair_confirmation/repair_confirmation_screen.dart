@@ -1,5 +1,7 @@
 // File: lib/worker/inspection/repair_confirmation/repair_confirmation_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../../l10n/app_translations.dart';
 import '../../../../widgets/language_selector_widget.dart';
@@ -11,13 +13,13 @@ class WorkerRepairConfirmationScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'quotation_approved_title'.tr(context),
           style: const TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -25,7 +27,7 @@ class WorkerRepairConfirmationScreen extends StatelessWidget {
         centerTitle: true,
         actions: [
           IconButton(
-            icon: const Icon(Icons.language_rounded, color: Color(0xFF2563EB)),
+            icon: const Icon(LucideIcons.globe, color: AppColors.primary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
@@ -43,13 +45,13 @@ class WorkerRepairConfirmationScreen extends StatelessWidget {
                 width: 100,
                 height: 100,
                 decoration: const BoxDecoration(
-                  color: Color(0xFFD1FAE5),
+                  color: AppColors.successSurface,
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
-                  Icons.verified_rounded,
+                  LucideIcons.badgeCheck,
                   size: 56,
-                  color: Color(0xFF10B981),
+                  color: AppColors.success,
                 ),
               ),
 
@@ -61,7 +63,7 @@ class WorkerRepairConfirmationScreen extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                   letterSpacing: -0.5,
                 ),
               ),
@@ -71,7 +73,7 @@ class WorkerRepairConfirmationScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 13,
-                  color: Color(0xFF64748B),
+                  color: AppColors.slate500,
                   height: 1.4,
                 ),
               ),
@@ -82,15 +84,11 @@ class WorkerRepairConfirmationScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(22),
+                  color: AppColors.primary,
+                  borderRadius: BorderRadius.circular(20),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF2563EB).withOpacity(0.25),
+                      color: AppColors.black10,
                       blurRadius: 20,
                       offset: const Offset(0, 8),
                     ),
@@ -108,7 +106,7 @@ class WorkerRepairConfirmationScreen extends StatelessWidget {
                             fontSize: 11,
                             fontWeight: FontWeight.w800,
                             color: Colors.white,
-                            letterSpacing: 0.8,
+                            letterSpacing: 0.2,
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -116,7 +114,7 @@ class WorkerRepairConfirmationScreen extends StatelessWidget {
                           'amount_1198'.tr(context),
                           style: const TextStyle(
                             fontSize: 28,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w700,
                             color: Colors.white,
                           ),
                         ),
@@ -131,7 +129,7 @@ class WorkerRepairConfirmationScreen extends StatelessWidget {
                       ),
                       child: Row(
                         children: [
-                          const Icon(Icons.lock_clock_rounded,
+                          const Icon(LucideIcons.clock,
                               color: Colors.white, size: 16),
                           const SizedBox(width: 4),
                           Text(
@@ -157,7 +155,7 @@ class WorkerRepairConfirmationScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+                  border: Border.all(color: AppColors.slate100, width: 1.5),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.03),
@@ -174,22 +172,22 @@ class WorkerRepairConfirmationScreen extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.slate900,
                       ),
                     ),
                     const SizedBox(height: 14),
                     _buildDetailRow(
-                        Icons.calendar_today_rounded,
+                        LucideIcons.calendar,
                         'schedule_label'.tr(context),
                         'schedule_today_immediate'.tr(context)),
                     const SizedBox(height: 10),
                     _buildDetailRow(
-                        Icons.timer_outlined,
+                        LucideIcons.timer,
                         'est_duration_label'.tr(context),
                         'duration_45_60_minutes'.tr(context)),
                     const SizedBox(height: 10),
                     _buildDetailRow(
-                        Icons.location_on_outlined,
+                        LucideIcons.mapPin,
                         'location_label'.tr(context),
                         'location_dwarka_flat'.tr(context)),
                   ],
@@ -207,7 +205,7 @@ class WorkerRepairConfirmationScreen extends StatelessWidget {
                     Navigator.pushNamed(context, '/worker/jobs/start-work');
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF10B981),
+                    backgroundColor: AppColors.success,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -217,7 +215,7 @@ class WorkerRepairConfirmationScreen extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.play_arrow_rounded, size: 24),
+                      const Icon(LucideIcons.play, size: 24),
                       const SizedBox(width: 8),
                       Text(
                         'start_repair_work_now'.tr(context),
@@ -242,11 +240,11 @@ class WorkerRepairConfirmationScreen extends StatelessWidget {
   Widget _buildDetailRow(IconData icon, String label, String value) {
     return Row(
       children: [
-        Icon(icon, size: 18, color: const Color(0xFF64748B)),
+        Icon(icon, size: 18, color: AppColors.slate500),
         const SizedBox(width: 8),
         Text(
           label,
-          style: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+          style: const TextStyle(fontSize: 13, color: AppColors.slate500),
         ),
         const SizedBox(width: 6),
         Expanded(
@@ -255,7 +253,7 @@ class WorkerRepairConfirmationScreen extends StatelessWidget {
             style: const TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF0F172A),
+              color: AppColors.slate900,
             ),
           ),
         ),

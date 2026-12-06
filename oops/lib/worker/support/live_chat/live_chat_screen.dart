@@ -1,5 +1,7 @@
 // File: lib/worker/support/live_chat/live_chat_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class WorkerLiveChatScreen extends StatefulWidget {
@@ -59,10 +61,10 @@ class _WorkerLiveChatScreenState extends State<WorkerLiveChatScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0.5,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Row(
@@ -71,12 +73,12 @@ class _WorkerLiveChatScreenState extends State<WorkerLiveChatScreen> {
               width: 38,
               height: 38,
               decoration: const BoxDecoration(
-                color: Color(0xFFEFF6FF),
+                color: AppColors.primarySurface,
                 shape: BoxShape.circle,
               ),
               child: const Center(
-                child: Icon(Icons.headset_mic_rounded,
-                    color: Color(0xFF2563EB), size: 20),
+                child: Icon(LucideIcons.headset,
+                    color: AppColors.primary, size: 20),
               ),
             ),
             const SizedBox(width: 10),
@@ -88,7 +90,7 @@ class _WorkerLiveChatScreenState extends State<WorkerLiveChatScreen> {
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.slate900,
                   ),
                 ),
                 SizedBox(height: 2),
@@ -96,7 +98,7 @@ class _WorkerLiveChatScreenState extends State<WorkerLiveChatScreen> {
                   'Online • Ticket #TCK-9902',
                   style: TextStyle(
                     fontSize: 11,
-                    color: Color(0xFF10B981),
+                    color: AppColors.success,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -123,7 +125,7 @@ class _WorkerLiveChatScreenState extends State<WorkerLiveChatScreen> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 14, vertical: 6),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFE2E8F0),
+                          color: AppColors.slate200,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
@@ -131,7 +133,7 @@ class _WorkerLiveChatScreenState extends State<WorkerLiveChatScreen> {
                           style: const TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF475569),
+                            color: AppColors.slate600,
                           ),
                         ),
                       ),
@@ -151,7 +153,7 @@ class _WorkerLiveChatScreenState extends State<WorkerLiveChatScreen> {
                       ),
                       decoration: BoxDecoration(
                         color: isSender
-                            ? const Color(0xFF2563EB)
+                            ? AppColors.primary
                             : Colors.white,
                         borderRadius: BorderRadius.only(
                           topLeft: const Radius.circular(16),
@@ -178,7 +180,7 @@ class _WorkerLiveChatScreenState extends State<WorkerLiveChatScreen> {
                               fontSize: 14,
                               color: isSender
                                   ? Colors.white
-                                  : const Color(0xFF0F172A),
+                                  : AppColors.slate900,
                               height: 1.4,
                             ),
                           ),
@@ -189,7 +191,7 @@ class _WorkerLiveChatScreenState extends State<WorkerLiveChatScreen> {
                               fontSize: 10,
                               color: isSender
                                   ? Colors.white.withOpacity(0.7)
-                                  : const Color(0xFF94A3B8),
+                                  : AppColors.slate400,
                             ),
                           ),
                         ],
@@ -212,20 +214,20 @@ class _WorkerLiveChatScreenState extends State<WorkerLiveChatScreen> {
                       decoration: InputDecoration(
                         hintText: 'Describe support issue...',
                         hintStyle: const TextStyle(
-                            color: Color(0xFF94A3B8), fontSize: 14),
+                            color: AppColors.slate400, fontSize: 14),
                         filled: true,
-                        fillColor: const Color(0xFFF8FAFC),
+                        fillColor: AppColors.slate50,
                         contentPadding: const EdgeInsets.symmetric(
                             horizontal: 16, vertical: 12),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(24),
                           borderSide:
-                              const BorderSide(color: Color(0xFFE2E8F0)),
+                              const BorderSide(color: AppColors.slate200),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(24),
                           borderSide: const BorderSide(
-                              color: Color(0xFF2563EB), width: 1.5),
+                              color: AppColors.primary, width: 1.5),
                         ),
                       ),
                     ),
@@ -236,11 +238,11 @@ class _WorkerLiveChatScreenState extends State<WorkerLiveChatScreen> {
                     child: Container(
                       padding: const EdgeInsets.all(12),
                       decoration: const BoxDecoration(
-                        color: Color(0xFF2563EB),
+                        color: AppColors.primary,
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
-                        Icons.send_rounded,
+                        LucideIcons.send,
                         color: Colors.white,
                         size: 20,
                       ),

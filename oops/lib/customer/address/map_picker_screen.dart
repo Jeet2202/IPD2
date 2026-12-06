@@ -1,4 +1,6 @@
 // File: lib/customer/address/map_picker_screen.dart
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart' hide Size;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -24,10 +26,10 @@ class MapPickerScreen extends StatefulWidget {
 }
 
 class _MapPickerScreenState extends State<MapPickerScreen> {
-  static const _blue = Color(0xFF2563EB);
-  static const _darkText = Color(0xFF0F172A);
-  static const _mutedText = Color(0xFF64748B);
-  static const _border = Color(0xFFE2E8F0);
+  static const _blue = AppColors.primary;
+  static const _darkText = AppColors.slate900;
+  static const _mutedText = AppColors.slate500;
+  static const _border = AppColors.slate200;
 
   static const _defaultCenter = ll.LatLng(19.0760, 72.8777);
 
@@ -179,10 +181,10 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
         icon: Container(
           padding: const EdgeInsets.all(12),
           decoration: const BoxDecoration(
-            color: Color(0xFFFEF2F2),
+            color: AppColors.red50,
             shape: BoxShape.circle,
           ),
-          child: const Icon(Icons.location_off_rounded, color: Color(0xFFDC2626), size: 28),
+          child: const Icon(LucideIcons.mapPinOff, color: AppColors.errorDark, size: 28),
         ),
         title: Text(
           isDisabled ? 'GPS Disabled' : 'Location Permission',
@@ -252,7 +254,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
         elevation: 0,
         surfaceTintColor: Colors.transparent,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: _darkText),
+          icon: const Icon(LucideIcons.arrowLeft, color: _darkText),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('select_location'.tr(context),
@@ -338,18 +340,18 @@ class _MapMarker extends StatelessWidget {
           width: 46,
           height: 46,
           decoration: BoxDecoration(
-            color: const Color(0xFF2563EB),
+            color: AppColors.primary,
             shape: BoxShape.circle,
             border: Border.all(color: Colors.white, width: 3),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFF2563EB).withValues(alpha: 0.4),
+                color: AppColors.black10,
                 blurRadius: 12,
                 offset: const Offset(0, 4),
               ),
             ],
           ),
-          child: const Icon(Icons.location_on_rounded, color: Colors.white, size: 24),
+          child: const Icon(LucideIcons.mapPin, color: Colors.white, size: 24),
         ),
         // Drop shadow triangle
         CustomPaint(
@@ -365,7 +367,7 @@ class _MarkerTrianglePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = const Color(0xFF2563EB)
+      ..color = AppColors.primary
       ..style = PaintingStyle.fill;
     final path = Path()
       ..moveTo(0, 0)
@@ -390,7 +392,7 @@ class _LocationFab extends StatelessWidget {
     return FloatingActionButton(
       heroTag: 'map_location_fab',
       mini: true,
-      foregroundColor: const Color(0xFF2563EB),
+      foregroundColor: AppColors.primary,
       elevation: 4,
       onPressed: isLoading ? null : onPressed,
       child: isLoading
@@ -399,10 +401,10 @@ class _LocationFab extends StatelessWidget {
               height: 20,
               child: CircularProgressIndicator(
                 strokeWidth: 2,
-                color: Color(0xFF2563EB),
+                color: AppColors.primary,
               ),
             )
-          : const Icon(Icons.my_location_rounded, size: 22),
+          : const Icon(LucideIcons.locateFixed, size: 22),
     );
   }
 }
@@ -418,12 +420,12 @@ class _ZoomControls extends StatelessWidget {
     return Column(
       children: [
         _ZoomBtn(
-          icon: Icons.add,
+          icon: LucideIcons.plus,
           onPressed: onZoomIn,
         ),
         const SizedBox(height: 4),
         _ZoomBtn(
-          icon: Icons.remove,
+          icon: LucideIcons.minus,
           onPressed: onZoomOut,
         ),
       ],
@@ -455,7 +457,7 @@ class _ZoomBtn extends StatelessWidget {
             ),
           ],
         ),
-        child: Icon(icon, size: 20, color: const Color(0xFF0F172A)),
+        child: Icon(icon, size: 20, color: AppColors.slate900),
       ),
     );
   }
@@ -497,7 +499,7 @@ class _BottomPanel extends StatelessWidget {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: const Color(0xFFE2E8F0),
+                color: AppColors.slate200,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -506,14 +508,14 @@ class _BottomPanel extends StatelessWidget {
 
           Row(
             children: [
-              const Icon(Icons.location_on_rounded, color: Color(0xFF2563EB), size: 18),
+              const Icon(LucideIcons.mapPin, color: AppColors.primary, size: 18),
               const SizedBox(width: 8),
               Text('selected_location'.tr(context),
                 style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF64748B),
-                  letterSpacing: 0.5,
+                  color: AppColors.slate500,
+                  letterSpacing: 0.2,
                 ),
               ),
             ],
@@ -529,12 +531,12 @@ class _BottomPanel extends StatelessWidget {
                   height: 14,
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    color: Color(0xFF2563EB),
+                    color: AppColors.primary,
                   ),
                 ),
                 const SizedBox(width: 10),
                 Text('fetching_address'.tr(context),
-                  style: const TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
+                  style: const TextStyle(fontSize: 13, color: AppColors.slate400),
                 ),
               ],
             )
@@ -544,7 +546,7 @@ class _BottomPanel extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF0F172A),
+                color: AppColors.slate900,
                 height: 1.4,
               ),
               maxLines: 3,
@@ -558,16 +560,16 @@ class _BottomPanel extends StatelessWidget {
             height: 52,
             child: ElevatedButton.icon(
               onPressed: onConfirm,
-              icon: const Icon(Icons.check_circle_outline_rounded, size: 20),
+              icon: const Icon(LucideIcons.circleCheck, size: 20),
               label: Text('confirm_this_location'.tr(context),
-                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF2563EB),
+                backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(12),
                 ),
               ),
             ),

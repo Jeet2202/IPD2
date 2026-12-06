@@ -1,5 +1,7 @@
 // File: lib/worker/earnings/earnings_dashboard/earnings_dashboard_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/app_translations.dart';
 import '../../../widgets/language_selector_widget.dart';
@@ -43,19 +45,19 @@ class _WorkerEarningsDashboardScreenState
         title: Text(
           'earnings'.tr(context),
           style: const TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w800,
             fontSize: 18,
           ),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.language_rounded, color: Color(0xFF2563EB)),
+            icon: const Icon(LucideIcons.globe, color: AppColors.primary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
           IconButton(
-            icon: const Icon(Icons.history_rounded, color: Color(0xFF2563EB)),
+            icon: const Icon(LucideIcons.history, color: AppColors.primary),
             onPressed: () {
               Navigator.pushNamed(context, '/worker/earnings/payout-history');
             },
@@ -73,15 +75,11 @@ class _WorkerEarningsDashboardScreenState
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: AppColors.primary,
                   borderRadius: BorderRadius.circular(24),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF2563EB).withOpacity(0.25),
+                      color: AppColors.black10,
                       blurRadius: 20,
                       offset: const Offset(0, 8),
                     ),
@@ -99,7 +97,7 @@ class _WorkerEarningsDashboardScreenState
                             fontSize: 11,
                             fontWeight: FontWeight.w800,
                             color: Colors.white,
-                            letterSpacing: 0.8,
+                            letterSpacing: 0.2,
                           ),
                         ),
                         Container(
@@ -125,7 +123,7 @@ class _WorkerEarningsDashboardScreenState
                       '₹ 1,48,250',
                       style: TextStyle(
                         fontSize: 34,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         color: Colors.white,
                         letterSpacing: -0.8,
                       ),
@@ -161,7 +159,7 @@ class _WorkerEarningsDashboardScreenState
                                 context, '/worker/earnings/wallet');
                           },
                           style: ElevatedButton.styleFrom(
-                            foregroundColor: const Color(0xFF2563EB),
+                            foregroundColor: AppColors.primary,
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 16, vertical: 10),
                             elevation: 0,
@@ -193,7 +191,7 @@ class _WorkerEarningsDashboardScreenState
                       period: 'today'.tr(context),
                       amount: '₹ 2,450',
                       change: '+12%',
-                      color: const Color(0xFF10B981),
+                      color: AppColors.success,
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -202,7 +200,7 @@ class _WorkerEarningsDashboardScreenState
                       period: 'this_week'.tr(context),
                       amount: '₹ 14,800',
                       change: '+18%',
-                      color: const Color(0xFF2563EB),
+                      color: AppColors.primary,
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -211,7 +209,7 @@ class _WorkerEarningsDashboardScreenState
                       period: 'this_month'.tr(context),
                       amount: '₹ 52,400',
                       change: '+8%',
-                      color: const Color(0xFF0EA5E9),
+                      color: AppColors.accentSky,
                     ),
                   ),
                 ],
@@ -225,7 +223,7 @@ class _WorkerEarningsDashboardScreenState
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+                  border: Border.all(color: AppColors.slate100, width: 1.5),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withValues(alpha: 0.03),
@@ -245,7 +243,7 @@ class _WorkerEarningsDashboardScreenState
                           style: const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF0F172A),
+                            color: AppColors.slate900,
                           ),
                         ),
                         Text(
@@ -253,7 +251,7 @@ class _WorkerEarningsDashboardScreenState
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF2563EB),
+                            color: AppColors.primary,
                           ),
                         ),
                       ],
@@ -287,7 +285,7 @@ class _WorkerEarningsDashboardScreenState
                     style: const TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.slate900,
                       letterSpacing: -0.4,
                     ),
                   ),
@@ -316,7 +314,7 @@ class _WorkerEarningsDashboardScreenState
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(16),
                       border:
-                          Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+                          Border.all(color: AppColors.slate100, width: 1.5),
                     ),
                     child: Row(
                       children: [
@@ -324,17 +322,17 @@ class _WorkerEarningsDashboardScreenState
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
                             color: isCredit
-                                ? const Color(0xFFD1FAE5)
-                                : const Color(0xFFEFF6FF),
+                                ? AppColors.successSurface
+                                : AppColors.primarySurface,
                             shape: BoxShape.circle,
                           ),
                           child: Icon(
                             isCredit
-                                ? Icons.arrow_downward_rounded
-                                : Icons.arrow_upward_rounded,
+                                ? LucideIcons.arrowDown
+                                : LucideIcons.arrowUp,
                             color: isCredit
-                                ? const Color(0xFF10B981)
-                                : const Color(0xFF2563EB),
+                                ? AppColors.success
+                                : AppColors.primary,
                             size: 18,
                           ),
                         ),
@@ -348,7 +346,7 @@ class _WorkerEarningsDashboardScreenState
                                 style: const TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w700,
-                                  color: Color(0xFF0F172A),
+                                  color: AppColors.slate900,
                                 ),
                               ),
                               const SizedBox(height: 2),
@@ -356,7 +354,7 @@ class _WorkerEarningsDashboardScreenState
                                 tx['date']!,
                                 style: const TextStyle(
                                   fontSize: 11,
-                                  color: Color(0xFF64748B),
+                                  color: AppColors.slate500,
                                 ),
                               ),
                             ],
@@ -368,8 +366,8 @@ class _WorkerEarningsDashboardScreenState
                             fontSize: 15,
                             fontWeight: FontWeight.w800,
                             color: isCredit
-                                ? const Color(0xFF10B981)
-                                : const Color(0xFF0F172A),
+                                ? AppColors.success
+                                : AppColors.slate900,
                           ),
                         ),
                       ],
@@ -396,9 +394,9 @@ class _WorkerEarningsDashboardScreenState
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: AppColors.slate50,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -410,7 +408,7 @@ class _WorkerEarningsDashboardScreenState
               style: const TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF64748B),
+                color: AppColors.slate500,
               ),
             ),
           ),
@@ -422,7 +420,7 @@ class _WorkerEarningsDashboardScreenState
               style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF0F172A),
+                color: AppColors.slate900,
               ),
             ),
           ),
@@ -450,7 +448,7 @@ class _WorkerEarningsDashboardScreenState
           height: 80 * factor,
           width: 14,
           decoration: BoxDecoration(
-            color: isMax ? const Color(0xFF2563EB) : const Color(0xFF93C5FD),
+            color: isMax ? AppColors.primary : AppColors.blue300,
             borderRadius: BorderRadius.circular(6),
           ),
         ),
@@ -460,7 +458,7 @@ class _WorkerEarningsDashboardScreenState
           style: TextStyle(
             fontSize: 11,
             fontWeight: isMax ? FontWeight.w700 : FontWeight.w500,
-            color: isMax ? const Color(0xFF2563EB) : const Color(0xFF64748B),
+            color: isMax ? AppColors.primary : AppColors.slate500,
           ),
         ),
       ],

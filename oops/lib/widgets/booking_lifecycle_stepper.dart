@@ -1,6 +1,9 @@
+import '../utils/extensions.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import '../models/booking_model.dart';
 import '../l10n/app_translations.dart';
+import '../app/theme/app_colors.dart';
 
 class BookingLifecycleStepper extends StatelessWidget {
   final BookingModel booking;
@@ -42,17 +45,17 @@ class BookingLifecycleStepper extends StatelessWidget {
 
     if (currentStep == -1) {
       return Card(
-        color: Colors.red.shade50,
+        color: AppColors.red50,
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: Colors.red.shade200),
+          side: BorderSide(color: AppColors.red200),
         ),
         child: Padding(
           padding: const EdgeInsets.all(16.0),
           child: Row(
             children: [
-              Icon(Icons.cancel_rounded, color: Colors.red.shade700, size: 28),
+              Icon(LucideIcons.circleX, color: AppColors.red700, size: 28),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -61,13 +64,13 @@ class BookingLifecycleStepper extends StatelessWidget {
                     Text('statuscancelled'.tr(context).tr(context),
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
-                        color: Colors.red.shade900,
+                        color: AppColors.red900,
                       ),
                     ),
                     if (booking.cancellationReason != null)
                       Text(
                         '${'status_cancelled'.tr(context)}: ${booking.cancellationReason}',
-                        style: theme.textTheme.bodySmall?.copyWith(color: Colors.red.shade800),
+                        style: theme.textTheme.bodySmall?.copyWith(color: AppColors.red800),
                       ),
                   ],
                 ),
@@ -130,13 +133,13 @@ class BookingLifecycleStepper extends StatelessWidget {
                 final isDone = index <= currentStep;
                 final isCurrent = index == currentStep;
 
-                Color circleColor = Colors.grey.shade300;
+                Color circleColor = AppColors.slate300;
                 IconData iconData = Icons.circle_outlined;
-                Color textColor = Colors.grey.shade600;
+                Color textColor = AppColors.slate600;
 
                 if (isDone) {
-                  circleColor = isCurrent ? theme.primaryColor : Colors.green;
-                  iconData = isCurrent ? Icons.play_arrow_rounded : Icons.check_rounded;
+                  circleColor = isCurrent ? theme.primaryColor : AppColors.success;
+                  iconData = isCurrent ? LucideIcons.play : LucideIcons.check;
                   textColor = isCurrent ? theme.primaryColor : Colors.black87;
                 }
 
@@ -156,14 +159,14 @@ class BookingLifecycleStepper extends StatelessWidget {
                           child: Icon(
                             iconData,
                             size: 16,
-                            color: isDone ? Colors.white : Colors.grey.shade400,
+                            color: isDone ? Colors.white : AppColors.slate400,
                           ),
                         ),
                         if (index < steps.length - 1)
                           Container(
                             width: 2,
                             height: 24,
-                            color: (index < currentStep) ? Colors.green : Colors.grey.shade300,
+                            color: (index < currentStep) ? AppColors.success : AppColors.slate300,
                           ),
                       ],
                     ),
@@ -181,13 +184,14 @@ class BookingLifecycleStepper extends StatelessWidget {
                                 color: textColor,
                               ),
                             ),
-                            Text(
-                              steps[index]['subtitle']!,
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: Colors.grey.shade600,
-                                fontSize: 11,
+                            if (steps[index]['subtitle'] != steps[index]['title'])
+                              Text(
+                                steps[index]['subtitle']!,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: AppColors.slate600,
+                                  fontSize: 12,
+                                ),
                               ),
-                            ),
                             const SizedBox(height: 12),
                           ],
                         ),
@@ -206,25 +210,25 @@ class BookingLifecycleStepper extends StatelessWidget {
   Color _getStatusColor(String status) {
     switch (status.toLowerCase()) {
       case 'pending':
-        return Colors.orange;
+        return AppColors.orange600;
       case 'assigned':
       case 'accepted':
-        return Colors.blue;
+        return AppColors.primary;
       case 'worker_en_route':
-        return Colors.indigo;
+        return AppColors.aiAccent;
       case 'arrived':
-        return Colors.purple;
+        return AppColors.violet600;
       case 'in_progress':
-        return Colors.amber.shade800;
+        return AppColors.amber800;
       case 'work_completed':
-        return Colors.teal;
+        return AppColors.teal600;
       case 'customer_confirmed':
       case 'completed':
-        return Colors.green;
+        return AppColors.success;
       case 'cancelled':
-        return Colors.red;
+        return AppColors.error;
       default:
-        return Colors.grey;
+        return AppColors.slate400;
     }
   }
 
@@ -239,7 +243,7 @@ class BookingLifecycleStepper extends StatelessWidget {
       case 'work_completed': return 'status_work_completed'.tr(context);
       case 'completed': return 'status_completed'.tr(context);
       case 'cancelled': return 'status_cancelled'.tr(context);
-      default: return status.toUpperCase().replaceAll('_', ' ');
+      default: return status.humanized;
     }
   }
 }

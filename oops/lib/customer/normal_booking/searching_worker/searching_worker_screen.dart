@@ -1,6 +1,8 @@
 // File:
 // lib/customer/normal_booking/searching_worker/searching_worker_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
@@ -41,12 +43,12 @@ class _SearchingWorkerScreenState extends State<SearchingWorkerScreen> with Sing
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.close_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.x, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         centerTitle: true,
         title: Text('finding_professional'.tr(context),
-          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
       ),
       body: SafeArea(
@@ -76,7 +78,7 @@ class _SearchingWorkerScreenState extends State<SearchingWorkerScreen> with Sing
                                 height: 180,
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  color: const Color(0xFF2563EB).withOpacity(0.12 * (1 - _pulseController.value)),
+                                  color: AppColors.primary.withOpacity(0.12 * (1 - _pulseController.value)),
                                 ),
                               ),
                             ),
@@ -88,7 +90,7 @@ class _SearchingWorkerScreenState extends State<SearchingWorkerScreen> with Sing
                                 height: 140,
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  color: const Color(0xFF2563EB).withOpacity(0.2 * (1 - _pulseController.value)),
+                                  color: AppColors.primary.withOpacity(0.2 * (1 - _pulseController.value)),
                                 ),
                               ),
                             ),
@@ -97,21 +99,17 @@ class _SearchingWorkerScreenState extends State<SearchingWorkerScreen> with Sing
                               width: 90,
                               height: 90,
                               decoration: BoxDecoration(
-                                gradient: const LinearGradient(
-                                  colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
-                                ),
+                                color: AppColors.primary,
                                 shape: BoxShape.circle,
                                 boxShadow: [
                                   BoxShadow(
-                                    color: const Color(0xFF2563EB).withOpacity(0.35),
+                                    color: AppColors.black10,
                                     blurRadius: 20,
                                     offset: const Offset(0, 8),
                                   ),
                                 ],
                               ),
-                              child: Icon(Icons.search_rounded, color: Colors.white, size: 44),
+                              child: Icon(LucideIcons.search, color: Colors.white, size: 44),
                             ),
                           ],
                         );
@@ -126,14 +124,14 @@ class _SearchingWorkerScreenState extends State<SearchingWorkerScreen> with Sing
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.slate900,
                         letterSpacing: -0.5,
                       ),
                     ),
                     SizedBox(height: 8),
                     Text('we_are_notifying_toprated_electricians'.tr(context),
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 14, color: Color(0xFF64748B), height: 1.4),
+                      style: TextStyle(fontSize: 14, color: AppColors.slate500, height: 1.4),
                     ),
 
                     SizedBox(height: 32),
@@ -142,9 +140,9 @@ class _SearchingWorkerScreenState extends State<SearchingWorkerScreen> with Sing
                     Container(
                       padding: EdgeInsets.all(20),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF8FAFC),
+                        color: AppColors.slate50,
                         borderRadius: BorderRadius.circular(24),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.slate200),
                       ),
                       child: Column(
                         children: [
@@ -165,9 +163,9 @@ class _SearchingWorkerScreenState extends State<SearchingWorkerScreen> with Sing
                     Container(
                       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEFF6FF),
+                        color: AppColors.primarySurface,
                         borderRadius: BorderRadius.circular(30),
-                        border: Border.all(color: const Color(0xFFBFDBFE)),
+                        border: Border.all(color: AppColors.primaryBorder),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -177,12 +175,12 @@ class _SearchingWorkerScreenState extends State<SearchingWorkerScreen> with Sing
                             height: 16,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              color: Color(0xFF2563EB),
+                              color: AppColors.primary,
                             ),
                           ),
                           SizedBox(width: 10),
                           Text('est_waiting_time_0130_mins'.tr(context),
-                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF2563EB)),
+                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary),
                           ),
                         ],
                       ),
@@ -203,11 +201,11 @@ class _SearchingWorkerScreenState extends State<SearchingWorkerScreen> with Sing
                 child: OutlinedButton(
                   onPressed: () => Navigator.pop(context),
                   style: OutlinedButton.styleFrom(
-                    side: BorderSide(color: Color(0xFFEF4444), width: 1.5),
+                    side: BorderSide(color: AppColors.error, width: 1.5),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   ),
                   child: Text('cancel_search'.tr(context),
-                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFFEF4444)),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.error),
                   ),
                 ),
               ),
@@ -226,13 +224,13 @@ class _SearchingWorkerScreenState extends State<SearchingWorkerScreen> with Sing
           height: 26,
           decoration: BoxDecoration(
             color: isDone
-                ? const Color(0xFF16A34A)
-                : (isCurrent ? const Color(0xFF2563EB) : const Color(0xFFCBD5E1)),
+                ? AppColors.green600
+                : (isCurrent ? AppColors.primary : AppColors.slate300),
             shape: BoxShape.circle,
           ),
           child: Center(
             child: isDone
-                ? Icon(Icons.check_rounded, color: Colors.white, size: 16)
+                ? Icon(LucideIcons.check, color: Colors.white, size: 16)
                 : (isCurrent
                     ? SizedBox(
                         width: 12,
@@ -249,7 +247,7 @@ class _SearchingWorkerScreenState extends State<SearchingWorkerScreen> with Sing
             style: TextStyle(
               fontSize: 14,
               fontWeight: isDone || isCurrent ? FontWeight.w700 : FontWeight.w500,
-              color: isDone || isCurrent ? const Color(0xFF0F172A) : const Color(0xFF94A3B8),
+              color: isDone || isCurrent ? AppColors.slate900 : AppColors.slate400,
             ),
           ),
         ),

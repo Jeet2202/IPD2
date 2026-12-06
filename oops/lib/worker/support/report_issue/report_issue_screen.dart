@@ -1,5 +1,7 @@
 // File: lib/worker/support/report_issue/report_issue_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class WorkerReportIssueScreen extends StatefulWidget {
@@ -46,13 +48,13 @@ class _WorkerReportIssueScreenState extends State<WorkerReportIssueScreen> {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
           'Report an Issue / Dispute',
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -72,20 +74,20 @@ class _WorkerReportIssueScreenState extends State<WorkerReportIssueScreen> {
               DropdownButtonFormField<String>(
                 value: _selectedJob,
                 decoration: InputDecoration(
-                  prefixIcon: const Icon(Icons.work_outline_rounded,
-                      color: Color(0xFF64748B)),
+                  prefixIcon: const Icon(LucideIcons.briefcase,
+                      color: AppColors.slate500),
                   filled: true,
-                  fillColor: const Color(0xFFF8FAFC),
+                  fillColor: AppColors.slate50,
                   contentPadding:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                    borderSide: const BorderSide(color: AppColors.slate200),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
                     borderSide:
-                        const BorderSide(color: Color(0xFF2563EB), width: 1.5),
+                        const BorderSide(color: AppColors.primary, width: 1.5),
                   ),
                 ),
                 items: _jobs.map((j) {
@@ -105,19 +107,19 @@ class _WorkerReportIssueScreenState extends State<WorkerReportIssueScreen> {
                 value: _selectedCategory,
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.category_outlined,
-                      color: Color(0xFF64748B)),
+                      color: AppColors.slate500),
                   filled: true,
-                  fillColor: const Color(0xFFF8FAFC),
+                  fillColor: AppColors.slate50,
                   contentPadding:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                    borderSide: const BorderSide(color: AppColors.slate200),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
                     borderSide:
-                        const BorderSide(color: Color(0xFF2563EB), width: 1.5),
+                        const BorderSide(color: AppColors.primary, width: 1.5),
                   ),
                 ),
                 items: _categories.map((c) {
@@ -137,10 +139,10 @@ class _WorkerReportIssueScreenState extends State<WorkerReportIssueScreen> {
                 children: _priorities.map((p) {
                   final isSelected = _priority == p;
                   final color = p == 'Urgent'
-                      ? const Color(0xFFEF4444)
+                      ? AppColors.error
                       : (p == 'High'
-                          ? const Color(0xFFF59E0B)
-                          : const Color(0xFF2563EB));
+                          ? AppColors.warning
+                          : AppColors.primary);
 
                   return Expanded(
                     child: GestureDetector(
@@ -151,10 +153,10 @@ class _WorkerReportIssueScreenState extends State<WorkerReportIssueScreen> {
                         decoration: BoxDecoration(
                           color: isSelected
                               ? color.withOpacity(0.12)
-                              : const Color(0xFFF8FAFC),
-                          borderRadius: BorderRadius.circular(14),
+                              : AppColors.slate50,
+                          borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: isSelected ? color : const Color(0xFFE2E8F0),
+                            color: isSelected ? color : AppColors.slate200,
                             width: isSelected ? 1.5 : 1,
                           ),
                         ),
@@ -166,7 +168,7 @@ class _WorkerReportIssueScreenState extends State<WorkerReportIssueScreen> {
                               fontWeight: isSelected
                                   ? FontWeight.w700
                                   : FontWeight.w500,
-                              color: isSelected ? color : const Color(0xFF475569),
+                              color: isSelected ? color : AppColors.slate600,
                             ),
                           ),
                         ),
@@ -194,15 +196,15 @@ class _WorkerReportIssueScreenState extends State<WorkerReportIssueScreen> {
                 decoration: InputDecoration(
                   hintText: 'Explain the issue with timestamps...',
                   filled: true,
-                  fillColor: const Color(0xFFF8FAFC),
+                  fillColor: AppColors.slate50,
                   contentPadding: const EdgeInsets.all(14),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                    borderSide: const BorderSide(color: AppColors.slate200),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: const BorderSide(color: Color(0xFF2563EB), width: 1.5),
+                    borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
                   ),
                 ),
               ),
@@ -218,14 +220,14 @@ class _WorkerReportIssueScreenState extends State<WorkerReportIssueScreen> {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
                         content: Text('Support Ticket Submitted Successfully!'),
-                        backgroundColor: Color(0xFF10B981),
+                        backgroundColor: AppColors.success,
                       ),
                     );
                     Navigator.pushReplacementNamed(
                         context, '/worker/support/ticket-history');
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -256,7 +258,7 @@ class _WorkerReportIssueScreenState extends State<WorkerReportIssueScreen> {
       style: const TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w600,
-        color: Color(0xFF334155),
+        color: AppColors.slate700,
       ),
     );
   }
@@ -267,15 +269,15 @@ class _WorkerReportIssueScreenState extends State<WorkerReportIssueScreen> {
       decoration: InputDecoration(
         hintText: hint,
         filled: true,
-        fillColor: const Color(0xFFF8FAFC),
+        fillColor: AppColors.slate50,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+          borderSide: const BorderSide(color: AppColors.slate200),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: Color(0xFF2563EB), width: 1.5),
+          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
         ),
       ),
     );

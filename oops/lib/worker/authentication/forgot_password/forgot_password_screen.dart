@@ -1,5 +1,7 @@
 // File: lib/worker/authentication/forgot_password/forgot_password_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../services/api_service.dart';
 import '../../../services/auth_service.dart';
@@ -37,7 +39,7 @@ class _WorkerForgotPasswordScreenState extends State<WorkerForgotPasswordScreen>
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('password_reset_code_sent'.tr(context).replaceAll('{email}', email)),
-          backgroundColor: const Color(0xFF2563EB),
+          backgroundColor: AppColors.primary,
         ),
       );
 
@@ -49,7 +51,7 @@ class _WorkerForgotPasswordScreenState extends State<WorkerForgotPasswordScreen>
       if (!mounted) return;
       final msg = e is ApiException ? e.message : '${'request_failed'.tr(context)}: $e';
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(msg), backgroundColor: Colors.red),
+        SnackBar(content: Text(msg), backgroundColor: AppColors.error),
       );
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -62,7 +64,7 @@ class _WorkerForgotPasswordScreenState extends State<WorkerForgotPasswordScreen>
       appBar: AppBar(
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () {
             if (Navigator.canPop(context)) {
               Navigator.pop(context);
@@ -71,7 +73,7 @@ class _WorkerForgotPasswordScreenState extends State<WorkerForgotPasswordScreen>
         ),
         actions: [
           IconButton(
-            icon: Icon(Icons.language_rounded, color: Color(0xFF0F172A)),
+            icon: Icon(LucideIcons.globe, color: AppColors.slate900),
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
         ],
@@ -90,22 +92,18 @@ class _WorkerForgotPasswordScreenState extends State<WorkerForgotPasswordScreen>
                   width: 72,
                   height: 72,
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    borderRadius: BorderRadius.circular(22),
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(20),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF2563EB).withValues(alpha: 0.25),
+                        color: AppColors.black10,
                         blurRadius: 20,
                         offset: const Offset(0, 8),
                       ),
                     ],
                   ),
                   child: Icon(
-                    Icons.lock_reset_rounded,
+                    LucideIcons.lockKeyhole,
                     size: 38,
                     color: Colors.white,
                   ),
@@ -117,21 +115,21 @@ class _WorkerForgotPasswordScreenState extends State<WorkerForgotPasswordScreen>
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.slate900,
                   ),
                 ),
                 SizedBox(height: 8),
                 Text(
                   'enter_registered_email'.tr(context),
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Color(0xFF64748B), fontSize: 14),
+                  style: TextStyle(color: AppColors.slate500, fontSize: 14),
                 ),
                 SizedBox(height: 32),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
                     'email_address'.tr(context),
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF334155)),
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.slate700),
                   ),
                 ),
                 SizedBox(height: 8),
@@ -140,18 +138,18 @@ class _WorkerForgotPasswordScreenState extends State<WorkerForgotPasswordScreen>
                   keyboardType: TextInputType.emailAddress,
                   decoration: InputDecoration(
                     hintText: 'email_example'.tr(context),
-                    hintStyle: TextStyle(fontSize: 14, color: Color(0xFF94A3B8)),
-                    prefixIcon: Icon(Icons.email_outlined, color: Color(0xFF94A3B8), size: 20),
+                    hintStyle: TextStyle(fontSize: 14, color: AppColors.slate400),
+                    prefixIcon: Icon(LucideIcons.mail, color: AppColors.slate400, size: 20),
                     filled: true,
-                    fillColor: const Color(0xFFF8FAFC),
+                    fillColor: AppColors.slate50,
                     contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(color: Color(0xFFE2E8F0), width: 1.5),
+                      borderSide: BorderSide(color: AppColors.slate200, width: 1.5),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(color: Color(0xFF2563EB), width: 1.5),
+                      borderSide: BorderSide(color: AppColors.primary, width: 1.5),
                     ),
                   ),
                   validator: (v) {
@@ -167,7 +165,7 @@ class _WorkerForgotPasswordScreenState extends State<WorkerForgotPasswordScreen>
                   child: ElevatedButton(
                     onPressed: _loading ? null : _submit,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF2563EB),
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(

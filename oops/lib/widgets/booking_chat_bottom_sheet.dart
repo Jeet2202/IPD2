@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -6,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../app/theme/app_colors.dart';
 import '../../services/booking_chat_service.dart';
 import '../l10n/app_translations.dart';
+import 'network_image_x.dart';
 
 class BookingChatBottomSheet extends StatefulWidget {
   final BookingChatService chatService;
@@ -119,17 +121,17 @@ class _BookingChatBottomSheetState extends State<BookingChatBottomSheet> {
           child: Wrap(
             children: [
               ListTile(
-                leading: Icon(Icons.camera_alt, color: AppColors.primary),
+                leading: Icon(LucideIcons.camera, color: AppColors.primary),
                 title: Text('camera'.tr(context)),
                 onTap: () => _pickImage(ImageSource.camera),
               ),
               ListTile(
-                leading: Icon(Icons.photo_library, color: AppColors.primary),
+                leading: Icon(LucideIcons.images, color: AppColors.primary),
                 title: Text('gallery'.tr(context)),
                 onTap: () => _pickImage(ImageSource.gallery),
               ),
               ListTile(
-                leading: Icon(Icons.insert_drive_file, color: AppColors.primary),
+                leading: Icon(LucideIcons.file, color: AppColors.primary),
                 title: Text('document_pdf'.tr(context)),
                 onTap: _pickDocument,
               ),
@@ -157,7 +159,7 @@ class _BookingChatBottomSheetState extends State<BookingChatBottomSheet> {
         ),
         body: Center(
           child: InteractiveViewer(
-            child: Image.network(url, fit: BoxFit.contain),
+            child: NetworkImageX(url, fit: BoxFit.contain),
           ),
         ),
       );
@@ -181,7 +183,7 @@ class _BookingChatBottomSheetState extends State<BookingChatBottomSheet> {
           Container(
             padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
             decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: Color(0xFFE2E8F0))),
+              border: Border(bottom: BorderSide(color: AppColors.slate200)),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -193,7 +195,7 @@ class _BookingChatBottomSheetState extends State<BookingChatBottomSheet> {
                   ),
                 ),
                 IconButton(
-                  icon: Icon(Icons.close_rounded),
+                  icon: Icon(LucideIcons.x),
                   onPressed: () => Navigator.pop(context),
                 ),
               ],
@@ -218,7 +220,7 @@ class _BookingChatBottomSheetState extends State<BookingChatBottomSheet> {
                       maxWidth: MediaQuery.of(context).size.width * 0.75,
                     ),
                     decoration: BoxDecoration(
-                      color: isMe ? AppColors.primary : const Color(0xFFF1F5F9),
+                      color: isMe ? AppColors.primary : AppColors.slate100,
                       borderRadius: BorderRadius.only(
                         topLeft: const Radius.circular(16),
                         topRight: const Radius.circular(16),
@@ -236,7 +238,7 @@ class _BookingChatBottomSheetState extends State<BookingChatBottomSheet> {
                               padding: EdgeInsets.only(bottom: 8.0),
                               child: ClipRRect(
                                 borderRadius: BorderRadius.circular(12),
-                                child: Image.network(
+                                child: NetworkImageX(
                                   msg.mediaUrl!,
                                   width: 200,
                                   height: 200,
@@ -262,12 +264,12 @@ class _BookingChatBottomSheetState extends State<BookingChatBottomSheet> {
                               decoration: BoxDecoration(
                                 color: isMe ? Colors.white.withOpacity(0.2) : Colors.white,
                                 borderRadius: BorderRadius.circular(12),
-                                border: isMe ? null : Border.all(color: Colors.grey.shade300),
+                                border: isMe ? null : Border.all(color: AppColors.slate300),
                               ),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Icon(Icons.picture_as_pdf, color: isMe ? Colors.white : Colors.red, size: 28),
+                                  Icon(LucideIcons.fileText, color: isMe ? Colors.white : AppColors.error, size: 28),
                                   SizedBox(width: 8),
                                   Flexible(
                                     child: Column(
@@ -309,9 +311,9 @@ class _BookingChatBottomSheetState extends State<BookingChatBottomSheet> {
                         if (isMe) ...[
                           SizedBox(height: 4),
                           Icon(
-                            msg.isRead ? Icons.done_all : Icons.check,
+                            msg.isRead ? LucideIcons.checkCheck : LucideIcons.check,
                             size: 14,
-                            color: msg.isRead ? Colors.blue[200] : Colors.white70,
+                            color: msg.isRead ? AppColors.blue300 : Colors.white70,
                           ),
                         ],
                       ],
@@ -354,12 +356,12 @@ class _BookingChatBottomSheetState extends State<BookingChatBottomSheet> {
               ),
               decoration: BoxDecoration(
                 color: Colors.white,
-                border: Border(top: BorderSide(color: Color(0xFFE2E8F0))),
+                border: Border(top: BorderSide(color: AppColors.slate200)),
               ),
               child: Row(
                 children: [
                   IconButton(
-                    icon: Icon(Icons.attach_file, color: AppColors.primary),
+                    icon: Icon(LucideIcons.paperclip, color: AppColors.primary),
                     onPressed: _showAttachmentOptions,
                   ),
                   Expanded(
@@ -375,7 +377,7 @@ class _BookingChatBottomSheetState extends State<BookingChatBottomSheet> {
                           borderSide: BorderSide.none,
                         ),
                         filled: true,
-                        fillColor: const Color(0xFFF1F5F9),
+                        fillColor: AppColors.slate100,
                         contentPadding: EdgeInsets.symmetric(
                           horizontal: 20,
                           vertical: 14,
@@ -395,7 +397,7 @@ class _BookingChatBottomSheetState extends State<BookingChatBottomSheet> {
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
-                        Icons.send_rounded,
+                        LucideIcons.send,
                         color: Colors.white,
                         size: 20,
                       ),
@@ -412,8 +414,8 @@ class _BookingChatBottomSheetState extends State<BookingChatBottomSheet> {
                 top: 24,
               ),
               decoration: BoxDecoration(
-                color: Color(0xFFF8FAFC),
-                border: Border(top: BorderSide(color: Color(0xFFE2E8F0))),
+                color: AppColors.slate50,
+                border: Border(top: BorderSide(color: AppColors.slate200)),
               ),
               child: Text('this_booking_session_has_endednmedia'.tr(context),
                 textAlign: TextAlign.center,

@@ -1,3 +1,5 @@
+import '../../../utils/extensions.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
@@ -18,6 +20,8 @@ import '../../../services/socket_service.dart';
 import '../../../l10n/app_translations.dart';
 import '../../../widgets/language_selector_widget.dart';
 import '../../quotations/customer_quotations_screen.dart';
+import '../../../widgets/network_image_x.dart';
+import '../../../widgets/app_loader.dart';
 
 class BookingDetailsScreen extends StatefulWidget {
   final BookingModel? booking;
@@ -118,7 +122,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('payment_successful_proceeding_to_service'.tr(context)),
-        backgroundColor: Colors.green,
+        backgroundColor: AppColors.success,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
@@ -135,7 +139,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('Payment cancelled or failed: $message'),
-        backgroundColor: Colors.red,
+        backgroundColor: AppColors.error,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
@@ -181,7 +185,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Could not open payment window: ${e.toString()}'),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.error,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         ),
@@ -346,12 +350,12 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: Text('cancel'.tr(context), style: TextStyle(color: Color(0xFF64748B))),
+            child: Text('cancel'.tr(context), style: TextStyle(color: AppColors.slate500)),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF0D9488),
+              backgroundColor: AppColors.teal600,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
@@ -379,7 +383,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('service_completion_accepted_successfully'.tr(context)),
-          backgroundColor: Colors.green,
+          backgroundColor: AppColors.success,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         ),
@@ -392,7 +396,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Failed to confirm completion: ${e.toString()}'),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.error,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         ),
@@ -425,7 +429,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text('thank_you_for_rating_your'.tr(context)),
-              backgroundColor: Colors.green,
+              backgroundColor: AppColors.success,
               behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             ),
@@ -435,7 +439,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text('Failed to submit review: ${e.toString()}'),
-              backgroundColor: Colors.red,
+              backgroundColor: AppColors.error,
               behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             ),
@@ -448,23 +452,23 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
   Color _getStatusColor(String status) {
     switch (status.toLowerCase()) {
       case 'pending':
-        return const Color(0xFFD97706);
+        return AppColors.warningDark;
       case 'assigned':
       case 'accepted':
-        return const Color(0xFF2563EB);
+        return AppColors.primary;
       case 'worker_en_route':
-        return const Color(0xFF6366F1);
+        return AppColors.aiAccent;
       case 'arrived':
-        return const Color(0xFF8B5CF6);
+        return AppColors.violet500;
       case 'in_progress':
-        return const Color(0xFF4F46E5);
+        return AppColors.aiDark;
       case 'work_completed':
-        return const Color(0xFF0D9488);
+        return AppColors.teal600;
       case 'customer_confirmed':
       case 'completed':
-        return const Color(0xFF16A34A);
+        return AppColors.green600;
       case 'cancelled':
-        return const Color(0xFFDC2626);
+        return AppColors.errorDark;
       default:
         return AppColors.textSecondary;
     }
@@ -473,24 +477,24 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('bookingdetails'.tr(context).tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
         actions: [
           IconButton(
-            icon: Icon(Icons.language_rounded, color: Color(0xFF2563EB)),
+            icon: Icon(LucideIcons.globe, color: AppColors.primary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
           IconButton(
-            icon: Icon(Icons.refresh_rounded, color: Color(0xFF64748B)),
+            icon: Icon(LucideIcons.refreshCw, color: AppColors.slate500),
             onPressed: () {
               if (_booking != null) _fetchBookingById(_booking!.id);
             },
@@ -499,7 +503,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       ),
       body: SafeArea(
         child: _isLoading
-            ? Center(child: CircularProgressIndicator(color: AppColors.primary))
+            ? const AppLoader()
             : _errorMessage != null
                 ? _buildErrorView()
                 : _booking == null
@@ -632,17 +636,17 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                         onPressed: (_isProcessingPayment || _isConfirming) ? null : _handlePaymentAndCompletion,
                         icon: _isProcessingPayment
                             ? SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                            : Icon(Icons.payment_rounded, size: 20),
+                            : Icon(LucideIcons.creditCard, size: 20),
                         label: Text(
                           _isProcessingPayment
                               ? 'Opening Razorpay...'
                               : 'Pay ₹${(_booking!.finalPrice ?? _booking!.estimatedPrice ?? 0.0).toStringAsFixed(0)} & Rate Worker',
-                          style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+                          style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
                         ),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF2563EB),
+                          backgroundColor: AppColors.primary,
                           foregroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           elevation: 0,
                         ),
                       )
@@ -650,15 +654,15 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                         onPressed: _isConfirming ? null : _handleConfirmCompletion,
                         icon: _isConfirming
                             ? SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                            : Icon(Icons.verified_rounded, size: 20),
+                            : Icon(LucideIcons.badgeCheck, size: 20),
                         label: Text(
                           _isConfirming ? 'Confirming...' : 'Confirm Service Completion',
-                          style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+                          style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
                         ),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF0D9488),
+                          backgroundColor: AppColors.teal600,
                           foregroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           elevation: 0,
                         ),
                       ),
@@ -676,16 +680,16 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                           height: 52,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF1F5F9),
-                            borderRadius: BorderRadius.circular(14),
+                            color: AppColors.slate100,
+                            borderRadius: BorderRadius.circular(12),
                           ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(Icons.check_circle_rounded, color: Color(0xFF10B981), size: 20),
+                              Icon(LucideIcons.circleCheck, color: AppColors.success, size: 20),
                               SizedBox(width: 8),
                               Text('review_submitted_thank_you'.tr(context),
-                                style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF334155), fontSize: 14),
+                                style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.slate700, fontSize: 14),
                               ),
                             ],
                           ),
@@ -695,13 +699,13 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                           height: 52,
                           child: OutlinedButton.icon(
                             onPressed: _promptReviewDialog,
-                            icon: Icon(Icons.star_rounded, size: 20, color: Colors.amber),
+                            icon: Icon(Icons.star_rounded, size: 20, color: AppColors.warning),
                             label: Text('rate_review_worker'.tr(context),
-                              style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15, color: Color(0xFF0F172A)),
+                              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: AppColors.slate900),
                             ),
                             style: OutlinedButton.styleFrom(
-                              side: BorderSide(color: Color(0xFFCBD5E1), width: 1.5),
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                              side: BorderSide(color: AppColors.slate300, width: 1.5),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                             ),
                           ),
                         ),
@@ -717,7 +721,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.error_outline_rounded, size: 56, color: Color(0xFFDC2626)),
+            Icon(LucideIcons.circleAlert, size: 56, color: AppColors.errorDark),
             SizedBox(height: 16),
             Text(
               _errorMessage!,
@@ -753,10 +757,10 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
             decoration: BoxDecoration(color: statusColor.withValues(alpha: 0.15), shape: BoxShape.circle),
             child: Icon(
               _booking!.isCustomerConfirmed || _booking!.status == 'completed'
-                  ? Icons.check_circle_rounded
+                  ? LucideIcons.circleCheck
                   : _booking!.isCancelled
-                      ? Icons.cancel_rounded
-                      : Icons.sync_rounded,
+                      ? LucideIcons.circleX
+                      : LucideIcons.refreshCw,
               color: statusColor,
               size: 24,
             ),
@@ -771,7 +775,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                   children: [
                     Text(
                       _booking!.bookingNumber,
-                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: statusColor),
+                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: statusColor),
                     ),
                     Container(
                       padding: EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -780,8 +784,8 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
-                        _booking!.status.toUpperCase().replaceAll('_', ' '),
-                        style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900, color: statusColor),
+                        _booking!.status.humanized,
+                        style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: statusColor),
                       ),
                     ),
                   ],
@@ -803,12 +807,12 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     return Container(
       padding: EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: const Color(0xFFF0FDF4),
+        color: AppColors.green50,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFF86EFAC), width: 1.5),
+        border: Border.all(color: AppColors.green300, width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF16A34A).withValues(alpha: 0.08),
+            color: AppColors.green600.withValues(alpha: 0.08),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -822,10 +826,10 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
               Container(
                 padding: EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFDCFCE7),
+                  color: AppColors.green100,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Icon(Icons.assignment_turned_in_rounded, color: Color(0xFF15803D), size: 22),
+                child: Icon(LucideIcons.clipboardCheck, color: AppColors.green700, size: 22),
               ),
               SizedBox(width: 12),
               Expanded(
@@ -833,11 +837,11 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('work_marked_completed'.tr(context),
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF166534)),
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.green800),
                     ),
                     SizedBox(height: 2),
                     Text('worker_finished_execution_please_review'.tr(context),
-                      style: TextStyle(fontSize: 12, color: Color(0xFF15803D)),
+                      style: TextStyle(fontSize: 12, color: AppColors.green700),
                     ),
                   ],
                 ),
@@ -845,36 +849,36 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
             ],
           ),
           SizedBox(height: 14),
-          Divider(color: Color(0xFFBBF7D0), height: 1),
+          Divider(color: AppColors.green200, height: 1),
           SizedBox(height: 12),
 
           if (_booking!.completionNotes != null && _booking!.completionNotes!.isNotEmpty) ...[
             Text('worker_completion_notes'.tr(context),
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF166534)),
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.green800),
             ),
             SizedBox(height: 4),
             Text(
               _booking!.completionNotes!,
-              style: TextStyle(fontSize: 13, color: Color(0xFF14532D)),
+              style: TextStyle(fontSize: 13, color: AppColors.green900),
             ),
             SizedBox(height: 10),
           ],
 
           if (_booking!.workSummary != null && _booking!.workSummary!.isNotEmpty) ...[
             Text('work_summary'.tr(context),
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF166534)),
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.green800),
             ),
             SizedBox(height: 4),
             Text(
               _booking!.workSummary!,
-              style: TextStyle(fontSize: 13, color: Color(0xFF14532D)),
+              style: TextStyle(fontSize: 13, color: AppColors.green900),
             ),
             SizedBox(height: 10),
           ],
 
           if (_booking!.afterPhotos.isNotEmpty) ...[
             Text('completion_photos'.tr(context),
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF166534)),
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.green800),
             ),
             SizedBox(height: 8),
             SizedBox(
@@ -885,7 +889,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                 separatorBuilder: (_, __) => SizedBox(width: 8),
                 itemBuilder: (_, i) => ClipRRect(
                   borderRadius: BorderRadius.circular(10),
-                  child: Image.network(
+                  child: NetworkImageX(
                     _booking!.afterPhotos[i],
                     width: 80,
                     height: 80,
@@ -893,8 +897,8 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                     errorBuilder: (_, __, ___) => Container(
                       width: 80,
                       height: 80,
-                      color: Colors.grey.shade200,
-                      child: Icon(Icons.broken_image_outlined),
+                      color: AppColors.slate200,
+                      child: Icon(LucideIcons.imageOff),
                     ),
                   ),
                 ),
@@ -906,7 +910,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
             _booking!.isPaid
                 ? 'Tap the button below to confirm service completion and submit worker review.'
                 : 'Please complete payment via Razorpay to confirm service completion and rate the worker.',
-            style: TextStyle(fontSize: 12, color: Color(0xFF15803D), fontStyle: FontStyle.italic),
+            style: TextStyle(fontSize: 12, color: AppColors.green700, fontStyle: FontStyle.italic),
           ),
         ],
       ),
@@ -917,30 +921,30 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     return Container(
       padding: EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFF0FDF4),
+        color: AppColors.green50,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFF86EFAC)),
+        border: Border.all(color: AppColors.green300),
       ),
       child: Row(
         children: [
-          Icon(Icons.verified_rounded, color: Color(0xFF16A34A), size: 24),
+          Icon(LucideIcons.badgeCheck, color: AppColors.green600, size: 24),
           SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('service_officially_confirmed'.tr(context),
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF166534)),
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.green800),
                 ),
                 SizedBox(height: 2),
                 Text('you_have_verified_and_accepted'.tr(context),
-                  style: TextStyle(fontSize: 12, color: Color(0xFF15803D)),
+                  style: TextStyle(fontSize: 12, color: AppColors.green700),
                 ),
               ],
             ),
           ),
           IconButton(
-            icon: Icon(Icons.star_rounded, color: Colors.amber, size: 28),
+            icon: Icon(Icons.star_rounded, color: AppColors.warning, size: 28),
             onPressed: _promptReviewDialog,
             tooltip: 'Rate & Review',
           ),
@@ -957,42 +961,42 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('service_information'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+          Text('service_information'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
           SizedBox(height: 12),
           Row(
             children: [
               Container(
                 width: 44,
                 height: 44,
-                decoration: BoxDecoration(color: Color(0xFFEFF6FF), shape: BoxShape.circle),
-                child: Icon(Icons.handyman_rounded, color: AppColors.primary, size: 22),
+                decoration: BoxDecoration(color: AppColors.primarySurface, shape: BoxShape.circle),
+                child: Icon(LucideIcons.hammer, color: AppColors.primary, size: 22),
               ),
               SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(svc.name, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                    Text(svc.name, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                     SizedBox(height: 2),
-                    Text('Category: ${svc.categorySlug}', style: TextStyle(fontSize: 12)),
+                    Text('Category: ${svc.categorySlug.humanized}', style: TextStyle(fontSize: 12)),
                   ],
                 ),
               ),
             ],
           ),
           SizedBox(height: 14),
-          Divider(color: Color(0xFFF1F5F9), height: 1),
+          Divider(color: AppColors.slate100, height: 1),
           SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('base_market_price'.tr(context), style: TextStyle(fontSize: 13)),
-              Text('₹${svc.baseMarketPrice.toStringAsFixed(0)}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+              Text('₹${svc.baseMarketPrice.toStringAsFixed(0)}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
             ],
           ),
           SizedBox(height: 6),
@@ -1000,7 +1004,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('estimated_duration'.tr(context), style: TextStyle(fontSize: 13)),
-              Text('${svc.estimatedDurationMinutes} mins', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+              Text('${svc.estimatedDurationMinutes} mins', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
             ],
           ),
         ],
@@ -1017,9 +1021,9 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFFEF2F2),
+        color: AppColors.red50,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFFCA5A5)),
+        border: Border.all(color: AppColors.red300),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1027,9 +1031,9 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
           const Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Need to cancel?', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF991B1B))),
+              Text('Need to cancel?', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.red800)),
               SizedBox(height: 2),
-              Text('You can cancel before worker assignment', style: TextStyle(fontSize: 11, color: Color(0xFFB91C1C))),
+              Text('You can cancel before worker assignment', style: TextStyle(fontSize: 11, color: AppColors.red700)),
             ],
           ),
           ElevatedButton.icon(
@@ -1043,10 +1047,10 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                 _fetchBookingById(_booking!.id);
               }
             },
-            icon: const Icon(Icons.delete_outline_rounded, size: 16),
+            icon: const Icon(LucideIcons.trash2, size: 16),
             label: const Text('Cancel', style: TextStyle(fontWeight: FontWeight.bold)),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFEF4444),
+              backgroundColor: AppColors.error,
               foregroundColor: Colors.white,
               elevation: 0,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -1065,18 +1069,18 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('service_address'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+          Text('service_address'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
           SizedBox(height: 12),
           Row(
             children: [
-              Icon(Icons.location_on_rounded, color: AppColors.primary, size: 22),
+              Icon(LucideIcons.mapPin, color: AppColors.primary, size: 22),
               SizedBox(width: 10),
-              Text(addr.label, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+              Text(addr.label, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
             ],
           ),
           SizedBox(height: 8),
@@ -1098,19 +1102,19 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('schedule_preferences'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+          Text('schedule_preferences'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
           SizedBox(height: 12),
           Row(
             children: [
-              Icon(Icons.calendar_month_rounded, color: AppColors.primary, size: 20),
+              Icon(LucideIcons.calendarDays, color: AppColors.primary, size: 20),
               SizedBox(width: 10),
               Text(
-                'Date: ${_booking!.scheduledDate ?? 'ASAP / On-demand'}',
+                'Date: ${_booking!.scheduledDate?.prettyDate ?? 'ASAP / On-demand'}',
                 style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
               ),
             ],
@@ -1118,7 +1122,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
           SizedBox(height: 8),
           Row(
             children: [
-              Icon(Icons.access_time_rounded, color: AppColors.primary, size: 20),
+              Icon(LucideIcons.clock, color: AppColors.primary, size: 20),
               SizedBox(width: 10),
               Text(
                 'Time Slot: ${_booking!.scheduledTime ?? 'ASAP / Flexible'}',
@@ -1135,28 +1139,28 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     return Container(
       padding: EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFFBEB),
+        color: AppColors.amber50,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFFCD34D)),
+        border: Border.all(color: AppColors.amber300),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(Icons.assignment_late_rounded, color: Color(0xFFD97706), size: 20),
+              Icon(LucideIcons.clipboardX, color: AppColors.warningDark, size: 20),
               SizedBox(width: 8),
-              Text('inspection_problem_description'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF92400E))),
+              Text('inspection_problem_description'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.amber800)),
             ],
           ),
           SizedBox(height: 10),
           Text(
             _booking!.problemDescription ?? 'No description provided.',
-            style: TextStyle(fontSize: 13, color: Color(0xFF78350F), height: 1.4),
+            style: TextStyle(fontSize: 13, color: AppColors.amber900, height: 1.4),
           ),
           if (_booking!.problemPhotos.isNotEmpty) ...[
             SizedBox(height: 14),
-            Text('uploaded_photos'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF92400E))),
+            Text('uploaded_photos'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.amber800)),
             SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -1164,7 +1168,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
               children: _booking!.problemPhotos.map((url) {
                 return ClipRRect(
                   borderRadius: BorderRadius.circular(10),
-                  child: Image.network(
+                  child: NetworkImageX(
                     url,
                     width: 70,
                     height: 70,
@@ -1172,8 +1176,8 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                     errorBuilder: (_, __, ___) => Container(
                       width: 70,
                       height: 70,
-                      color: Colors.grey[300],
-                      child: Icon(Icons.broken_image_rounded, size: 24, color: Colors.grey),
+                      color: AppColors.slate300,
+                      child: Icon(LucideIcons.imageOff, size: 24, color: AppColors.slate400),
                     ),
                   ),
                 );
@@ -1191,12 +1195,12 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('customer_notes'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+          Text('customer_notes'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
           SizedBox(height: 8),
           Text(
             _booking!.customerNotes!,
@@ -1216,7 +1220,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1226,11 +1230,11 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
             children: [
               Text(
                 isAgreed ? 'Agreed Quotation Price' : 'Estimated Price',
-                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
               ),
               Text(
                 '₹${effectivePrice?.toStringAsFixed(0) ?? '0'}',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: AppColors.primary),
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.primary),
               ),
             ],
           ),
@@ -1238,10 +1242,10 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
             SizedBox(height: 6),
             Row(
               children: [
-                Icon(Icons.check_circle_rounded, size: 14, color: Color(0xFF10B981)),
+                Icon(LucideIcons.circleCheck, size: 14, color: AppColors.success),
                 SizedBox(width: 4),
                 Text('accepted_worker_quotation'.tr(context),
-                  style: TextStyle(fontSize: 11, color: Color(0xFF10B981), fontWeight: FontWeight.w600),
+                  style: TextStyle(fontSize: 11, color: AppColors.success, fontWeight: FontWeight.w600),
                 ),
               ],
             ),
@@ -1254,14 +1258,14 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
   Widget _buildPaymentStatusCard() {
     final isPaid = _booking!.isPaid;
     final effectivePrice = _booking!.finalPrice ?? _booking!.estimatedPrice ?? 0.0;
-    final paymentColor = isPaid ? const Color(0xFF16A34A) : const Color(0xFFD97706);
+    final paymentColor = isPaid ? AppColors.green600 : AppColors.warningDark;
 
     return Container(
       padding: EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: isPaid ? const Color(0xFFF0FDF4) : const Color(0xFFFFFBEB),
+        color: isPaid ? AppColors.green50 : AppColors.amber50,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: isPaid ? const Color(0xFF86EFAC) : const Color(0xFFFCD34D)),
+        border: Border.all(color: isPaid ? AppColors.green300 : AppColors.amber300),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1272,13 +1276,13 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
               Row(
                 children: [
                   Icon(
-                    isPaid ? Icons.payment_rounded : Icons.pending_actions_rounded,
+                    isPaid ? LucideIcons.creditCard : Icons.pending_actions_rounded,
                     color: paymentColor,
                     size: 22,
                   ),
                   SizedBox(width: 10),
                   Text('payment_status'.tr(context),
-                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
                   ),
                 ],
               ),
@@ -1289,8 +1293,8 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  isPaid ? 'PAID' : 'PENDING PAYMENT',
-                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w900, color: paymentColor),
+                  isPaid ? 'PAID' : 'Pending payment',
+                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: paymentColor),
                 ),
               ),
             ],
@@ -1303,11 +1307,11 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
             children: [
               Text(
                 isPaid ? 'Amount Paid' : 'Amount Payable',
-                style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                style: TextStyle(fontSize: 13, color: AppColors.slate500),
               ),
               Text(
                 '₹${effectivePrice.toStringAsFixed(0)}',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: paymentColor),
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: paymentColor),
               ),
             ],
           ),
@@ -1316,7 +1320,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('razorpay_ref_id'.tr(context), style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+                Text('razorpay_ref_id'.tr(context), style: TextStyle(fontSize: 12, color: AppColors.slate500)),
                 Text(
                   _booking!.paymentId!,
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, fontFamily: 'monospace'),
@@ -1332,13 +1336,13 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                 onPressed: _isProcessingPayment ? null : _handlePaymentAndCompletion,
                 icon: _isProcessingPayment
                     ? SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                    : Icon(Icons.payment_rounded, size: 18),
+                    : Icon(LucideIcons.creditCard, size: 18),
                 label: Text(
                   _isProcessingPayment ? 'Opening Checkout...' : 'Pay ₹${effectivePrice.toStringAsFixed(0)} via Razorpay',
-                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
+                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
                 ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF2563EB),
+                  backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
                   padding: EdgeInsets.symmetric(vertical: 11),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -1355,25 +1359,25 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     return Container(
       padding: EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: const Color(0xFFEFF6FF),
+        color: AppColors.primarySurface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFBFDBFE)),
+        border: Border.all(color: AppColors.primaryBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(Icons.request_quote_rounded, color: Color(0xFF2563EB), size: 22),
+              Icon(LucideIcons.fileText, color: AppColors.primary, size: 22),
               SizedBox(width: 10),
               Text('worker_quotations'.tr(context),
-                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF1E40AF)),
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.primaryDeep),
               ),
             ],
           ),
           SizedBox(height: 6),
           Text('review_compare_and_inspect_custom'.tr(context),
-            style: TextStyle(fontSize: 12, color: Color(0xFF3B82F6), height: 1.3),
+            style: TextStyle(fontSize: 12, color: AppColors.primaryLight, height: 1.3),
           ),
           SizedBox(height: 14),
           SizedBox(
@@ -1396,7 +1400,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
               icon: Icon(Icons.list_alt_rounded, size: 18),
               label: Text('view_received_quotations'.tr(context)),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF2563EB),
+                backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
                 padding: EdgeInsets.symmetric(vertical: 12),
                 shape: RoundedRectangleBorder(

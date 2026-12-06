@@ -1,14 +1,15 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import {
-  Sparkles, TrendingUp, Users, HardHat, ClipboardList, IndianRupee,
+  TrendingUp, Users, HardHat, ClipboardList, IndianRupee,
   Search, BarChart3, Download, RotateCw, AlertTriangle, CheckCircle2,
-  Info, Brain, Zap, Activity
+  Info, Brain, Zap, Activity, Star,
 } from 'lucide-react';
 import {
   AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, Legend
 } from 'recharts';
+import ChartTooltip, { CHART_CURSOR } from '../../components/charts/ChartTooltip';
 import { aiAnalytics } from '../../services/aiService';
 import PageContainer from '../../components/layout/PageContainer';
 import StatCard from '../../components/cards/StatCard';
@@ -23,22 +24,22 @@ const TABS = [
   { id: 'pricing', label: 'Pricing', icon: IndianRupee },
 ];
 
-const CHART_COLORS = ['#6366F1', '#2563EB', '#10B981', '#F59E0B', '#3B82F6', '#8B5CF6'];
+const CHART_COLORS = ['#0B5CFF', '#2FA8FF', '#222222', '#9B9B9B', '#6366F1', '#10B981'];
 
 function InsightCard({ insight }) {
   const config = {
-    positive: { bg: 'bg-[#D1FAE5]', border: 'border-[#6EE7B7]', text: 'text-[#065F46]', icon: CheckCircle2, iconColor: 'text-[#059669]' },
-    negative: { bg: 'bg-[#FEE2E2]', border: 'border-[#FCA5A5]', text: 'text-[#7F1D1D]', icon: AlertTriangle, iconColor: 'text-[#EF4444]' },
-    neutral:  { bg: 'bg-[#EFF6FF]', border: 'border-[#BFDBFE]', text: 'text-[#1E3A5F]', icon: Info, iconColor: 'text-[#2563EB]' },
+    positive: { bg: 'bg-success-surface', border: 'border-success-border', text: 'text-success-deep', icon: CheckCircle2, iconColor: 'text-success' },
+    negative: { bg: 'bg-danger-surface', border: 'border-danger-border', text: 'text-danger-deep', icon: AlertTriangle, iconColor: 'text-danger' },
+    neutral:  { bg: 'bg-primary-surface', border: 'border-primary-border', text: 'text-[#1E3A5F]', icon: Info, iconColor: 'text-primary' },
   }[insight.sentiment] || {};
   const Icon = config.icon;
 
   return (
-    <div className={`flex items-start gap-3 p-4 rounded-2xl border ${config.bg} ${config.border}`}>
+    <div className={`flex items-start gap-3 p-4 rounded-xl border ${config.bg} ${config.border}`}>
       <Icon className={`w-5 h-5 shrink-0 mt-0.5 ${config.iconColor}`} />
       <div>
         <p className={`text-xs font-semibold ${config.text}`}>{insight.insight}</p>
-        <p className="text-[10px] text-[#64748B] mt-0.5 capitalize font-medium">{insight.metric_type}</p>
+        <p className="text-[11px] text-n500 mt-0.5 capitalize font-medium">{insight.metric_type}</p>
       </div>
     </div>
   );
@@ -74,7 +75,7 @@ function OverviewTab() {
   if (statsLoading) return <div className="space-y-4"><CardSkeleton count={4} /><ChartSkeleton /></div>;
 
   if (!stats) return (
-    <div className="bg-[#FEF2F2] border border-[#FECACA] rounded-2xl p-6 text-center text-[#991B1B] text-sm font-medium">
+    <div className="bg-danger-surface border border-danger-border rounded-xl p-6 text-center text-danger-deep text-sm font-medium">
       Could not load dashboard stats. Ensure the AI microservice is running.
     </div>
   );
@@ -83,36 +84,36 @@ function OverviewTab() {
     <div className="space-y-6">
       {/* KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard title="Today's Bookings" value={stats.today_bookings} icon={ClipboardList} iconBg="bg-[#EFF6FF]" iconColor="text-[#2563EB]" description="Live count" />
-        <StatCard title="Today's Revenue" value={`₹${stats.today_revenue?.toLocaleString('en-IN') || 0}`} icon={IndianRupee} iconBg="bg-[#D1FAE5]" iconColor="text-[#059669]" description="Completed bookings" />
-        <StatCard title="Online Workers" value={stats.online_workers} icon={HardHat} iconBg="bg-[#F5F3FF]" iconColor="text-[#7C3AED]" description={`${stats.active_workers} total active`} />
-        <StatCard title="Avg. Rating" value={`${stats.average_rating} ★`} icon={Sparkles} iconBg="bg-[#FEF3C7]" iconColor="text-[#D97706]" description="Platform-wide" />
+        <StatCard title="Today's Bookings" value={stats.today_bookings} icon={ClipboardList} iconBg="bg-primary-surface" iconColor="text-primary" description="Live count" />
+        <StatCard title="Today's Revenue" value={`₹${stats.today_revenue?.toLocaleString('en-IN') || 0}`} icon={IndianRupee} iconBg="bg-success-surface" iconColor="text-success" description="Completed bookings" />
+        <StatCard title="Online Workers" value={stats.online_workers} icon={HardHat} iconBg="bg-ai-surface" iconColor="text-ai" description={`${stats.active_workers} total active`} />
+        <StatCard title="Avg. Rating" value={stats.average_rating} icon={Star} iconBg="bg-warning-surface" iconColor="text-warning" description="Platform-wide" />
       </div>
 
       {/* Secondary stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard title="Completed Jobs" value={stats.completed_jobs} icon={CheckCircle2} iconBg="bg-[#D1FAE5]" iconColor="text-[#059669]" />
-        <StatCard title="Pending Jobs" value={stats.pending_jobs} icon={Activity} iconBg="bg-[#FEF3C7]" iconColor="text-[#D97706]" />
-        <StatCard title="Top Service" value={stats.top_service} icon={Zap} iconBg="bg-[#F5F3FF]" iconColor="text-[#7C3AED]" />
-        <StatCard title="Avg. Quote" value={`₹${stats.average_price?.toLocaleString('en-IN') || 0}`} icon={IndianRupee} iconBg="bg-[#EFF6FF]" iconColor="text-[#2563EB]" />
+        <StatCard title="Completed Jobs" value={stats.completed_jobs} icon={CheckCircle2} iconBg="bg-success-surface" iconColor="text-success" />
+        <StatCard title="Pending Jobs" value={stats.pending_jobs} icon={Activity} iconBg="bg-warning-surface" iconColor="text-warning" />
+        <StatCard title="Top Service" value={stats.top_service} icon={Zap} iconBg="bg-ai-surface" iconColor="text-ai" />
+        <StatCard title="Avg. Quote" value={`₹${stats.average_price?.toLocaleString('en-IN') || 0}`} icon={IndianRupee} iconBg="bg-primary-surface" iconColor="text-primary" />
       </div>
 
       {/* Insights */}
-      <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5">
+      <div className="bg-white rounded-xl border border-n200 p-5">
         <div className="flex items-center gap-2 mb-4">
-          <Brain className="w-5 h-5 text-[#7C3AED]" />
-          <h3 className="text-sm font-bold text-[#0F172A]">AI-Generated Business Insights</h3>
-          <span className="text-[10px] font-bold text-[#7C3AED] bg-[#F5F3FF] px-2 py-0.5 rounded-full">Rule-Based</span>
+          <Brain className="w-5 h-5 text-ai" />
+          <h3 className="text-sm font-bold text-n900">AI-Generated Business Insights</h3>
+          <span className="text-[11px] font-bold text-ai bg-ai-surface px-2 py-0.5 rounded-full">Rule-Based</span>
         </div>
         {insightsLoading ? (
           <div className="space-y-2">
-            {[1, 2, 3].map(i => <div key={i} className="h-12 bg-[#F1F5F9] rounded-xl animate-pulse" />)}
+            {[1, 2, 3].map(i => <div key={i} className="h-12 bg-n100 rounded-xl animate-pulse" />)}
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {(insights || []).map((ins, i) => <InsightCard key={i} insight={ins} />)}
             {(!insights || insights.length === 0) && (
-              <p className="text-xs text-[#94A3B8] col-span-2 text-center py-4">No insights available yet.</p>
+              <p className="text-xs text-n400 col-span-2 text-center py-4">No insights available yet.</p>
             )}
           </div>
         )}
@@ -126,7 +127,7 @@ function BookingsTab() {
   const { data, loading, error } = useAIData(aiAnalytics.bookings);
 
   if (loading) return <div className="space-y-4"><CardSkeleton count={4} /><ChartSkeleton /></div>;
-  if (error || !data) return <div className="text-center py-10 text-xs text-[#94A3B8]">Could not load booking analytics.</div>;
+  if (error || !data) return <div className="text-center py-10 text-xs text-n400">Could not load booking analytics.</div>;
 
   const statusData = [
     { name: 'Completed', value: data.completed_bookings },
@@ -142,49 +143,49 @@ function BookingsTab() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard title="Total Bookings" value={data.total_bookings} icon={ClipboardList} iconBg="bg-[#EFF6FF]" iconColor="text-[#2563EB]" />
-        <StatCard title="Completed" value={data.completed_bookings} icon={CheckCircle2} iconBg="bg-[#D1FAE5]" iconColor="text-[#059669]" />
-        <StatCard title="Pending" value={data.pending_bookings} icon={Activity} iconBg="bg-[#FEF3C7]" iconColor="text-[#D97706]" />
-        <StatCard title="Avg. Completion" value={`${data.average_completion_time_hours}h`} icon={Zap} iconBg="bg-[#F5F3FF]" iconColor="text-[#7C3AED]" description="Average time" />
+        <StatCard title="Total Bookings" value={data.total_bookings} icon={ClipboardList} iconBg="bg-primary-surface" iconColor="text-primary" />
+        <StatCard title="Completed" value={data.completed_bookings} icon={CheckCircle2} iconBg="bg-success-surface" iconColor="text-success" />
+        <StatCard title="Pending" value={data.pending_bookings} icon={Activity} iconBg="bg-warning-surface" iconColor="text-warning" />
+        <StatCard title="Avg. Completion" value={`${data.average_completion_time_hours}h`} icon={Zap} iconBg="bg-ai-surface" iconColor="text-ai" description="Average time" />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Trend Chart */}
-        <div className="lg:col-span-2 bg-white rounded-2xl border border-[#E2E8F0] p-5">
-          <h3 className="text-sm font-bold text-[#0F172A] mb-4">Booking Trend (Last 30 Days)</h3>
+        <div className="lg:col-span-2 bg-white rounded-xl border border-n200 p-5">
+          <h3 className="text-sm font-bold text-n900 mb-4">Booking Trend (Last 30 Days)</h3>
           <ResponsiveContainer width="100%" height={220}>
             <AreaChart data={chartData}>
               <defs>
                 <linearGradient id="colorBookings" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#7C3AED" stopOpacity={0.2} />
-                  <stop offset="95%" stopColor="#7C3AED" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#6366F1" stopOpacity={0.14} />
+                  <stop offset="95%" stopColor="#6366F1" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" />
-              <XAxis dataKey="date" tick={{ fontSize: 9, fill: '#94A3B8' }} />
-              <YAxis tick={{ fontSize: 9, fill: '#94A3B8' }} />
-              <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #E2E8F0', fontSize: 11 }} />
-              <Area type="monotone" dataKey="bookings" stroke="#7C3AED" fill="url(#colorBookings)" strokeWidth={2} />
+              <CartesianGrid vertical={false} stroke="#EFEFEF" />
+              <XAxis dataKey="date" tick={{ fontSize: 9, fill: '#9B9B9B' }} />
+              <YAxis tick={{ fontSize: 9, fill: '#9B9B9B' }} />
+              <Tooltip content={<ChartTooltip />} cursor={CHART_CURSOR} />
+              <Area type="monotone" dataKey="bookings" stroke="#6366F1" fill="url(#colorBookings)" strokeWidth={2} />
             </AreaChart>
           </ResponsiveContainer>
         </div>
 
         {/* Status Pie */}
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5">
-          <h3 className="text-sm font-bold text-[#0F172A] mb-4">Status Breakdown</h3>
+        <div className="bg-white rounded-xl border border-n200 p-5">
+          <h3 className="text-sm font-bold text-n900 mb-4">Status Breakdown</h3>
           <ResponsiveContainer width="100%" height={180}>
             <PieChart>
               <Pie data={statusData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={70} paddingAngle={3}>
                 {statusData.map((_, i) => <Cell key={i} fill={CHART_COLORS[i]} />)}
               </Pie>
-              <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #E2E8F0', fontSize: 11 }} />
+              <Tooltip content={<ChartTooltip />} cursor={CHART_CURSOR} />
             </PieChart>
           </ResponsiveContainer>
           <div className="flex flex-wrap gap-x-4 gap-y-1 justify-center mt-2">
             {statusData.map((s, i) => (
               <div key={i} className="flex items-center gap-1.5">
                 <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: CHART_COLORS[i] }} />
-                <span className="text-[9px] text-[#64748B] font-medium">{s.name}</span>
+                <span className="text-[11px] text-n500 font-medium">{s.name}</span>
               </div>
             ))}
           </div>
@@ -198,7 +199,7 @@ function BookingsTab() {
 function WorkersTab() {
   const { data, loading } = useAIData(aiAnalytics.workers);
   if (loading) return <div className="space-y-4"><CardSkeleton count={4} /><ChartSkeleton /></div>;
-  if (!data) return <div className="text-center py-10 text-xs text-[#94A3B8]">Could not load worker analytics.</div>;
+  if (!data) return <div className="text-center py-10 text-xs text-n400">Could not load worker analytics.</div>;
 
   const statusLabels = data.status_distribution?.labels || [];
   const statusValues = data.status_distribution?.datasets?.[0]?.data || [];
@@ -213,21 +214,21 @@ function WorkersTab() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard title="Total Workers" value={data.total_workers} icon={HardHat} iconBg="bg-[#F5F3FF]" iconColor="text-[#7C3AED]" />
-        <StatCard title="Verified" value={data.verified_workers} icon={CheckCircle2} iconBg="bg-[#D1FAE5]" iconColor="text-[#059669]" />
-        <StatCard title="Available Now" value={data.available_workers} icon={Zap} iconBg="bg-[#EFF6FF]" iconColor="text-[#2563EB]" />
-        <StatCard title="Avg. Rating" value={`${data.average_rating} ★`} icon={Sparkles} iconBg="bg-[#FEF3C7]" iconColor="text-[#D97706]" />
+        <StatCard title="Total Workers" value={data.total_workers} icon={HardHat} iconBg="bg-ai-surface" iconColor="text-ai" />
+        <StatCard title="Verified" value={data.verified_workers} icon={CheckCircle2} iconBg="bg-success-surface" iconColor="text-success" />
+        <StatCard title="Available Now" value={data.available_workers} icon={Zap} iconBg="bg-primary-surface" iconColor="text-primary" />
+        <StatCard title="Avg. Rating" value={data.average_rating} icon={Star} iconBg="bg-warning-surface" iconColor="text-warning" />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5">
-          <h3 className="text-sm font-bold text-[#0F172A] mb-4">Worker Status Distribution</h3>
+        <div className="bg-white rounded-xl border border-n200 p-5">
+          <h3 className="text-sm font-bold text-n900 mb-4">Worker Status Distribution</h3>
           <ResponsiveContainer width="100%" height={220}>
             <BarChart data={statusData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" />
-              <XAxis dataKey="name" tick={{ fontSize: 9, fill: '#94A3B8' }} />
-              <YAxis tick={{ fontSize: 9, fill: '#94A3B8' }} />
-              <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #E2E8F0', fontSize: 11 }} />
+              <CartesianGrid vertical={false} stroke="#EFEFEF" />
+              <XAxis dataKey="name" tick={{ fontSize: 9, fill: '#9B9B9B' }} />
+              <YAxis tick={{ fontSize: 9, fill: '#9B9B9B' }} />
+              <Tooltip content={<ChartTooltip />} cursor={CHART_CURSOR} />
               <Bar dataKey="value" radius={[6, 6, 0, 0]}>
                 {statusData.map((_, i) => <Cell key={i} fill={CHART_COLORS[i]} />)}
               </Bar>
@@ -235,14 +236,14 @@ function WorkersTab() {
           </ResponsiveContainer>
         </div>
 
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5">
-          <h3 className="text-sm font-bold text-[#0F172A] mb-4">Performance Rates (%)</h3>
+        <div className="bg-white rounded-xl border border-n200 p-5">
+          <h3 className="text-sm font-bold text-n900 mb-4">Performance Rates (%)</h3>
           <ResponsiveContainer width="100%" height={220}>
             <BarChart data={perfData} layout="vertical">
-              <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" />
-              <XAxis type="number" tick={{ fontSize: 9, fill: '#94A3B8' }} domain={[0, 100]} />
-              <YAxis type="category" dataKey="name" tick={{ fontSize: 9, fill: '#64748B' }} width={110} />
-              <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #E2E8F0', fontSize: 11 }} />
+              <CartesianGrid vertical={false} stroke="#EFEFEF" />
+              <XAxis type="number" tick={{ fontSize: 9, fill: '#9B9B9B' }} domain={[0, 100]} />
+              <YAxis type="category" dataKey="name" tick={{ fontSize: 9, fill: '#6A6A6A' }} width={110} />
+              <Tooltip content={<ChartTooltip />} cursor={CHART_CURSOR} />
               <Bar dataKey="value" radius={[0, 6, 6, 0]}>
                 {perfData.map((_, i) => <Cell key={i} fill={CHART_COLORS[i]} />)}
               </Bar>
@@ -269,31 +270,31 @@ function ServicesSearchTab() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Category Distribution */}
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5">
-          <h3 className="text-sm font-bold text-[#0F172A] mb-4">Category Distribution</h3>
+        <div className="bg-white rounded-xl border border-n200 p-5">
+          <h3 className="text-sm font-bold text-n900 mb-4">Category Distribution</h3>
           <ResponsiveContainer width="100%" height={220}>
             <PieChart>
               <Pie data={catData} dataKey="count" nameKey="name" cx="50%" cy="50%" outerRadius={80} paddingAngle={3}>
                 {catData.map((_, i) => <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />)}
               </Pie>
-              <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #E2E8F0', fontSize: 11 }} />
+              <Tooltip content={<ChartTooltip />} cursor={CHART_CURSOR} />
             </PieChart>
           </ResponsiveContainer>
         </div>
 
         {/* Most Requested Services */}
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5">
-          <h3 className="text-sm font-bold text-[#0F172A] mb-4">Most Requested Services</h3>
+        <div className="bg-white rounded-xl border border-n200 p-5">
+          <h3 className="text-sm font-bold text-n900 mb-4">Most Requested Services</h3>
           <div className="space-y-2">
             {(services?.most_requested_services || []).map((s, i) => (
               <div key={i} className="flex items-center gap-3">
-                <span className="text-[10px] font-black text-[#94A3B8] w-5 text-right">{i + 1}</span>
+                <span className="text-[11px] font-bold text-n400 w-5 text-right">{i + 1}</span>
                 <div className="flex-1">
                   <div className="flex justify-between mb-1">
-                    <span className="text-[11px] font-semibold text-[#0F172A]">{s.service_name || s.name}</span>
-                    <span className="text-[10px] font-bold text-[#7C3AED]">{s.request_count || s.count}</span>
+                    <span className="text-[11px] font-semibold text-n900">{s.service_name || s.name}</span>
+                    <span className="text-[11px] font-bold text-ai">{s.request_count || s.count}</span>
                   </div>
-                  <div className="h-1.5 bg-[#F1F5F9] rounded-full overflow-hidden">
+                  <div className="h-1.5 bg-n100 rounded-full overflow-hidden">
                     <div
                       className="h-full rounded-full"
                       style={{
@@ -306,32 +307,32 @@ function ServicesSearchTab() {
               </div>
             ))}
             {(!services?.most_requested_services || services.most_requested_services.length === 0) && (
-              <p className="text-xs text-[#94A3B8] text-center py-4">No service data yet.</p>
+              <p className="text-xs text-n400 text-center py-4">No service data yet.</p>
             )}
           </div>
         </div>
       </div>
 
       {/* Search Analytics */}
-      <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5">
+      <div className="bg-white rounded-xl border border-n200 p-5">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-sm font-bold text-[#0F172A]">AI Search Analytics</h3>
-          <div className="flex items-center gap-4 text-xs text-[#64748B]">
-            <span>Total: <span className="font-bold text-[#0F172A]">{search?.total_searches || 0}</span></span>
-            <span>Success Rate: <span className="font-bold text-[#059669]">{search?.success_rate || 0}%</span></span>
+          <h3 className="text-sm font-bold text-n900">AI Search Analytics</h3>
+          <div className="flex items-center gap-4 text-xs text-n500">
+            <span>Total: <span className="font-bold text-n900">{search?.total_searches || 0}</span></span>
+            <span>Success Rate: <span className="font-bold text-success">{search?.success_rate || 0}%</span></span>
           </div>
         </div>
         <div>
-          <p className="text-[10px] font-bold text-[#94A3B8] uppercase tracking-wider mb-2">Trending Queries</p>
+          <p className="text-[11px] font-bold text-n400 mb-2">Trending Queries</p>
           <div className="flex flex-wrap gap-2">
             {(search?.trending_searches || []).map((q, i) => (
-              <span key={i} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F5F3FF] text-[#7C3AED] text-[11px] font-semibold">
+              <span key={i} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ai-surface text-ai text-[11px] font-semibold">
                 <TrendingUp className="w-3 h-3" />
                 {q}
               </span>
             ))}
             {(!search?.trending_searches || search.trending_searches.length === 0) && (
-              <p className="text-xs text-[#94A3B8]">No trending searches yet.</p>
+              <p className="text-xs text-n400">No trending searches yet.</p>
             )}
           </div>
         </div>
@@ -344,7 +345,7 @@ function ServicesSearchTab() {
 function PricingTab() {
   const { data, loading } = useAIData(aiAnalytics.pricing);
   if (loading) return <div className="space-y-4"><CardSkeleton count={4} /><ChartSkeleton /></div>;
-  if (!data) return <div className="text-center py-10 text-xs text-[#94A3B8]">Could not load pricing analytics.</div>;
+  if (!data) return <div className="text-center py-10 text-xs text-n400">Could not load pricing analytics.</div>;
 
   const distLabels = data.price_distribution?.labels || [];
   const distValues = data.price_distribution?.datasets?.[0]?.data || [];
@@ -353,21 +354,21 @@ function PricingTab() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard title="Avg. Quote" value={`₹${data.average_quote?.toLocaleString('en-IN') || 0}`} icon={IndianRupee} iconBg="bg-[#EFF6FF]" iconColor="text-[#2563EB]" />
-        <StatCard title="Min Quote" value={`₹${data.minimum_quote?.toLocaleString('en-IN') || 0}`} icon={IndianRupee} iconBg="bg-[#D1FAE5]" iconColor="text-[#059669]" />
-        <StatCard title="Max Quote" value={`₹${data.maximum_quote?.toLocaleString('en-IN') || 0}`} icon={IndianRupee} iconBg="bg-[#FEE2E2]" iconColor="text-[#EF4444]" />
-        <StatCard title="Std. Deviation" value={`₹${data.price_variance?.toFixed(0) || 0}`} icon={Activity} iconBg="bg-[#FEF3C7]" iconColor="text-[#D97706]" description="Price variance" />
+        <StatCard title="Avg. Quote" value={`₹${data.average_quote?.toLocaleString('en-IN') || 0}`} icon={IndianRupee} iconBg="bg-primary-surface" iconColor="text-primary" />
+        <StatCard title="Min Quote" value={`₹${data.minimum_quote?.toLocaleString('en-IN') || 0}`} icon={IndianRupee} iconBg="bg-success-surface" iconColor="text-success" />
+        <StatCard title="Max Quote" value={`₹${data.maximum_quote?.toLocaleString('en-IN') || 0}`} icon={IndianRupee} iconBg="bg-danger-surface" iconColor="text-danger" />
+        <StatCard title="Std. Deviation" value={`₹${data.price_variance?.toFixed(0) || 0}`} icon={Activity} iconBg="bg-warning-surface" iconColor="text-warning" description="Price variance" />
       </div>
 
-      <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5">
-        <h3 className="text-sm font-bold text-[#0F172A] mb-4">Quote Price Distribution</h3>
+      <div className="bg-white rounded-xl border border-n200 p-5">
+        <h3 className="text-sm font-bold text-n900 mb-4">Quote Price Distribution</h3>
         <ResponsiveContainer width="100%" height={240}>
           <BarChart data={distData}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" />
-            <XAxis dataKey="range" tick={{ fontSize: 9, fill: '#94A3B8' }} />
-            <YAxis tick={{ fontSize: 9, fill: '#94A3B8' }} />
-            <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #E2E8F0', fontSize: 11 }} />
-            <Bar dataKey="count" fill="#7C3AED" radius={[6, 6, 0, 0]} />
+            <CartesianGrid vertical={false} stroke="#EFEFEF" />
+            <XAxis dataKey="range" tick={{ fontSize: 9, fill: '#9B9B9B' }} />
+            <YAxis tick={{ fontSize: 9, fill: '#9B9B9B' }} />
+            <Tooltip content={<ChartTooltip />} cursor={CHART_CURSOR} />
+            <Bar dataKey="count" fill="#6366F1" radius={[6, 6, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>
@@ -407,14 +408,14 @@ export default function AIDashboard() {
       subtitle="Live analytics and business intelligence powered by the KaamSetu AI Platform."
       action={
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F5F3FF] text-[#7C3AED] text-[10px] font-bold">
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-ai-surface text-ai text-[11px] font-bold">
             <Brain className="w-3.5 h-3.5" />
             Phase 5.6 Live
           </div>
           <button
             onClick={handleExport}
             disabled={isExporting}
-            className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#7C3AED] text-white text-xs font-bold hover:bg-[#6D28D9] disabled:opacity-60 transition-all"
+            className="flex items-center gap-2 px-3 py-2 rounded-xl bg-ai text-white text-xs font-bold hover:bg-ai-dark disabled:opacity-60 transition-all"
           >
             {isExporting ? <RotateCw className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
             Export Dataset
@@ -423,15 +424,15 @@ export default function AIDashboard() {
       }
     >
       {/* Tab bar */}
-      <div className="flex gap-1 bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-1 mb-6 overflow-x-auto">
+      <div className="flex gap-1 bg-n50 border border-n200 rounded-xl p-1 mb-6 overflow-x-auto">
         {TABS.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
             onClick={() => setActiveTab(id)}
             className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
               activeTab === id
-                ? 'bg-white text-[#7C3AED] shadow-sm border border-[#E2E8F0]'
-                : 'text-[#64748B] hover:text-[#0F172A] hover:bg-white/60'
+                ? 'bg-white text-ai shadow-sm border border-n200'
+                : 'text-n500 hover:text-n900 hover:bg-white/60'
             }`}
           >
             <Icon className="w-3.5 h-3.5" />

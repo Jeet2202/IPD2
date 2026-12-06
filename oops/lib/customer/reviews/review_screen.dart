@@ -1,6 +1,8 @@
 // File:
 // lib/customer/reviews/review_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/app_translations.dart';
 
@@ -36,14 +38,14 @@ class _ReviewScreenState extends State<ReviewScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('rate_review'.tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
       ),
@@ -60,24 +62,24 @@ class _ReviewScreenState extends State<ReviewScreen> {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: Row(
                   children: [
                     Container(
                       width: 56,
                       height: 56,
-                      decoration: BoxDecoration(color: Color(0xFFDBEAFE), shape: BoxShape.circle),
-                      child: Icon(Icons.person_rounded, size: 36, color: Color(0xFF2563EB)),
+                      decoration: BoxDecoration(color: AppColors.primaryTint, shape: BoxShape.circle),
+                      child: Icon(LucideIcons.user, size: 36, color: AppColors.primary),
                     ),
                     SizedBox(width: 14),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('ramesh_kumar'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                          Text('ramesh_kumar'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                           SizedBox(height: 2),
-                          Text('senior_electrician_switchboard_repair'.tr(context), style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+                          Text('senior_electrician_switchboard_repair'.tr(context), style: TextStyle(fontSize: 12, color: AppColors.slate500)),
                         ],
                       ),
                     ),
@@ -89,7 +91,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
 
               // ── Interactive Star Rating Bar ──────────────────────────
               Text('how_was_your_overall_experience'.tr(context),
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900),
               ),
               SizedBox(height: 14),
 
@@ -104,7 +106,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                       child: Icon(
                         Icons.star_rounded,
                         size: 42,
-                        color: starValue <= _selectedRating ? const Color(0xFFFBBF24) : const Color(0xFFE2E8F0),
+                        color: starValue <= _selectedRating ? AppColors.starRating : AppColors.slate200,
                       ),
                     ),
                   );
@@ -114,7 +116,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
               SizedBox(height: 8),
               Text(
                 _getRatingLabel(_selectedRating),
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF2563EB)),
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary),
               ),
 
               SizedBox(height: 28),
@@ -123,7 +125,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
               Align(
                 alignment: Alignment.centerLeft,
                 child: Text('what_did_you_like_the'.tr(context),
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900),
                 ),
               ),
               SizedBox(height: 12),
@@ -139,11 +141,11 @@ class _ReviewScreenState extends State<ReviewScreen> {
                     labelStyle: TextStyle(
                       fontSize: 12,
                       fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                      color: isSelected ? Colors.white : const Color(0xFF334155),
-                    ),                    selectedColor: const Color(0xFF2563EB),
+                      color: isSelected ? Colors.white : AppColors.slate700,
+                    ),                    selectedColor: AppColors.primary,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      side: BorderSide(color: isSelected ? const Color(0xFF2563EB) : const Color(0xFFCBD5E1)),
+                      borderRadius: BorderRadius.circular(12),
+                      side: BorderSide(color: isSelected ? AppColors.primary : AppColors.slate300),
                     ),
                     onSelected: (selected) {
                       setState(() {
@@ -164,7 +166,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
               Align(
                 alignment: Alignment.centerLeft,
                 child: Text('write_your_detailed_review'.tr(context),
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900),
                 ),
               ),
               SizedBox(height: 8),
@@ -172,17 +174,22 @@ class _ReviewScreenState extends State<ReviewScreen> {
               Container(
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: const Color(0xFFCBD5E1)),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: AppColors.slate300),
                 ),
                 child: TextField(
                   controller: _commentController,
                   maxLines: 4,
-                  style: TextStyle(fontSize: 14, color: Color(0xFF0F172A)),
+                  style: TextStyle(fontSize: 14, color: AppColors.slate900),
                   decoration: const InputDecoration(
                     hintText: 'Share feedback about Ramesh\'s work quality, behavior...',
-                    hintStyle: TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
+                    hintStyle: TextStyle(fontSize: 13, color: AppColors.slate400),
                     border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    errorBorder: InputBorder.none,
+                    disabledBorder: InputBorder.none,
+                    filled: false,
                     contentPadding: EdgeInsets.all(14),
                   ),
                 ),
@@ -196,27 +203,27 @@ class _ReviewScreenState extends State<ReviewScreen> {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('would_you_recommend_ally'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Color(0xFF0F172A))),
+                    Text('would_you_recommend_ally'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                     Row(
                       children: [
                         ChoiceChip(
                           label: Text('yes'.tr(context)),
                           selected: _wouldRecommend,
-                          selectedColor: const Color(0xFFDCFCE7),
-                          labelStyle: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: _wouldRecommend ? const Color(0xFF16A34A) : const Color(0xFF64748B)),
+                          selectedColor: AppColors.green100,
+                          labelStyle: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: _wouldRecommend ? AppColors.green600 : AppColors.slate500),
                           onSelected: (_) => setState(() => _wouldRecommend = true),
                         ),
                         SizedBox(width: 8),
                         ChoiceChip(
                           label: Text('no'.tr(context)),
                           selected: !_wouldRecommend,
-                          selectedColor: const Color(0xFFFEF2F2),
-                          labelStyle: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: !_wouldRecommend ? const Color(0xFFEF4444) : const Color(0xFF64748B)),
+                          selectedColor: AppColors.red50,
+                          labelStyle: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: !_wouldRecommend ? AppColors.error : AppColors.slate500),
                           onSelected: (_) => setState(() => _wouldRecommend = false),
                         ),
                       ],
@@ -234,7 +241,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                 child: ElevatedButton(
                   onPressed: () => Navigator.pop(context),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -254,15 +261,15 @@ class _ReviewScreenState extends State<ReviewScreen> {
   String _getRatingLabel(int rating) {
     switch (rating) {
       case 5:
-        return 'Excellent! 🌟🌟🌟🌟🌟';
+        return 'Excellent';
       case 4:
-        return 'Very Good! 👍';
+        return 'Very good';
       case 3:
-        return 'Average 😐';
+        return 'Average';
       case 2:
-        return 'Poor 👎';
+        return 'Poor';
       default:
-        return 'Very Bad 😡';
+        return 'Very bad';
     }
   }
 }

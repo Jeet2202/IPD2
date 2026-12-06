@@ -1,5 +1,7 @@
 // File: lib/worker/inspection/submission/submission_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../../l10n/app_translations.dart';
 import '../../../../widgets/language_selector_widget.dart';
@@ -15,19 +17,19 @@ class WorkerInspectionSubmissionScreen extends StatelessWidget {
         title: Text(
           'quotation_submitted'.tr(context),
           style: const TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
         ),
         centerTitle: true,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.language_rounded, color: Color(0xFF2563EB)),
+            icon: const Icon(LucideIcons.globe, color: AppColors.primary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
@@ -47,13 +49,13 @@ class WorkerInspectionSubmissionScreen extends StatelessWidget {
                 width: 120,
                 height: 120,
                 decoration: const BoxDecoration(
-                  color: Color(0xFFD1FAE5),
+                  color: AppColors.successSurface,
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
-                  Icons.fact_check_rounded,
+                  LucideIcons.clipboardCheck,
                   size: 64,
-                  color: Color(0xFF10B981),
+                  color: AppColors.success,
                 ),
               ),
 
@@ -65,7 +67,7 @@ class WorkerInspectionSubmissionScreen extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                   letterSpacing: -0.6,
                 ),
               ),
@@ -75,7 +77,7 @@ class WorkerInspectionSubmissionScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 14,
-                  color: Color(0xFF64748B),
+                  color: AppColors.slate500,
                   height: 1.5,
                 ),
               ),
@@ -86,9 +88,9 @@ class WorkerInspectionSubmissionScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF8FAFC),
+                  color: AppColors.slate50,
                   borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -98,7 +100,7 @@ class WorkerInspectionSubmissionScreen extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.slate900,
                       ),
                     ),
                     const SizedBox(height: 14),
@@ -137,7 +139,7 @@ class WorkerInspectionSubmissionScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+                  border: Border.all(color: AppColors.slate100, width: 1.5),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.03),
@@ -150,11 +152,11 @@ class WorkerInspectionSubmissionScreen extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: const BoxDecoration(
-                        color: Color(0xFFEFF6FF),
+                        color: AppColors.primarySurface,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.picture_as_pdf_rounded,
-                          color: Color(0xFF2563EB), size: 24),
+                      child: const Icon(LucideIcons.fileText,
+                          color: AppColors.primary, size: 24),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -166,7 +168,7 @@ class WorkerInspectionSubmissionScreen extends StatelessWidget {
                             style: const TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF0F172A),
+                              color: AppColors.slate900,
                             ),
                           ),
                           const SizedBox(height: 2),
@@ -174,20 +176,20 @@ class WorkerInspectionSubmissionScreen extends StatelessWidget {
                             'submission_pdf_meta'.tr(context),
                             style: const TextStyle(
                               fontSize: 11,
-                              color: Color(0xFF64748B),
+                              color: AppColors.slate500,
                             ),
                           ),
                         ],
                       ),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.download_rounded,
-                          color: Color(0xFF2563EB)),
+                      icon: const Icon(LucideIcons.download,
+                          color: AppColors.primary),
                       onPressed: () {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text('downloading_pdf'.tr(context)),
-                            backgroundColor: const Color(0xFF2563EB),
+                            backgroundColor: AppColors.primary,
                           ),
                         );
                       },
@@ -208,7 +210,7 @@ class WorkerInspectionSubmissionScreen extends StatelessWidget {
                         context, '/worker/dashboard');
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -237,7 +239,7 @@ class WorkerInspectionSubmissionScreen extends StatelessWidget {
                         context, '/worker/inspection/customer-decision');
                   },
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: Color(0xFFCBD5E1), width: 1.5),
+                    side: const BorderSide(color: AppColors.slate300, width: 1.5),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),
@@ -247,7 +249,7 @@ class WorkerInspectionSubmissionScreen extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF475569),
+                      color: AppColors.slate600,
                     ),
                   ),
                 ),
@@ -278,18 +280,18 @@ class WorkerInspectionSubmissionScreen extends StatelessWidget {
               height: 24,
               decoration: BoxDecoration(
                 color: isCompleted
-                    ? const Color(0xFF10B981)
+                    ? AppColors.success
                     : (isInProgress
-                        ? const Color(0xFF2563EB)
-                        : const Color(0xFFE2E8F0)),
+                        ? AppColors.primary
+                        : AppColors.slate200),
                 shape: BoxShape.circle,
               ),
               child: Icon(
-                isCompleted ? Icons.check_rounded : Icons.circle,
+                isCompleted ? LucideIcons.check : Icons.circle,
                 size: 14,
                 color: isCompleted || isInProgress
                     ? Colors.white
-                    : const Color(0xFF94A3B8),
+                    : AppColors.slate400,
               ),
             ),
             if (!isLast)
@@ -297,8 +299,8 @@ class WorkerInspectionSubmissionScreen extends StatelessWidget {
                 width: 2,
                 height: 38,
                 color: isCompleted
-                    ? const Color(0xFF10B981)
-                    : const Color(0xFFE2E8F0),
+                    ? AppColors.success
+                    : AppColors.slate200,
               ),
           ],
         ),
@@ -313,8 +315,8 @@ class WorkerInspectionSubmissionScreen extends StatelessWidget {
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: isCompleted || isInProgress
-                      ? const Color(0xFF0F172A)
-                      : const Color(0xFF94A3B8),
+                      ? AppColors.slate900
+                      : AppColors.slate400,
                 ),
               ),
               const SizedBox(height: 2),
@@ -322,7 +324,7 @@ class WorkerInspectionSubmissionScreen extends StatelessWidget {
                 subtitle,
                 style: const TextStyle(
                   fontSize: 11,
-                  color: Color(0xFF64748B),
+                  color: AppColors.slate500,
                 ),
               ),
               const SizedBox(height: 14),

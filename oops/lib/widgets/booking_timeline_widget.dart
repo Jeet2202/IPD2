@@ -1,6 +1,9 @@
+import '../utils/extensions.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import '../models/booking_model.dart';
 import '../l10n/app_translations.dart';
+import '../app/theme/app_colors.dart';
 
 class BookingTimelineWidget extends StatelessWidget {
   final List<BookingTimelineEventModel> events;
@@ -17,13 +20,13 @@ class BookingTimelineWidget extends StatelessWidget {
     if (events.isEmpty) {
       return Card(
         elevation: 0,
-        color: Colors.grey.shade50,
+        color: AppColors.slate50,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         child: Padding(
           padding: EdgeInsets.all(16.0),
           child: Center(
             child: Text('no_timeline_events_logged_yet'.tr(context),
-              style: TextStyle(color: Colors.grey),
+              style: TextStyle(color: AppColors.slate400),
             ),
           ),
         ),
@@ -40,7 +43,7 @@ class BookingTimelineWidget extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(Icons.history_rounded, color: theme.primaryColor),
+                Icon(LucideIcons.history, color: theme.primaryColor),
                 SizedBox(width: 8),
                 Text('audit_activity_timeline'.tr(context),
                   style: theme.textTheme.titleMedium?.copyWith(
@@ -97,7 +100,7 @@ class BookingTimelineWidget extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: Text(
-                                  event.actorRole.toUpperCase(),
+                                  event.actorRole.humanized,
                                   style: TextStyle(
                                     fontSize: 10,
                                     fontWeight: FontWeight.bold,
@@ -111,14 +114,14 @@ class BookingTimelineWidget extends StatelessWidget {
                             SizedBox(height: 4),
                             Text(
                               event.description!,
-                              style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey.shade700),
+                              style: theme.textTheme.bodySmall?.copyWith(color: AppColors.slate700),
                             ),
                           ],
                           SizedBox(height: 4),
                           Text(
                             _formatTimestamp(event.timestamp),
                             style: theme.textTheme.bodySmall?.copyWith(
-                              color: Colors.grey.shade500,
+                              color: AppColors.slate500,
                               fontSize: 10,
                             ),
                           ),
@@ -138,13 +141,13 @@ class BookingTimelineWidget extends StatelessWidget {
   Color _getRoleColor(String role) {
     switch (role.toLowerCase()) {
       case 'customer':
-        return Colors.blue;
+        return AppColors.primary;
       case 'worker':
-        return Colors.orange.shade800;
+        return AppColors.orange600;
       case 'admin':
-        return Colors.purple;
+        return AppColors.violet600;
       default:
-        return Colors.teal;
+        return AppColors.teal600;
     }
   }
 
@@ -154,22 +157,22 @@ class BookingTimelineWidget extends StatelessWidget {
         return Icons.note_add_rounded;
       case 'assigned':
       case 'accepted':
-        return Icons.person_add_rounded;
+        return LucideIcons.userPlus;
       case 'worker_en_route':
-        return Icons.directions_car_rounded;
+        return LucideIcons.car;
       case 'arrived':
-        return Icons.location_on_rounded;
+        return LucideIcons.mapPin;
       case 'in_progress':
-        return Icons.build_circle_rounded;
+        return LucideIcons.wrench;
       case 'work_completed':
-        return Icons.task_alt_rounded;
+        return LucideIcons.circleCheck;
       case 'customer_confirmed':
       case 'completed':
-        return Icons.verified_rounded;
+        return LucideIcons.badgeCheck;
       case 'cancelled':
-        return Icons.cancel_rounded;
+        return LucideIcons.circleX;
       default:
-        return Icons.event_note_rounded;
+        return LucideIcons.calendarDays;
     }
   }
 

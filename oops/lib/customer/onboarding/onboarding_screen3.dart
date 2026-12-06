@@ -1,5 +1,7 @@
 // File: lib/customer/onboarding/onboarding_screen3.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../app/routes/app_routes.dart';
 import 'onboarding_widgets.dart';
@@ -28,11 +30,7 @@ class OnboardingPage3 extends StatelessWidget {
                       height: 270,
                       width: double.infinity,
                       decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFFEFF6FF), Color(0xFFDBEAFE)],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
+                        color: AppColors.primarySurface,
                         borderRadius: BorderRadius.circular(28),
                       ),
                       child: Stack(
@@ -42,8 +40,8 @@ class OnboardingPage3 extends StatelessWidget {
                             top: 22,
                             right: 24,
                             child: OnboardingFloatingBadge(
-                              icon: Icons.search_rounded,
-                              iconColor: const Color(0xFF2563EB),
+                              icon: LucideIcons.search,
+                              iconColor: AppColors.primary,
                               label: 'Find Issues Fast',
                             ),
                           ),
@@ -51,8 +49,8 @@ class OnboardingPage3 extends StatelessWidget {
                             bottom: 24,
                             left: 24,
                             child: OnboardingFloatingBadge(
-                              icon: Icons.fact_check_rounded,
-                              iconColor: const Color(0xFF10B981),
+                              icon: LucideIcons.clipboardCheck,
+                              iconColor: AppColors.success,
                               label: 'Diagnose First',
                             ),
                           ),
@@ -63,7 +61,7 @@ class OnboardingPage3 extends StatelessWidget {
                               shape: BoxShape.circle,
                               boxShadow: [
                                 BoxShadow(
-                                  color: const Color(0xFF2563EB).withOpacity(0.18),
+                                  color: AppColors.primary.withOpacity(0.18),
                                   blurRadius: 28,
                                   offset: const Offset(0, 10),
                                 ),
@@ -72,7 +70,7 @@ class OnboardingPage3 extends StatelessWidget {
                             child: Icon(
                               Icons.manage_search_rounded,
                               size: 62,
-                              color: Color(0xFF2563EB),
+                              color: AppColors.primary,
                             ),
                           ),
                         ],
@@ -86,7 +84,7 @@ class OnboardingPage3 extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.slate900,
                         letterSpacing: -0.6,
                         height: 1.25,
                       ),
@@ -99,7 +97,7 @@ class OnboardingPage3 extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w400,
-                        color: Color(0xFF64748B),
+                        color: AppColors.slate500,
                         height: 1.6,
                       ),
                     ),

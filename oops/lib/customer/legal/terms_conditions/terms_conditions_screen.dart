@@ -1,6 +1,8 @@
 // File:
 // lib/customer/legal/terms_conditions/terms_conditions_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/app_translations.dart';
 
@@ -29,14 +31,14 @@ class TermsConditionsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('terms_conditions'.tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
       ),
@@ -50,21 +52,21 @@ class TermsConditionsScreen extends StatelessWidget {
               Container(
                 padding: EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEFF6FF),
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: const Color(0xFFBFDBFE)),
+                  color: AppColors.primarySurface,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: AppColors.primaryBorder),
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.gavel_rounded, color: Color(0xFF2563EB)),
+                    Icon(LucideIcons.gavel, color: AppColors.primary),
                     SizedBox(width: 12),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('ally_legal_agreement'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF1E3A8A))),
+                          Text('ally_legal_agreement'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primaryDeep)),
                           SizedBox(height: 2),
-                          Text('last_updated_july_15_2026_2'.tr(context), style: TextStyle(fontSize: 11, color: Color(0xFF1E40AF))),
+                          Text('last_updated_july_15_2026_2'.tr(context), style: TextStyle(fontSize: 11, color: AppColors.primaryDeep)),
                         ],
                       ),
                     ),
@@ -81,13 +83,13 @@ class TermsConditionsScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                      border: Border.all(color: AppColors.slate200),
                     ),
                     child: ExpansionTile(
-                      title: Text(term['title']!, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                      title: Text(term['title']!, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                       childrenPadding: EdgeInsets.fromLTRB(16, 0, 16, 16),
                       children: [
-                        Text(term['body']!, style: TextStyle(fontSize: 13, color: Color(0xFF64748B), height: 1.5)),
+                        Text(term['body']!, style: TextStyle(fontSize: 13, color: AppColors.slate500, height: 1.5)),
                       ],
                     ),
                   );
@@ -101,10 +103,10 @@ class TermsConditionsScreen extends StatelessWidget {
                 height: 52,
                 child: ElevatedButton.icon(
                   onPressed: () => Navigator.pop(context),
-                  icon: Icon(Icons.check_circle_rounded, size: 18),
-                  label: Text('i_agree_accept_terms'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                  icon: Icon(LucideIcons.circleCheck, size: 18),
+                  label: Text('i_agree_accept_terms'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),

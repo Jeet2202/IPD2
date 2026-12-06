@@ -1,5 +1,7 @@
 // File: lib/worker/earnings/payout_history/payout_history_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/app_translations.dart';
 import '../../../widgets/language_selector_widget.dart';
@@ -61,13 +63,13 @@ class _WorkerPayoutHistoryScreenState extends State<WorkerPayoutHistoryScreen>
       appBar: AppBar(
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'earnings'.tr(context),
           style: const TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -75,16 +77,16 @@ class _WorkerPayoutHistoryScreenState extends State<WorkerPayoutHistoryScreen>
         centerTitle: true,
         actions: [
           IconButton(
-            icon: const Icon(Icons.language_rounded, color: Color(0xFF2563EB)),
+            icon: const Icon(LucideIcons.globe, color: AppColors.primary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
         ],
         bottom: TabBar(
           controller: _tabController,
-          labelColor: const Color(0xFF2563EB),
-          unselectedLabelColor: const Color(0xFF64748B),
-          indicatorColor: const Color(0xFF2563EB),
+          labelColor: AppColors.primary,
+          unselectedLabelColor: AppColors.slate500,
+          indicatorColor: AppColors.primary,
           indicatorWeight: 3,
           labelStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
           tabs: [
@@ -111,7 +113,7 @@ class _WorkerPayoutHistoryScreenState extends State<WorkerPayoutHistoryScreen>
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
                     border:
-                        Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+                        Border.all(color: AppColors.slate100, width: 1.5),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withOpacity(0.03),
@@ -130,7 +132,7 @@ class _WorkerPayoutHistoryScreenState extends State<WorkerPayoutHistoryScreen>
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 8, vertical: 3),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFD1FAE5),
+                              color: AppColors.successSurface,
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
@@ -138,7 +140,7 @@ class _WorkerPayoutHistoryScreenState extends State<WorkerPayoutHistoryScreen>
                               style: const TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF10B981),
+                                color: AppColors.success,
                               ),
                             ),
                           ),
@@ -146,8 +148,8 @@ class _WorkerPayoutHistoryScreenState extends State<WorkerPayoutHistoryScreen>
                             pay['amount']!,
                             style: const TextStyle(
                               fontSize: 18,
-                              fontWeight: FontWeight.w900,
-                              color: Color(0xFF0F172A),
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.slate900,
                             ),
                           ),
                         ],
@@ -160,7 +162,7 @@ class _WorkerPayoutHistoryScreenState extends State<WorkerPayoutHistoryScreen>
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF0F172A),
+                          color: AppColors.slate900,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -168,14 +170,14 @@ class _WorkerPayoutHistoryScreenState extends State<WorkerPayoutHistoryScreen>
                         'date_prefix'.tr(context).replaceAll('{}', pay['date'] ?? ''),
                         style: const TextStyle(
                           fontSize: 12,
-                          color: Color(0xFF64748B),
+                          color: AppColors.slate500,
                         ),
                       ),
                       Text(
                         'ref_utr_prefix'.tr(context).replaceAll('{}', pay['utr'] ?? ''),
                         style: const TextStyle(
                           fontSize: 11,
-                          color: Color(0xFF94A3B8),
+                          color: AppColors.slate400,
                         ),
                       ),
 
@@ -189,7 +191,7 @@ class _WorkerPayoutHistoryScreenState extends State<WorkerPayoutHistoryScreen>
                             style: const TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFF2563EB),
+                              color: AppColors.primary,
                             ),
                           ),
                           OutlinedButton.icon(
@@ -197,15 +199,15 @@ class _WorkerPayoutHistoryScreenState extends State<WorkerPayoutHistoryScreen>
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text('downloading_payout_statement'.tr(context)),
-                                  backgroundColor: const Color(0xFF2563EB),
+                                  backgroundColor: AppColors.primary,
                                 ),
                               );
                             },
-                            icon: const Icon(Icons.download_rounded, size: 14),
+                            icon: const Icon(LucideIcons.download, size: 14),
                             label: Text('download_receipt'.tr(context)),
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: const Color(0xFF2563EB),
-                              side: const BorderSide(color: Color(0xFF2563EB)),
+                              foregroundColor: AppColors.primary,
+                              side: const BorderSide(color: AppColors.primary),
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 10, vertical: 6),
                               shape: RoundedRectangleBorder(
@@ -237,14 +239,14 @@ class _WorkerPayoutHistoryScreenState extends State<WorkerPayoutHistoryScreen>
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.check_circle_outline_rounded,
-              size: 54, color: Colors.grey.shade300),
+          Icon(LucideIcons.circleCheck,
+              size: 54, color: AppColors.slate300),
           const SizedBox(height: 12),
           Text(
             msg,
             style: const TextStyle(
               fontSize: 14,
-              color: Color(0xFF64748B),
+              color: AppColors.slate500,
               fontWeight: FontWeight.w500,
             ),
           ),

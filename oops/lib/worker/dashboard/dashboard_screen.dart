@@ -1,5 +1,7 @@
 // File: lib/worker/dashboard/dashboard_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/app_translations.dart';
 import '../../widgets/language_selector_widget.dart';
@@ -27,16 +29,16 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEFF6FF),
+                    color: AppColors.primarySurface,
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: const Color(0xFF2563EB).withOpacity(0.3),
+                      color: AppColors.primary.withOpacity(0.3),
                       width: 2,
                     ),
                   ),
                   child: const Center(
-                    child: Icon(Icons.person_rounded,
-                        color: Color(0xFF2563EB), size: 26),
+                    child: Icon(LucideIcons.user,
+                        color: AppColors.primary, size: 26),
                   ),
                 ),
                 Positioned(
@@ -47,8 +49,8 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                     height: 13,
                     decoration: BoxDecoration(
                       color: _isOnline
-                          ? const Color(0xFF10B981)
-                          : const Color(0xFF94A3B8),
+                          ? AppColors.success
+                          : AppColors.slate400,
                       shape: BoxShape.circle,
                       border: Border.all(color: Colors.white, width: 2),
                     ),
@@ -66,7 +68,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.slate900,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -78,7 +80,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFEFF6FF),
+                          color: AppColors.primarySurface,
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
@@ -86,7 +88,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                           style: const TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF2563EB),
+                            color: AppColors.primary,
                           ),
                         ),
                       ),
@@ -99,7 +101,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.language_rounded, color: Color(0xFF2563EB)),
+            icon: const Icon(LucideIcons.globe, color: AppColors.primary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
@@ -108,7 +110,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
             margin: const EdgeInsets.only(right: 16),
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
-              color: _isOnline ? const Color(0xFFD1FAE5) : const Color(0xFFF1F5F9),
+              color: _isOnline ? AppColors.successSurface : AppColors.slate100,
               borderRadius: BorderRadius.circular(20),
             ),
             child: Row(
@@ -119,15 +121,14 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                     fontSize: 12,
                     fontWeight: FontWeight.w800,
                     color: _isOnline
-                        ? const Color(0xFF10B981)
-                        : const Color(0xFF64748B),
+                        ? AppColors.success
+                        : AppColors.slate500,
                   ),
                 ),
                 const SizedBox(width: 4),
                 Switch(
                   value: _isOnline,
-                  activeColor: const Color(0xFF10B981),
-                  inactiveThumbColor: const Color(0xFF64748B),
+                  inactiveThumbColor: AppColors.slate500,
                   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   onChanged: (val) {
                     setState(() {
@@ -155,11 +156,9 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                       title: 'todays_earnings'.tr(context),
                       value: '₹ 2,450',
                       subtext: 'tips_subtext'.tr(context),
-                      icon: Icons.account_balance_wallet_rounded,
-                      color: const Color(0xFF2563EB),
-                      bgGradient: const LinearGradient(
-                        colors: [Color(0xFF2563EB), Color(0xFF1D4ED8)],
-                      ),
+                      icon: LucideIcons.wallet,
+                      color: AppColors.primary,
+                      bgColor: AppColors.primary,
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -168,11 +167,9 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                       title: 'jobs_completed'.tr(context),
                       value: 'jobs_value_count'.tr(context),
                       subtext: 'target_today'.tr(context),
-                      icon: Icons.check_circle_rounded,
-                      color: const Color(0xFF0EA5E9),
-                      bgGradient: const LinearGradient(
-                        colors: [Color(0xFF0EA5E9), Color(0xFF0284C7)],
-                      ),
+                      icon: LucideIcons.circleCheck,
+                      color: AppColors.accentSky,
+                      bgColor: AppColors.accentSky,
                     ),
                   ),
                 ],
@@ -186,8 +183,8 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                     child: _buildMiniStatCard(
                       title: 'pending_requests'.tr(context),
                       value: 'new_requests_count'.tr(context),
-                      icon: Icons.notifications_active_rounded,
-                      iconColor: const Color(0xFFF59E0B),
+                      icon: LucideIcons.bellRing,
+                      iconColor: AppColors.warning,
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -196,7 +193,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                       title: 'partner_rating'.tr(context),
                       value: '4.9 ★',
                       icon: Icons.star_rounded,
-                      iconColor: const Color(0xFFF59E0B),
+                      iconColor: AppColors.warning,
                     ),
                   ),
                 ],
@@ -210,7 +207,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                 style: const TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                   letterSpacing: -0.4,
                 ),
               ),
@@ -226,44 +223,44 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                 children: [
                   _buildQuickActionItem(
                     label: 'incoming_jobs'.tr(context),
-                    icon: Icons.inbox_rounded,
+                    icon: LucideIcons.inbox,
                     badgeCount: 3,
-                    color: const Color(0xFF2563EB),
+                    color: AppColors.primary,
                     onTap: () =>
                         Navigator.pushNamed(context, '/worker/jobs/incoming'),
                   ),
                   _buildQuickActionItem(
                     label: 'active_jobs'.tr(context),
-                    icon: Icons.engineering_rounded,
+                    icon: LucideIcons.hardHat,
                     badgeCount: 1,
-                    color: const Color(0xFF0EA5E9),
+                    color: AppColors.accentSky,
                     onTap: () =>
                         Navigator.pushNamed(context, '/worker/jobs/active'),
                   ),
                   _buildQuickActionItem(
                     label: 'inspection_jobs'.tr(context),
-                    icon: Icons.fact_check_rounded,
-                    color: const Color(0xFF8B5CF6),
+                    icon: LucideIcons.clipboardCheck,
+                    color: AppColors.violet500,
                     onTap: () =>
                         Navigator.pushNamed(context, '/worker/inspection/request'),
                   ),
                   _buildQuickActionItem(
                     label: 'earnings'.tr(context),
-                    icon: Icons.payments_rounded,
-                    color: const Color(0xFF10B981),
+                    icon: LucideIcons.banknote,
+                    color: AppColors.success,
                     onTap: () =>
                         Navigator.pushReplacementNamed(context, '/worker/earnings/dashboard'),
                   ),
                   _buildQuickActionItem(
                     label: 'availability'.tr(context),
-                    icon: Icons.calendar_month_rounded,
-                    color: const Color(0xFFF59E0B),
+                    icon: LucideIcons.calendarDays,
+                    color: AppColors.warning,
                     onTap: () =>
                         Navigator.pushNamed(context, '/worker/profile/availability'),
                   ),
                   _buildQuickActionItem(
                     label: 'my_wallet'.tr(context),
-                    icon: Icons.account_balance_wallet_rounded,
+                    icon: LucideIcons.wallet,
                     color: const Color(0xFFEC4899),
                     onTap: () =>
                         Navigator.pushNamed(context, '/worker/profile/bank-details'),
@@ -279,7 +276,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+                  border: Border.all(color: AppColors.slate100, width: 1.5),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.04),
@@ -302,7 +299,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                               style: const TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFF0F172A),
+                                color: AppColors.slate900,
                               ),
                             ),
                             const SizedBox(height: 2),
@@ -310,7 +307,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                               'weekly_total_text'.tr(context),
                               style: const TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF64748B),
+                                color: AppColors.slate500,
                               ),
                             ),
                           ],
@@ -319,7 +316,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEFF6FF),
+                            color: AppColors.primarySurface,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
@@ -327,7 +324,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                             style: const TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF2563EB),
+                              color: AppColors.primary,
                             ),
                           ),
                         ),
@@ -360,7 +357,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                 style: const TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                   letterSpacing: -0.4,
                 ),
               ),
@@ -371,8 +368,8 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                 customer: 'Anita Sharma • Saket',
                 amount: '₹ 850',
                 time: '1 hour ago',
-                icon: Icons.check_circle_rounded,
-                iconColor: const Color(0xFF10B981),
+                icon: LucideIcons.circleCheck,
+                iconColor: AppColors.success,
               ),
               const SizedBox(height: 10),
               _buildActivityTile(
@@ -380,8 +377,8 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                 customer: 'SBI A/C ending ...4321',
                 amount: '₹ 3,200',
                 time: 'Yesterday',
-                icon: Icons.account_balance_rounded,
-                iconColor: const Color(0xFF2563EB),
+                icon: LucideIcons.landmark,
+                iconColor: AppColors.primary,
               ),
 
               const SizedBox(height: 24),
@@ -391,8 +388,8 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: 0,
-        selectedItemColor: const Color(0xFF2563EB),
-        unselectedItemColor: const Color(0xFF94A3B8),
+        selectedItemColor: AppColors.primary,
+        unselectedItemColor: AppColors.slate400,
         type: BottomNavigationBarType.fixed,
         elevation: 12,
         onTap: (index) {
@@ -409,23 +406,23 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
         },
         items: [
           BottomNavigationBarItem(
-            icon: const Icon(Icons.dashboard_rounded),
+            icon: const Icon(LucideIcons.layoutDashboard),
             label: 'home'.tr(context),
           ),
           BottomNavigationBarItem(
-            icon: const Icon(Icons.storefront_rounded),
+            icon: const Icon(LucideIcons.store),
             label: 'marketplace'.tr(context),
           ),
           BottomNavigationBarItem(
-            icon: const Icon(Icons.work_history_rounded),
+            icon: const Icon(LucideIcons.briefcase),
             label: 'work'.tr(context),
           ),
           BottomNavigationBarItem(
-            icon: const Icon(Icons.account_balance_wallet_rounded),
+            icon: const Icon(LucideIcons.wallet),
             label: 'earnings'.tr(context),
           ),
           BottomNavigationBarItem(
-            icon: const Icon(Icons.person_rounded),
+            icon: const Icon(LucideIcons.user),
             label: 'profile'.tr(context),
           ),
         ],
@@ -439,13 +436,13 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
     required String subtext,
     required IconData icon,
     required Color color,
-    required Gradient bgGradient,
+    required Color bgColor,
   }) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        gradient: bgGradient,
-        borderRadius: BorderRadius.circular(22),
+        color: bgColor,
+        borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
             color: color.withOpacity(0.25),
@@ -508,8 +505,8 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.slate100, width: 1.5),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.03),
@@ -538,7 +535,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                   style: const TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF64748B),
+                    color: AppColors.slate500,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -549,7 +546,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.slate900,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -575,8 +572,8 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: AppColors.slate100, width: 1.5),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.03),
@@ -608,7 +605,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                   style: const TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF334155),
+                    color: AppColors.slate700,
                   ),
                 ),
               ],
@@ -621,7 +618,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                   padding: const EdgeInsets.symmetric(
                       horizontal: 6, vertical: 2),
                   decoration: const BoxDecoration(
-                    color: Color(0xFFEF4444),
+                    color: AppColors.error,
                     shape: BoxShape.circle,
                   ),
                   child: Text(
@@ -648,7 +645,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
           height: 90 * heightFactor,
           width: 14,
           decoration: BoxDecoration(
-            color: isHigh ? const Color(0xFF2563EB) : const Color(0xFF93C5FD),
+            color: isHigh ? AppColors.primary : AppColors.blue300,
             borderRadius: BorderRadius.circular(6),
           ),
         ),
@@ -658,7 +655,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
           style: TextStyle(
             fontSize: 11,
             fontWeight: isHigh ? FontWeight.w700 : FontWeight.w500,
-            color: isHigh ? const Color(0xFF2563EB) : const Color(0xFF64748B),
+            color: isHigh ? AppColors.primary : AppColors.slate500,
           ),
         ),
       ],
@@ -678,7 +675,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+        border: Border.all(color: AppColors.slate100, width: 1.5),
       ),
       child: Row(
         children: [
@@ -700,7 +697,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.slate900,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -708,7 +705,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                   customer,
                   style: const TextStyle(
                     fontSize: 11,
-                    color: Color(0xFF64748B),
+                    color: AppColors.slate500,
                   ),
                 ),
               ],
@@ -722,7 +719,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF10B981),
+                  color: AppColors.success,
                 ),
               ),
               const SizedBox(height: 2),
@@ -730,7 +727,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                 time,
                 style: const TextStyle(
                   fontSize: 10,
-                  color: Color(0xFF94A3B8),
+                  color: AppColors.slate400,
                 ),
               ),
             ],

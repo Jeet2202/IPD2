@@ -1,6 +1,8 @@
 // File:
 // lib/customer/normal_booking/live_tracking/live_tracking_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../l10n/app_translations.dart';
@@ -15,7 +17,7 @@ class LiveTrackingScreen extends StatelessWidget {
           // ── Map Canvas Placeholder ──────────────────────────────────
           Positioned.fill(
             child: Container(
-              color: const Color(0xFFE2E8F0),
+              color: AppColors.slate200,
               child: Stack(
                 children: [
                   Positioned.fill(child: CustomPaint(painter: _TrackingMapPainter())),
@@ -34,7 +36,7 @@ class LiveTrackingScreen extends StatelessWidget {
                             BoxShadow(color: Colors.black.withOpacity(0.12), blurRadius: 10),
                           ],
                         ),
-                        child: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A), size: 20),
+                        child: Icon(LucideIcons.arrowLeft, color: AppColors.slate900, size: 20),
                       ),
                     ),
                   ),
@@ -53,9 +55,9 @@ class LiveTrackingScreen extends StatelessWidget {
                       ),
                       child: Row(
                         children: [
-                          Icon(Icons.directions_bike_rounded, size: 16, color: Color(0xFF2563EB)),
+                          Icon(LucideIcons.bike, size: 16, color: AppColors.primary),
                           SizedBox(width: 6),
-                          Text('18_km_away'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF0F172A))),
+                          Text('18_km_away'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                         ],
                       ),
                     ),
@@ -89,7 +91,7 @@ class LiveTrackingScreen extends StatelessWidget {
                       width: 36,
                       height: 4,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFCBD5E1),
+                        color: AppColors.slate300,
                         borderRadius: BorderRadius.circular(2),
                       ),
                     ),
@@ -103,21 +105,21 @@ class LiveTrackingScreen extends StatelessWidget {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('ramesh_is_on_the_way'.tr(context), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                          Text('ramesh_is_on_the_way'.tr(context), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900)),
                           SizedBox(height: 2),
-                          Text('est_arrival_in_12_minutes'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF2563EB))),
+                          Text('est_arrival_in_12_minutes'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.primary)),
                         ],
                       ),
                       Container(
                         padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                        decoration: BoxDecoration(color: const Color(0xFFDCFCE7), borderRadius: BorderRadius.circular(10)),
-                        child: Text('on_time'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Color(0xFF16A34A))),
+                        decoration: BoxDecoration(color: AppColors.green100, borderRadius: BorderRadius.circular(10)),
+                        child: Text('on_time'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.green600)),
                       ),
                     ],
                   ),
 
                   SizedBox(height: 18),
-                  Divider(color: Color(0xFFF1F5F9), height: 1),
+                  Divider(color: AppColors.slate100, height: 1),
                   SizedBox(height: 16),
 
                   // Worker Strip
@@ -127,40 +129,40 @@ class LiveTrackingScreen extends StatelessWidget {
                         width: 50,
                         height: 50,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFDBEAFE),
+                          color: AppColors.primaryTint,
                           shape: BoxShape.circle,
-                          border: Border.all(color: const Color(0xFF2563EB), width: 1.5),
+                          border: Border.all(color: AppColors.primary, width: 1.5),
                         ),
-                        child: Icon(Icons.person_rounded, size: 30, color: Color(0xFF2563EB)),
+                        child: Icon(LucideIcons.user, size: 30, color: AppColors.primary),
                       ),
                       SizedBox(width: 12),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('ramesh_kumar'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                            Text('ramesh_kumar'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                             SizedBox(height: 2),
-                            Text('hero_splendor_ka05ex4921'.tr(context), style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+                            Text('hero_splendor_ka05ex4921'.tr(context), style: TextStyle(fontSize: 12, color: AppColors.slate500)),
                           ],
                         ),
                       ),
                       IconButton(
                         icon: Container(
                           padding: EdgeInsets.all(8),
-                          decoration: BoxDecoration(color: Color(0xFFEFF6FF), shape: BoxShape.circle),
-                          child: Icon(Icons.call_rounded, color: Color(0xFF2563EB), size: 20),
+                          decoration: BoxDecoration(color: AppColors.primarySurface, shape: BoxShape.circle),
+                          child: Icon(LucideIcons.phone, color: AppColors.primary, size: 20),
                         ),
                         onPressed: () {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('calling_technician_ramesh_kumar_91'.tr(context)), backgroundColor: Color(0xFF16A34A)),
+                            SnackBar(content: Text('calling_technician_ramesh_kumar_91'.tr(context)), backgroundColor: AppColors.green600),
                           );
                         },
                       ),
                       IconButton(
                         icon: Container(
                           padding: EdgeInsets.all(8),
-                          decoration: BoxDecoration(color: Color(0xFFEFF6FF), shape: BoxShape.circle),
-                          child: Icon(Icons.chat_bubble_outline_rounded, color: Color(0xFF2563EB), size: 20),
+                          decoration: BoxDecoration(color: AppColors.primarySurface, shape: BoxShape.circle),
+                          child: Icon(LucideIcons.messageCircle, color: AppColors.primary, size: 20),
                         ),
                         onPressed: () => Navigator.pushNamed(context, AppRoutes.customerChat),
                       ),
@@ -179,12 +181,12 @@ class LiveTrackingScreen extends StatelessWidget {
                               SnackBar(content: Text('live_tracking_link_copied_to'.tr(context))),
                             );
                           },
-                          icon: Icon(Icons.share_location_rounded, size: 18),
+                          icon: Icon(LucideIcons.mapPin, size: 18),
                           label: Text('share_live_status'.tr(context)),
                           style: OutlinedButton.styleFrom(
                             padding: EdgeInsets.symmetric(vertical: 14),
-                            side: BorderSide(color: Color(0xFFE2E8F0)),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                            side: BorderSide(color: AppColors.slate200),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           ),
                         ),
                       ),
@@ -203,14 +205,14 @@ class LiveTrackingScreen extends StatelessWidget {
                               ),
                             );
                           },
-                          icon: Icon(Icons.qr_code_rounded, size: 18),
+                          icon: Icon(LucideIcons.qrCode, size: 18),
                           label: Text('show_otp_4829'.tr(context)),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF2563EB),
+                            backgroundColor: AppColors.primary,
                             foregroundColor: Colors.white,
                             padding: EdgeInsets.symmetric(vertical: 14),
                             elevation: 0,
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           ),
                         ),
                       ),
@@ -230,7 +232,7 @@ class _TrackingMapPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final gridPaint = Paint()
-      ..color = const Color(0xFFCBD5E1)
+      ..color = AppColors.slate300
       ..strokeWidth = 1;
     for (double i = 0; i < size.width; i += 30) {
       canvas.drawLine(Offset(i, 0), Offset(i, size.height), gridPaint);
@@ -241,7 +243,7 @@ class _TrackingMapPainter extends CustomPainter {
 
     // Route path line
     final routePaint = Paint()
-      ..color = const Color(0xFF2563EB)
+      ..color = AppColors.primary
       ..strokeWidth = 5
       ..style = PaintingStyle.stroke;
     final path = Path()

@@ -1,6 +1,8 @@
 // File:
 // lib/customer/inspection_booking/market_price_comparison/market_price_comparison_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../l10n/app_translations.dart';
@@ -11,14 +13,14 @@ class MarketPriceComparisonScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('price_audit_comparison'.tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
       ),
@@ -34,14 +36,10 @@ class MarketPriceComparisonScreen extends StatelessWidget {
                 Container(
                   padding: EdgeInsets.all(18),
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF059669), Color(0xFF10B981)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
+                    color: AppColors.successDark,
                     borderRadius: BorderRadius.circular(24),
                     boxShadow: [
-                      BoxShadow(color: const Color(0xFF059669).withOpacity(0.25), blurRadius: 16, offset: const Offset(0, 6)),
+                      BoxShadow(color: AppColors.black10, blurRadius: 16, offset: const Offset(0, 6)),
                     ],
                   ),
                   child: Row(
@@ -49,16 +47,16 @@ class MarketPriceComparisonScreen extends StatelessWidget {
                       Container(
                         padding: EdgeInsets.all(10),
                         decoration: BoxDecoration(color: Colors.white.withOpacity(0.2), shape: BoxShape.circle),
-                        child: Icon(Icons.verified_rounded, color: Colors.white, size: 28),
+                        child: Icon(LucideIcons.badgeCheck, color: Colors.white, size: 28),
                       ),
                       SizedBox(width: 14),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('ai_market_audit'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Color(0xFFA7F3D0))),
+                            Text('ai_market_audit'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.emerald200)),
                             SizedBox(height: 2),
-                            Text('fair_standard_quotation'.tr(context), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: Colors.white)),
+                            Text('fair_standard_quotation'.tr(context), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Colors.white)),
                           ],
                         ),
                       ),
@@ -74,7 +72,7 @@ class MarketPriceComparisonScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.slate200),
                   ),
                   child: Column(
                     children: [
@@ -84,17 +82,17 @@ class MarketPriceComparisonScreen extends StatelessWidget {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('${'sunil'.tr(context)}s Quote', style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+                              Text('${'sunil'.tr(context)}s Quote', style: TextStyle(fontSize: 12, color: AppColors.slate500)),
                               SizedBox(height: 4),
-                              Text('1250'.tr(context), style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: Color(0xFF0F172A))),
+                              Text('1250'.tr(context), style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                             ],
                           ),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
-                              Text('hsr_avg_market_rate'.tr(context), style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+                              Text('hsr_avg_market_rate'.tr(context), style: TextStyle(fontSize: 12, color: AppColors.slate500)),
                               SizedBox(height: 4),
-                              Text('1200_1350'.tr(context), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF2563EB))),
+                              Text('1200_1350'.tr(context), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.primary)),
                             ],
                           ),
                         ],
@@ -109,9 +107,7 @@ class MarketPriceComparisonScreen extends StatelessWidget {
                             height: 12,
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(6),
-                              gradient: const LinearGradient(
-                                colors: [Color(0xFF10B981), Color(0xFFFBBF24), Color(0xFFEF4444)],
-                              ),
+                              color: AppColors.success,
                             ),
                           ),
                           Positioned(
@@ -123,7 +119,7 @@ class MarketPriceComparisonScreen extends StatelessWidget {
                               decoration: BoxDecoration(
                                 color: Colors.white,
                                 shape: BoxShape.circle,
-                                border: Border.all(color: const Color(0xFF0F172A), width: 3),
+                                border: Border.all(color: AppColors.slate900, width: 3),
                               ),
                             ),
                           ),
@@ -134,9 +130,9 @@ class MarketPriceComparisonScreen extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('great_value'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFF10B981))),
-                          Text('fair_market_price_ideal'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Color(0xFF2563EB))),
-                          Text('overpriced'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFFEF4444))),
+                          Text('great_value'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.success)),
+                          Text('fair_market_price_ideal'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                          Text('overpriced'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.error)),
                         ],
                       ),
                     ],
@@ -149,23 +145,23 @@ class MarketPriceComparisonScreen extends StatelessWidget {
                 Container(
                   padding: EdgeInsets.all(18),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEFF6FF),
+                    color: AppColors.primarySurface,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFBFDBFE)),
+                    border: Border.all(color: AppColors.primaryBorder),
                   ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.auto_awesome_rounded, color: Color(0xFF2563EB), size: 22),
+                      Icon(LucideIcons.sparkles, color: AppColors.primary, size: 22),
                       SizedBox(width: 12),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('ai_audit_explanation'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: Color(0xFF1E40AF))),
+                            Text('ai_audit_explanation'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primaryDeep)),
                             SizedBox(height: 4),
                             Text('this_quotation_is_100_compliant'.tr(context),
-                              style: TextStyle(fontSize: 12, color: Color(0xFF1E3A8A), height: 1.4),
+                              style: TextStyle(fontSize: 12, color: AppColors.primaryDeep, height: 1.4),
                             ),
                           ],
                         ),
@@ -198,7 +194,7 @@ class MarketPriceComparisonScreen extends StatelessWidget {
                 child: ElevatedButton(
                   onPressed: () => Navigator.pushNamed(context, AppRoutes.quotationReview),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -208,7 +204,7 @@ class MarketPriceComparisonScreen extends StatelessWidget {
                     children: [
                       Text('review_itemized_quotation'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                       SizedBox(width: 8),
-                      Icon(Icons.arrow_forward_rounded, size: 20),
+                      Icon(LucideIcons.arrowRight, size: 20),
                     ],
                   ),
                 ),

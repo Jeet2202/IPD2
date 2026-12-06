@@ -1,5 +1,7 @@
 // File: lib/worker/marketplace/widgets/marketplace_filter_bottom_sheet.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class MarketplaceFilterData {
@@ -97,7 +99,7 @@ class _MarketplaceFilterBottomSheetState
         return Theme(
           data: Theme.of(context).copyWith(
             colorScheme: const ColorScheme.light(
-              primary: Color(0xFF2563EB),
+              primary: AppColors.primary,
             ),
           ),
           child: child!,
@@ -152,7 +154,7 @@ class _MarketplaceFilterBottomSheetState
             width: 40,
             height: 4,
             decoration: BoxDecoration(
-              color: const Color(0xFFCBD5E1),
+              color: AppColors.slate300,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -169,7 +171,7 @@ class _MarketplaceFilterBottomSheetState
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.slate900,
                   ),
                 ),
                 TextButton(
@@ -179,7 +181,7 @@ class _MarketplaceFilterBottomSheetState
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFFEF4444),
+                      color: AppColors.error,
                     ),
                   ),
                 ),
@@ -187,7 +189,7 @@ class _MarketplaceFilterBottomSheetState
             ),
           ),
 
-          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          const Divider(height: 1, color: AppColors.slate100),
 
           Expanded(
             child: SingleChildScrollView(
@@ -201,7 +203,7 @@ class _MarketplaceFilterBottomSheetState
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.slate900,
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -223,7 +225,7 @@ class _MarketplaceFilterBottomSheetState
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.slate900,
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -233,17 +235,17 @@ class _MarketplaceFilterBottomSheetState
                       padding: const EdgeInsets.symmetric(
                           horizontal: 14, vertical: 12),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF8FAFC),
+                        color: AppColors.slate50,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.slate200),
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Row(
                             children: [
-                              const Icon(Icons.calendar_month_rounded,
-                                  size: 18, color: Color(0xFF2563EB)),
+                              const Icon(LucideIcons.calendarDays,
+                                  size: 18, color: AppColors.primary),
                               const SizedBox(width: 10),
                               Text(
                                 _selectedDate ?? 'Select preferred date',
@@ -253,8 +255,8 @@ class _MarketplaceFilterBottomSheetState
                                       ? FontWeight.w700
                                       : FontWeight.w500,
                                   color: _selectedDate != null
-                                      ? const Color(0xFF0F172A)
-                                      : const Color(0xFF94A3B8),
+                                      ? AppColors.slate900
+                                      : AppColors.slate400,
                                 ),
                               ),
                             ],
@@ -266,12 +268,12 @@ class _MarketplaceFilterBottomSheetState
                                   _selectedDate = null;
                                 });
                               },
-                              child: const Icon(Icons.close_rounded,
-                                  size: 18, color: Color(0xFF64748B)),
+                              child: const Icon(LucideIcons.x,
+                                  size: 18, color: AppColors.slate500),
                             )
                           else
-                            const Icon(Icons.arrow_drop_down_rounded,
-                                color: Color(0xFF64748B)),
+                            const Icon(LucideIcons.chevronDown,
+                                color: AppColors.slate500),
                         ],
                       ),
                     ),
@@ -288,12 +290,11 @@ class _MarketplaceFilterBottomSheetState
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF0F172A),
+                          color: AppColors.slate900,
                         ),
                       ),
                       Switch(
                         value: _enablePriceFilter,
-                        activeColor: const Color(0xFF2563EB),
                         onChanged: (val) {
                           setState(() {
                             _enablePriceFilter = val;
@@ -313,7 +314,7 @@ class _MarketplaceFilterBottomSheetState
                           style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF2563EB),
+                            color: AppColors.primary,
                           ),
                         ),
                         Text(
@@ -321,7 +322,7 @@ class _MarketplaceFilterBottomSheetState
                           style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF2563EB),
+                            color: AppColors.primary,
                           ),
                         ),
                       ],
@@ -331,8 +332,8 @@ class _MarketplaceFilterBottomSheetState
                       min: 0,
                       max: 5000,
                       divisions: 50,
-                      activeColor: const Color(0xFF2563EB),
-                      inactiveColor: const Color(0xFFE2E8F0),
+                      activeColor: AppColors.primary,
+                      inactiveColor: AppColors.slate200,
                       labels: RangeLabels(
                         '₹ ${_priceRange.start.toStringAsFixed(0)}',
                         '₹ ${_priceRange.end.toStringAsFixed(0)}',
@@ -360,10 +361,10 @@ class _MarketplaceFilterBottomSheetState
               child: ElevatedButton(
                 onPressed: _apply,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF2563EB),
+                  backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   elevation: 0,
                 ),
@@ -394,7 +395,7 @@ class _MarketplaceFilterBottomSheetState
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFF2563EB) : const Color(0xFFF1F5F9),
+          color: isSelected ? AppColors.primary : AppColors.slate100,
           borderRadius: BorderRadius.circular(10),
         ),
         child: Text(
@@ -402,7 +403,7 @@ class _MarketplaceFilterBottomSheetState
           style: TextStyle(
             fontSize: 12,
             fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
-            color: isSelected ? Colors.white : const Color(0xFF475569),
+            color: isSelected ? Colors.white : AppColors.slate600,
           ),
         ),
       ),

@@ -1,5 +1,7 @@
 // File: lib/worker/system/no_internet/no_internet_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class WorkerNoInternetScreen extends StatelessWidget {
@@ -19,13 +21,13 @@ class WorkerNoInternetScreen extends StatelessWidget {
                 width: 120,
                 height: 120,
                 decoration: const BoxDecoration(
-                  color: Color(0xFFFEE2E2),
+                  color: AppColors.errorSurface,
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
-                  Icons.wifi_off_rounded,
+                  LucideIcons.wifiOff,
                   size: 64,
-                  color: Color(0xFFEF4444),
+                  color: AppColors.error,
                 ),
               ),
 
@@ -37,7 +39,7 @@ class WorkerNoInternetScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                   letterSpacing: -0.6,
                 ),
               ),
@@ -48,7 +50,7 @@ class WorkerNoInternetScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w400,
-                  color: Color(0xFF64748B),
+                  color: AppColors.slate500,
                   height: 1.5,
                 ),
               ),
@@ -64,12 +66,12 @@ class WorkerNoInternetScreen extends StatelessWidget {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
                         content: Text('Checking connection...'),
-                        backgroundColor: Color(0xFF2563EB),
+                        backgroundColor: AppColors.primary,
                       ),
                     );
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -79,7 +81,7 @@ class WorkerNoInternetScreen extends StatelessWidget {
                   child: const Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.refresh_rounded, size: 20),
+                      Icon(LucideIcons.refreshCw, size: 20),
                       SizedBox(width: 8),
                       Text(
                         'Retry Connection',
@@ -105,7 +107,7 @@ class WorkerNoInternetScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF64748B),
+                    color: AppColors.slate500,
                   ),
                 ),
               ),

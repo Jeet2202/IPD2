@@ -1,6 +1,8 @@
 // File:
 // lib/customer/refer_earn/refer_earn_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/app_translations.dart';
 
@@ -10,14 +12,14 @@ class ReferEarnScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('refer_earn'.tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
       ),
@@ -31,28 +33,24 @@ class ReferEarnScreen extends StatelessWidget {
               Container(
                 padding: EdgeInsets.all(22),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: AppColors.primary,
                   borderRadius: BorderRadius.circular(24),
                   boxShadow: [
-                    BoxShadow(color: const Color(0xFF2563EB).withOpacity(0.28), blurRadius: 16, offset: const Offset(0, 6)),
+                    BoxShadow(color: AppColors.black10, blurRadius: 16, offset: const Offset(0, 6)),
                   ],
                 ),
                 child: Column(
                   children: [
-                    Icon(Icons.card_giftcard_rounded, color: Colors.white, size: 48),
+                    Icon(LucideIcons.gift, color: Colors.white, size: 48),
                     SizedBox(height: 12),
                     Text('earn_200_for_every_friend'.tr(context),
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Colors.white),
+                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Colors.white),
                     ),
                     SizedBox(height: 6),
                     Text('share_your_code_with_friends'.tr(context),
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 12, color: Color(0xFFE0F2FE), height: 1.4),
+                      style: TextStyle(fontSize: 12, color: AppColors.sky100, height: 1.4),
                     ),
                   ],
                 ),
@@ -65,8 +63,8 @@ class ReferEarnScreen extends StatelessWidget {
                 padding: EdgeInsets.all(18),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(22),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -74,9 +72,9 @@ class ReferEarnScreen extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('your_referral_code'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Color(0xFF94A3B8))),
+                        Text('your_referral_code'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.slate400)),
                         SizedBox(height: 4),
-                        Text('kaamrahul99'.tr(context), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: Color(0xFF0F172A), letterSpacing: 1)),
+                        Text('kaamrahul99'.tr(context), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.slate900, letterSpacing: 0.2)),
                       ],
                     ),
                     ElevatedButton.icon(
@@ -84,15 +82,15 @@ class ReferEarnScreen extends StatelessWidget {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text('Referral code "KAAM-RAHUL99" copied to clipboard!'),
-                            backgroundColor: Color(0xFF2563EB),
+                            backgroundColor: AppColors.primary,
                           ),
                         );
                       },
-                      icon: Icon(Icons.copy_rounded, size: 16),
+                      icon: Icon(LucideIcons.copy, size: 16),
                       label: Text('copy_code'.tr(context)),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFFEFF6FF),
-                        foregroundColor: const Color(0xFF2563EB),
+                        backgroundColor: AppColors.primarySurface,
+                        foregroundColor: AppColors.primary,
                         elevation: 0,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                       ),
@@ -108,8 +106,8 @@ class ReferEarnScreen extends StatelessWidget {
                 padding: EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(22),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -126,7 +124,7 @@ class ReferEarnScreen extends StatelessWidget {
               // ── How It Works ─────────────────────────────────────────
               Align(
                 alignment: Alignment.centerLeft,
-                child: Text('how_it_works'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                child: Text('how_it_works'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900)),
               ),
               SizedBox(height: 14),
 
@@ -134,8 +132,8 @@ class ReferEarnScreen extends StatelessWidget {
                 padding: EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(22),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: Column(
                   children: [
@@ -159,14 +157,14 @@ class ReferEarnScreen extends StatelessWidget {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text('sharing_ally_invite_link'.tr(context)),
-                        backgroundColor: Color(0xFF16A34A),
+                        backgroundColor: AppColors.green600,
                       ),
                     );
                   },
-                  icon: Icon(Icons.share_rounded, size: 20),
-                  label: Text('invite_friends_now'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+                  icon: Icon(LucideIcons.share2, size: 20),
+                  label: Text('invite_friends_now'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF16A34A),
+                    backgroundColor: AppColors.green600,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -193,9 +191,9 @@ class _RefStat extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text(val, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF2563EB))),
+        Text(val, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.primary)),
         SizedBox(height: 2),
-        Text(title, style: TextStyle(fontSize: 11, color: Color(0xFF64748B))),
+        Text(title, style: TextStyle(fontSize: 11, color: AppColors.slate500)),
       ],
     );
   }
@@ -214,17 +212,17 @@ class _StepRow extends StatelessWidget {
       children: [
         CircleAvatar(
           radius: 14,
-          backgroundColor: const Color(0xFFDBEAFE),
-          child: Text(num, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: Color(0xFF2563EB))),
+          backgroundColor: AppColors.primaryTint,
+          child: Text(num, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
         ),
         SizedBox(width: 14),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+              Text(title, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
               SizedBox(height: 2),
-              Text(desc, style: TextStyle(fontSize: 11, color: Color(0xFF64748B))),
+              Text(desc, style: TextStyle(fontSize: 11, color: AppColors.slate500)),
             ],
           ),
         ),

@@ -1,11 +1,15 @@
 // File: lib/worker/marketplace/widgets/marketplace_booking_detail_modal.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../../models/marketplace_booking_model.dart';
 import '../../../../services/job_application_service.dart';
 import '../../../../services/marketplace_service.dart';
 import '../../../../l10n/app_translations.dart';
 import '../../quotations/quotation_form_screen.dart';
+import '../../../widgets/network_image_x.dart';
+import '../../../widgets/app_loader.dart';
 
 class MarketplaceBookingDetailModal extends StatefulWidget {
   final String bookingId;
@@ -59,7 +63,7 @@ class _MarketplaceBookingDetailModalState
             width: 40,
             height: 4,
             decoration: BoxDecoration(
-              color: const Color(0xFFCBD5E1),
+              color: AppColors.slate300,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -70,9 +74,7 @@ class _MarketplaceBookingDetailModalState
               future: _future,
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(
-                    child: CircularProgressIndicator(color: Color(0xFF2563EB)),
-                  );
+                  return const AppLoader();
                 }
 
                 if (snapshot.hasError) {
@@ -81,15 +83,15 @@ class _MarketplaceBookingDetailModalState
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(Icons.error_outline_rounded,
-                            size: 48, color: Color(0xFFEF4444)),
+                        const Icon(LucideIcons.circleAlert,
+                            size: 48, color: AppColors.error),
                         const SizedBox(height: 12),
                         Text(
                           'Failed to load booking details',
                           style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF0F172A),
+                            color: AppColors.slate900,
                           ),
                         ),
                         const SizedBox(height: 6),
@@ -98,7 +100,7 @@ class _MarketplaceBookingDetailModalState
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontSize: 12,
-                            color: Color(0xFF64748B),
+                            color: AppColors.slate500,
                           ),
                         ),
                       ],
@@ -127,7 +129,7 @@ class _MarketplaceBookingDetailModalState
     }
     final isInspection = detail.isInspection;
     final primaryColor =
-        isInspection ? const Color(0xFF8B5CF6) : const Color(0xFF2563EB);
+        isInspection ? AppColors.violet500 : AppColors.primary;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
@@ -158,7 +160,7 @@ class _MarketplaceBookingDetailModalState
                 style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF64748B),
+                  color: AppColors.slate500,
                 ),
               ),
             ],
@@ -172,7 +174,7 @@ class _MarketplaceBookingDetailModalState
             style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w800,
-              color: Color(0xFF0F172A),
+              color: AppColors.slate900,
               letterSpacing: -0.4,
             ),
           ),
@@ -183,45 +185,45 @@ class _MarketplaceBookingDetailModalState
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: const Color(0xFFF8FAFC),
+              color: AppColors.slate50,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFE2E8F0)),
+              border: Border.all(color: AppColors.slate200),
             ),
             child: Column(
               children: [
                 _buildInfoRow(
-                  icon: Icons.location_on_rounded,
+                  icon: LucideIcons.mapPin,
                   title: 'approximate_location'.tr(context),
                   value: detail.address.approximateLocation,
                   subvalue: 'exact_address_notice'.tr(context),
                 ),
-                const Divider(height: 20, color: Color(0xFFE2E8F0)),
+                const Divider(height: 20, color: AppColors.slate200),
                 _buildInfoRow(
-                  icon: Icons.calendar_month_rounded,
+                  icon: LucideIcons.calendarDays,
                   title: 'scheduled_date_title'.tr(context),
                   value: detail.scheduledDate ?? 'on_demand_flexible'.tr(context),
                 ),
                 if (detail.scheduledTime != null) ...[
-                  const Divider(height: 20, color: Color(0xFFE2E8F0)),
+                  const Divider(height: 20, color: AppColors.slate200),
                   _buildInfoRow(
-                    icon: Icons.access_time_filled_rounded,
+                    icon: LucideIcons.clock,
                     title: 'preferred_time_window'.tr(context),
                     value: detail.scheduledTime!,
                   ),
                 ],
-                const Divider(height: 20, color: Color(0xFFE2E8F0)),
+                const Divider(height: 20, color: AppColors.slate200),
                 _buildInfoRow(
-                  icon: Icons.payments_rounded,
+                  icon: LucideIcons.banknote,
                   title: 'estimated_price'.tr(context),
                   value: detail.estimatedPrice != null
                       ? '₹ ${detail.estimatedPrice!.toStringAsFixed(0)}'
                       : '₹ ${detail.baseMarketPrice.toStringAsFixed(0)}',
-                  valueColor: isInspection ? const Color(0xFF7C3AED) : const Color(0xFF059669),
+                  valueColor: isInspection ? AppColors.violet600 : AppColors.successDark,
                 ),
                 if (detail.estimatedDurationMinutes != null) ...[
-                  const Divider(height: 20, color: Color(0xFFE2E8F0)),
+                  const Divider(height: 20, color: AppColors.slate200),
                   _buildInfoRow(
-                    icon: Icons.timer_rounded,
+                    icon: LucideIcons.timer,
                     title: 'expected_duration'.tr(context),
                     value: '${detail.estimatedDurationMinutes} ${'est_duration'.tr(context)}',
                   ),
@@ -238,7 +240,7 @@ class _MarketplaceBookingDetailModalState
               'problem_description'.tr(context),
               style: const TextStyle(
                 fontSize: 15,
-                color: Color(0xFF0F172A),
+                color: AppColors.slate900,
               ),
             ),
             const SizedBox(height: 8),
@@ -246,15 +248,15 @@ class _MarketplaceBookingDetailModalState
               width: double.infinity,
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: const Color(0xFFFFFBEB),
+                color: AppColors.amber50,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: const Color(0xFFFDE68A)),
+                border: Border.all(color: AppColors.amber200),
               ),
               child: Text(
                 detail.problemDescription!,
                 style: const TextStyle(
                   fontSize: 13,
-                  color: Color(0xFF92400E),
+                  color: AppColors.amber800,
                   height: 1.4,
                 ),
               ),
@@ -272,12 +274,12 @@ class _MarketplaceBookingDetailModalState
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.slate900,
                   ),
                 ),
                 Text(
                   '${detail.problemPhotos.length} item(s)',
-                  style: const TextStyle(fontSize: 12, color: Color(0xFF2563EB), fontWeight: FontWeight.bold),
+                  style: const TextStyle(fontSize: 12, color: AppColors.primary, fontWeight: FontWeight.bold),
                 ),
               ],
             ),
@@ -296,28 +298,28 @@ class _MarketplaceBookingDetailModalState
                       height: 100,
                       margin: const EdgeInsets.only(right: 10),
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: const Color(0xFFCBD5E1)),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: AppColors.slate300),
                       ),
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(13),
-                        child: Image.network(
+                        borderRadius: BorderRadius.circular(12),
+                        child: NetworkImageX(
                           photoUrl,
                           fit: BoxFit.cover,
                           loadingBuilder: (context, child, loadingProgress) {
                             if (loadingProgress == null) return child;
                             return const Center(
-                              child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF2563EB)),
+                              child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primary),
                             );
                           },
                           errorBuilder: (_, __, ___) => Container(
-                            color: const Color(0xFFF1F5F9),
+                            color: AppColors.slate100,
                             child: const Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Icon(Icons.broken_image_rounded, color: Color(0xFF94A3B8), size: 24),
+                                Icon(LucideIcons.imageOff, color: AppColors.slate400, size: 24),
                                 SizedBox(height: 4),
-                                Text('Tap to retry', style: TextStyle(fontSize: 10, color: Color(0xFF64748B))),
+                                Text('Tap to retry', style: TextStyle(fontSize: 10, color: AppColors.slate500)),
                               ],
                             ),
                           ),
@@ -357,14 +359,14 @@ class _MarketplaceBookingDetailModalState
             itemBuilder: (context, idx) {
               return InteractiveViewer(
                 child: Center(
-                  child: Image.network(
+                  child: NetworkImageX(
                     photos[idx],
                     fit: BoxFit.contain,
                     errorBuilder: (_, __, ___) => const Center(
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.broken_image_rounded, size: 48, color: Colors.white54),
+                          Icon(LucideIcons.imageOff, size: 48, color: Colors.white54),
                           SizedBox(height: 8),
                           Text('Failed to load media file', style: TextStyle(color: Colors.white70)),
                         ],
@@ -389,7 +391,7 @@ class _MarketplaceBookingDetailModalState
     final shouldSubmit = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text(
           'apply_for_job'.tr(context),
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
@@ -400,7 +402,7 @@ class _MarketplaceBookingDetailModalState
           children: [
             Text(
               '${'apply_for_job'.tr(context)}: ${AppTranslations.getLocalizedName(context, detail.serviceName)} (${detail.bookingNumber}).',
-              style: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+              style: const TextStyle(fontSize: 13, color: AppColors.slate500),
             ),
             const SizedBox(height: 14),
             TextField(
@@ -408,12 +410,12 @@ class _MarketplaceBookingDetailModalState
               maxLines: 3,
               decoration: InputDecoration(
                 hintText: 'optional_message_hint'.tr(context),
-                hintStyle: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
+                hintStyle: const TextStyle(fontSize: 12, color: AppColors.slate400),
                 filled: true,
-                fillColor: const Color(0xFFF8FAFC),
+                fillColor: AppColors.slate50,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                  borderSide: const BorderSide(color: AppColors.slate200),
                 ),
               ),
             ),
@@ -422,12 +424,12 @@ class _MarketplaceBookingDetailModalState
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: Text('cancel'.tr(context), style: const TextStyle(color: Color(0xFF64748B))),
+            child: Text('cancel'.tr(context), style: const TextStyle(color: AppColors.slate500)),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF2563EB),
+              backgroundColor: AppColors.primary,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             ),
@@ -460,7 +462,7 @@ class _MarketplaceBookingDetailModalState
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Application submitted successfully!'),
-          backgroundColor: Color(0xFF059669),
+          backgroundColor: AppColors.successDark,
         ),
       );
     } catch (e) {
@@ -489,7 +491,7 @@ class _MarketplaceBookingDetailModalState
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(errorMsg),
-          backgroundColor: const Color(0xFFEF4444),
+          backgroundColor: AppColors.error,
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -504,21 +506,21 @@ class _MarketplaceBookingDetailModalState
             width: double.infinity,
             height: 48,
             decoration: BoxDecoration(
-              color: const Color(0xFFECFDF5),
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: const Color(0xFFA7F3D0)),
+              color: AppColors.emerald50,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: AppColors.emerald200),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(Icons.check_circle_rounded, color: Color(0xFF059669), size: 20),
+                const Icon(LucideIcons.circleCheck, color: AppColors.successDark, size: 20),
                 const SizedBox(width: 8),
                 Text(
                   'application_submitted'.tr(context),
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF047857),
+                    color: AppColors.emerald700,
                   ),
                 ),
               ],
@@ -544,16 +546,16 @@ class _MarketplaceBookingDetailModalState
                     ),
                   );
                 },
-                icon: const Icon(Icons.request_quote_rounded, size: 20),
+                icon: const Icon(LucideIcons.fileText, size: 20),
                 label: Text(
                   'manage_send_quotation'.tr(context),
                   style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                 ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF0F172A),
+                  backgroundColor: AppColors.slate900,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   elevation: 0,
                 ),
@@ -570,11 +572,11 @@ class _MarketplaceBookingDetailModalState
       child: ElevatedButton(
         onPressed: _isApplying ? null : () => _handleApply(detail),
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF2563EB),
+          backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
-          disabledBackgroundColor: const Color(0xFF93C5FD),
+          disabledBackgroundColor: AppColors.blue300,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
           ),
           elevation: 0,
         ),
@@ -603,7 +605,7 @@ class _MarketplaceBookingDetailModalState
     required String title,
     required String value,
     String? subvalue,
-    Color valueColor = const Color(0xFF0F172A),
+    Color valueColor = AppColors.slate900,
   }) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -613,9 +615,9 @@ class _MarketplaceBookingDetailModalState
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: const Color(0xFFE2E8F0)),
+            border: Border.all(color: AppColors.slate200),
           ),
-          child: Icon(icon, size: 18, color: const Color(0xFF64748B)),
+          child: Icon(icon, size: 18, color: AppColors.slate500),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -627,7 +629,7 @@ class _MarketplaceBookingDetailModalState
                 style: const TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF64748B),
+                  color: AppColors.slate500,
                 ),
               ),
               const SizedBox(height: 2),
@@ -645,7 +647,7 @@ class _MarketplaceBookingDetailModalState
                   subvalue,
                   style: const TextStyle(
                     fontSize: 11,
-                    color: Color(0xFF94A3B8),
+                    color: AppColors.slate400,
                   ),
                 ),
               ],

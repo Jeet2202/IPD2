@@ -1,5 +1,7 @@
 // File: lib/worker/legal/privacy_policy/privacy_policy_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/app_translations.dart';
 import '../../../widgets/language_selector_widget.dart';
@@ -11,13 +13,13 @@ class WorkerPrivacyPolicyScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'worker_privacy_policy'.tr(context),
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -25,7 +27,7 @@ class WorkerPrivacyPolicyScreen extends StatelessWidget {
         centerTitle: true,
         actions: [
           IconButton(
-            icon: Icon(Icons.language_rounded, color: Color(0xFF0F172A)),
+            icon: Icon(LucideIcons.globe, color: AppColors.slate900),
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
         ],
@@ -43,22 +45,22 @@ class WorkerPrivacyPolicyScreen extends StatelessWidget {
                     Container(
                       padding: EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEFF6FF),
+                        color: AppColors.primarySurface,
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                            color: const Color(0xFF2563EB).withOpacity(0.2)),
+                            color: AppColors.primary.withOpacity(0.2)),
                       ),
                       child: Row(
                         children: [
-                          Icon(Icons.shield_outlined,
-                              color: Color(0xFF2563EB), size: 20),
+                          Icon(LucideIcons.shield,
+                              color: AppColors.primary, size: 20),
                           SizedBox(width: 10),
                           Text(
                             'data_protection_compliant'.tr(context),
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF2563EB),
+                              color: AppColors.primary,
                             ),
                           ),
                         ],
@@ -96,7 +98,7 @@ class WorkerPrivacyPolicyScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.white,
                 border: Border(
-                  top: BorderSide(color: Color(0xFFF1F5F9), width: 1.5),
+                  top: BorderSide(color: AppColors.slate100, width: 1.5),
                 ),
               ),
               child: SizedBox(
@@ -107,14 +109,14 @@ class WorkerPrivacyPolicyScreen extends StatelessWidget {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text('downloading_privacy_pdf'.tr(context)),
-                        backgroundColor: const Color(0xFF2563EB),
+                        backgroundColor: AppColors.primary,
                       ),
                     );
                   },
-                  icon: Icon(Icons.download_rounded, size: 18),
+                  icon: Icon(LucideIcons.download, size: 18),
                   label: Text('download_full_policy_pdf'.tr(context)),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -135,9 +137,9 @@ class WorkerPrivacyPolicyScreen extends StatelessWidget {
       margin: EdgeInsets.only(bottom: 16),
       padding: EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        color: AppColors.slate50,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -147,7 +149,7 @@ class WorkerPrivacyPolicyScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF0F172A),
+              color: AppColors.slate900,
             ),
           ),
           SizedBox(height: 8),
@@ -155,7 +157,7 @@ class WorkerPrivacyPolicyScreen extends StatelessWidget {
             content,
             style: TextStyle(
               fontSize: 13,
-              color: Color(0xFF475569),
+              color: AppColors.slate600,
               height: 1.5,
             ),
           ),

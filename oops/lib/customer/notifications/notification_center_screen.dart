@@ -1,3 +1,5 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -6,6 +8,7 @@ import '../../../services/notification_service.dart';
 import '../../../utils/token_storage.dart';
 import 'notification_preferences_screen.dart';
 import '../../l10n/app_translations.dart';
+import '../../widgets/app_loader.dart';
 
 class NotificationCenterScreen extends StatefulWidget {
   const NotificationCenterScreen({super.key});
@@ -124,19 +127,19 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         centerTitle: true,
         title: Text('notifications'.tr(context),
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w700,
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
           ),
         ),
         actions: [
           IconButton(
-            icon: Icon(Icons.settings_outlined, color: Color(0xFF64748B)),
+            icon: Icon(LucideIcons.settings, color: AppColors.slate500),
             onPressed: () {
               Navigator.push(
                 context,
@@ -145,7 +148,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
             },
           ),
           PopupMenuButton<String>(
-            icon: Icon(Icons.more_vert, color: Color(0xFF64748B)),
+            icon: Icon(LucideIcons.ellipsisVertical, color: AppColors.slate500),
             onSelected: (val) {
               if (val == 'read_all') _markAllRead();
             },
@@ -157,7 +160,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
             ],
           ),
         ],
-        iconTheme: const IconThemeData(color: Color(0xFF0F172A)),
+        iconTheme: const IconThemeData(color: AppColors.slate900),
       ),
       body: Column(
         children: [
@@ -184,16 +187,16 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
               child: ChoiceChip(
                 label: Text(filter),
                 selected: isSelected,
-                selectedColor: const Color(0xFF2563EB).withOpacity(0.1),
+                selectedColor: AppColors.primary.withOpacity(0.1),
                 labelStyle: TextStyle(
-                  color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF64748B),
+                  color: isSelected ? AppColors.primary : AppColors.slate500,
                   fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
                 ),
-                backgroundColor: const Color(0xFFF1F5F9),
+                backgroundColor: AppColors.slate100,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(20),
                   side: BorderSide(
-                    color: isSelected ? const Color(0xFF2563EB) : Colors.transparent,
+                    color: isSelected ? AppColors.primary : Colors.transparent,
                   ),
                 ),
                 onSelected: (selected) {
@@ -209,11 +212,11 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
 
   Widget _buildBody() {
     if (_isLoading) {
-      return Center(child: CircularProgressIndicator(color: Color(0xFF2563EB)));
+      return const AppLoader();
     }
     if (_errorMessage != null) {
       return Center(
-        child: Text('Error: $_errorMessage', style: TextStyle(color: Colors.red)),
+        child: Text('Error: $_errorMessage', style: TextStyle(color: AppColors.error)),
       );
     }
 
@@ -233,7 +236,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
 
     return RefreshIndicator(
       onRefresh: _loadNotifications,
-      color: const Color(0xFF2563EB),
+      color: AppColors.primary,
       child: ListView.separated(
         padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         itemCount: filtered.length,
@@ -251,20 +254,20 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.notifications_off_outlined, size: 64, color: Colors.grey.shade400),
+          Icon(LucideIcons.bellOff, size: 64, color: AppColors.slate400),
           SizedBox(height: 16),
           Text('no_notifications_yet'.tr(context),
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w600,
-              color: Colors.grey.shade700,
+              color: AppColors.slate700,
             ),
           ),
           SizedBox(height: 8),
           Text('${'when_you_get_notifications_they'.tr(context)}ll show up here.',
             style: TextStyle(
               fontSize: 14,
-              color: Colors.grey.shade500,
+              color: AppColors.slate500,
             ),
           ),
         ],
@@ -277,17 +280,17 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
     Color color;
 
     if (notif.type == 'booking_status_update' || notif.type == 'new_booking') {
-      icon = Icons.event_note_rounded;
-      color = const Color(0xFF2563EB); // Blue
+      icon = LucideIcons.calendarDays;
+      color = AppColors.primary; // Blue
     } else if (notif.type == 'new_message' || notif.type == 'new_media') {
-      icon = Icons.chat_bubble_outline_rounded;
-      color = const Color(0xFF10B981); // Green
+      icon = LucideIcons.messageCircle;
+      color = AppColors.success; // Green
     } else if (notif.type == 'system') {
-      icon = Icons.info_outline_rounded;
-      color = const Color(0xFFF59E0B); // Amber
+      icon = LucideIcons.info;
+      color = AppColors.warning; // Amber
     } else {
-      icon = Icons.notifications_none_rounded;
-      color = const Color(0xFF64748B); // Slate
+      icon = LucideIcons.bell;
+      color = AppColors.slate500; // Slate
     }
 
     final formattedTime = DateFormat('MMM d, h:mm a').format(notif.createdAt.toLocal());
@@ -300,10 +303,10 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
         padding: EdgeInsets.only(right: 20),
         alignment: Alignment.centerRight,
         decoration: BoxDecoration(
-          color: const Color(0xFFEF4444),
+          color: AppColors.error,
           borderRadius: BorderRadius.circular(16),
         ),
-        child: Icon(Icons.delete_outline, color: Colors.white),
+        child: Icon(LucideIcons.trash2, color: Colors.white),
       ),
       child: InkWell(
         onTap: () => _handleNotificationTap(notif, index),
@@ -311,13 +314,13 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
         child: Container(
           padding: EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: notif.isRead ? Colors.white : const Color(0xFFF0FDF4),
+            color: notif.isRead ? Colors.white : AppColors.green50,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: notif.isRead ? const Color(0xFFE2E8F0) : const Color(0xFF86EFAC), width: 1),
+            border: Border.all(color: notif.isRead ? AppColors.slate200 : AppColors.green300, width: 1),
             boxShadow: [
               if (!notif.isRead)
                 BoxShadow(
-                  color: const Color(0xFF10B981).withOpacity(0.05),
+                  color: AppColors.success.withOpacity(0.05),
                   blurRadius: 10,
                   offset: const Offset(0, 4),
                 )
@@ -348,7 +351,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
                             style: TextStyle(
                               fontWeight: notif.isRead ? FontWeight.w600 : FontWeight.w700,
                               fontSize: 16,
-                              color: const Color(0xFF0F172A),
+                              color: AppColors.slate900,
                             ),
                           ),
                         ),
@@ -358,7 +361,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
                             height: 8,
                             margin: EdgeInsets.only(left: 8),
                             decoration: BoxDecoration(
-                              color: Color(0xFF2563EB),
+                              color: AppColors.primary,
                               shape: BoxShape.circle,
                             ),
                           ),
@@ -369,7 +372,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
                       notif.body,
                       style: TextStyle(
                         fontSize: 14,
-                        color: const Color(0xFF475569),
+                        color: AppColors.slate600,
                         height: 1.4,
                       ),
                     ),
@@ -378,7 +381,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
                       formattedTime,
                       style: TextStyle(
                         fontSize: 12,
-                        color: Color(0xFF94A3B8),
+                        color: AppColors.slate400,
                         fontWeight: FontWeight.w500,
                       ),
                     ),

@@ -1,6 +1,8 @@
 // File:
 // lib/customer/chat/chat_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/app_translations.dart';
 
@@ -69,11 +71,11 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 1,
         shadowColor: Colors.black.withOpacity(0.05),
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Row(
@@ -83,8 +85,8 @@ class _ChatScreenState extends State<ChatScreen> {
                 Container(
                   width: 40,
                   height: 40,
-                  decoration: BoxDecoration(color: Color(0xFFDBEAFE), shape: BoxShape.circle),
-                  child: Icon(Icons.person_rounded, size: 24, color: Color(0xFF2563EB)),
+                  decoration: BoxDecoration(color: AppColors.primaryTint, shape: BoxShape.circle),
+                  child: Icon(LucideIcons.user, size: 24, color: AppColors.primary),
                 ),
                 Positioned(
                   right: 0,
@@ -93,7 +95,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     width: 11,
                     height: 11,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF16A34A),
+                      color: AppColors.green600,
                       shape: BoxShape.circle,
                       border: Border.all(color: Colors.white, width: 2),
                     ),
@@ -106,9 +108,9 @@ class _ChatScreenState extends State<ChatScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('ramesh_kumar'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                  Text('ramesh_kumar'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                   SizedBox(height: 1),
-                  Text('electrician_online'.tr(context), style: TextStyle(fontSize: 11, color: Color(0xFF16A34A), fontWeight: FontWeight.w600)),
+                  Text('electrician_online'.tr(context), style: TextStyle(fontSize: 11, color: AppColors.green600, fontWeight: FontWeight.w600)),
                 ],
               ),
             ),
@@ -116,10 +118,10 @@ class _ChatScreenState extends State<ChatScreen> {
         ),
         actions: [
           IconButton(
-            icon: Icon(Icons.call_outlined, color: Color(0xFF2563EB)),
+            icon: Icon(LucideIcons.phone, color: AppColors.primary),
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('dialing_ramesh_kumar_91_9876543210'.tr(context)), backgroundColor: Color(0xFF16A34A)),
+                SnackBar(content: Text('dialing_ramesh_kumar_91_9876543210'.tr(context)), backgroundColor: AppColors.green600),
               );
             },
           ),
@@ -147,12 +149,12 @@ class _ChatScreenState extends State<ChatScreen> {
               padding: EdgeInsets.only(left: 20, bottom: 6),
               child: Row(
                 children: [
-                  Text('ramesh_is_typing'.tr(context), style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8), fontStyle: FontStyle.italic)),
+                  Text('ramesh_is_typing'.tr(context), style: TextStyle(fontSize: 11, color: AppColors.slate400, fontStyle: FontStyle.italic)),
                   SizedBox(width: 4),
                   SizedBox(
                     width: 12,
                     height: 12,
-                    child: CircularProgressIndicator(strokeWidth: 1.5, color: const Color(0xFF94A3B8)),
+                    child: CircularProgressIndicator(strokeWidth: 1.5, color: AppColors.slate400),
                   ),
                 ],
               ),
@@ -170,7 +172,7 @@ class _ChatScreenState extends State<ChatScreen> {
               child: Row(
                 children: [
                   IconButton(
-                    icon: Icon(Icons.sentiment_satisfied_alt_rounded, color: Color(0xFF64748B)),
+                    icon: Icon(Icons.sentiment_satisfied_alt_rounded, color: AppColors.slate500),
                     onPressed: () {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(content: Text('emoji_picker_opened'.tr(context))),
@@ -178,7 +180,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     },
                   ),
                   IconButton(
-                    icon: Icon(Icons.attach_file_rounded, color: Color(0xFF64748B)),
+                    icon: Icon(LucideIcons.paperclip, color: AppColors.slate500),
                     onPressed: () {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(content: Text('select_photo_or_file_to'.tr(context))),
@@ -189,16 +191,21 @@ class _ChatScreenState extends State<ChatScreen> {
                     child: Container(
                       padding: EdgeInsets.symmetric(horizontal: 14),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF1F5F9),
+                        color: AppColors.slate100,
                         borderRadius: BorderRadius.circular(24),
                       ),
                       child: TextField(
                         controller: _messageController,
-                        style: TextStyle(fontSize: 14, color: Color(0xFF0F172A)),
+                        style: TextStyle(fontSize: 14, color: AppColors.slate900),
                         decoration: const InputDecoration(
                           hintText: 'Type a message...',
-                          hintStyle: TextStyle(fontSize: 14, color: Color(0xFF94A3B8)),
+                          hintStyle: TextStyle(fontSize: 14, color: AppColors.slate400),
                           border: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          errorBorder: InputBorder.none,
+                          disabledBorder: InputBorder.none,
+                          filled: false,
                           contentPadding: EdgeInsets.symmetric(vertical: 10),
                         ),
                       ),
@@ -209,8 +216,8 @@ class _ChatScreenState extends State<ChatScreen> {
                     onTap: _sendMessage,
                     child: Container(
                       padding: EdgeInsets.all(12),
-                      decoration: BoxDecoration(color: Color(0xFF2563EB), shape: BoxShape.circle),
-                      child: Icon(Icons.send_rounded, color: Colors.white, size: 18),
+                      decoration: BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
+                      child: Icon(LucideIcons.send, color: Colors.white, size: 18),
                     ),
                   ),
                 ],
@@ -230,10 +237,10 @@ class _ChatScreenState extends State<ChatScreen> {
         constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.75),
         padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
-          color: isMe ? const Color(0xFF2563EB) : Colors.white,
+          color: isMe ? AppColors.primary : Colors.white,
           borderRadius: BorderRadius.only(
-            topLeft: const Radius.circular(18),
-            topRight: const Radius.circular(18),
+            topLeft: const Radius.circular(20),
+            topRight: const Radius.circular(20),
             bottomLeft: Radius.circular(isMe ? 18 : 4),
             bottomRight: Radius.circular(isMe ? 4 : 18),
           ),
@@ -251,17 +258,17 @@ class _ChatScreenState extends State<ChatScreen> {
                 width: double.infinity,
                 margin: EdgeInsets.only(bottom: 6),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE0F2FE),
+                  color: AppColors.sky100,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(Icons.image_rounded, color: Color(0xFF0EA5E9), size: 48),
+                child: Icon(LucideIcons.image, color: AppColors.accentSky, size: 48),
               ),
             ] else ...[
               Text(
                 msg['text'] as String,
                 style: TextStyle(
                   fontSize: 14,
-                  color: isMe ? Colors.white : const Color(0xFF0F172A),
+                  color: isMe ? Colors.white : AppColors.slate900,
                   height: 1.4,
                 ),
               ),
@@ -271,7 +278,7 @@ class _ChatScreenState extends State<ChatScreen> {
               msg['time'] as String,
               style: TextStyle(
                 fontSize: 10,
-                color: isMe ? const Color(0xFFDBEAFE) : const Color(0xFF94A3B8),
+                color: isMe ? AppColors.primaryTint : AppColors.slate400,
               ),
             ),
           ],

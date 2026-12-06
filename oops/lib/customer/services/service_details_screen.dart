@@ -1,5 +1,7 @@
 // File: lib/customer/services/service_details_screen.dart
 
+import '../../utils/extensions.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import '../../app/routes/app_routes.dart';
 import '../../app/theme/app_colors.dart';
@@ -9,6 +11,7 @@ import '../../services/api_service.dart';
 import '../../shared/cards/service_card.dart';
 import '../../shared/utils/category_helper.dart';
 import '../../l10n/app_translations.dart';
+import '../../widgets/network_image_x.dart';
 
 class ServiceDetailsScreen extends StatefulWidget {
   final String? serviceId;
@@ -135,12 +138,12 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                 width: 48,
                 height: 48,
                 decoration: BoxDecoration(
-                  color: isInspection ? const Color(0xFFFEF3C7) : const Color(0xFFDBEAFE),
+                  color: isInspection ? AppColors.warningSurface : AppColors.primaryTint,
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
-                  isInspection ? Icons.search_rounded : Icons.calendar_today_rounded,
-                  color: isInspection ? const Color(0xFFD97706) : AppColors.primary,
+                  isInspection ? LucideIcons.search : LucideIcons.calendar,
+                  color: isInspection ? AppColors.warningDark : AppColors.primary,
                   size: 24,
                 ),
               ),
@@ -205,8 +208,8 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                     Container(
                       height: 260,
                       width: double.infinity,
-                      color: const Color(0xFF0F172A),
-                      child: Image.network(
+                      color: AppColors.slate900,
+                      child: NetworkImageX(
                         service.resolvedImage,
                         fit: BoxFit.cover,
                         errorBuilder: (_, __, ___) => _buildFallbackHeroBanner(service),
@@ -222,19 +225,19 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           _buildCircleIconButton(
-                            icon: Icons.arrow_back_rounded,
+                            icon: LucideIcons.arrowLeft,
                             onTap: () => Navigator.pop(context),
                           ),
                           Row(
                             children: [
                               _buildCircleIconButton(
-                                icon: _isBookmarked ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+                                icon: _isBookmarked ? Icons.bookmark_rounded : LucideIcons.bookmark,
                                 iconColor: _isBookmarked ? AppColors.primary : AppColors.textPrimary,
                                 onTap: () => setState(() => _isBookmarked = !_isBookmarked),
                               ),
                               SizedBox(width: 10),
                               _buildCircleIconButton(
-                                icon: Icons.share_outlined,
+                                icon: LucideIcons.share2,
                                 onTap: () {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(content: Text('service_link_copied_to_clipboard'.tr(context))),
@@ -261,12 +264,12 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                           Container(
                             padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFEFF6FF),
+                              color: AppColors.primarySurface,
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
-                              service.categorySlug.replaceAll('-', ' ').toUpperCase(),
-                              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: AppColors.primary),
+                              service.categorySlug.humanized,
+                              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary),
                             ),
                           ),
                           if (service.isFeatured) ...[
@@ -274,15 +277,15 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                             Container(
                               padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFFEF3C7),
+                                color: AppColors.warningSurface,
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Row(
                                 children: [
-                                  Icon(Icons.star_rounded, size: 12, color: Color(0xFFD97706)),
+                                  Icon(Icons.star_rounded, size: 12, color: AppColors.warningDark),
                                   SizedBox(width: 3),
                                   Text('featured'.tr(context),
-                                    style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Color(0xFFD97706)),
+                                    style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.warningDark),
                                   ),
                                 ],
                               ),
@@ -309,14 +312,14 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                       // Rating & Reviews Stats Row
                       Row(
                         children: [
-                          Icon(Icons.star_rounded, size: 18, color: Color(0xFFFBBF24)),
+                          Icon(Icons.star_rounded, size: 18, color: AppColors.starRating),
                           SizedBox(width: 4),
-                          Text('${service.rating}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+                          Text('${service.rating}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
                           Text(' (${service.reviewCount} reviews)', style: TextStyle(fontSize: 12)),
                           SizedBox(width: 16),
-                          Container(width: 4, height: 4, decoration: BoxDecoration(color: Color(0xFFCBD5E1), shape: BoxShape.circle)),
+                          Container(width: 4, height: 4, decoration: BoxDecoration(color: AppColors.slate300, shape: BoxShape.circle)),
                           SizedBox(width: 16),
-                          Text('verified_pros'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF10B981))),
+                          Text('verified_pros'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.success)),
                         ],
                       ),
 
@@ -326,7 +329,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                       Container(
                         padding: EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF8FAFC),
+                          color: AppColors.slate50,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(color: AppColors.divider),
                         ),
@@ -353,7 +356,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                                     SizedBox(height: 4),
                                     Row(
                                       children: [
-                                        Icon(Icons.schedule_rounded, size: 16),
+                                        Icon(LucideIcons.clock, size: 16),
                                         SizedBox(width: 4),
                                         Text(durationDisplay, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
                                       ],
@@ -367,7 +370,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                             SizedBox(height: 8),
                             Row(
                               children: [
-                                Icon(Icons.info_outline_rounded, size: 14, color: AppColors.textHint),
+                                Icon(LucideIcons.info, size: 14, color: AppColors.textHint),
                                 SizedBox(width: 6),
                                 Expanded(
                                   child: Text('final_price_may_vary_depending_2'.tr(context),
@@ -388,7 +391,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                         SizedBox(height: 8),
                         Text(
                           service.description,
-                          style: TextStyle(fontSize: 14, color: Color(0xFF475569), height: 1.6),
+                          style: TextStyle(fontSize: 14, color: AppColors.slate600, height: 1.6),
                         ),
                         SizedBox(height: 28),
                       ],
@@ -406,11 +409,11 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                                 Container(
                                   margin: EdgeInsets.only(top: 2),
                                   padding: EdgeInsets.all(4),
-                                  decoration: BoxDecoration(color: Color(0xFFDCFCE7), shape: BoxShape.circle),
-                                  child: Icon(Icons.check_rounded, size: 14, color: Color(0xFF16A34A)),
+                                  decoration: BoxDecoration(color: AppColors.green100, shape: BoxShape.circle),
+                                  child: Icon(LucideIcons.check, size: 14, color: AppColors.green600),
                                 ),
                                 SizedBox(width: 12),
-                                Expanded(child: Text(item, style: TextStyle(fontSize: 14, color: Color(0xFF334155), height: 1.4))),
+                                Expanded(child: Text(item, style: TextStyle(fontSize: 14, color: AppColors.slate700, height: 1.4))),
                               ],
                             ),
                           );
@@ -432,11 +435,11 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                                 Container(
                                   margin: EdgeInsets.only(top: 2),
                                   padding: EdgeInsets.all(4),
-                                  decoration: BoxDecoration(color: Color(0xFFFEE2E2), shape: BoxShape.circle),
-                                  child: Icon(Icons.close_rounded, size: 14, color: Color(0xFFDC2626)),
+                                  decoration: BoxDecoration(color: AppColors.errorSurface, shape: BoxShape.circle),
+                                  child: Icon(LucideIcons.x, size: 14, color: AppColors.errorDark),
                                 ),
                                 SizedBox(width: 12),
-                                Expanded(child: Text(item, style: TextStyle(fontSize: 14, color: Color(0xFF64748B), height: 1.4))),
+                                Expanded(child: Text(item, style: TextStyle(fontSize: 14, color: AppColors.slate500, height: 1.4))),
                               ],
                             ),
                           );
@@ -448,9 +451,9 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                       // Trust & Assurance Section
                       _buildSectionTitle('Why Choose Ally?'),
                       SizedBox(height: 14),
-                      _buildTrustCard(Icons.shield_rounded, '30-Day Service Guarantee', 'Free re-service if any issue recurs within 30 days.'),
-                      _buildTrustCard(Icons.verified_user_rounded, 'Background Verified Pros', 'Every professional is ID verified and skill-certified.'),
-                      _buildTrustCard(Icons.receipt_long_rounded, 'Transparent Rate Card', 'No hidden charges. Standardized rate card upfront.'),
+                      _buildTrustCard(LucideIcons.shield, '30-Day Service Guarantee', 'Free re-service if any issue recurs within 30 days.'),
+                      _buildTrustCard(LucideIcons.shieldCheck, 'Background Verified Pros', 'Every professional is ID verified and skill-certified.'),
+                      _buildTrustCard(LucideIcons.receipt, 'Transparent Rate Card', 'No hidden charges. Standardized rate card upfront.'),
 
                       // Related Services
                       if (_relatedServices.isNotEmpty) ...[
@@ -557,11 +560,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
         Positioned.fill(
           child: Container(
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [catColor, const Color(0xFF0F172A)],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-              ),
+              color: catColor,
             ),
           ),
         ),
@@ -586,7 +585,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
       margin: EdgeInsets.only(bottom: 12),
       padding: EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: AppColors.slate50,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.divider),
       ),
@@ -651,13 +650,13 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(height: 200, decoration: BoxDecoration(color: Colors.grey.shade200, borderRadius: BorderRadius.circular(16))),
+            Container(height: 200, decoration: BoxDecoration(color: AppColors.slate200, borderRadius: BorderRadius.circular(16))),
             SizedBox(height: 20),
-            Container(height: 24, width: 180, color: Colors.grey.shade200),
+            Container(height: 24, width: 180, color: AppColors.slate200),
             SizedBox(height: 12),
-            Container(height: 16, width: 280, color: Colors.grey.shade200),
+            Container(height: 16, width: 280, color: AppColors.slate200),
             SizedBox(height: 20),
-            Container(height: 80, decoration: BoxDecoration(color: Colors.grey.shade200, borderRadius: BorderRadius.circular(16))),
+            Container(height: 80, decoration: BoxDecoration(color: AppColors.slate200, borderRadius: BorderRadius.circular(16))),
           ],
         ),
       ),
@@ -673,7 +672,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.cloud_off_rounded, size: 64, color: AppColors.error),
+              Icon(LucideIcons.cloudOff, size: 64, color: AppColors.error),
               SizedBox(height: 16),
               Text('failed_to_load_service'.tr(context), style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
               SizedBox(height: 8),

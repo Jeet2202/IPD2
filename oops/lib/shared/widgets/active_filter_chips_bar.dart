@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import '../../app/theme/app_colors.dart';
 import '../modals/service_filter_modal.dart';
@@ -127,7 +128,7 @@ class ActiveFilterChipsBar extends StatelessWidget {
           GestureDetector(
             onTap: onDeleted,
             child: const Icon(
-              Icons.cancel_rounded,
+              LucideIcons.circleX,
               size: 16,
               color: AppColors.primary,
             ),

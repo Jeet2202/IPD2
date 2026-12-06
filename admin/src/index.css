@@ -1,27 +1,90 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Ally Admin — design tokens (mirrors the Flutter app's AppColors).
+   Never hard-code a hex in a component: use these token utilities
+   (bg-primary, text-n900, border-n200 …).
+   ───────────────────────────────────────────────────────────────────────── */
+@theme {
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Brand · Cobalt Azure */
+  --color-primary: #0B5CFF;
+  --color-primary-light: #4D88FF;
+  --color-primary-dark: #0846CC;
+  --color-primary-deep: #062F8C;
+  --color-primary-surface: #EAF1FF;
+  --color-primary-tint: #D6E4FF;
+  --color-primary-border: #ADC8FF;
+  --color-sky: #0A7FD0;
+
+  /* Neutral ramp (near-black ink → hairline → canvas) */
+  --color-n50: #F7F7F7;
+  --color-n100: #F2F2F2;
+  --color-n200: #EBEBEB;
+  --color-n300: #D4D4D4;
+  --color-n400: #9B9B9B;
+  --color-n500: #6A6A6A;
+  --color-n600: #4F4F4F;
+  --color-n700: #363636;
+  --color-n800: #262626;
+  --color-n900: #222222;
+
+
+  /* Semantic · status colours (success / warning / orange / danger / info / ai / purple) */
+  --color-success: #16A34A; --color-success-dark: #15803D; --color-success-deep: #166534;
+  --color-success-surface: #DCFCE7; --color-success-border: #BBF7D0;
+  --color-warning: #D97706; --color-warning-dark: #B45309; --color-warning-deep: #92400E;
+  --color-warning-surface: #FEF3C7; --color-warning-border: #FDE68A;
+  --color-orange: #EA580C; --color-orange-dark: #C2410C;
+  --color-orange-surface: #FFEDD5; --color-orange-border: #FED7AA;
+  --color-danger: #EF4444; --color-danger-dark: #DC2626; --color-danger-deep: #991B1B;
+  --color-danger-surface: #FEE2E2; --color-danger-border: #FCA5A5;
+  --color-info-dark: #075985; --color-info-surface: #E0F2FE; --color-info-border: #BAE6FD;
+  --color-ai: #6366F1; --color-ai-dark: #4F46E5; --color-ai-surface: #F5F3FF;
+  --color-purple: #9333EA; --color-purple-dark: #7E22CE;
+  --color-purple-surface: #F3E8FF; --color-purple-border: #E9D5FF;
+
+  --radius-card: 1rem;
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.05);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.05), 0 12px 32px rgba(0, 0, 0, 0.10);
+}
 
 @layer base {
   :root {
-    --color-brand-primary: #1E3A8A;
-    --color-brand-secondary: #2563EB;
-    --color-bg-main: #F8FAFC;
+    --color-brand-primary: var(--color-primary-deep);
+    --color-brand-secondary: var(--color-primary);
+    --color-bg-main: var(--color-n50);
     --color-surface: #FFFFFF;
-    --color-text-primary: #0F172A;
-    --color-text-secondary: #64748B;
-    --color-border-subtle: #E2E8F0;
+    --color-text-primary: var(--color-n900);
+    --color-text-secondary: var(--color-n500);
+    --color-border-subtle: var(--color-n200);
     --color-ai-accent: #6366F1;
     --color-ai-subtle: #EEF2FF;
     --color-ai-border: #C7D2FE;
   }
 
+  html { scroll-behavior: smooth; }
+
   body {
     margin: 0;
     padding: 0;
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-sans);
     background-color: var(--color-bg-main);
     color: var(--color-text-primary);
+    font-feature-settings: 'cv11', 'ss01';
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Tabular figures anywhere money / counts are shown */
+  .tabular, table { font-variant-numeric: tabular-nums; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 6px;
   }
 }
 
@@ -29,31 +92,48 @@
 .card-standard {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border-subtle);
-  border-radius: 0.75rem; /* 12px */
-  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.05);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
 }
 
 .ai-card-accent {
   background-color: var(--color-ai-subtle);
   border: 1px solid var(--color-ai-border);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-card);
+}
+
+/* Subtle entrance for page content */
+@keyframes ally-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.ally-rise { animation: ally-rise 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ally-rise { animation: none; }
+  html { scroll-behavior: auto; }
 }
 
 /* Custom scrollbar styling for sidebar and main layout */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-n300); border-radius: 9999px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-n400); background-clip: content-box; }
 
-::-webkit-scrollbar-track {
-  background: transparent;
+/* Branded loader — the saw glides across the "A" */
+.ally-saw { animation: ally-saw 1.1s ease-in-out infinite; }
+@keyframes ally-saw {
+  0%, 100% { transform: translate(0, 0); }
+  25%      { transform: translate(5.1px, -2.1px); }
+  75%      { transform: translate(-5.1px, 2.1px); }
 }
+@media (prefers-reduced-motion: reduce) { .ally-saw { animation: none; } }
 
-::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+/* Tables — quiet header, row hover, aligned cells (utilities still win) */
+@layer base {
+  table { border-collapse: collapse; }
+  thead th { font-weight: 600; font-size: 12px; color: var(--color-n500); background: var(--color-n50); white-space: nowrap; }
+  tbody tr { transition: background-color .12s ease; }
+  tbody tr:hover { background-color: var(--color-n50); }
+  td, th { vertical-align: middle; }
 }

@@ -1,6 +1,8 @@
 // File:
 // lib/customer/inspection_booking/revised_quotation/revised_quotation_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/app_translations.dart';
 
@@ -10,14 +12,14 @@ class RevisedQuotationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('revised_quotation'.tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
       ),
@@ -33,21 +35,21 @@ class RevisedQuotationScreen extends StatelessWidget {
                 Container(
                   padding: EdgeInsets.all(18),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFDCFCE7),
+                    color: AppColors.green100,
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: const Color(0xFF86EFAC)),
+                    border: Border.all(color: AppColors.green300),
                   ),
                   child: Row(
                     children: [
-                      Icon(Icons.handshake_rounded, color: Color(0xFF16A34A), size: 30),
+                      Icon(LucideIcons.handshake, color: AppColors.green600, size: 30),
                       SizedBox(width: 14),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('revised_offer_ready'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Color(0xFF15803D))),
+                            Text('revised_offer_ready'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.green700)),
                             SizedBox(height: 2),
-                            Text('sunil_submitted_a_discount_offer'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF14532D))),
+                            Text('sunil_submitted_a_discount_offer'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.green900)),
                           ],
                         ),
                       ),
@@ -63,7 +65,7 @@ class RevisedQuotationScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.slate200),
                   ),
                   child: Column(
                     children: [
@@ -73,24 +75,24 @@ class RevisedQuotationScreen extends StatelessWidget {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('original_quote'.tr(context), style: TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
+                              Text('original_quote'.tr(context), style: TextStyle(fontSize: 12, color: AppColors.slate400)),
                               SizedBox(height: 2),
                               Text('5200'.tr(context),
-                                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Color(0xFF94A3B8), decoration: TextDecoration.lineThrough),
+                                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.slate400, decoration: TextDecoration.lineThrough),
                               ),
                             ],
                           ),
                           Container(
                             padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                            decoration: BoxDecoration(color: const Color(0xFFDCFCE7), borderRadius: BorderRadius.circular(8)),
-                            child: Text('saved_350_67'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Color(0xFF16A34A))),
+                            decoration: BoxDecoration(color: AppColors.green100, borderRadius: BorderRadius.circular(8)),
+                            child: Text('saved_350_67'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.green600)),
                           ),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
-                              Text('revised_quote'.tr(context), style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+                              Text('revised_quote'.tr(context), style: TextStyle(fontSize: 12, color: AppColors.slate500)),
                               SizedBox(height: 2),
-                              Text('4850'.tr(context), style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Color(0xFF2563EB))),
+                              Text('4850'.tr(context), style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: AppColors.primary)),
                             ],
                           ),
                         ],
@@ -102,7 +104,7 @@ class RevisedQuotationScreen extends StatelessWidget {
                 SizedBox(height: 24),
 
                 // ── Itemized Revised Breakdown ─────────────────────────
-                Text('updated_breakdown'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                Text('updated_breakdown'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                 SizedBox(height: 10),
 
                 Container(
@@ -110,7 +112,7 @@ class RevisedQuotationScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.slate200),
                   ),
                   child: Column(
                     children: [
@@ -120,13 +122,13 @@ class RevisedQuotationScreen extends StatelessWidget {
                       SizedBox(height: 10),
                       _CostItem(title: 'GST & Platform Tax', val: '₹250.00'),
                       SizedBox(height: 14),
-                      Divider(color: Color(0xFFE2E8F0), height: 1),
+                      Divider(color: AppColors.slate200, height: 1),
                       SizedBox(height: 12),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('final_amount'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
-                          Text('485000'.tr(context), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF2563EB))),
+                          Text('final_amount'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
+                          Text('485000'.tr(context), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.primary)),
                         ],
                       ),
                     ],
@@ -139,16 +141,16 @@ class RevisedQuotationScreen extends StatelessWidget {
                 Container(
                   padding: EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEFF6FF),
-                    borderRadius: BorderRadius.circular(18),
+                    color: AppColors.primarySurface,
+                    borderRadius: BorderRadius.circular(20),
                   ),
                   child: Row(
                     children: [
-                      Icon(Icons.shield_rounded, color: Color(0xFF2563EB), size: 22),
+                      Icon(LucideIcons.shield, color: AppColors.primary, size: 22),
                       SizedBox(width: 12),
                       Expanded(
                         child: Text('includes_full_30day_ally_service'.tr(context),
-                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF1E40AF)),
+                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primaryDeep),
                         ),
                       ),
                     ],
@@ -181,12 +183,12 @@ class RevisedQuotationScreen extends StatelessWidget {
                     // Navigate to Repair Confirmation
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF16A34A),
+                    backgroundColor: AppColors.green600,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   ),
-                  child: Text('approve_start_repair_4850'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+                  child: Text('approve_start_repair_4850'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                 ),
               ),
             ),
@@ -208,8 +210,8 @@ class _CostItem extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(title, style: TextStyle(fontSize: 13, color: Color(0xFF0F172A))),
-        Text(val, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF0F172A))),
+        Text(title, style: TextStyle(fontSize: 13, color: AppColors.slate900)),
+        Text(val, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
       ],
     );
   }

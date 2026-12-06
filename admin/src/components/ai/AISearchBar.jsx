@@ -22,6 +22,18 @@ export default function AISearchBar({ placeholder = 'AI Search — services, wor
       .catch(() => {});
   }, []);
 
+  // ⌘K / Ctrl+K focuses the search from anywhere
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        inputRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   // Click outside to close
   useEffect(() => {
     const handler = (e) => {
@@ -79,20 +91,20 @@ export default function AISearchBar({ placeholder = 'AI Search — services, wor
   const showDropdown = isFocused && (suggestions.length > 0 || trending.length > 0 || results);
 
   const getTypeIcon = (type) => {
-    if (type === 'trending') return <TrendingUp className="w-3 h-3 text-[#F59E0B]" />;
-    if (type === 'recent') return <Clock className="w-3 h-3 text-[#94A3B8]" />;
-    return <Sparkles className="w-3 h-3 text-[#7C3AED]" />;
+    if (type === 'trending') return <TrendingUp className="w-3 h-3 text-warning" />;
+    if (type === 'recent') return <Clock className="w-3 h-3 text-n400" />;
+    return <Sparkles className="w-3 h-3 text-ai" />;
   };
 
   return (
     <div className="relative w-full" ref={panelRef}>
       {/* Input */}
-      <div className={`flex items-center gap-2 bg-[#F8FAFC] border rounded-xl px-3 py-2 transition-all ${
-        isFocused ? 'border-[#7C3AED] ring-2 ring-[#7C3AED]/15 bg-white shadow-sm' : 'border-[#E2E8F0]'
+      <div className={`flex items-center gap-2 bg-n50 border rounded-xl px-3 py-2 transition-all ${
+        isFocused ? 'border-ai ring-2 ring-ai/15 bg-white shadow-sm' : 'border-n200'
       }`}>
         {isSearching
-          ? <Loader2 className="w-4 h-4 text-[#7C3AED] animate-spin shrink-0" />
-          : <Sparkles className={`w-4 h-4 shrink-0 transition-colors ${isFocused ? 'text-[#7C3AED]' : 'text-[#94A3B8]'}`} />
+          ? <Loader2 className="w-4 h-4 text-ai animate-spin shrink-0" />
+          : <Sparkles className={`w-4 h-4 shrink-0 transition-colors ${isFocused ? 'text-ai' : 'text-n400'}`} />
         }
         <input
           ref={inputRef}
@@ -102,16 +114,21 @@ export default function AISearchBar({ placeholder = 'AI Search — services, wor
           onFocus={() => setIsFocused(true)}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
-          className="flex-1 text-xs text-[#0F172A] placeholder-[#94A3B8] bg-transparent outline-none font-medium"
+          className="flex-1 text-xs text-n900 placeholder-n400 bg-transparent outline-none font-medium"
         />
+        {!query && !isFocused && (
+          <kbd className="hidden lg:inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md border border-n200 bg-white text-[11px] font-semibold text-n500">
+            ⌘K
+          </kbd>
+        )}
         {query && (
-          <button onClick={handleClear} className="text-[#94A3B8] hover:text-[#475569] transition-colors">
+          <button onClick={handleClear} className="text-n400 hover:text-n600 transition-colors">
             <X className="w-3.5 h-3.5" />
           </button>
         )}
         <button
           onClick={() => handleSearch()}
-          className="px-2.5 py-1 rounded-lg bg-[#7C3AED] text-white text-[10px] font-bold hover:bg-[#6D28D9] transition-colors"
+          className="px-2.5 py-1 rounded-lg bg-ai text-white text-[11px] font-bold hover:bg-ai-dark transition-colors"
         >
           Search
         </button>
@@ -119,33 +136,33 @@ export default function AISearchBar({ placeholder = 'AI Search — services, wor
 
       {/* Dropdown Panel */}
       {showDropdown && (
-        <div className="absolute top-full mt-1.5 w-full bg-white rounded-2xl border border-[#E2E8F0] shadow-xl z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-150">
+        <div className="absolute top-full mt-1.5 w-full bg-white rounded-xl border border-n200 shadow-lift z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-150">
           {/* AI Badge */}
-          <div className="flex items-center gap-1.5 px-3 py-2 border-b border-[#F1F5F9] bg-gradient-to-r from-[#F5F3FF] to-[#EFF6FF]">
-            <Sparkles className="w-3 h-3 text-[#7C3AED]" />
-            <span className="text-[10px] font-bold text-[#7C3AED]">AI-Powered Intelligent Search</span>
+          <div className="flex items-center gap-1.5 px-3 py-2 border-b border-n100 bg-n50">
+            <Sparkles className="w-3 h-3 text-ai" />
+            <span className="text-[11px] font-bold text-ai">Smart search suggestions</span>
           </div>
 
           {/* Suggestions */}
           {suggestions.length > 0 && (
             <div className="py-1">
-              <p className="px-3 py-1 text-[9px] font-bold text-[#94A3B8] uppercase tracking-wider">Suggestions</p>
+              <p className="px-3 py-1 text-[11px] font-bold text-n400">Suggestions</p>
               {isLoadingSugg && (
                 <div className="px-3 py-2 flex items-center gap-2">
-                  <Loader2 className="w-3 h-3 text-[#7C3AED] animate-spin" />
-                  <span className="text-[11px] text-[#94A3B8]">Loading...</span>
+                  <Loader2 className="w-3 h-3 text-ai animate-spin" />
+                  <span className="text-[11px] text-n400">Loading...</span>
                 </div>
               )}
               {suggestions.map((s, i) => (
                 <button
                   key={i}
                   onClick={() => handleSearch(s.suggestion || s)}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 hover:bg-[#F8FAFC] transition-colors text-left"
+                  className="w-full flex items-center gap-2.5 px-3 py-2 hover:bg-n50 transition-colors text-left"
                 >
                   {getTypeIcon(s.type)}
-                  <span className="text-[11px] text-[#0F172A] font-medium">{s.suggestion || s}</span>
+                  <span className="text-[11px] text-n900 font-medium">{s.suggestion || s}</span>
                   {s.type && (
-                    <span className="ml-auto text-[9px] text-[#94A3B8] capitalize">{s.type}</span>
+                    <span className="ml-auto text-[11px] text-n400 capitalize">{s.type}</span>
                   )}
                 </button>
               ))}
@@ -154,14 +171,14 @@ export default function AISearchBar({ placeholder = 'AI Search — services, wor
 
           {/* Trending (when no query) */}
           {!query && trending.length > 0 && (
-            <div className="py-1 border-t border-[#F1F5F9]">
-              <p className="px-3 py-1 text-[9px] font-bold text-[#94A3B8] uppercase tracking-wider">Trending Searches</p>
+            <div className="py-1 border-t border-n100">
+              <p className="px-3 py-1 text-[11px] font-bold text-n400">Trending Searches</p>
               <div className="flex flex-wrap gap-1.5 px-3 pb-2">
                 {trending.map((t, i) => (
                   <button
                     key={i}
                     onClick={() => handleSearch(t)}
-                    className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FEF3C7] text-[#92400E] text-[10px] font-semibold hover:bg-[#FDE68A] transition-colors"
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-surface text-warning-deep text-[11px] font-semibold hover:bg-warning-border transition-colors"
                   >
                     <TrendingUp className="w-2.5 h-2.5" />
                     {t}
@@ -173,31 +190,31 @@ export default function AISearchBar({ placeholder = 'AI Search — services, wor
 
           {/* Results */}
           {results && (
-            <div className="border-t border-[#F1F5F9]">
+            <div className="border-t border-n100">
               <div className="flex items-center justify-between px-3 py-1.5">
-                <p className="text-[9px] font-bold text-[#94A3B8] uppercase tracking-wider">Results</p>
-                <p className="text-[9px] text-[#94A3B8]">{results.total} found</p>
+                <p className="text-[11px] font-bold text-n400">Results</p>
+                <p className="text-[11px] text-n400">{results.total} found</p>
               </div>
               {results.results?.length === 0 && (
-                <p className="px-3 py-3 text-[11px] text-[#94A3B8] text-center">No results found for "{query}"</p>
+                <p className="px-3 py-3 text-[11px] text-n400 text-center">No results found for "{query}"</p>
               )}
               {results.results?.slice(0, 5).map((item, i) => (
-                <div key={i} className="flex items-start gap-2.5 px-3 py-2 hover:bg-[#F8FAFC] transition-colors border-t border-[#F1F5F9]/50 cursor-pointer">
-                  <div className={`p-1.5 rounded-lg shrink-0 ${item.item_type === 'worker' ? 'bg-[#D1FAE5]' : 'bg-[#EFF6FF]'}`}>
-                    <Search className={`w-3 h-3 ${item.item_type === 'worker' ? 'text-[#059669]' : 'text-[#2563EB]'}`} />
+                <div key={i} className="flex items-start gap-2.5 px-3 py-2 hover:bg-n50 transition-colors border-t border-n100/50 cursor-pointer">
+                  <div className={`p-1.5 rounded-lg shrink-0 ${item.item_type === 'worker' ? 'bg-success-surface' : 'bg-primary-surface'}`}>
+                    <Search className={`w-3 h-3 ${item.item_type === 'worker' ? 'text-success' : 'text-primary'}`} />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <p className="text-[11px] font-bold text-[#0F172A] truncate">{item.title}</p>
+                      <p className="text-[11px] font-bold text-n900 truncate">{item.title}</p>
                       <span className={`text-[8px] font-bold px-1.5 py-0.5 rounded-full capitalize shrink-0 ${
-                        item.item_type === 'worker' ? 'bg-[#D1FAE5] text-[#059669]' : 'bg-[#EFF6FF] text-[#2563EB]'
+                        item.item_type === 'worker' ? 'bg-success-surface text-success' : 'bg-primary-surface text-primary'
                       }`}>{item.item_type}</span>
                     </div>
                     {item.reasons?.[0] && (
-                      <p className="text-[9px] text-[#64748B] mt-0.5 truncate">{item.reasons[0]}</p>
+                      <p className="text-[11px] text-n500 mt-0.5 truncate">{item.reasons[0]}</p>
                     )}
                   </div>
-                  <span className="text-[9px] font-bold text-[#7C3AED] shrink-0">
+                  <span className="text-[11px] font-bold text-ai shrink-0">
                     {Math.round(item.relevance_score * 100)}%
                   </span>
                 </div>

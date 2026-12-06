@@ -1,6 +1,8 @@
 // File:
 // lib/customer/payment/invoice_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/app_translations.dart';
 
@@ -10,19 +12,19 @@ class InvoiceScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.close_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.x, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('tax_invoice'.tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
         actions: [
           IconButton(
-            icon: Icon(Icons.share_outlined, color: Color(0xFF2563EB)),
+            icon: Icon(LucideIcons.share2, color: AppColors.primary),
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text('sharing_tax_invoice_ksinv9812'.tr(context))),
@@ -43,7 +45,7 @@ class InvoiceScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: AppColors.slate200),
                   boxShadow: [
                     BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 16, offset: const Offset(0, 4)),
                   ],
@@ -57,21 +59,21 @@ class InvoiceScreen extends StatelessWidget {
                       children: [
                         Row(
                           children: [
-                            Icon(Icons.handyman_rounded, color: Color(0xFF2563EB), size: 26),
+                            Icon(LucideIcons.hammer, color: AppColors.primary, size: 26),
                             SizedBox(width: 8),
-                            Text('ally'.tr(context), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF0F172A))),
+                            Text('ally'.tr(context), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                           ],
                         ),
                         Container(
                           padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                          decoration: BoxDecoration(color: const Color(0xFFDCFCE7), borderRadius: BorderRadius.circular(8)),
-                          child: Text('paid'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: Color(0xFF16A34A))),
+                          decoration: BoxDecoration(color: AppColors.green100, borderRadius: BorderRadius.circular(8)),
+                          child: Text('paid'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.green600)),
                         ),
                       ],
                     ),
 
                     SizedBox(height: 20),
-                    Divider(color: Color(0xFFF1F5F9), height: 1),
+                    Divider(color: AppColors.slate100, height: 1),
                     SizedBox(height: 16),
 
                     // Meta Row 1: Invoice & Booking ID
@@ -95,22 +97,22 @@ class InvoiceScreen extends StatelessWidget {
                     ),
 
                     SizedBox(height: 20),
-                    Divider(color: Color(0xFFF1F5F9), height: 1),
+                    Divider(color: AppColors.slate100, height: 1),
                     SizedBox(height: 16),
 
                     // Professional & Service Info
-                    Text('service_details'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                    Text('service_details'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                     SizedBox(height: 8),
-                    Text('switchboard_wiring_repair'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFF2563EB))),
+                    Text('switchboard_wiring_repair'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.primary)),
                     SizedBox(height: 4),
-                    Text('assigned_professional_ramesh_kumar_electrician'.tr(context), style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+                    Text('assigned_professional_ramesh_kumar_electrician'.tr(context), style: TextStyle(fontSize: 12, color: AppColors.slate500)),
 
                     SizedBox(height: 20),
-                    Divider(color: Color(0xFFF1F5F9), height: 1),
+                    Divider(color: AppColors.slate100, height: 1),
                     SizedBox(height: 16),
 
                     // Line Items
-                    Text('amount_breakdown'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                    Text('amount_breakdown'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                     SizedBox(height: 12),
 
                     _buildLineItem('Service Charge', '₹349.00'),
@@ -124,15 +126,15 @@ class InvoiceScreen extends StatelessWidget {
                     _buildLineItem('Discount (ALLY50)', '-₹100.00', isDiscount: true),
 
                     SizedBox(height: 16),
-                    Divider(color: Color(0xFFE2E8F0), height: 1),
+                    Divider(color: AppColors.slate200, height: 1),
                     SizedBox(height: 14),
 
                     // Grand Total
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('total_amount_paid'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: Color(0xFF0F172A))),
-                        Text('37700'.tr(context), style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Color(0xFF2563EB))),
+                        Text('total_amount_paid'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
+                        Text('37700'.tr(context), style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.primary)),
                       ],
                     ),
                   ],
@@ -150,16 +152,16 @@ class InvoiceScreen extends StatelessWidget {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text('invoice_pdf_downloaded_to_device'.tr(context)),
-                            backgroundColor: Color(0xFF2563EB),
+                            backgroundColor: AppColors.primary,
                           ),
                         );
                       },
-                      icon: Icon(Icons.download_rounded, size: 18),
+                      icon: Icon(LucideIcons.download, size: 18),
                       label: Text('download_pdf'.tr(context)),
                       style: OutlinedButton.styleFrom(
                         padding: EdgeInsets.symmetric(vertical: 14),
-                        side: BorderSide(color: Color(0xFF2563EB)),
-                        foregroundColor: const Color(0xFF2563EB),
+                        side: BorderSide(color: AppColors.primary),
+                        foregroundColor: AppColors.primary,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                       ),
                     ),
@@ -168,10 +170,10 @@ class InvoiceScreen extends StatelessWidget {
                   Expanded(
                     child: ElevatedButton.icon(
                       onPressed: () => Navigator.pop(context),
-                      icon: Icon(Icons.home_rounded, size: 18),
+                      icon: Icon(LucideIcons.house, size: 18),
                       label: Text('back_to_home'.tr(context)),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF2563EB),
+                        backgroundColor: AppColors.primary,
                         foregroundColor: Colors.white,
                         elevation: 0,
                         padding: EdgeInsets.symmetric(vertical: 14),
@@ -194,13 +196,13 @@ class InvoiceScreen extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: TextStyle(fontSize: 13, color: isDiscount ? const Color(0xFF16A34A) : const Color(0xFF64748B))),
+        Text(label, style: TextStyle(fontSize: 13, color: isDiscount ? AppColors.green600 : AppColors.slate500)),
         Text(
           val,
           style: TextStyle(
             fontSize: 13,
             fontWeight: isDiscount ? FontWeight.w800 : FontWeight.w600,
-            color: isDiscount ? const Color(0xFF16A34A) : const Color(0xFF0F172A),
+            color: isDiscount ? AppColors.green600 : AppColors.slate900,
           ),
         ),
       ],
@@ -218,9 +220,9 @@ class _MetaText extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
+        Text(label, style: TextStyle(fontSize: 11, color: AppColors.slate400)),
         SizedBox(height: 2),
-        Text(val, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF0F172A))),
+        Text(val, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
       ],
     );
   }

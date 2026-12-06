@@ -1,5 +1,7 @@
 // File: lib/worker/jobs/complete_work/complete_work_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/app_translations.dart';
 
@@ -48,13 +50,13 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'complete_job_invoice'.tr(context),
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -76,13 +78,13 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
                       width: 90,
                       height: 90,
                       decoration: BoxDecoration(
-                        color: Color(0xFFD1FAE5),
+                        color: AppColors.successSurface,
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
-                        Icons.verified_rounded,
+                        LucideIcons.badgeCheck,
                         size: 52,
-                        color: Color(0xFF10B981),
+                        color: AppColors.success,
                       ),
                     ),
                     SizedBox(height: 14),
@@ -91,7 +93,7 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.slate900,
                         letterSpacing: -0.5,
                       ),
                     ),
@@ -101,7 +103,7 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF64748B),
+                        color: AppColors.slate500,
                       ),
                     ),
                   ],
@@ -122,7 +124,7 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
                           'labour_service_charge'.tr(context),
                           style: TextStyle(
                             fontSize: 13,
-                            color: Color(0xFF64748B),
+                            color: AppColors.slate500,
                           ),
                         ),
                         SizedBox(
@@ -135,7 +137,7 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF0F172A),
+                              color: AppColors.slate900,
                             ),
                             decoration: InputDecoration(
                               prefixText: '₹ ',
@@ -144,12 +146,12 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(10),
                                 borderSide:
-                                    BorderSide(color: Color(0xFFE2E8F0)),
+                                    BorderSide(color: AppColors.slate200),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(10),
                                 borderSide:
-                                    BorderSide(color: Color(0xFF2563EB)),
+                                    BorderSide(color: AppColors.primary),
                               ),
                             ),
                             onChanged: (_) => setState(() {}),
@@ -165,7 +167,7 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
                           'materials_spare_parts'.tr(context),
                           style: TextStyle(
                             fontSize: 13,
-                            color: Color(0xFF64748B),
+                            color: AppColors.slate500,
                           ),
                         ),
                         SizedBox(
@@ -178,7 +180,7 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF0F172A),
+                              color: AppColors.slate900,
                             ),
                             decoration: InputDecoration(
                               prefixText: '₹ ',
@@ -187,12 +189,12 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(10),
                                 borderSide:
-                                    BorderSide(color: Color(0xFFE2E8F0)),
+                                    BorderSide(color: AppColors.slate200),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(10),
                                 borderSide:
-                                    BorderSide(color: Color(0xFF2563EB)),
+                                    BorderSide(color: AppColors.primary),
                               ),
                             ),
                             onChanged: (_) => setState(() {}),
@@ -201,7 +203,7 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
                       ],
                     ),
                     SizedBox(height: 12),
-                    Divider(color: Color(0xFFE2E8F0)),
+                    Divider(color: AppColors.slate200),
                     SizedBox(height: 8),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -211,15 +213,15 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
                           style: TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF0F172A),
+                            color: AppColors.slate900,
                           ),
                         ),
                         Text(
                           '₹ $_totalAmount',
                           style: TextStyle(
                             fontSize: 22,
-                            fontWeight: FontWeight.w900,
-                            color: Color(0xFF10B981),
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.success,
                           ),
                         ),
                       ],
@@ -239,12 +241,12 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
                       width: 76,
                       height: 76,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFD1FAE5),
+                        color: AppColors.successSurface,
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: const Color(0xFF10B981)),
+                        border: Border.all(color: AppColors.success),
                       ),
-                      child: Icon(Icons.check_circle_rounded,
-                          color: Color(0xFF10B981), size: 32),
+                      child: Icon(LucideIcons.circleCheck,
+                          color: AppColors.success, size: 32),
                     ),
                     SizedBox(width: 12),
                     GestureDetector(
@@ -252,7 +254,7 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text('photo_attached_successfully'.tr(context)),
-                            backgroundColor: const Color(0xFF10B981),
+                            backgroundColor: AppColors.success,
                           ),
                         );
                       },
@@ -260,22 +262,22 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
                         width: 76,
                         height: 76,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF8FAFC),
+                          color: AppColors.slate50,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                              color: const Color(0xFF2563EB), width: 1.5),
+                              color: AppColors.primary, width: 1.5),
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.add_a_photo_outlined,
-                                color: Color(0xFF2563EB), size: 22),
+                            Icon(LucideIcons.camera,
+                                color: AppColors.primary, size: 22),
                             SizedBox(height: 4),
                             Text('add_photo'.tr(context),
                                 style: TextStyle(
                                     fontSize: 10,
                                     fontWeight: FontWeight.w700,
-                                    color: Color(0xFF2563EB))),
+                                    color: AppColors.primary)),
                           ],
                         ),
                       ),
@@ -293,23 +295,23 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
                   height: 100,
                   width: double.infinity,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF8FAFC),
+                    color: AppColors.slate50,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: const Color(0xFFCBD5E1)),
+                    border: Border.all(color: AppColors.slate300),
                   ),
                   child: Center(
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(Icons.draw_rounded,
-                            color: Color(0xFF94A3B8), size: 22),
+                            color: AppColors.slate400, size: 22),
                         SizedBox(width: 8),
                         Text(
                           'customer_signature_verified'.tr(context),
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF475569),
+                            color: AppColors.slate600,
                           ),
                         ),
                       ],
@@ -329,18 +331,18 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
                   decoration: InputDecoration(
                     hintText: 'final_remarks_hint'.tr(context),
                     hintStyle:
-                        TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
+                        TextStyle(color: AppColors.slate400, fontSize: 13),
                     filled: true,
-                    fillColor: const Color(0xFFF8FAFC),
+                    fillColor: AppColors.slate50,
                     contentPadding: EdgeInsets.all(12),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: BorderSide(color: Color(0xFFE2E8F0)),
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(color: AppColors.slate200),
                     ),
                     focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(12),
                       borderSide:
-                          BorderSide(color: Color(0xFF2563EB), width: 1.5),
+                          BorderSide(color: AppColors.primary, width: 1.5),
                     ),
                   ),
                 ),
@@ -357,7 +359,7 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
                     _showCompletionSuccessDialog(context);
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF10B981),
+                    backgroundColor: AppColors.success,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -367,7 +369,7 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.task_alt_rounded, size: 24),
+                      Icon(LucideIcons.circleCheck, size: 24),
                       SizedBox(width: 8),
                       Text(
                         'submit_final_invoice'.tr(context),
@@ -398,7 +400,7 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+        border: Border.all(color: AppColors.slate100, width: 1.5),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.03),
@@ -415,7 +417,7 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF0F172A),
+              color: AppColors.slate900,
             ),
           ),
           SizedBox(height: 14),
@@ -439,13 +441,13 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
               width: 80,
               height: 80,
               decoration: BoxDecoration(
-                color: Color(0xFFD1FAE5),
+                color: AppColors.successSurface,
                 shape: BoxShape.circle,
               ),
               child: Icon(
-                Icons.stars_rounded,
+                LucideIcons.circleCheckBig,
                 size: 52,
-                color: Color(0xFF10B981),
+                color: AppColors.success,
               ),
             ),
             SizedBox(height: 20),
@@ -453,8 +455,8 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
               'mock_earned_amount'.tr(context),
               style: TextStyle(
                 fontSize: 26,
-                fontWeight: FontWeight.w900,
-                color: Color(0xFF10B981),
+                fontWeight: FontWeight.w700,
+                color: AppColors.success,
               ),
             ),
             SizedBox(height: 6),
@@ -463,7 +465,7 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 13,
-                color: Color(0xFF64748B),
+                color: AppColors.slate500,
               ),
             ),
             SizedBox(height: 24),
@@ -476,10 +478,10 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
                   Navigator.pushReplacementNamed(context, '/worker/dashboard');
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF2563EB),
+                  backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                 ),
                 child: Text(

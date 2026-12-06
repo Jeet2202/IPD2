@@ -1,5 +1,8 @@
 // File: lib/customer/authentication/login/login_screen.dart
 
+import '../../../widgets/ally_logo.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../services/api_service.dart';
@@ -49,7 +52,7 @@ class _LoginScreenState extends State<LoginScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Welcome back, ${user.name}!'),
-          backgroundColor: const Color(0xFF2563EB),
+          backgroundColor: AppColors.primary,
           duration: const Duration(seconds: 2),
         ),
       );
@@ -62,7 +65,7 @@ class _LoginScreenState extends State<LoginScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(msg),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.error,
           duration: const Duration(seconds: 3),
         ),
       );
@@ -75,7 +78,7 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () {
             if (Navigator.canPop(context)) {
               Navigator.pop(context);
@@ -97,34 +100,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 10),
 
                 // App Logo
-                Container(
-                  width: 72,
-                  height: 72,
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    borderRadius: BorderRadius.circular(22),
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0xFF2563EB).withValues(alpha: 0.25),
-                        blurRadius: 20,
-                        offset: const Offset(0, 8),
-                      ),
-                    ],
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(22),
-                    child: Image.asset(
-                      'assets/images/logos/ally_logo.png',
-                      width: 72,
-                      height: 72,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
+                AllyLogo(size: 72),
 
                 const SizedBox(height: 20),
 
@@ -133,7 +109,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   style: TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.slate900,
                     letterSpacing: -0.5,
                   ),
                 ),
@@ -142,7 +118,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 14,
-                    color: Color(0xFF64748B),
+                    color: AppColors.slate500,
                   ),
                 ),
 
@@ -156,7 +132,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   keyboardType: TextInputType.emailAddress,
                   decoration: _buildInputDecoration(
                     hintText: 'Enter your email or phone number',
-                    prefixIcon: Icons.person_outline_rounded,
+                    prefixIcon: LucideIcons.user,
                   ),
                   validator: (v) => (v == null || v.trim().isEmpty) ? 'Please enter email or phone number' : null,
                 ),
@@ -171,11 +147,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   obscureText: _obscurePassword,
                   decoration: _buildInputDecoration(
                     hintText: 'Enter your password',
-                    prefixIcon: Icons.lock_outline_rounded,
+                    prefixIcon: LucideIcons.lock,
                     suffixIcon: IconButton(
                       icon: Icon(
-                        _obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-                        color: const Color(0xFF94A3B8),
+                        _obscurePassword ? LucideIcons.eyeOff : LucideIcons.eye,
+                        color: AppColors.slate400,
                         size: 20,
                       ),
                       onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
@@ -198,7 +174,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           child: Checkbox(
                             value: _rememberMe,
                             onChanged: (val) => setState(() => _rememberMe = val ?? true),
-                            activeColor: const Color(0xFF2563EB),
+                            activeColor: AppColors.primary,
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
                           ),
                         ),
@@ -206,7 +182,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         Text('remember_me'.tr(context),
                           style: TextStyle(
                             fontSize: 13,
-                            color: Color(0xFF475569),
+                            color: AppColors.slate600,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -217,7 +193,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: Text('forgot_password_2'.tr(context),
                         style: TextStyle(
                           fontSize: 13,
-                          color: Color(0xFF2563EB),
+                          color: AppColors.primary,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -234,7 +210,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: ElevatedButton(
                     onPressed: _isLoading ? null : _handleLogin,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF2563EB),
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
@@ -265,14 +241,14 @@ class _LoginScreenState extends State<LoginScreen> {
                   children: [
                     const Text(
                       "Don't have an account? ",
-                      style: TextStyle(fontSize: 14, color: Color(0xFF64748B)),
+                      style: TextStyle(fontSize: 14, color: AppColors.slate500),
                     ),
                     GestureDetector(
                       onTap: () => Navigator.pushNamed(context, AppRoutes.customerRegister),
                       child: Text('sign_up'.tr(context),
                         style: TextStyle(
                           fontSize: 14,
-                          color: Color(0xFF2563EB),
+                          color: AppColors.primary,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -297,7 +273,7 @@ class _LoginScreenState extends State<LoginScreen> {
         style: const TextStyle(
           fontSize: 13,
           fontWeight: FontWeight.w600,
-          color: Color(0xFF334155),
+          color: AppColors.slate700,
         ),
       ),
     );
@@ -312,21 +288,21 @@ class _LoginScreenState extends State<LoginScreen> {
       hintText: hintText,
       hintStyle: const TextStyle(
         fontSize: 14,
-        color: Color(0xFF94A3B8),
+        color: AppColors.slate400,
         fontWeight: FontWeight.w400,
       ),
-      prefixIcon: Icon(prefixIcon, color: const Color(0xFF94A3B8), size: 20),
+      prefixIcon: Icon(prefixIcon, color: AppColors.slate400, size: 20),
       suffixIcon: suffixIcon,
       filled: true,
-      fillColor: const Color(0xFFF8FAFC),
+      fillColor: AppColors.slate50,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(color: Color(0xFFE2E8F0), width: 1.5),
+        borderSide: const BorderSide(color: AppColors.slate200, width: 1.5),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(color: Color(0xFF2563EB), width: 1.5),
+        borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
       ),
     );
   }

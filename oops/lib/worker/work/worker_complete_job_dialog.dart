@@ -3,6 +3,8 @@
 // Dialog allowing workers to submit completion notes, work summary,
 // and optionally attach photo URLs before marking a job complete.
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class WorkerCompleteJobDialog extends StatefulWidget {
@@ -75,7 +77,7 @@ class _WorkerCompleteJobDialogState extends State<WorkerCompleteJobDialog> {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFCBD5E1),
+                  color: AppColors.slate300,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -88,10 +90,10 @@ class _WorkerCompleteJobDialogState extends State<WorkerCompleteJobDialog> {
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: Colors.teal.shade50,
+                    color: AppColors.teal50,
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: Icon(Icons.task_alt_rounded, color: Colors.teal.shade700, size: 22),
+                  child: Icon(LucideIcons.circleCheck, color: AppColors.teal700, size: 22),
                 ),
                 const SizedBox(width: 12),
                 const Column(
@@ -102,12 +104,12 @@ class _WorkerCompleteJobDialogState extends State<WorkerCompleteJobDialog> {
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
                         fontSize: 17,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.slate900,
                       ),
                     ),
                     Text(
                       'Customer will be asked to confirm.',
-                      style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                      style: TextStyle(fontSize: 12, color: AppColors.slate500),
                     ),
                   ],
                 ),
@@ -125,7 +127,7 @@ class _WorkerCompleteJobDialogState extends State<WorkerCompleteJobDialog> {
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: Colors.teal.shade600, width: 1.5),
+                  borderSide: BorderSide(color: AppColors.teal600, width: 1.5),
                 ),
               ),
             ),
@@ -141,7 +143,7 @@ class _WorkerCompleteJobDialogState extends State<WorkerCompleteJobDialog> {
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: Colors.teal.shade600, width: 1.5),
+                  borderSide: BorderSide(color: AppColors.teal600, width: 1.5),
                 ),
               ),
             ),
@@ -159,15 +161,15 @@ class _WorkerCompleteJobDialogState extends State<WorkerCompleteJobDialog> {
                         height: 18,
                         child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                       )
-                    : const Icon(Icons.check_circle_rounded, size: 20),
+                    : const Icon(LucideIcons.circleCheck, size: 20),
                 label: Text(
                   _isSubmitting ? 'Submitting...' : 'Mark as Completed',
                   style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
                 ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.teal.shade600,
+                  backgroundColor: AppColors.teal600,
                   foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   elevation: 0,
                 ),
               ),
@@ -177,7 +179,7 @@ class _WorkerCompleteJobDialogState extends State<WorkerCompleteJobDialog> {
             Center(
               child: TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text('Cancel', style: TextStyle(color: Color(0xFF64748B))),
+                child: const Text('Cancel', style: TextStyle(color: AppColors.slate500)),
               ),
             ),
           ],

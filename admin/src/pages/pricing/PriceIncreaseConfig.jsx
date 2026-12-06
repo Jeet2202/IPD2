@@ -78,7 +78,7 @@ export default function PriceIncreaseConfig() {
       action={
         <button
           onClick={handleOpenAdd}
-          className="flex items-center gap-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-4 py-2 rounded-xl shadow-xs text-xs font-bold transition-colors"
+          className="flex items-center gap-2 bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-xl shadow-xs text-xs font-bold transition-colors"
         >
           <Plus className="w-4 h-4" />
           <span>Add Price Option</span>
@@ -89,16 +89,16 @@ export default function PriceIncreaseConfig() {
 
       <div className="space-y-6">
         {/* ── Feature Toggle Banner ─────────────────────────────────── */}
-        <div className="bg-white rounded-3xl border border-[#E2E8F0] p-6 shadow-xs flex items-center justify-between">
+        <div className="bg-white rounded-xl border border-n200 p-6 shadow-xs flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center font-bold">
+            <div className="w-12 h-12 rounded-xl bg-primary-surface text-primary flex items-center justify-center font-bold">
               <TrendingUp className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-base font-extrabold text-[#0F172A]">
+              <h3 className="text-base font-bold text-n900">
                 Customer Surge Price Feature
               </h3>
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-n500">
                 Allows customers to voluntarily increase their offered booking price for faster matching.
               </p>
             </div>
@@ -111,8 +111,8 @@ export default function PriceIncreaseConfig() {
               onChange={(e) => setFeatureEnabled(e.target.checked)}
               className="sr-only peer"
             />
-            <div className="w-11 h-6 bg-[#CBD5E1] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#CBD5E1] after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#2563EB]" />
-            <span className="ml-3 text-xs font-bold text-[#0F172A]">
+            <div className="w-11 h-6 bg-n300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-n300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary" />
+            <span className="ml-3 text-xs font-bold text-n900">
               {featureEnabled ? 'Enabled' : 'Disabled'}
             </span>
           </label>
@@ -123,36 +123,36 @@ export default function PriceIncreaseConfig() {
           {options.map((opt) => (
             <div
               key={opt.id}
-              className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4 relative flex flex-col justify-between"
+              className="bg-white rounded-xl border border-n200 p-6 shadow-xs space-y-4 relative flex flex-col justify-between"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="px-2.5 py-0.5 rounded-md bg-[#EFF6FF] text-[#2563EB] text-xs font-extrabold">
+                  <span className="px-2.5 py-0.5 rounded-md bg-primary-surface text-primary text-xs font-bold">
                     Option {opt.displayOrder}
                   </span>
                   <button
                     onClick={() => handleOpenEdit(opt)}
-                    className="p-1 rounded-lg text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
+                    className="p-1 rounded-lg text-n500 hover:text-n900 hover:bg-n100"
                   >
                     <Edit2 className="w-4 h-4" />
                   </button>
                 </div>
 
                 <div className="flex items-baseline gap-2">
-                  <h4 className="text-lg font-black text-[#0F172A]">{opt.name}</h4>
-                  <span className="text-xl font-black text-[#2563EB]">
+                  <h4 className="text-lg font-bold text-n900">{opt.name}</h4>
+                  <span className="text-xl font-bold text-primary">
                     +{opt.percentageIncrease}%
                   </span>
                 </div>
 
-                <p className="text-xs text-[#64748B] leading-relaxed">
+                <p className="text-xs text-n500 leading-relaxed">
                   {opt.description}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-[#F1F5F9] flex items-center justify-between text-xs">
-                <span className="text-[#64748B] font-semibold">Customer Offer multiplier</span>
-                <span className="font-bold text-[#0F172A]">
+              <div className="pt-3 border-t border-n100 flex items-center justify-between text-xs">
+                <span className="text-n500 font-semibold">Customer Offer multiplier</span>
+                <span className="font-bold text-n900">
                   {(1 + opt.percentageIncrease / 100).toFixed(2)}x Base
                 </span>
               </div>
@@ -161,30 +161,30 @@ export default function PriceIncreaseConfig() {
         </div>
 
         {/* ── Live Calculation Preview Card ─────────────────────────── */}
-        <div className="bg-white rounded-2xl border border-[#2563EB]/30 p-6 shadow-md space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F1F5F9] pb-4">
+        <div className="bg-white rounded-xl border border-primary/30 p-6 shadow-md space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-n100 pb-4">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-[#EFF6FF] text-[#2563EB]">
+              <div className="p-2.5 rounded-xl bg-primary-surface text-primary">
                 <Calculator className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-base font-extrabold text-[#0F172A]">
+                <h3 className="text-base font-bold text-n900">
                   Live Dynamic Price Option Preview Simulator
                 </h3>
-                <p className="text-xs text-[#64748B]">
+                <p className="text-xs text-n500">
                   Test how active Admin options modify customer booking prices
                 </p>
               </div>
             </div>
 
             {/* Base Price Input */}
-            <div className="flex items-center gap-2 bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1.5 rounded-xl text-xs">
-              <span className="text-[#64748B] font-bold">Sample Base Price (₹):</span>
+            <div className="flex items-center gap-2 bg-n50 border border-n200 px-3 py-1.5 rounded-xl text-xs">
+              <span className="text-n500 font-bold">Sample Base Price (₹):</span>
               <input
                 type="number"
                 value={sampleBasePrice}
                 onChange={(e) => setSampleBasePrice(Number(e.target.value) || 0)}
-                className="w-24 bg-white border border-[#E2E8F0] rounded-lg px-2 py-1 font-black text-[#0F172A] focus:outline-none"
+                className="w-24 bg-white border border-n200 rounded-lg px-2 py-1 font-bold text-n900 focus:outline-none"
               />
             </div>
           </div>
@@ -197,15 +197,15 @@ export default function PriceIncreaseConfig() {
               return (
                 <div
                   key={opt.id}
-                  className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-center space-y-1"
+                  className="p-4 rounded-xl bg-n50 border border-n200 text-center space-y-1"
                 >
-                  <p className="text-xs font-bold text-[#64748B]">
+                  <p className="text-xs font-bold text-n500">
                     {opt.name} (+{opt.percentageIncrease}%)
                   </p>
-                  <p className="text-2xl font-black text-[#2563EB]">
+                  <p className="text-2xl font-bold text-primary">
                     ₹{calculatedPrice.toLocaleString()}
                   </p>
-                  <p className="text-[10px] text-[#64748B]">
+                  <p className="text-[11px] text-n500">
                     Diff: +₹{(calculatedPrice - sampleBasePrice).toLocaleString()}
                   </p>
                 </div>
@@ -215,9 +215,9 @@ export default function PriceIncreaseConfig() {
         </div>
 
         {/* ── Safety / Rule Card ────────────────────────────────────── */}
-        <div className="bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-4 flex items-center gap-3">
-          <ShieldCheck className="w-5 h-5 text-[#2563EB] shrink-0" />
-          <p className="text-xs text-[#475569] font-medium">
+        <div className="bg-n50 rounded-xl border border-n200 p-4 flex items-center gap-3">
+          <ShieldCheck className="w-5 h-5 text-primary shrink-0" />
+          <p className="text-xs text-n600 font-medium">
             Final authoritative pricing will be calculated by the backend using active Admin configuration.
           </p>
         </div>
@@ -225,15 +225,15 @@ export default function PriceIncreaseConfig() {
 
       {/* Add / Edit Option Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/50 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-2xl max-w-md w-full p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-3">
-              <h3 className="text-base font-extrabold text-[#0F172A]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-n900/50 backdrop-blur-xs">
+          <div className="bg-white rounded-xl border border-n200 shadow-lift max-w-md w-full p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-n100 pb-3">
+              <h3 className="text-base font-bold text-n900">
                 {editingOption ? 'Edit Price Option' : 'Add Price Option'}
               </h3>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="text-[#94A3B8] hover:text-[#0F172A]"
+                className="text-n400 hover:text-n900"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -241,18 +241,18 @@ export default function PriceIncreaseConfig() {
 
             <form onSubmit={handleSave} className="space-y-4 text-xs">
               <div className="space-y-1">
-                <label className="block font-bold text-[#0F172A]">Option Name *</label>
+                <label className="block font-bold text-n900">Option Name *</label>
                 <input
                   type="text"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="e.g. Faster Match, Priority"
-                  className="w-full p-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl font-bold"
+                  className="w-full p-2.5 bg-n50 border border-n200 rounded-xl font-bold"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="block font-bold text-[#2563EB]">
+                <label className="block font-bold text-primary">
                   Percentage Increase (%) *
                 </label>
                 <input
@@ -261,32 +261,32 @@ export default function PriceIncreaseConfig() {
                   onChange={(e) =>
                     setFormData({ ...formData, percentageIncrease: Number(e.target.value) })
                   }
-                  className="w-full p-2.5 bg-[#EFF6FF] border border-[#BFDBFE] rounded-xl font-black text-[#2563EB]"
+                  className="w-full p-2.5 bg-primary-surface border border-primary-border rounded-xl font-bold text-primary"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="block font-bold text-[#0F172A]">Description</label>
+                <label className="block font-bold text-n900">Description</label>
                 <textarea
                   rows={2}
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Explain customer benefit..."
-                  className="w-full p-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl font-medium"
+                  className="w-full p-2.5 bg-n50 border border-n200 rounded-xl font-medium"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#F1F5F9]">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-n100">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 font-bold text-[#64748B] hover:bg-[#F1F5F9] rounded-xl"
+                  className="px-4 py-2 font-bold text-n500 hover:bg-n100 rounded-xl"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#2563EB] text-white font-bold rounded-xl hover:bg-[#1D4ED8]"
+                  className="px-4 py-2 bg-primary text-white font-bold rounded-xl hover:bg-primary-dark"
                 >
                   Save Option
                 </button>

@@ -39,3 +39,21 @@ extension StringExtensions on String {
 
   bool get isValidIndianPhone => RegExp(r'^[6-9]\d{9}$').hasMatch(this);
 }
+
+/// "IN_PROGRESS" / "electrical-works" -> "In progress" for display.
+extension HumanizeString on String {
+  String get humanized {
+    final t = replaceAll(RegExp(r'[_-]+'), ' ').trim().toLowerCase();
+    return t.isEmpty ? t : t[0].toUpperCase() + t.substring(1);
+  }
+}
+
+/// "2026-12-06" -> "6 Dec 2026" for display (falls back to the raw text).
+extension PrettyDateString on String {
+  String get prettyDate {
+    final dt = DateTime.tryParse(this);
+    if (dt == null) return this;
+    const m = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return '${dt.day} ${m[dt.month - 1]} ${dt.year}';
+  }
+}

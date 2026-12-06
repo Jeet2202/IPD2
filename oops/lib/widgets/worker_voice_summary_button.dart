@@ -9,6 +9,7 @@
 //     getScreenData: () => {'available_jobs': 5, ...},
 //   )
 
+import '../app/theme/app_colors.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -73,7 +74,7 @@ class _WorkerVoiceSummaryButtonState extends State<WorkerVoiceSummaryButton>
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(error),
-          backgroundColor: const Color(0xFFEF4444),
+          backgroundColor: AppColors.error,
           duration: const Duration(seconds: 3),
         ),
       );
@@ -124,12 +125,12 @@ class _WorkerVoiceSummaryButtonState extends State<WorkerVoiceSummaryButton>
                   child: CircularProgressIndicator(
                     strokeWidth: 2.5,
                     valueColor:
-                        AlwaysStoppedAnimation<Color>(Color(0xFF2563EB)),
+                        AlwaysStoppedAnimation<Color>(AppColors.primary),
                   ),
                 ),
                 const Icon(
                   Icons.record_voice_over_rounded,
-                  color: Color(0xFF2563EB),
+                  color: AppColors.primary,
                   size: 16,
                 ),
               ],
@@ -147,7 +148,7 @@ class _WorkerVoiceSummaryButtonState extends State<WorkerVoiceSummaryButton>
               child: IconButton(
                 icon: const Icon(
                   Icons.stop_circle_rounded,
-                  color: Color(0xFFF59E0B),
+                  color: AppColors.warning,
                   size: 28,
                 ),
                 tooltip: 'Stop',
@@ -165,8 +166,8 @@ class _WorkerVoiceSummaryButtonState extends State<WorkerVoiceSummaryButton>
           icon: Icon(
             Icons.record_voice_over_rounded,
             color: isError
-                ? const Color(0xFFEF4444)
-                : const Color(0xFF2563EB),
+                ? AppColors.error
+                : AppColors.primary,
             size: 24,
           ),
           tooltip: _tooltip(context),

@@ -1,5 +1,8 @@
 // File: lib/customer/authentication/register/register_screen.dart
 
+import '../../../widgets/ally_logo.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../services/api_service.dart';
@@ -56,7 +59,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('please_accept_the_terms_of'.tr(context)),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.error,
         ),
       );
       return;
@@ -88,7 +91,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text("We've sent a verification code to $email."),
-          backgroundColor: const Color(0xFF2563EB),
+          backgroundColor: AppColors.primary,
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -114,7 +117,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(e.message),
-            backgroundColor: Colors.red,
+            backgroundColor: AppColors.error,
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -122,7 +125,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Registration failed: $e'),
-            backgroundColor: Colors.red,
+            backgroundColor: AppColors.error,
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -136,7 +139,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () {
             if (Navigator.canPop(context)) {
               Navigator.pop(context);
@@ -156,34 +159,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 // App Logo
-                Container(
-                  width: 68,
-                  height: 68,
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0xFF2563EB).withValues(alpha: 0.25),
-                        blurRadius: 20,
-                        offset: const Offset(0, 8),
-                      ),
-                    ],
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(20),
-                    child: Image.asset(
-                      'assets/images/logos/ally_logo.png',
-                      width: 64,
-                      height: 64,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
+                AllyLogo(size: 64),
 
                 SizedBox(height: 20),
 
@@ -192,7 +168,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   style: TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.slate900,
                     letterSpacing: -0.5,
                   ),
                 ),
@@ -201,7 +177,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 14,
-                    color: Color(0xFF64748B),
+                    color: AppColors.slate500,
                   ),
                 ),
 
@@ -215,7 +191,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   keyboardType: TextInputType.name,
                   decoration: _buildInputDecoration(
                     hintText: 'Enter your full name',
-                    prefixIcon: Icons.person_outline_rounded,
+                    prefixIcon: LucideIcons.user,
                     errorText: _serverFieldErrors['first_name'] ?? _serverFieldErrors['full_name'],
                   ),
                   validator: Validators.name,
@@ -242,7 +218,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   keyboardType: TextInputType.emailAddress,
                   decoration: _buildInputDecoration(
                     hintText: 'name@example.com',
-                    prefixIcon: Icons.email_outlined,
+                    prefixIcon: LucideIcons.mail,
                     errorText: _serverFieldErrors['email'],
                   ),
                   validator: Validators.email,
@@ -258,12 +234,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   obscureText: _obscurePassword,
                   decoration: _buildInputDecoration(
                     hintText: 'Min 8 chars (A-Z, a-z, 0-9, @#\$)',
-                    prefixIcon: Icons.lock_outline_rounded,
+                    prefixIcon: LucideIcons.lock,
                     errorText: _serverFieldErrors['password'],
                     suffixIcon: IconButton(
                       icon: Icon(
-                        _obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-                        color: const Color(0xFF94A3B8),
+                        _obscurePassword ? LucideIcons.eyeOff : LucideIcons.eye,
+                        color: AppColors.slate400,
                         size: 20,
                       ),
                       onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
@@ -282,11 +258,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   obscureText: _obscureConfirmPassword,
                   decoration: _buildInputDecoration(
                     hintText: 'Re-enter your password',
-                    prefixIcon: Icons.lock_outline_rounded,
+                    prefixIcon: LucideIcons.lock,
                     suffixIcon: IconButton(
                       icon: Icon(
-                        _obscureConfirmPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-                        color: const Color(0xFF94A3B8),
+                        _obscureConfirmPassword ? LucideIcons.eyeOff : LucideIcons.eye,
+                        color: AppColors.slate400,
                         size: 20,
                       ),
                       onPressed: () => setState(() => _obscureConfirmPassword = !_obscureConfirmPassword),
@@ -306,7 +282,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       child: Checkbox(
                         value: _acceptTerms,
                         onChanged: _isLoading ? null : (val) => setState(() => _acceptTerms = val ?? false),
-                        activeColor: const Color(0xFF2563EB),
+                        activeColor: AppColors.primary,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
                       ),
                     ),
@@ -316,21 +292,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Text('i_agree_to_the'.tr(context),
-                            style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                            style: TextStyle(fontSize: 13, color: AppColors.slate500),
                           ),
                           GestureDetector(
                             onTap: () => Navigator.pushNamed(context, AppRoutes.termsConditions),
                             child: Text('terms_of_service'.tr(context),
-                              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF2563EB)),
+                              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary),
                             ),
                           ),
                           Text('and'.tr(context),
-                            style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                            style: TextStyle(fontSize: 13, color: AppColors.slate500),
                           ),
                           GestureDetector(
                             onTap: () => Navigator.pushNamed(context, AppRoutes.privacyPolicy),
                             child: Text('privacy_policy'.tr(context),
-                              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF2563EB)),
+                              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary),
                             ),
                           ),
                         ],
@@ -348,7 +324,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   child: ElevatedButton(
                     onPressed: _isLoading ? null : _submitRegister,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF2563EB),
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
@@ -378,7 +354,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text('already_have_an_account'.tr(context),
-                      style: TextStyle(fontSize: 14, color: Color(0xFF64748B)),
+                      style: TextStyle(fontSize: 14, color: AppColors.slate500),
                     ),
                     GestureDetector(
                       onTap: _isLoading
@@ -393,7 +369,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       child: Text('login'.tr(context),
                         style: TextStyle(
                           fontSize: 14,
-                          color: Color(0xFF2563EB),
+                          color: AppColors.primary,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -418,7 +394,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         style: TextStyle(
           fontSize: 13,
           fontWeight: FontWeight.w600,
-          color: Color(0xFF334155),
+          color: AppColors.slate700,
         ),
       ),
     );
@@ -434,30 +410,30 @@ class _RegisterScreenState extends State<RegisterScreen> {
       hintText: hintText,
       hintStyle: TextStyle(
         fontSize: 14,
-        color: Color(0xFF94A3B8),
+        color: AppColors.slate400,
         fontWeight: FontWeight.w400,
       ),
-      prefixIcon: Icon(prefixIcon, color: const Color(0xFF94A3B8), size: 20),
+      prefixIcon: Icon(prefixIcon, color: AppColors.slate400, size: 20),
       suffixIcon: suffixIcon,
       errorText: errorText,
       filled: true,
-      fillColor: const Color(0xFFF8FAFC),
+      fillColor: AppColors.slate50,
       contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: Color(0xFFE2E8F0), width: 1.5),
+        borderSide: BorderSide(color: AppColors.slate200, width: 1.5),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: Color(0xFF2563EB), width: 1.5),
+        borderSide: BorderSide(color: AppColors.primary, width: 1.5),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: Colors.red, width: 1.5),
+        borderSide: BorderSide(color: AppColors.error, width: 1.5),
       ),
       focusedErrorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: Colors.red, width: 1.5),
+        borderSide: BorderSide(color: AppColors.error, width: 1.5),
       ),
     );
   }

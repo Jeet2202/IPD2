@@ -1,3 +1,7 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
+import '../../shared/navigation/bottom_nav_bar.dart';
+import '../../widgets/category_art.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../app/routes/app_routes.dart';
@@ -10,6 +14,7 @@ import '../../services/auth_service.dart';
 import '../../widgets/notification_bell.dart';
 import '../../widgets/language_selector_widget.dart';
 import '../../l10n/app_translations.dart';
+import '../../widgets/network_image_x.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -35,22 +40,22 @@ class _HomeScreenState extends State<HomeScreen> {
       'titleKey': 'summer_ac_offer',
       'subKey': 'summer_ac_sub',
       'code': 'USE: COOL30',
-      'bgGradient': [const Color(0xFF1E40AF), const Color(0xFF3B82F6)],
-      'icon': Icons.ac_unit_rounded,
+      'bg': AppColors.primaryDeep,
+      'icon': LucideIcons.snowflake,
     },
     {
       'titleKey': 'inspection_before_repair',
       'subKey': 'diagnosis_at_99',
-      'code': 'BOOK NOW',
-      'bgGradient': [const Color(0xFF0F766E), const Color(0xFF14B8A6)],
-      'icon': Icons.verified_rounded,
+      'code': 'Book now',
+      'bg': AppColors.teal700,
+      'icon': LucideIcons.badgeCheck,
     },
     {
       'titleKey': 'home_deep_cleaning_offer',
       'subKey': 'home_deep_cleaning_sub',
       'code': '20% DISCOUNT',
-      'bgGradient': [const Color(0xFF6D28D9), const Color(0xFF8B5CF6)],
-      'icon': Icons.cleaning_services_rounded,
+      'bg': AppColors.slate900,
+      'icon': LucideIcons.badgePercent,
     },
   ];
 
@@ -135,11 +140,11 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: _fetchHomeData,
-          color: const Color(0xFF2563EB),
+          color: AppColors.primary,
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(
               parent: BouncingScrollPhysics(),
@@ -178,75 +183,30 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
 
       // ── Bottom Navigation Bar ──────────────────────────────────────
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.06),
-              blurRadius: 20,
-              offset: const Offset(0, -4),
-            ),
-          ],
-        ),
-        child: BottomNavigationBar(
-          currentIndex: _currentNavIndex,
-          onTap: _onBottomNavTapped,
-          type: BottomNavigationBarType.fixed,          selectedItemColor: const Color(0xFF2563EB),
-          unselectedItemColor: const Color(0xFF94A3B8),
-          selectedFontSize: 12,
-          unselectedFontSize: 12,
-          elevation: 0,
-          items: [
-            BottomNavigationBarItem(
-              icon: Icon(Icons.home_rounded),
-              activeIcon: Icon(Icons.home_rounded),
-              label: 'home'.tr(context),
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.calendar_today_rounded),
-              activeIcon: Icon(Icons.calendar_today_rounded),
-              label: 'my_bookings'.tr(context),
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.headset_mic_rounded),
-              activeIcon: Icon(Icons.headset_mic_rounded),
-              label: 'support'.tr(context),
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.person_rounded),
-              activeIcon: Icon(Icons.person_rounded),
-              label: 'profile'.tr(context),
-            ),
-          ],
-        ),
+      bottomNavigationBar: BottomNavBar(
+        currentIndex: _currentNavIndex,
+        onTap: _onBottomNavTapped,
       ),
       // ── AI Assistant Floating Button ──────────────────────────────────
       floatingActionButton: Padding(
-        padding: EdgeInsets.only(bottom: 8),
-        child: FloatingActionButton(
-          onPressed: () => Navigator.pushNamed(context, AppRoutes.customerAIAssistant),
-          backgroundColor: Colors.transparent,
-          elevation: 0,
+        padding: const EdgeInsets.only(bottom: 8),
+        child: GestureDetector(
+          onTap: () => Navigator.pushNamed(context, AppRoutes.customerAIAssistant),
           child: Container(
-            width: 58,
-            height: 58,
+            width: 56,
+            height: 56,
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFF7C3AED), Color(0xFF2563EB)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.circular(18),
+              color: AppColors.aiAccent,
+              shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF7C3AED).withOpacity(0.35),
-                  blurRadius: 16,
-                  offset: const Offset(0, 6),
+                  color: AppColors.black10,
+                  blurRadius: 18,
+                  offset: const Offset(0, 8),
                 ),
               ],
             ),
-            child: Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 24),
+            child: const Icon(LucideIcons.sparkles, color: Colors.white, size: 24),
           ),
         ),
       ),
@@ -257,98 +217,116 @@ class _HomeScreenState extends State<HomeScreen> {
   // ── 1. Header Section ──────────────────────────────────────────────────────
   Widget _buildHeader() {
     return Padding(
-      padding: EdgeInsets.fromLTRB(20, 16, 20, 0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              GestureDetector(
-                onTap: () => Navigator.pushNamed(context, AppRoutes.customerProfile),
-                child: Container(
-                  width: 48,
-                  height: 48,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: const Color(0xFFDBEAFE),
-                    border: Border.all(color: const Color(0xFF2563EB), width: 1.5),
-                  ),
-                  child: _profilePicUrl != null && _profilePicUrl!.isNotEmpty
-                      ? ClipOval(
-                          child: Image.network(
-                            _profilePicUrl!,
-                            width: 48,
-                            height: 48,
-                            fit: BoxFit.cover,
-                            errorBuilder: (context, error, stackTrace) => Icon(Icons.person_rounded, color: Color(0xFF2563EB), size: 28),
-                          ),
-                        )
-                      : const ClipOval(
-                          child: Icon(Icons.person_rounded, color: Color(0xFF2563EB), size: 28),
-                        ),
+              // Location pill
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                decoration: BoxDecoration(
+                  color: AppColors.surface,
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(color: AppColors.divider),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(LucideIcons.mapPin, size: 15, color: AppColors.primary),
+                    const SizedBox(width: 6),
+                    Text(
+                      'mumbai'.tr(context),
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                    const SizedBox(width: 2),
+                    const Icon(LucideIcons.chevronDown,
+                        size: 15, color: AppColors.textSecondary),
+                  ],
                 ),
               ),
-              SizedBox(width: 12),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFF1F5F9),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Row(
-                          children: [
-                            Icon(Icons.location_on_rounded, size: 10, color: Color(0xFF2563EB)),
-                            SizedBox(width: 2),
-                            Text('mumbai'.tr(context),
-                              style: TextStyle(fontSize: 10, color: Color(0xFF334155), fontWeight: FontWeight.w600),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 2),
-                  Text('welcometoally'.tr(context).tr(context),
-                    style: TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF0F172A),
-                    ),
-                  ),
-                ],
+              const Spacer(),
+              _roundIconButton(
+                icon: LucideIcons.globe,
+                onTap: () => LanguageSelectorWidget.show(context),
               ),
-            ],
-          ),
-          Row(
-            children: [
-              IconButton(
-                icon: Icon(Icons.language_rounded, color: Color(0xFF2563EB), size: 24),
-                tooltip: 'Select Language',
-                onPressed: () => LanguageSelectorWidget.show(context),
-              ),
-              SizedBox(width: 4),
+              const SizedBox(width: 8),
               Container(
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: AppColors.surface,
                   shape: BoxShape.circle,
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: AppColors.divider),
                 ),
                 child: NotificationBell(
-                  iconColor: const Color(0xFF334155),
-                  iconSize: 22.0,
+                  iconColor: AppColors.textPrimary,
+                  iconSize: 20.0,
                   onBellPressed: () {
                     Navigator.pushNamed(context, AppRoutes.notifications);
                   },
                 ),
               ),
+              const SizedBox(width: 8),
+              GestureDetector(
+                onTap: () => Navigator.pushNamed(context, AppRoutes.customerProfile),
+                child: Container(
+                  width: 40,
+                  height: 40,
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AppColors.primaryTint,
+                  ),
+                  child: _profilePicUrl != null && _profilePicUrl!.isNotEmpty
+                      ? ClipOval(
+                          child: NetworkImageX(
+                            _profilePicUrl!,
+                            width: 40,
+                            height: 40,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) => const Icon(
+                                LucideIcons.user,
+                                color: AppColors.primary,
+                                size: 20),
+                          ),
+                        )
+                      : const Icon(LucideIcons.user,
+                          color: AppColors.primary, size: 20),
+                ),
+              ),
             ],
           ),
+          const SizedBox(height: 22),
+          Text(
+            'welcometoally'.tr(context).tr(context),
+            style: const TextStyle(
+              fontSize: 26,
+              height: 1.2,
+              fontWeight: FontWeight.w800,
+              letterSpacing: -0.6,
+              color: AppColors.textPrimary,
+            ),
+          ),
         ],
+      ),
+    );
+  }
+
+  Widget _roundIconButton({required IconData icon, required VoidCallback onTap}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          shape: BoxShape.circle,
+          border: Border.all(color: AppColors.divider),
+        ),
+        child: Icon(icon, size: 20, color: AppColors.textPrimary),
       ),
     );
   }
@@ -356,36 +334,46 @@ class _HomeScreenState extends State<HomeScreen> {
   // ── 2. Search Bar ──────────────────────────────────────────────────────────
   Widget _buildSearchBar() {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 20),
       child: GestureDetector(
         onTap: () => Navigator.pushNamed(context, AppRoutes.customerSearch),
         child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          padding: const EdgeInsets.fromLTRB(18, 8, 8, 8),
           decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFE2E8F0)),
-            boxShadow: [
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: AppColors.divider),
+            boxShadow: const [
               BoxShadow(
-                color: Colors.black.withOpacity(0.03),
-                blurRadius: 10,
-                offset: const Offset(0, 4),
+                color: AppColors.black08,
+                blurRadius: 18,
+                offset: Offset(0, 6),
               ),
             ],
           ),
           child: Row(
             children: [
-              Icon(Icons.search_rounded, color: Color(0xFF94A3B8), size: 22),
-              SizedBox(width: 12),
               Expanded(
-                child: Text('searchplaceholder'.tr(context).tr(context),
-                  style: TextStyle(
-                    color: Color(0xFF94A3B8),
-                    fontSize: 14,
+                child: Text(
+                  'searchplaceholder'.tr(context).tr(context),
+                  style: const TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: 14.5,
+                    fontWeight: FontWeight.w500,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
+              ),
+              const SizedBox(width: 10),
+              Container(
+                width: 38,
+                height: 38,
+                decoration: const BoxDecoration(
+                  color: AppColors.primary,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(LucideIcons.search, color: Colors.white, size: 18),
               ),
             ],
           ),
@@ -399,7 +387,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Column(
       children: [
         SizedBox(
-          height: 140,
+          height: 176,
           child: PageView.builder(
             controller: _bannerController,
             onPageChanged: (index) => setState(() => _currentBannerIndex = index),
@@ -408,21 +396,10 @@ class _HomeScreenState extends State<HomeScreen> {
               final banner = _banners[index];
               return Container(
                 margin: EdgeInsets.symmetric(horizontal: 20),
-                padding: EdgeInsets.all(20),
+                padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: banner['bgGradient'] as List<Color>,
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(20),
-                  boxShadow: [
-                    BoxShadow(
-                      color: (banner['bgGradient'] as List<Color>)[0].withOpacity(0.3),
-                      blurRadius: 12,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
+                  color: banner['bg'] as Color,
+                  borderRadius: BorderRadius.circular(24),
                 ),
                 child: Row(
                   children: [
@@ -435,8 +412,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             (banner['titleKey'] as String).tr(context),
                             style: TextStyle(
                               color: Colors.white,
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
+                              fontSize: 18,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: -0.3,
                             ),
                           ),
                           SizedBox(height: 6),
@@ -462,7 +440,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 color: Colors.white,
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
-                                letterSpacing: 0.5,
+                                letterSpacing: 0.2,
                               ),
                             ),
                           ),
@@ -492,8 +470,8 @@ class _HomeScreenState extends State<HomeScreen> {
               height: 6,
               decoration: BoxDecoration(
                 color: _currentBannerIndex == index
-                    ? const Color(0xFF2563EB)
-                    : const Color(0xFFCBD5E1),
+                    ? AppColors.primary
+                    : AppColors.slate300,
                 borderRadius: BorderRadius.circular(3),
               ),
             ),
@@ -503,91 +481,83 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  Widget _quickActionCard({
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required VoidCallback onTap,
+    bool filled = false,
+  }) {
+    final fg = filled ? Colors.white : AppColors.textPrimary;
+    final sub = filled ? Colors.white.withValues(alpha: 0.82) : AppColors.textSecondary;
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: filled ? AppColors.primary : AppColors.surface,
+          borderRadius: BorderRadius.circular(20),
+          border: filled ? null : Border.all(color: AppColors.divider),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: filled
+                    ? Colors.white.withValues(alpha: 0.18)
+                    : AppColors.primarySurface,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon,
+                  color: filled ? Colors.white : AppColors.primary, size: 20),
+            ),
+            const SizedBox(height: 14),
+            Text(title,
+                style: TextStyle(
+                    color: fg, fontSize: 15, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 3),
+            Text(subtitle,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(color: sub, fontSize: 12, height: 1.35)),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildQuickActionCards() {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Expanded(
-            child: GestureDetector(
+            child: _quickActionCard(
+              filled: true,
+              icon: LucideIcons.circlePlus,
+              title: 'booknewservice'.tr(context).tr(context),
+              subtitle: 'customservicerequest'.tr(context).tr(context),
               onTap: () => Navigator.pushNamed(
                 context,
                 AppRoutes.createBookingDetails,
                 arguments: {'booking_type': 'custom_service'},
               ),
-              child: Container(
-                padding: EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF2563EB), Color(0xFF1D4ED8)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(18),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xFF2563EB).withValues(alpha: 0.3),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(Icons.add_task_rounded, color: Colors.white, size: 28),
-                    SizedBox(height: 12),
-                    Text('booknewservice'.tr(context).tr(context),
-                      style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold),
-                    ),
-                    SizedBox(height: 2),
-                    Text('customservicerequest'.tr(context).tr(context),
-                      style: TextStyle(color: Colors.white70, fontSize: 11),
-                    ),
-                  ],
-                ),
-              ),
             ),
           ),
-          SizedBox(width: 14),
+          const SizedBox(width: 12),
           Expanded(
-            child: GestureDetector(
+            child: _quickActionCard(
+              icon: LucideIcons.search,
+              title: 'inspectionvisit'.tr(context).tr(context),
+              subtitle: 'unsurewhatisbroken'.tr(context).tr(context),
               onTap: () => Navigator.pushNamed(
                 context,
                 AppRoutes.problemDetails,
                 arguments: {'booking_type': 'inspection_request'},
-              ),
-              child: Container(
-                padding: EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF0F766E), Color(0xFF0D9488)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(18),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xFF0F766E).withValues(alpha: 0.3),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(Icons.search_rounded, color: Colors.white, size: 28),
-                    SizedBox(height: 12),
-                    Text('inspectionvisit'.tr(context).tr(context),
-                      style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold),
-                    ),
-                    SizedBox(height: 2),
-                    Text('unsurewhatisbroken'.tr(context).tr(context),
-                      style: TextStyle(color: Colors.white70, fontSize: 11),
-                    ),
-                  ],
-                ),
               ),
             ),
           ),
@@ -666,21 +636,30 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           Text(
             title,
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: Color(0xFF0F172A),
+            style: const TextStyle(
+              fontSize: 19,
+              fontWeight: FontWeight.w800,
+              letterSpacing: -0.3,
+              color: AppColors.textPrimary,
             ),
           ),
           if (onViewAll != null)
             GestureDetector(
               onTap: onViewAll,
-              child: Text('viewall'.tr(context).tr(context),
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF2563EB),
-                ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('viewall'.tr(context).tr(context),
+                    style: const TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  const SizedBox(width: 2),
+                  const Icon(LucideIcons.chevronRight,
+                      size: 16, color: AppColors.primary),
+                ],
               ),
             ),
         ],
@@ -725,7 +704,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(16),
-                        child: Image.network(
+                        child: NetworkImageX(
                           cat.resolvedImage,
                           fit: BoxFit.cover,
                           errorBuilder: (_, __, ___) => Icon(
@@ -742,7 +721,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF334155),
+                        color: AppColors.slate700,
                       ),
                       textAlign: TextAlign.center,
                       maxLines: 1,
@@ -768,7 +747,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     return SizedBox(
-      height: 230,
+      height: 212,
       child: ListView.builder(
         padding: EdgeInsets.symmetric(horizontal: 16),
         scrollDirection: Axis.horizontal,
@@ -793,62 +772,71 @@ class _HomeScreenState extends State<HomeScreen> {
         AppRoutes.customerServiceDetail,
         arguments: {'service_id': service.id, 'service': service},
       ),
-      child: Container(
-        width: 190,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFFE2E8F0)),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.04),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
+      child: SizedBox(
+        width: 188,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Service Image
+            // Image — big rounded tile, fades in, soft placeholder
             Stack(
               children: [
                 Container(
-                  height: 110,
+                  height: 124,
                   width: double.infinity,
                   decoration: BoxDecoration(
-                    color: Color(0xFFF1F5F9),
-                    borderRadius: BorderRadius.vertical(top: Radius.circular(15)),
+                    color: AppColors.slate100,
+                    borderRadius: BorderRadius.circular(20),
                   ),
                   child: ClipRRect(
-                    borderRadius: const BorderRadius.vertical(top: Radius.circular(15)),
-                    child: Image.network(
-                      service.resolvedImage,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Icon(
-                        CategoryHelper.getCategoryIcon(service.categorySlug),
-                        color: CategoryHelper.getCategoryColor(service.categorySlug),
-                        size: 40,
-                      ),
-                    ),
+                    borderRadius: BorderRadius.circular(20),
+                    child: service.resolvedImage.isEmpty
+                        ? CategoryArt(
+                            slugOrName: service.categorySlug.isNotEmpty
+                                ? service.categorySlug
+                                : service.name)
+                        : NetworkImageX(
+                            service.resolvedImage,
+                            fit: BoxFit.cover,
+                            width: double.infinity,
+                            frameBuilder: (context, child, frame, sync) {
+                              if (sync) return child;
+                              return AnimatedOpacity(
+                                opacity: frame == null ? 0 : 1,
+                                duration: const Duration(milliseconds: 350),
+                                curve: Curves.easeOut,
+                                child: child,
+                              );
+                            },
+                            errorBuilder: (_, __, ___) => CategoryArt(
+                                slugOrName: service.categorySlug.isNotEmpty
+                                    ? service.categorySlug
+                                    : service.name),
+                          ),
                   ),
                 ),
                 if (service.isFeatured)
                   Positioned(
-                    top: 8,
-                    left: 8,
+                    top: 10,
+                    left: 10,
                     child: Container(
-                      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF2563EB),
-                        borderRadius: BorderRadius.circular(8),
+                        color: AppColors.surface,
+                        borderRadius: BorderRadius.circular(999),
+                        boxShadow: const [
+                          BoxShadow(
+                            color: Color(0x1F000000),
+                            blurRadius: 6,
+                            offset: Offset(0, 2),
+                          ),
+                        ],
                       ),
-                      child: Text('featured'.tr(context),
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 9,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 0.5,
+                      child: Text(
+                        'featured'.tr(context),
+                        style: const TextStyle(
+                          color: AppColors.textPrimary,
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
@@ -856,77 +844,68 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
 
-            // Card Body
-            Expanded(
-              child: Padding(
-                padding: EdgeInsets.all(10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
+            // Text block (no box — sits on the canvas like a listing)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(2, 10, 2, 0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
                           AppTranslations.getLocalizedName(context, service.name),
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                            color: Color(0xFF0F172A),
+                          style: const TextStyle(
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textPrimary,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
-                        SizedBox(height: 2),
-                        Text(
-                          service.shortDescription.isNotEmpty
-                              ? service.shortDescription
-                              : (service.durationDisplay.isNotEmpty ? service.durationDisplay : 'Professional Service'),
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: Color(0xFF64748B),
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(width: 6),
+                      const Icon(Icons.star_rounded,
+                          size: 14, color: AppColors.textPrimary),
+                      const SizedBox(width: 2),
+                      Text(
+                        service.rating.toStringAsFixed(1),
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textPrimary,
                         ),
-                      ],
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    service.shortDescription.isNotEmpty
+                        ? service.shortDescription
+                        : (service.durationDisplay.isNotEmpty
+                            ? service.durationDisplay
+                            : 'Professional Service'),
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      color: AppColors.textSecondary,
                     ),
-                    Row(
-                      children: [
-                        Flexible(
-                          child: Text(
-                            service.priceRangeDisplay.isNotEmpty
-                                ? service.priceRangeDisplay
-                                : '₹${service.basePrice.toStringAsFixed(0)}',
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.bold,
-                              color: Color(0xFF2563EB),
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        SizedBox(width: 4),
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(Icons.star_rounded, size: 14, color: Color(0xFFF59E0B)),
-                            SizedBox(width: 2),
-                            Text(
-                              service.rating.toStringAsFixed(1),
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.bold,
-                                color: Color(0xFF334155),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 5),
+                  Text(
+                    service.priceRangeDisplay.isNotEmpty
+                        ? service.priceRangeDisplay
+                        : '₹${service.basePrice.toStringAsFixed(0)}',
+                    style: const TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.textPrimary,
                     ),
-                  ],
-                ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
               ),
             ),
           ],
@@ -943,13 +922,13 @@ class _HomeScreenState extends State<HomeScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Center(
         child: Text(
           message,
           style: TextStyle(
-            color: Color(0xFF94A3B8),
+            color: AppColors.slate400,
             fontSize: 13,
             fontWeight: FontWeight.w500,
           ),
@@ -1016,32 +995,32 @@ class _HomeScreenState extends State<HomeScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFFCA5A5)),
+        border: Border.all(color: AppColors.red300),
       ),
       child: Column(
         children: [
-          Icon(Icons.wifi_off_rounded, size: 48, color: Color(0xFFEF4444)),
+          Icon(LucideIcons.wifiOff, size: 48, color: AppColors.error),
           SizedBox(height: 12),
           Text('unable_to_connect_to_ally'.tr(context),
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF0F172A),
+              color: AppColors.slate900,
             ),
           ),
           SizedBox(height: 6),
           Text(
             _errorMessage ?? 'Please check your connection and try again.',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+            style: TextStyle(fontSize: 13, color: AppColors.slate500),
           ),
           SizedBox(height: 16),
           ElevatedButton.icon(
             onPressed: _fetchHomeData,
-            icon: Icon(Icons.refresh_rounded, size: 18),
+            icon: Icon(LucideIcons.refreshCw, size: 18),
             label: Text('try_again'.tr(context)),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF2563EB),
+              backgroundColor: AppColors.primary,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),

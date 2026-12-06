@@ -1,6 +1,8 @@
 // File:
 // lib/customer/inspection_booking/inspection_booking_completed/inspection_booking_completed_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../l10n/app_translations.dart';
@@ -18,11 +20,11 @@ class _InspectionBookingCompletedScreenState extends State<InspectionBookingComp
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         automaticallyImplyLeading: false,
         title: Text('booking_complete'.tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
       ),
@@ -39,24 +41,24 @@ class _InspectionBookingCompletedScreenState extends State<InspectionBookingComp
                 width: 90,
                 height: 90,
                 decoration: BoxDecoration(
-                  color: Color(0xFFDCFCE7),
+                  color: AppColors.green100,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(Icons.verified_rounded, size: 60, color: Color(0xFF16A34A)),
+                child: Icon(LucideIcons.badgeCheck, size: 60, color: AppColors.green600),
               ),
 
               SizedBox(height: 18),
 
               Text('repair_successfully_completed'.tr(context),
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Color(0xFF0F172A), letterSpacing: -0.4),
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.slate900, letterSpacing: -0.4),
               ),
 
               SizedBox(height: 6),
 
               Text('your_main_db_box_repair'.tr(context),
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 13, color: Color(0xFF64748B), height: 1.4),
+                style: TextStyle(fontSize: 13, color: AppColors.slate500, height: 1.4),
               ),
 
               SizedBox(height: 28),
@@ -67,14 +69,14 @@ class _InspectionBookingCompletedScreenState extends State<InspectionBookingComp
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: AppColors.slate200),
                   boxShadow: [
                     BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 16, offset: const Offset(0, 4)),
                   ],
                 ),
                 child: Column(
                   children: [
-                    Text('rate_sunils_work'.tr(context), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                    Text('rate_sunils_work'.tr(context), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                     SizedBox(height: 12),
 
                     Row(
@@ -84,7 +86,7 @@ class _InspectionBookingCompletedScreenState extends State<InspectionBookingComp
                         return IconButton(
                           icon: Icon(
                             starIndex <= _userRating ? Icons.star_rounded : Icons.star_outline_rounded,
-                            color: const Color(0xFFFBBF24),
+                            color: AppColors.starRating,
                             size: 32,
                           ),
                           onPressed: () => setState(() => _userRating = starIndex),
@@ -93,7 +95,7 @@ class _InspectionBookingCompletedScreenState extends State<InspectionBookingComp
                     ),
 
                     SizedBox(height: 6),
-                    Text('great_quality_work'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF16A34A))),
+                    Text('great_quality_work'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.green600)),
                   ],
                 ),
               ),
@@ -106,19 +108,19 @@ class _InspectionBookingCompletedScreenState extends State<InspectionBookingComp
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: AppColors.slate200),
                 ),
                 child: Column(
                   children: [
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('total_amount_paid'.tr(context), style: TextStyle(fontSize: 14, color: Color(0xFF64748B))),
-                        Text('485000'.tr(context), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF2563EB))),
+                        Text('total_amount_paid'.tr(context), style: TextStyle(fontSize: 14, color: AppColors.slate500)),
+                        Text('485000'.tr(context), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.primary)),
                       ],
                     ),
                     SizedBox(height: 16),
-                    Divider(color: Color(0xFFF1F5F9), height: 1),
+                    Divider(color: AppColors.slate100, height: 1),
                     SizedBox(height: 14),
 
                     Row(
@@ -126,13 +128,13 @@ class _InspectionBookingCompletedScreenState extends State<InspectionBookingComp
                         Expanded(
                           child: OutlinedButton.icon(
                             onPressed: () => Navigator.pushNamed(context, AppRoutes.bookingDetails),
-                            icon: Icon(Icons.receipt_long_rounded, size: 18),
+                            icon: Icon(LucideIcons.receipt, size: 18),
                             label: Text('download_invoice'.tr(context)),
                             style: OutlinedButton.styleFrom(
                               padding: EdgeInsets.symmetric(vertical: 12),
-                              side: BorderSide(color: Color(0xFFE2E8F0)),
-                              foregroundColor: const Color(0xFF0F172A),
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                              side: BorderSide(color: AppColors.slate200),
+                              foregroundColor: AppColors.slate900,
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                             ),
                           ),
                         ),
@@ -144,9 +146,9 @@ class _InspectionBookingCompletedScreenState extends State<InspectionBookingComp
                             label: Text('full_report'.tr(context)),
                             style: OutlinedButton.styleFrom(
                               padding: EdgeInsets.symmetric(vertical: 12),
-                              side: BorderSide(color: Color(0xFFE2E8F0)),
-                              foregroundColor: const Color(0xFF0F172A),
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                              side: BorderSide(color: AppColors.slate200),
+                              foregroundColor: AppColors.slate900,
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                             ),
                           ),
                         ),
@@ -167,12 +169,12 @@ class _InspectionBookingCompletedScreenState extends State<InspectionBookingComp
                     Navigator.pushNamedAndRemoveUntil(context, AppRoutes.customerHome, (route) => false);
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   ),
-                  child: Text('return_to_home'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+                  child: Text('return_to_home'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                 ),
               ),
 
@@ -180,7 +182,7 @@ class _InspectionBookingCompletedScreenState extends State<InspectionBookingComp
 
               TextButton(
                 onPressed: () => Navigator.pushNamed(context, AppRoutes.customerServices),
-                child: Text('book_another_inspection_service'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Color(0xFF2563EB))),
+                child: Text('book_another_inspection_service'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary)),
               ),
 
               SizedBox(height: 24),

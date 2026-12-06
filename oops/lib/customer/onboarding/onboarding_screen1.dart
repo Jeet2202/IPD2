@@ -1,5 +1,7 @@
 // File: lib/customer/onboarding/onboarding_screen1.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../app/routes/app_routes.dart';
 import 'onboarding_widgets.dart';
@@ -31,11 +33,7 @@ class OnboardingPage1 extends StatelessWidget {
                       height: 270,
                       width: double.infinity,
                       decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFFEFF6FF), Color(0xFFDBEAFE)],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
+                        color: AppColors.primarySurface,
                         borderRadius: BorderRadius.circular(28),
                       ),
                       child: Stack(
@@ -46,7 +44,7 @@ class OnboardingPage1 extends StatelessWidget {
                             right: 24,
                             child: OnboardingFloatingBadge(
                               icon: Icons.star_rounded,
-                              iconColor: const Color(0xFFFBBF24),
+                              iconColor: AppColors.starRating,
                               label: '4.9 Rating',
                             ),
                           ),
@@ -54,8 +52,8 @@ class OnboardingPage1 extends StatelessWidget {
                             bottom: 24,
                             left: 24,
                             child: OnboardingFloatingBadge(
-                              icon: Icons.verified_rounded,
-                              iconColor: const Color(0xFF10B981),
+                              icon: LucideIcons.badgeCheck,
+                              iconColor: AppColors.success,
                               label: 'Verified Pro',
                             ),
                           ),
@@ -66,16 +64,16 @@ class OnboardingPage1 extends StatelessWidget {
                               shape: BoxShape.circle,
                               boxShadow: [
                                 BoxShadow(
-                                  color: const Color(0xFF2563EB).withOpacity(0.18),
+                                  color: AppColors.primary.withOpacity(0.18),
                                   blurRadius: 28,
                                   offset: const Offset(0, 10),
                                 ),
                               ],
                             ),
                             child: const Icon(
-                              Icons.engineering_rounded,
+                              LucideIcons.hardHat,
                               size: 62,
-                              color: Color(0xFF2563EB),
+                              color: AppColors.primary,
                             ),
                           ),
                         ],
@@ -89,7 +87,7 @@ class OnboardingPage1 extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.slate900,
                         letterSpacing: -0.6,
                         height: 1.25,
                       ),
@@ -102,7 +100,7 @@ class OnboardingPage1 extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w400,
-                        color: Color(0xFF64748B),
+                        color: AppColors.slate500,
                         height: 1.6,
                       ),
                     ),

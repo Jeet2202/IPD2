@@ -1,6 +1,8 @@
 // File:
 // lib/customer/profile/payment_methods/payment_methods_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../l10n/app_translations.dart';
@@ -18,14 +20,14 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('payment_methods'.tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
       ),
@@ -40,14 +42,10 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
               Container(
                 padding: EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: AppColors.primary,
                   borderRadius: BorderRadius.circular(24),
                   boxShadow: [
-                    BoxShadow(color: const Color(0xFF2563EB).withOpacity(0.25), blurRadius: 16, offset: const Offset(0, 6)),
+                    BoxShadow(color: AppColors.black10, blurRadius: 16, offset: const Offset(0, 6)),
                   ],
                 ),
                 child: Row(
@@ -56,20 +54,20 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('ally_pay_wallet'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Color(0xFFDBEAFE))),
+                        Text('ally_pay_wallet'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.primaryTint)),
                         SizedBox(height: 4),
-                        Text('145000'.tr(context), style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: Colors.white)),
+                        Text('145000'.tr(context), style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: Colors.white)),
                         SizedBox(height: 2),
-                        Text('instant_1click_checkout'.tr(context), style: TextStyle(fontSize: 11, color: Color(0xFFE0F2FE))),
+                        Text('instant_1click_checkout'.tr(context), style: TextStyle(fontSize: 11, color: AppColors.sky100)),
                       ],
                     ),
                     ElevatedButton(
                       onPressed: () => Navigator.pushNamed(context, AppRoutes.customerWallet),
-                      style: ElevatedButton.styleFrom(                        foregroundColor: const Color(0xFF2563EB),
+                      style: ElevatedButton.styleFrom(                        foregroundColor: AppColors.primary,
                         elevation: 0,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                       ),
-                      child: Text('top_up'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800)),
+                      child: Text('top_up'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
                     ),
                   ],
                 ),
@@ -78,11 +76,11 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
               SizedBox(height: 28),
 
               // ── Saved UPI ───────────────────────────────────────────
-              Text('saved_upi_handles'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+              Text('saved_upi_handles'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900)),
               SizedBox(height: 12),
 
               _PaymentTile(
-                icon: Icons.account_balance_rounded,
+                icon: LucideIcons.landmark,
                 title: 'Google Pay',
                 subtitle: 'rahul.sharma@okaxis',
                 isSelected: _preferredMethod == 'gpay',
@@ -100,11 +98,11 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
               SizedBox(height: 24),
 
               // ── Saved Cards ─────────────────────────────────────────
-              Text('saved_cards'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+              Text('saved_cards'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900)),
               SizedBox(height: 12),
 
               _PaymentTile(
-                icon: Icons.credit_card_rounded,
+                icon: LucideIcons.creditCard,
                 title: 'HDFC Regalia Credit Card',
                 subtitle: '•••• •••• •••• 4920 • Exp 08/28',
                 isSelected: _preferredMethod == 'hdfc',
@@ -123,11 +121,11 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
                       SnackBar(content: Text('add_payment_method_dialog_opened'.tr(context))),
                     );
                   },
-                  icon: Icon(Icons.add_rounded, size: 20),
-                  label: Text('add_new_card_or_upi'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+                  icon: Icon(LucideIcons.plus, size: 20),
+                  label: Text('add_new_card_or_upi'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: const Color(0xFF2563EB),
-                    side: BorderSide(color: Color(0xFF2563EB)),
+                    foregroundColor: AppColors.primary,
+                    side: BorderSide(color: AppColors.primary),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   ),
                 ),
@@ -165,26 +163,26 @@ class _PaymentTile extends StatelessWidget {
         padding: EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: isSelected ? const Color(0xFF2563EB) : const Color(0xFFE2E8F0), width: isSelected ? 2 : 1),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: isSelected ? AppColors.primary : AppColors.slate200, width: isSelected ? 2 : 1),
         ),
         child: Row(
           children: [
-            Icon(icon, color: const Color(0xFF2563EB), size: 24),
+            Icon(icon, color: AppColors.primary, size: 24),
             SizedBox(width: 14),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                  Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                   SizedBox(height: 2),
-                  Text(subtitle, style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+                  Text(subtitle, style: TextStyle(fontSize: 12, color: AppColors.slate500)),
                 ],
               ),
             ),
             Icon(
               isSelected ? Icons.radio_button_checked_rounded : Icons.radio_button_off_rounded,
-              color: isSelected ? const Color(0xFF2563EB) : const Color(0xFFCBD5E1),
+              color: isSelected ? AppColors.primary : AppColors.slate300,
             ),
           ],
         ),

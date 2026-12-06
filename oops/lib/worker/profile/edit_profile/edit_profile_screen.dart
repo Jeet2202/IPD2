@@ -1,10 +1,14 @@
 // File: lib/worker/profile/edit_profile/edit_profile_screen.dart
 
+import '../../../utils/extensions.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../services/auth_service.dart';
 import '../../../services/api_service.dart';
 import '../../../l10n/app_translations.dart';
+import '../../../widgets/app_loader.dart';
 
 class WorkerEditProfileScreen extends StatefulWidget {
   const WorkerEditProfileScreen({super.key});
@@ -90,7 +94,7 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
       if (mounted) {
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${'failed_load_worker_profile'.tr(context)}$e'), backgroundColor: Colors.red),
+          SnackBar(content: Text('${'failed_load_worker_profile'.tr(context)}$e'), backgroundColor: AppColors.error),
         );
       }
     }
@@ -122,7 +126,7 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('worker_profile_photo_updated'.tr(context)), backgroundColor: const Color(0xFF16A34A)),
+          SnackBar(content: Text('worker_profile_photo_updated'.tr(context)), backgroundColor: AppColors.green600),
         );
       }
     } catch (e) {
@@ -132,7 +136,7 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
       });
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${'photo_upload_failed'.tr(context)}$e'), backgroundColor: Colors.red),
+          SnackBar(content: Text('${'photo_upload_failed'.tr(context)}$e'), backgroundColor: AppColors.error),
         );
       }
     }
@@ -154,7 +158,7 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('worker_profile_photo_removed'.tr(context)), backgroundColor: const Color(0xFF16A34A)),
+          SnackBar(content: Text('worker_profile_photo_removed'.tr(context)), backgroundColor: AppColors.green600),
         );
       }
     } catch (e) {
@@ -164,7 +168,7 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
       });
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${'failed_delete_photo'.tr(context)}$e'), backgroundColor: Colors.red),
+          SnackBar(content: Text('${'failed_delete_photo'.tr(context)}$e'), backgroundColor: AppColors.error),
         );
       }
     }
@@ -183,11 +187,11 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
             child: Wrap(
               children: [
                 Center(
-                  child: Text('partner_profile_photo'.tr(context), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+                  child: Text('partner_profile_photo'.tr(context), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.slate900)),
                 ),
                 const SizedBox(height: 24),
                 ListTile(
-                  leading: const Icon(Icons.photo_camera_rounded, color: Color(0xFF2563EB)),
+                  leading: const Icon(LucideIcons.camera, color: AppColors.primary),
                   title: Text('take_photo_camera'.tr(context)),
                   onTap: () {
                     Navigator.pop(context);
@@ -195,7 +199,7 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
                   },
                 ),
                 ListTile(
-                  leading: const Icon(Icons.photo_library_rounded, color: Color(0xFF2563EB)),
+                  leading: const Icon(LucideIcons.images, color: AppColors.primary),
                   title: Text('choose_from_gallery'.tr(context)),
                   onTap: () {
                     Navigator.pop(context);
@@ -204,8 +208,8 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
                 ),
                 if (_profilePhotoUrl != null && _profilePhotoUrl!.isNotEmpty)
                   ListTile(
-                    leading: const Icon(Icons.delete_outline_rounded, color: Colors.red),
-                    title: Text('remove_photo'.tr(context), style: const TextStyle(color: Colors.red)),
+                    leading: const Icon(LucideIcons.trash2, color: AppColors.error),
+                    title: Text('remove_photo'.tr(context), style: const TextStyle(color: AppColors.error)),
                     onTap: () {
                       Navigator.pop(context);
                       _deletePhoto();
@@ -245,7 +249,7 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
       if (mounted) {
         setState(() => _isSaving = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('partner_profile_updated_success'.tr(context)), backgroundColor: const Color(0xFF16A34A)),
+          SnackBar(content: Text('partner_profile_updated_success'.tr(context)), backgroundColor: AppColors.green600),
         );
         Navigator.pop(context);
       }
@@ -253,14 +257,14 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
       if (mounted) {
         setState(() => _isSaving = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.message), backgroundColor: Colors.red),
+          SnackBar(content: Text(e.message), backgroundColor: AppColors.error),
         );
       }
     } catch (e) {
       if (mounted) {
         setState(() => _isSaving = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${'failed_update_partner_profile'.tr(context)}$e'), backgroundColor: Colors.red),
+          SnackBar(content: Text('${'failed_update_partner_profile'.tr(context)}$e'), backgroundColor: AppColors.error),
         );
       }
     }
@@ -279,17 +283,17 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'edit_partner_profile'.tr(context),
-          style: const TextStyle(color: Color(0xFF0F172A), fontWeight: FontWeight.w800, fontSize: 18),
+          style: const TextStyle(color: AppColors.slate900, fontWeight: FontWeight.w800, fontSize: 18),
         ),
         centerTitle: true,
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator(color: Color(0xFF2563EB)))
+          ? const AppLoader()
           : SafeArea(
               child: SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
@@ -310,16 +314,16 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
                                 height: 100,
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  color: const Color(0xFFEFF6FF),
-                                  border: Border.all(color: const Color(0xFF2563EB), width: 2),
+                                  color: AppColors.primarySurface,
+                                  border: Border.all(color: AppColors.primary, width: 2),
                                   image: (_profilePhotoUrl != null && _profilePhotoUrl!.isNotEmpty)
                                       ? DecorationImage(image: NetworkImage(_profilePhotoUrl!), fit: BoxFit.cover)
                                       : null,
                                 ),
                                 child: _isUploadingPhoto
-                                    ? const Center(child: CircularProgressIndicator(color: Color(0xFF2563EB)))
+                                    ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
                                     : ((_profilePhotoUrl == null || _profilePhotoUrl!.isEmpty)
-                                        ? const Center(child: Icon(Icons.person_rounded, size: 56, color: Color(0xFF2563EB)))
+                                        ? const Center(child: Icon(LucideIcons.user, size: 56, color: AppColors.primary))
                                         : null),
                               ),
                               Positioned(
@@ -327,8 +331,8 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
                                 right: 0,
                                 child: Container(
                                   padding: const EdgeInsets.all(8),
-                                  decoration: const BoxDecoration(color: Color(0xFF2563EB), shape: BoxShape.circle),
-                                  child: const Icon(Icons.camera_alt_rounded, color: Colors.white, size: 16),
+                                  decoration: const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
+                                  child: const Icon(LucideIcons.camera, color: Colors.white, size: 16),
                                 ),
                               ),
                             ],
@@ -339,7 +343,7 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
                       const SizedBox(height: 28),
 
                       // Full Name
-                      Text('full_name_star'.tr(context), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+                      Text('full_name_star'.tr(context), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.slate900)),
                       const SizedBox(height: 6),
                       TextFormField(
                         controller: _nameController,
@@ -357,7 +361,7 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
                       const SizedBox(height: 20),
 
                       // Availability Dropdown
-                      Text('availability_status'.tr(context), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+                      Text('availability_status'.tr(context), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.slate900)),
                       const SizedBox(height: 6),
                       DropdownButtonFormField<String>(
                         value: _availability,
@@ -368,7 +372,7 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
                         items: _availabilities.map((a) {
                           return DropdownMenuItem(
                             value: a,
-                            child: Text(a.replaceAll('_', ' ').toUpperCase(), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                            child: Text(a.humanized, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
                           );
                         }).toList(),
                         onChanged: (val) {
@@ -385,7 +389,7 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('experience_years'.tr(context), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+                                Text('experience_years'.tr(context), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.slate900)),
                                 const SizedBox(height: 6),
                                 TextFormField(
                                   controller: _experienceController,
@@ -413,7 +417,7 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('hourly_rate_per_hr'.tr(context), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+                                Text('hourly_rate_per_hr'.tr(context), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.slate900)),
                                 const SizedBox(height: 6),
                                 TextFormField(
                                   controller: _hourlyRateController,
@@ -445,8 +449,8 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('service_radius_km'.tr(context), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
-                          Text('${_workingRadiusKm.toInt()} ${'km_radius'.tr(context)}', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: Color(0xFF2563EB))),
+                          Text('service_radius_km'.tr(context), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.slate900)),
+                          Text('${_workingRadiusKm.toInt()} ${'km_radius'.tr(context)}', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary)),
                         ],
                       ),
                       Slider(
@@ -454,14 +458,14 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
                         min: 1.0,
                         max: 50.0,
                         divisions: 49,
-                        activeColor: const Color(0xFF2563EB),
+                        activeColor: AppColors.primary,
                         onChanged: (val) => setState(() => _workingRadiusKm = val),
                       ),
 
                       const SizedBox(height: 16),
 
                       // Offered Skills & Services (Multi-select Chips)
-                      Text('offered_services_skills'.tr(context), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+                      Text('offered_services_skills'.tr(context), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.slate900)),
                       const SizedBox(height: 8),
                       Wrap(
                         spacing: 8,
@@ -474,11 +478,11 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
                           return FilterChip(
                             label: Text(
                               label,
-                              style: TextStyle(color: isSelected ? Colors.white : const Color(0xFF0F172A), fontSize: 12),
+                              style: TextStyle(color: isSelected ? Colors.white : AppColors.slate900, fontSize: 12),
                             ),
                             selected: isSelected,
-                            selectedColor: const Color(0xFF2563EB),
-                            backgroundColor: const Color(0xFFF1F5F9),
+                            selectedColor: AppColors.primary,
+                            backgroundColor: AppColors.slate100,
                             onSelected: (selected) {
                               setState(() {
                                 if (selected) {
@@ -501,7 +505,7 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
                       const SizedBox(height: 20),
 
                       // Spoken Languages
-                      Text('spoken_languages'.tr(context), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+                      Text('spoken_languages'.tr(context), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.slate900)),
                       const SizedBox(height: 8),
                       Wrap(
                         spacing: 8,
@@ -509,10 +513,10 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
                         children: _availableLanguages.entries.map((entry) {
                           final isSelected = _selectedLanguages.contains(entry.key);
                           return FilterChip(
-                            label: Text(entry.value, style: TextStyle(color: isSelected ? Colors.white : const Color(0xFF0F172A), fontSize: 12)),
+                            label: Text(entry.value, style: TextStyle(color: isSelected ? Colors.white : AppColors.slate900, fontSize: 12)),
                             selected: isSelected,
-                            selectedColor: const Color(0xFF2563EB),
-                            backgroundColor: const Color(0xFFF1F5F9),
+                            selectedColor: AppColors.primary,
+                            backgroundColor: AppColors.slate100,
                             onSelected: (selected) {
                               setState(() {
                                 if (selected) {
@@ -529,7 +533,7 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
                       const SizedBox(height: 20),
 
                       // Bio
-                      Text('professional_bio'.tr(context), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+                      Text('professional_bio'.tr(context), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.slate900)),
                       const SizedBox(height: 6),
                       TextFormField(
                         controller: _bioController,
@@ -551,7 +555,7 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
                         child: ElevatedButton(
                           onPressed: _isSaving ? null : _saveWorkerProfile,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF2563EB),
+                            backgroundColor: AppColors.primary,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                           ),

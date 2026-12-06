@@ -1,3 +1,5 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'dart:async';
 // File: lib/worker/jobs/work_progress/work_progress_screen.dart
 
@@ -54,13 +56,13 @@ class _WorkerWorkProgressScreenState extends State<WorkerWorkProgressScreen> {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'work_in_progress'.tr(context),
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -78,15 +80,11 @@ class _WorkerWorkProgressScreenState extends State<WorkerWorkProgressScreen> {
               Container(
                 padding: EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: AppColors.primary,
                   borderRadius: BorderRadius.circular(24),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF2563EB).withOpacity(0.25),
+                      color: AppColors.black10,
                       blurRadius: 20,
                       offset: const Offset(0, 8),
                     ),
@@ -103,7 +101,7 @@ class _WorkerWorkProgressScreenState extends State<WorkerWorkProgressScreen> {
                             fontSize: 11,
                             fontWeight: FontWeight.w800,
                             color: Colors.white,
-                            letterSpacing: 0.8,
+                            letterSpacing: 0.2,
                           ),
                         ),
                         Container(
@@ -116,7 +114,7 @@ class _WorkerWorkProgressScreenState extends State<WorkerWorkProgressScreen> {
                           child: Row(
                             children: [
                               CircleAvatar(
-                                  radius: 4, backgroundColor: Color(0xFF10B981)),
+                                  radius: 4, backgroundColor: AppColors.success),
                               SizedBox(width: 6),
                               Text(
                                 'live_timer'.tr(context),
@@ -136,7 +134,7 @@ class _WorkerWorkProgressScreenState extends State<WorkerWorkProgressScreen> {
                       _formatTimer(_secondsElapsed),
                       style: TextStyle(
                         fontSize: 44,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         color: Colors.white,
                         letterSpacing: -1.0,
                       ),
@@ -149,7 +147,7 @@ class _WorkerWorkProgressScreenState extends State<WorkerWorkProgressScreen> {
                         minHeight: 8,
                         backgroundColor: Colors.white.withOpacity(0.3),
                         valueColor: const AlwaysStoppedAnimation<Color>(
-                            Color(0xFF10B981)),
+                            AppColors.success),
                       ),
                     ),
                     SizedBox(height: 8),
@@ -175,7 +173,7 @@ class _WorkerWorkProgressScreenState extends State<WorkerWorkProgressScreen> {
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                   letterSpacing: -0.4,
                 ),
               ),
@@ -189,19 +187,19 @@ class _WorkerWorkProgressScreenState extends State<WorkerWorkProgressScreen> {
                       height: 80,
                       margin: EdgeInsets.only(right: 10),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF1F5F9),
+                        color: AppColors.slate100,
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: const Color(0xFFCBD5E1)),
+                        border: Border.all(color: AppColors.slate300),
                       ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.photo_outlined,
-                              color: Color(0xFF2563EB), size: 24),
+                          Icon(LucideIcons.image,
+                              color: AppColors.primary, size: 24),
                           SizedBox(height: 4),
                           Text('photo'.tr(context),
                               style: TextStyle(
-                                  fontSize: 10, color: Color(0xFF64748B))),
+                                  fontSize: 10, color: AppColors.slate500)),
                         ],
                       ),
                     );
@@ -216,22 +214,22 @@ class _WorkerWorkProgressScreenState extends State<WorkerWorkProgressScreen> {
                       width: 80,
                       height: 80,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEFF6FF),
+                        color: AppColors.primarySurface,
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                            color: const Color(0xFF2563EB), width: 1.5),
+                            color: AppColors.primary, width: 1.5),
                       ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.add_a_photo_rounded,
-                              color: Color(0xFF2563EB), size: 22),
+                          Icon(LucideIcons.camera,
+                              color: AppColors.primary, size: 22),
                           SizedBox(height: 4),
                           Text('add_media'.tr(context),
                               style: TextStyle(
                                   fontSize: 10,
                                   fontWeight: FontWeight.w700,
-                                  color: Color(0xFF2563EB))),
+                                  color: AppColors.primary)),
                         ],
                       ),
                     ),
@@ -247,7 +245,7 @@ class _WorkerWorkProgressScreenState extends State<WorkerWorkProgressScreen> {
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF334155),
+                  color: AppColors.slate700,
                 ),
               ),
               SizedBox(height: 8),
@@ -256,17 +254,17 @@ class _WorkerWorkProgressScreenState extends State<WorkerWorkProgressScreen> {
                 maxLines: 3,
                 decoration: InputDecoration(
                   hintText: 'work_notes_hint'.tr(context),
-                  hintStyle: TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
+                  hintStyle: TextStyle(color: AppColors.slate400, fontSize: 13),
                   filled: true,
-                  fillColor: const Color(0xFFF8FAFC),
+                  fillColor: AppColors.slate50,
                   contentPadding: EdgeInsets.all(14),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: BorderSide(color: Color(0xFFE2E8F0)),
+                    borderSide: BorderSide(color: AppColors.slate200),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: BorderSide(color: Color(0xFF2563EB), width: 1.5),
+                    borderSide: BorderSide(color: AppColors.primary, width: 1.5),
                   ),
                 ),
               ),
@@ -282,15 +280,15 @@ class _WorkerWorkProgressScreenState extends State<WorkerWorkProgressScreen> {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text('customer_updated_progress'.tr(context)),
-                        backgroundColor: const Color(0xFF2563EB),
+                        backgroundColor: AppColors.primary,
                       ),
                     );
                   },
-                  icon: Icon(Icons.send_rounded, size: 18),
+                  icon: Icon(LucideIcons.send, size: 18),
                   label: Text('send_progress_update'.tr(context)),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: const Color(0xFF2563EB),
-                    side: BorderSide(color: Color(0xFF2563EB), width: 1.5),
+                    foregroundColor: AppColors.primary,
+                    side: BorderSide(color: AppColors.primary, width: 1.5),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),
@@ -309,7 +307,7 @@ class _WorkerWorkProgressScreenState extends State<WorkerWorkProgressScreen> {
                     Navigator.pushNamed(context, '/worker/jobs/complete-work');
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF10B981),
+                    backgroundColor: AppColors.success,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -319,7 +317,7 @@ class _WorkerWorkProgressScreenState extends State<WorkerWorkProgressScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.check_circle_rounded, size: 22),
+                      Icon(LucideIcons.circleCheck, size: 22),
                       SizedBox(width: 8),
                       Text(
                         'mark_work_completed'.tr(context),
