@@ -36,6 +36,14 @@ export const adminService = {
     return sendJson('GET', `/services/${id}`, undefined, 'Could not load service details');
   },
 
+  createService(payload) {
+    return sendJson('POST', '/services', payload, 'Could not create service');
+  },
+
+  createCategory(payload) {
+    return sendJson('POST', '/categories', payload, 'Could not create category');
+  },
+
   updateService(id, payload) {
     return sendJson('PUT', `/services/${id}`, payload, 'Could not save service');
   },
