@@ -9,7 +9,57 @@ function getAuthHeaders() {
   return headers;
 }
 
+// Write calls throw on failure so the page can show the backend's message instead of pretending it saved.
+async function sendJson(method, path, payload, fallbackMessage) {
+  const res = await fetch(`${API_BASE_URL}${path}`, {
+    method,
+    headers: getAuthHeaders(),
+    body: payload === undefined ? undefined : JSON.stringify(payload),
+  });
+  const body = await res.json().catch(() => null);
+  if (!res.ok) {
+    const detail = body?.detail;
+    const msg =
+      (typeof detail === 'string' && detail) ||
+      detail?.message ||
+      body?.message ||
+      body?.error?.message ||
+      fallbackMessage;
+    throw new Error(msg);
+  }
+  return body?.data ?? body;
+}
+
 export const adminService = {
+  // ── Catalog writes (existing backend endpoints; admin only) ──────────────
+  getServiceDetail(id) {
+    return sendJson('GET', `/services/${id}`, undefined, 'Could not load service details');
+  },
+
+  createService(payload) {
+    return sendJson('POST', '/services', payload, 'Could not create service');
+  },
+
+  createCategory(payload) {
+    return sendJson('POST', '/categories', payload, 'Could not create category');
+  },
+
+  updateService(id, payload) {
+    return sendJson('PUT', `/services/${id}`, payload, 'Could not save service');
+  },
+
+  deactivateService(id) {
+    return sendJson('DELETE', `/services/${id}`, undefined, 'Could not deactivate service');
+  },
+
+  updateCategory(id, payload) {
+    return sendJson('PUT', `/categories/${id}`, payload, 'Could not save category');
+  },
+
+  deactivateCategory(id) {
+    return sendJson('DELETE', `/categories/${id}`, undefined, 'Could not deactivate category');
+  },
+
   async getDashboard() {
     try {
       const res = await fetch(`${API_BASE_URL}/admin/dashboard`, { headers: getAuthHeaders() });

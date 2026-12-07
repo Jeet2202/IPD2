@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Search,
@@ -19,11 +19,42 @@ import StatusBadge from '../../components/common/StatusBadge';
 import EmptyState from '../../components/common/EmptyState';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import { SERVICE_CATEGORIES } from '../../data/serviceCategories';
+import { adminService } from '../../services/adminService';
+import { useToast } from '../../components/common/ToastContext';
 
 export default function ServiceCategories() {
   const navigate = useNavigate();
+  const { addToast } = useToast();
 
   const [categories, setCategories] = useState(SERVICE_CATEGORIES);
+  // True once real categories are loaded from the backend; only then are edits saved there.
+  const [isLive, setIsLive] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const data = await adminService.getCategories();
+      if (cancelled || !Array.isArray(data) || data.length === 0) return;
+      setCategories(
+        data.map((c) => ({
+          id: c.category_id || c.id,
+          name: c.name,
+          slug: c.slug,
+          description: c.description || '',
+          displayOrder: null,
+          status: c.is_active === false ? 'Inactive' : 'Active',
+          servicesCount: null,
+          workersCount: null,
+          jobsCount: null,
+        }))
+      );
+      setIsLive(true);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
 
@@ -69,22 +100,71 @@ export default function ServiceCategories() {
     setFormData({
       name: cat.name,
       description: cat.description,
-      displayOrder: cat.displayOrder,
+      displayOrder: cat.displayOrder ?? '',
       status: cat.status,
     });
     setIsFormModalOpen(true);
   };
 
-  const handleSaveCategory = (e) => {
+  const handleSaveCategory = async (e) => {
     e.preventDefault();
     if (!formData.name.trim()) return;
 
     if (editingCategory) {
+      if (isLive) {
+        const payload = {
+          name: formData.name.trim(),
+          description: formData.description.trim() || null,
+          is_active: formData.status === 'Active',
+          ...(typeof editingCategory.displayOrder === 'number' ? { display_order: formData.displayOrder } : {}),
+        };
+        setIsSaving(true);
+        try {
+          await adminService.updateCategory(editingCategory.id, payload);
+          addToast({ title: 'Category saved', message: `${payload.name} was updated.`, type: 'success' });
+        } catch (err) {
+          addToast({ title: 'Could not save category', message: err.message, type: 'error' });
+          return;
+        } finally {
+          setIsSaving(false);
+        }
+      }
       setCategories((prev) =>
         prev.map((c) =>
           c.id === editingCategory.id ? { ...c, ...formData } : c
         )
       );
+    } else if (isLive) {
+      const payload = {
+        name: formData.name.trim(),
+        ...(formData.description.trim() ? { description: formData.description.trim() } : {}),
+        display_order: Math.max(0, Number(formData.displayOrder) || 0),
+        is_active: formData.status === 'Active',
+      };
+      setIsSaving(true);
+      try {
+        const created = await adminService.createCategory(payload);
+        setCategories((prev) => [
+          ...prev,
+          {
+            id: created?.id || created?.category_id,
+            name: created?.name || payload.name,
+            slug: created?.slug,
+            description: created?.description || payload.description || '',
+            displayOrder: created?.display_order ?? payload.display_order,
+            status: (created?.is_active ?? payload.is_active) ? 'Active' : 'Inactive',
+            servicesCount: null,
+            workersCount: null,
+            jobsCount: null,
+          },
+        ]);
+        addToast({ title: 'Category created', message: `${payload.name} was added.`, type: 'success' });
+      } catch (err) {
+        addToast({ title: 'Could not create category', message: err.message, type: 'error' });
+        return;
+      } finally {
+        setIsSaving(false);
+      }
     } else {
       const newCat = {
         id: `CAT-${Math.floor(100 + Math.random() * 900)}`,
@@ -99,8 +179,19 @@ export default function ServiceCategories() {
     setIsFormModalOpen(false);
   };
 
-  const handleDeleteCategory = (catId) => {
-    setCategories((prev) => prev.filter((c) => c.id !== catId));
+  // Backend soft-deletes (is_active = false); keep the row and show it as Inactive.
+  const handleDeleteCategory = async (catId) => {
+    if (!isLive) {
+      setCategories((prev) => prev.filter((c) => c.id !== catId));
+      return;
+    }
+    try {
+      await adminService.deactivateCategory(catId);
+      setCategories((prev) => prev.map((c) => (c.id === catId ? { ...c, status: 'Inactive' } : c)));
+      addToast({ title: 'Category deactivated', message: 'It is hidden from the app and can be re-activated from Edit.', type: 'success' });
+    } catch (err) {
+      addToast({ title: 'Could not deactivate category', message: err.message, type: 'error' });
+    }
   };
 
   const handleToggleStatus = (catId) => {
@@ -220,7 +311,7 @@ export default function ServiceCategories() {
                   {filteredCategories.map((cat) => (
                     <tr key={cat.id} className="hover:bg-n50 transition-colors">
                       <td className="py-3.5 px-4 font-bold text-n500">
-                        #{cat.displayOrder}
+                        {cat.displayOrder != null ? `#${cat.displayOrder}` : '—'}
                       </td>
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
@@ -238,14 +329,14 @@ export default function ServiceCategories() {
                       </td>
                       <td className="py-3.5 px-4 text-center">
                         <span className="px-2.5 py-1 rounded-lg bg-primary-surface text-primary font-bold">
-                          {cat.servicesCount} Tasks
+                          {cat.servicesCount != null ? `${cat.servicesCount} Tasks` : '—'}
                         </span>
                       </td>
                       <td className="py-3.5 px-4 text-center font-bold">
-                        {cat.workersCount}
+                        {cat.workersCount ?? '—'}
                       </td>
                       <td className="py-3.5 px-4 text-center font-bold">
-                        {cat.jobsCount.toLocaleString()}
+                        {cat.jobsCount != null ? cat.jobsCount.toLocaleString() : '—'}
                       </td>
                       <td className="py-3.5 px-4">
                         <span
@@ -278,10 +369,11 @@ export default function ServiceCategories() {
                             onClick={() =>
                               setModalConfig({
                                 isOpen: true,
-                                title: `Delete ${cat.name} Category?`,
-                                message:
-                                  'Deleting a category may affect associated service tasks and worker listings.',
-                                confirmText: 'Delete Category',
+                                title: isLive ? `Deactivate ${cat.name}?` : `Delete ${cat.name} Category?`,
+                                message: isLive
+                                  ? 'It will be hidden from the app. Services and past bookings stay as they are, and you can re-activate it from Edit.'
+                                  : 'Deleting a category may affect associated service tasks and worker listings.',
+                                confirmText: isLive ? 'Deactivate' : 'Delete Category',
                                 confirmVariant: 'danger',
                                 onConfirm: () => handleDeleteCategory(cat.id),
                               })
@@ -380,9 +472,10 @@ export default function ServiceCategories() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-primary text-white font-bold rounded-xl hover:bg-primary-dark"
+                  disabled={isSaving}
+                  className="px-4 py-2 bg-primary text-white font-bold rounded-xl hover:bg-primary-dark disabled:opacity-60"
                 >
-                  Save Category
+                  {isSaving ? 'Saving…' : 'Save Category'}
                 </button>
               </div>
             </form>
