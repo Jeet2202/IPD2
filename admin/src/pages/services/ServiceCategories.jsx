@@ -134,6 +134,37 @@ export default function ServiceCategories() {
           c.id === editingCategory.id ? { ...c, ...formData } : c
         )
       );
+    } else if (isLive) {
+      const payload = {
+        name: formData.name.trim(),
+        ...(formData.description.trim() ? { description: formData.description.trim() } : {}),
+        display_order: Math.max(0, Number(formData.displayOrder) || 0),
+        is_active: formData.status === 'Active',
+      };
+      setIsSaving(true);
+      try {
+        const created = await adminService.createCategory(payload);
+        setCategories((prev) => [
+          ...prev,
+          {
+            id: created?.id || created?.category_id,
+            name: created?.name || payload.name,
+            slug: created?.slug,
+            description: created?.description || payload.description || '',
+            displayOrder: created?.display_order ?? payload.display_order,
+            status: (created?.is_active ?? payload.is_active) ? 'Active' : 'Inactive',
+            servicesCount: null,
+            workersCount: null,
+            jobsCount: null,
+          },
+        ]);
+        addToast({ title: 'Category created', message: `${payload.name} was added.`, type: 'success' });
+      } catch (err) {
+        addToast({ title: 'Could not create category', message: err.message, type: 'error' });
+        return;
+      } finally {
+        setIsSaving(false);
+      }
     } else {
       const newCat = {
         id: `CAT-${Math.floor(100 + Math.random() * 900)}`,

@@ -41,9 +41,11 @@ export default function Services() {
     requestType: 'Normal', // Normal | Inspection | Both
     status: 'Active',
     estimatedDuration: '45 mins',
+    basePrice: '',
     minPrice: '',
     maxPrice: '',
   });
+  const [detailCategoryId, setDetailCategoryId] = useState(null);
   const [isLoadingDetail, setIsLoadingDetail] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [modalConfig, setModalConfig] = useState({ isOpen: false });
@@ -78,6 +80,19 @@ export default function Services() {
     loadData();
   }, []);
 
+  // Real categories from the backend when available; the bundled sample list otherwise.
+  const liveCategories = useMemo(
+    () =>
+      categories
+        .filter((c) => c && (c.category_id || c.id))
+        .map((c) => ({ id: c.category_id || c.id, name: c.name, isActive: c.is_active !== false })),
+    [categories]
+  );
+  const hasLiveCategories = liveCategories.length > 0;
+  const categoryOptions = hasLiveCategories
+    ? liveCategories
+    : SERVICE_CATEGORIES.map((c) => ({ id: c.id, name: c.name, isActive: true }));
+
   // Filter Services
   const filteredServices = useMemo(() => {
     return services.filter((svc) => {
@@ -102,13 +117,16 @@ export default function Services() {
 
   const handleOpenAdd = () => {
     setEditingService(null);
+    setDetailCategoryId(null);
+    const firstActive = categoryOptions.find((c) => c.isActive) || categoryOptions[0];
     setFormData({
       name: '',
-      categoryId: 'CAT-101',
+      categoryId: firstActive ? firstActive.id : 'CAT-101',
       description: '',
       requestType: 'Normal',
       status: 'Active',
       estimatedDuration: '45 mins',
+      basePrice: '',
       minPrice: '',
       maxPrice: '',
     });
@@ -117,6 +135,7 @@ export default function Services() {
 
   const handleOpenEdit = async (svc) => {
     setEditingService(svc);
+    setDetailCategoryId(null);
     setFormData({
       name: svc.name,
       categoryId: svc.categoryId,
@@ -124,23 +143,27 @@ export default function Services() {
       requestType: svc.requestType,
       status: svc.status,
       estimatedDuration: svc.estimatedDuration,
+      basePrice: '',
       minPrice: '',
       maxPrice: '',
     });
     setIsFormModalOpen(true);
 
-    // Pull the real record so the form edits what is actually stored (incl. price range).
+    // Pull the real record so the form edits what is actually stored (incl. prices).
     setIsLoadingDetail(true);
     try {
       const d = await adminService.getServiceDetail(svc.id);
+      setDetailCategoryId(d.category_id || null);
       setFormData((prev) => ({
         ...prev,
         name: d.title || prev.name,
+        categoryId: d.category_id || prev.categoryId,
         description: d.description || '',
         estimatedDuration: d.estimated_duration_minutes
           ? `${d.estimated_duration_minutes} mins`
           : prev.estimatedDuration,
         status: d.is_active === false ? 'Inactive' : 'Active',
+        basePrice: d.base_price ?? '',
         minPrice: d.minimum_price ?? '',
         maxPrice: d.maximum_price ?? '',
       }));
@@ -151,28 +174,45 @@ export default function Services() {
     }
   };
 
+  const toNumber = (v) => (v === '' || v === null || v === undefined ? null : Number(v));
+
+  // Same rule the backend applies on create: minimum <= base <= maximum.
+  const priceProblem = (base, min, max) => {
+    if ([base, min, max].some((v) => v !== null && (Number.isNaN(v) || v < 0))) return 'Prices must be 0 or more.';
+    if (min !== null && max !== null && min > max) return 'Minimum price cannot be more than maximum price.';
+    if (base !== null && min !== null && base < min) return 'Base price cannot be less than minimum price.';
+    if (base !== null && max !== null && base > max) return 'Base price cannot be more than maximum price.';
+    return null;
+  };
+
   const handleSaveService = async (e) => {
     e.preventDefault();
     if (!formData.name.trim()) return;
 
-    const catObj = SERVICE_CATEGORIES.find((c) => c.id === formData.categoryId);
+    const catObj = categoryOptions.find((c) => c.id === formData.categoryId);
     const catName = catObj ? catObj.name : 'General';
+    const basePrice = toNumber(formData.basePrice);
+    const minPrice = toNumber(formData.minPrice);
+    const maxPrice = toNumber(formData.maxPrice);
+    const minutes = parseInt(formData.estimatedDuration, 10);
+    const problem = priceProblem(basePrice, minPrice, maxPrice);
+    if (problem) {
+      addToast({ title: 'Check prices', message: problem, type: 'error' });
+      return;
+    }
 
     if (editingService) {
-      const minPrice = formData.minPrice === '' ? null : Number(formData.minPrice);
-      const maxPrice = formData.maxPrice === '' ? null : Number(formData.maxPrice);
-      if (minPrice !== null && maxPrice !== null && minPrice > maxPrice) {
-        addToast({ title: 'Check price range', message: 'Minimum price cannot be more than maximum price.', type: 'error' });
-        return;
-      }
-      const minutes = parseInt(formData.estimatedDuration, 10);
       const payload = {
         title: formData.name.trim(),
         is_active: formData.status === 'Active',
         ...(formData.description.trim() ? { description: formData.description.trim() } : {}),
+        ...(basePrice !== null ? { base_price: basePrice } : {}),
         ...(minPrice !== null ? { minimum_price: minPrice } : {}),
         ...(maxPrice !== null ? { maximum_price: maxPrice } : {}),
         ...(minutes > 0 ? { estimated_duration_minutes: minutes } : {}),
+        ...(hasLiveCategories && detailCategoryId && formData.categoryId !== detailCategoryId
+          ? { category_id: formData.categoryId }
+          : {}),
       };
 
       setIsSaving(true);
@@ -181,7 +221,13 @@ export default function Services() {
         setServices((prev) =>
           prev.map((s) =>
             s.id === editingService.id
-              ? { ...s, name: payload.title, status: formData.status, estimatedDuration: formData.estimatedDuration }
+              ? {
+                  ...s,
+                  name: payload.title,
+                  status: formData.status,
+                  estimatedDuration: formData.estimatedDuration,
+                  ...(payload.category_id ? { categoryName: catName } : {}),
+                }
               : s
           )
         );
@@ -193,19 +239,63 @@ export default function Services() {
         setIsSaving(false);
       }
       return;
-    } else {
-      const newSvc = {
-        id: `SVC-${Math.floor(500 + Math.random() * 500)}`,
-        categoryName: catName,
-        workerCount: 0,
-        jobCount: 0,
-        pricingConfigured: true,
-        createdAt: new Date().toISOString().split('T')[0],
-        ...formData,
-      };
-      setServices([...services, newSvc]);
     }
-    setIsFormModalOpen(false);
+
+    // ── Create ──
+    if (!hasLiveCategories) {
+      addToast({ title: 'Backend not reachable', message: 'Categories could not be loaded, so the service cannot be saved right now.', type: 'error' });
+      return;
+    }
+    if (catObj && !catObj.isActive) {
+      addToast({ title: 'Inactive category', message: `Activate ${catObj.name} first, or pick another category.`, type: 'error' });
+      return;
+    }
+    if (basePrice === null) {
+      addToast({ title: 'Base price needed', message: 'Enter the base price for this service.', type: 'error' });
+      return;
+    }
+    if (!(minutes > 0)) {
+      addToast({ title: 'Duration needed', message: 'Enter the estimated duration in minutes, e.g. 45 mins.', type: 'error' });
+      return;
+    }
+
+    const payload = {
+      category_id: formData.categoryId,
+      title: formData.name.trim(),
+      ...(formData.description.trim() ? { description: formData.description.trim() } : {}),
+      base_price: basePrice,
+      ...(minPrice !== null ? { minimum_price: minPrice } : {}),
+      ...(maxPrice !== null ? { maximum_price: maxPrice } : {}),
+      estimated_duration_minutes: minutes,
+      is_active: formData.status === 'Active',
+    };
+
+    setIsSaving(true);
+    try {
+      const created = await adminService.createService(payload);
+      setServices((prev) => [
+        ...prev,
+        {
+          id: created?.id || created?.service_id,
+          name: created?.title || payload.title,
+          categoryId: formData.categoryId,
+          categoryName: catName,
+          requestType: formData.requestType,
+          basePrice: created?.base_price ?? basePrice,
+          status: (created?.is_active ?? payload.is_active) ? 'Active' : 'Inactive',
+          estimatedDuration: `${created?.estimated_duration_minutes || minutes} mins`,
+          description: payload.description || '',
+          workerCount: 0,
+          jobCount: 0,
+        },
+      ]);
+      addToast({ title: 'Service created', message: `${payload.title} was added to ${catName}.`, type: 'success' });
+      setIsFormModalOpen(false);
+    } catch (err) {
+      addToast({ title: 'Could not create service', message: err.message, type: 'error' });
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   // Backend soft-deletes (is_active = false), so the row stays and shows as Inactive.
@@ -499,9 +589,9 @@ export default function Services() {
                     onChange={(e) => setFormData({ ...formData, categoryId: e.target.value })}
                     className="w-full p-2.5 bg-n50 border border-n200 rounded-xl text-xs font-bold focus:outline-none cursor-pointer"
                   >
-                    {SERVICE_CATEGORIES.map((cat) => (
+                    {categoryOptions.map((cat) => (
                       <option key={cat.id} value={cat.id}>
-                        {cat.name}
+                        {cat.name}{cat.isActive ? '' : ' (inactive)'}
                       </option>
                     ))}
                   </select>
@@ -557,36 +647,50 @@ export default function Services() {
                 </div>
               </div>
 
-              {editingService && (
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="space-y-1">
-                    <label className="block font-bold text-n900">Minimum Price (₹)</label>
-                    <input
-                      type="number"
-                      min="0"
-                      step="1"
-                      value={formData.minPrice}
-                      disabled={isLoadingDetail}
-                      onChange={(e) => setFormData({ ...formData, minPrice: e.target.value })}
-                      placeholder={isLoadingDetail ? 'Loading…' : 'e.g. 199'}
-                      className="w-full p-2.5 bg-n50 border border-n200 rounded-xl text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:opacity-60"
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <label className="block font-bold text-n900">Maximum Price (₹)</label>
-                    <input
-                      type="number"
-                      min="0"
-                      step="1"
-                      value={formData.maxPrice}
-                      disabled={isLoadingDetail}
-                      onChange={(e) => setFormData({ ...formData, maxPrice: e.target.value })}
-                      placeholder={isLoadingDetail ? 'Loading…' : 'e.g. 499'}
-                      className="w-full p-2.5 bg-n50 border border-n200 rounded-xl text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:opacity-60"
-                    />
-                  </div>
+              <div className="space-y-1.5">
+                <div className="grid grid-cols-3 gap-3">
+                <div className="space-y-1">
+                  <label className="block font-bold text-n900">Base Price (₹){!editingService && ' *'}</label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="1"
+                    value={formData.basePrice}
+                    disabled={isLoadingDetail}
+                    onChange={(e) => setFormData({ ...formData, basePrice: e.target.value })}
+                    placeholder={isLoadingDetail ? 'Loading…' : 'e.g. 299'}
+                    className="w-full p-2.5 bg-n50 border border-n200 rounded-xl text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:opacity-60"
+                  />
                 </div>
-              )}
+                <div className="space-y-1">
+                  <label className="block font-bold text-n900">Minimum (₹)</label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="1"
+                    value={formData.minPrice}
+                    disabled={isLoadingDetail}
+                    onChange={(e) => setFormData({ ...formData, minPrice: e.target.value })}
+                    placeholder={isLoadingDetail ? 'Loading…' : 'e.g. 199'}
+                    className="w-full p-2.5 bg-n50 border border-n200 rounded-xl text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:opacity-60"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="block font-bold text-n900">Maximum (₹)</label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="1"
+                    value={formData.maxPrice}
+                    disabled={isLoadingDetail}
+                    onChange={(e) => setFormData({ ...formData, maxPrice: e.target.value })}
+                    placeholder={isLoadingDetail ? 'Loading…' : 'e.g. 499'}
+                    className="w-full p-2.5 bg-n50 border border-n200 rounded-xl text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:opacity-60"
+                  />
+                </div>
+                </div>
+                <p className="text-[11px] text-n500">Minimum ≤ Base ≤ Maximum. Customers see the min–max range.</p>
+              </div>
 
               <div className="flex items-center justify-end gap-3 pt-3 border-t border-n100">
                 <button
