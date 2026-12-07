@@ -12,71 +12,79 @@ class CategoryHelper {
       icon: LucideIcons.zap,
       color: Color(0xFFFF5722),
       bgLight: AppColors.orange50,
+      imageUrl: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=500&auto=format&fit=crop&q=80',
     ),
     'plumbing': _CategoryMeta(
       name: 'Plumbing',
       icon: LucideIcons.droplets,
       color: Color(0xFF2196F3),
       bgLight: AppColors.primarySurface,
+      imageUrl: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=500&auto=format&fit=crop&q=80',
     ),
     'cleaning': _CategoryMeta(
       name: 'Cleaning',
       icon: LucideIcons.sparkles,
       color: AppColors.success,
       bgLight: AppColors.emerald50,
+      imageUrl: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=500&auto=format&fit=crop&q=80',
     ),
     'painting': _CategoryMeta(
       name: 'Painting',
       icon: LucideIcons.paintRoller,
       color: AppColors.violet500,
       bgLight: AppColors.aiSurface,
+      imageUrl: 'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=500&auto=format&fit=crop&q=80',
     ),
     'carpentry': _CategoryMeta(
       name: 'Carpentry',
       icon: LucideIcons.hammer,
       color: AppColors.amber700,
       bgLight: AppColors.warningSurface,
+      imageUrl: 'https://images.unsplash.com/photo-1538688525198-9b88f6f53126?w=500&auto=format&fit=crop&q=80',
     ),
     'ac-repair': _CategoryMeta(
       name: 'AC Repair',
       icon: LucideIcons.snowflake,
       color: Color(0xFF06B6D4),
       bgLight: Color(0xFFCFFAFE),
+      imageUrl: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=500&auto=format&fit=crop&q=80',
     ),
     'appliance-repair': _CategoryMeta(
       name: 'Appliance Repair',
       icon: LucideIcons.wrench,
       color: Color(0xFFF97316),
       bgLight: AppColors.orange100,
+      imageUrl: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=500&auto=format&fit=crop&q=80',
     ),
     'pest-control': _CategoryMeta(
       name: 'Pest Control',
       icon: LucideIcons.bug,
       color: Color(0xFFE11D48),
       bgLight: Color(0xFFFFE4E6),
+      imageUrl: 'https://images.unsplash.com/photo-1611284446314-60a55ac0d49d?w=500&auto=format&fit=crop&q=80',
     ),
   };
 
   static const Map<String, String> _serviceImageMap = {
-    'ceiling-fan-installation': '',
-    'ceiling-fan-repair': '',
-    'tap-installation': '',
-    'tap-repair': '',
-    'drain-cleaning': '',
-    'deep-home-cleaning': '',
-    'kitchen-cleaning': '',
-    'bathroom-cleaning': '',
-    'interior-painting': '',
-    'texture-painting': '',
-    'furniture-repair': '',
-    'door-installation': '',
-    'ac-installation': '',
-    'ac-gas-refill': '',
-    'ac-deep-cleaning': '',
-    'washing-machine-repair': '',
-    'refrigerator-repair': '',
-    'cockroach-control': '',
-    'termite-treatment': '',
+    'ceiling-fan-installation': 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=500&auto=format&fit=crop&q=80',
+    'ceiling-fan-repair': 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=500&auto=format&fit=crop&q=80',
+    'tap-installation': 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=500&auto=format&fit=crop&q=80',
+    'tap-repair': 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=500&auto=format&fit=crop&q=80',
+    'drain-cleaning': 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=500&auto=format&fit=crop&q=80',
+    'deep-home-cleaning': 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=500&auto=format&fit=crop&q=80',
+    'kitchen-cleaning': 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=500&auto=format&fit=crop&q=80',
+    'bathroom-cleaning': 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=500&auto=format&fit=crop&q=80',
+    'interior-painting': 'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=500&auto=format&fit=crop&q=80',
+    'texture-painting': 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=500&auto=format&fit=crop&q=80',
+    'furniture-repair': 'https://images.unsplash.com/photo-1538688525198-9b88f6f53126?w=500&auto=format&fit=crop&q=80',
+    'door-installation': 'https://images.unsplash.com/photo-1513694203232-719a280e022f?w=500&auto=format&fit=crop&q=80',
+    'ac-installation': 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=500&auto=format&fit=crop&q=80',
+    'ac-gas-refill': 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=500&auto=format&fit=crop&q=80',
+    'ac-deep-cleaning': 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=500&auto=format&fit=crop&q=80',
+    'washing-machine-repair': 'https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?w=500&auto=format&fit=crop&q=80',
+    'refrigerator-repair': 'https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=500&auto=format&fit=crop&q=80',
+    'cockroach-control': 'https://images.unsplash.com/photo-1611284446314-60a55ac0d49d?w=500&auto=format&fit=crop&q=80',
+    'termite-treatment': 'https://images.unsplash.com/photo-1611284446314-60a55ac0d49d?w=500&auto=format&fit=crop&q=80',
   };
 
   static String _normalizeSlug(String input) {
@@ -128,7 +136,7 @@ class CategoryHelper {
         return entry.value.imageUrl;
       }
     }
-    return '';
+    return 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=500&auto=format&fit=crop&q=80';
   }
 
   static String getServiceImageUrl(String serviceSlug, String categorySlug, String name) {
