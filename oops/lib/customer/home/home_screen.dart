@@ -676,15 +676,17 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     // Urban-Company-style grid: 4 per row, full names (2 lines), 3D art tiles.
-    // Row height is derived from the tile width and the text scale, so two-line
-    // labels never overflow on narrow screens or with a large system font.
+    // Row height comes from the measured tile width and the text scale, so
+    // two-line labels never overflow on narrow screens, in the desktop
+    // phone-frame, or with a large system font.
     final shown = categories.take(8).toList();
     const hPad = 20.0, gap = 10.0, labelGap = 6.0;
-    final tileW = (MediaQuery.sizeOf(context).width - hPad * 2 - gap * 3) / 4;
     final labelH = MediaQuery.textScalerOf(context).scale(12 * 1.25) * 2;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: hPad),
-      child: GridView.builder(
+      child: LayoutBuilder(builder: (context, box) {
+        final tileW = (box.maxWidth - gap * 3) / 4;
+        return GridView.builder(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         padding: EdgeInsets.zero,
@@ -697,7 +699,11 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         itemBuilder: (context, index) {
           final cat = shown[index];
-          final art = CategoryHelper.getCategory3dAsset(cat.slug.isNotEmpty ? cat.slug : cat.name);
+          // An image uploaded by an admin wins; otherwise 3D art (generic fallback).
+          final art = cat.image.isNotEmpty
+              ? null
+              : (CategoryHelper.getCategory3dAsset(cat.slug.isNotEmpty ? cat.slug : cat.name) ??
+                  'assets/icons/fluent/toolbox.png');
           return GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () => Navigator.pushNamed(
@@ -749,7 +755,8 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           );
         },
-      ),
+        );
+      }),
     );
   }
 
