@@ -41,7 +41,11 @@ export default function Services() {
     requestType: 'Normal', // Normal | Inspection | Both
     status: 'Active',
     estimatedDuration: '45 mins',
+    minPrice: '',
+    maxPrice: '',
   });
+  const [isLoadingDetail, setIsLoadingDetail] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
   const [modalConfig, setModalConfig] = useState({ isOpen: false });
 
   useEffect(() => {
@@ -58,7 +62,7 @@ export default function Services() {
           categoryId: 'CAT-101',
           categoryName: s.category || 'General',
           requestType: 'Normal',
-          basePrice: s.base_price || 350.0,
+          basePrice: s.base_price ?? null,
           visitingCharge: 99.0,
           status: s.is_active ? 'Active' : 'Inactive',
           estimatedDuration: `${s.duration_minutes || 45} mins`,
@@ -105,24 +109,49 @@ export default function Services() {
       requestType: 'Normal',
       status: 'Active',
       estimatedDuration: '45 mins',
+      minPrice: '',
+      maxPrice: '',
     });
     setIsFormModalOpen(true);
   };
 
-  const handleOpenEdit = (svc) => {
+  const handleOpenEdit = async (svc) => {
     setEditingService(svc);
     setFormData({
       name: svc.name,
       categoryId: svc.categoryId,
-      description: svc.description,
+      description: '',
       requestType: svc.requestType,
       status: svc.status,
       estimatedDuration: svc.estimatedDuration,
+      minPrice: '',
+      maxPrice: '',
     });
     setIsFormModalOpen(true);
+
+    // Pull the real record so the form edits what is actually stored (incl. price range).
+    setIsLoadingDetail(true);
+    try {
+      const d = await adminService.getServiceDetail(svc.id);
+      setFormData((prev) => ({
+        ...prev,
+        name: d.title || prev.name,
+        description: d.description || '',
+        estimatedDuration: d.estimated_duration_minutes
+          ? `${d.estimated_duration_minutes} mins`
+          : prev.estimatedDuration,
+        status: d.is_active === false ? 'Inactive' : 'Active',
+        minPrice: d.minimum_price ?? '',
+        maxPrice: d.maximum_price ?? '',
+      }));
+    } catch (err) {
+      addToast({ title: 'Could not load service', message: err.message, type: 'error' });
+    } finally {
+      setIsLoadingDetail(false);
+    }
   };
 
-  const handleSaveService = (e) => {
+  const handleSaveService = async (e) => {
     e.preventDefault();
     if (!formData.name.trim()) return;
 
@@ -130,13 +159,40 @@ export default function Services() {
     const catName = catObj ? catObj.name : 'General';
 
     if (editingService) {
-      setServices((prev) =>
-        prev.map((s) =>
-          s.id === editingService.id
-            ? { ...s, ...formData, categoryName: catName }
-            : s
-        )
-      );
+      const minPrice = formData.minPrice === '' ? null : Number(formData.minPrice);
+      const maxPrice = formData.maxPrice === '' ? null : Number(formData.maxPrice);
+      if (minPrice !== null && maxPrice !== null && minPrice > maxPrice) {
+        addToast({ title: 'Check price range', message: 'Minimum price cannot be more than maximum price.', type: 'error' });
+        return;
+      }
+      const minutes = parseInt(formData.estimatedDuration, 10);
+      const payload = {
+        title: formData.name.trim(),
+        is_active: formData.status === 'Active',
+        ...(formData.description.trim() ? { description: formData.description.trim() } : {}),
+        ...(minPrice !== null ? { minimum_price: minPrice } : {}),
+        ...(maxPrice !== null ? { maximum_price: maxPrice } : {}),
+        ...(minutes > 0 ? { estimated_duration_minutes: minutes } : {}),
+      };
+
+      setIsSaving(true);
+      try {
+        await adminService.updateService(editingService.id, payload);
+        setServices((prev) =>
+          prev.map((s) =>
+            s.id === editingService.id
+              ? { ...s, name: payload.title, status: formData.status, estimatedDuration: formData.estimatedDuration }
+              : s
+          )
+        );
+        addToast({ title: 'Service saved', message: `${payload.title} was updated.`, type: 'success' });
+        setIsFormModalOpen(false);
+      } catch (err) {
+        addToast({ title: 'Could not save service', message: err.message, type: 'error' });
+      } finally {
+        setIsSaving(false);
+      }
+      return;
     } else {
       const newSvc = {
         id: `SVC-${Math.floor(500 + Math.random() * 500)}`,
@@ -152,8 +208,15 @@ export default function Services() {
     setIsFormModalOpen(false);
   };
 
-  const handleDeleteService = (svcId) => {
-    setServices((prev) => prev.filter((s) => s.id !== svcId));
+  // Backend soft-deletes (is_active = false), so the row stays and shows as Inactive.
+  const handleDeleteService = async (svcId) => {
+    try {
+      await adminService.deactivateService(svcId);
+      setServices((prev) => prev.map((s) => (s.id === svcId ? { ...s, status: 'Inactive' } : s)));
+      addToast({ title: 'Service deactivated', message: 'It is hidden from customers and can be re-activated from Edit.', type: 'success' });
+    } catch (err) {
+      addToast({ title: 'Could not deactivate service', message: err.message, type: 'error' });
+    }
   };
 
   return (
@@ -373,10 +436,10 @@ export default function Services() {
                             onClick={() =>
                               setModalConfig({
                                 isOpen: true,
-                                title: `Delete ${svc.name}?`,
+                                title: `Deactivate ${svc.name}?`,
                                 message:
-                                  'Deleting this service will remove it from customer search.',
-                                confirmText: 'Delete Service',
+                                  'It will be hidden from customer search. Existing bookings are not affected, and you can re-activate it from Edit.',
+                                confirmText: 'Deactivate',
                                 confirmVariant: 'danger',
                                 onConfirm: () => handleDeleteService(svc.id),
                               })
@@ -494,6 +557,37 @@ export default function Services() {
                 </div>
               </div>
 
+              {editingService && (
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-1">
+                    <label className="block font-bold text-n900">Minimum Price (₹)</label>
+                    <input
+                      type="number"
+                      min="0"
+                      step="1"
+                      value={formData.minPrice}
+                      disabled={isLoadingDetail}
+                      onChange={(e) => setFormData({ ...formData, minPrice: e.target.value })}
+                      placeholder={isLoadingDetail ? 'Loading…' : 'e.g. 199'}
+                      className="w-full p-2.5 bg-n50 border border-n200 rounded-xl text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:opacity-60"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="block font-bold text-n900">Maximum Price (₹)</label>
+                    <input
+                      type="number"
+                      min="0"
+                      step="1"
+                      value={formData.maxPrice}
+                      disabled={isLoadingDetail}
+                      onChange={(e) => setFormData({ ...formData, maxPrice: e.target.value })}
+                      placeholder={isLoadingDetail ? 'Loading…' : 'e.g. 499'}
+                      className="w-full p-2.5 bg-n50 border border-n200 rounded-xl text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:opacity-60"
+                    />
+                  </div>
+                </div>
+              )}
+
               <div className="flex items-center justify-end gap-3 pt-3 border-t border-n100">
                 <button
                   type="button"
@@ -504,9 +598,10 @@ export default function Services() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-primary text-white font-bold rounded-xl hover:bg-primary-dark"
+                  disabled={isSaving || isLoadingDetail}
+                  className="px-4 py-2 bg-primary text-white font-bold rounded-xl hover:bg-primary-dark disabled:opacity-60"
                 >
-                  Save Service
+                  {isSaving ? 'Saving…' : 'Save Service'}
                 </button>
               </div>
             </form>
