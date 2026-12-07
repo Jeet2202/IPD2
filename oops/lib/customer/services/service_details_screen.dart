@@ -1,5 +1,6 @@
 // File: lib/customer/services/service_details_screen.dart
 
+import '../../shared/utils/service_rating.dart';
 import '../../utils/extensions.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
@@ -472,6 +473,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                                 duration: relSrv.durationDisplay,
                                 shortDescription: relSrv.shortDescription,
                                 isFeatured: relSrv.isFeatured,
+                                rating: relSrv.ratingLabel,
                                 onTap: () {
                                   Navigator.pushReplacementNamed(
                                     context,

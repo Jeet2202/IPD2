@@ -11,7 +11,7 @@ class ServiceCard extends StatelessWidget {
   final String title;
   final String category;
   final String price;
-  final String rating;
+  final String? rating;
   final String? imageUrl;
   final String? duration;
   final String? shortDescription;
@@ -26,7 +26,7 @@ class ServiceCard extends StatelessWidget {
     this.title = 'Deep House Cleaning',
     this.category = 'Cleaning',
     this.price = '₹1,499',
-    this.rating = '4.8 (1.2k)',
+    this.rating,
     this.imageUrl,
     this.duration,
     this.shortDescription,
@@ -178,21 +178,26 @@ class ServiceCard extends StatelessWidget {
                       Expanded(
                         child: Row(
                           children: [
-                            const Icon(Icons.star_rounded, color: AppColors.starRating, size: 14),
-                            const SizedBox(width: 4),
-                            Text(
-                              rating,
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                                color: colorScheme.onSurface,
+                            if (rating != null && rating!.isNotEmpty) ...[
+                              const Icon(Icons.star_rounded, color: AppColors.starRating, size: 14),
+                              const SizedBox(width: 4),
+                              Text(
+                                rating!,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: colorScheme.onSurface,
+                                ),
                               ),
-                            ),
+                            ],
                             if (duration != null && duration!.isNotEmpty) ...[
-                              const SizedBox(width: 6),
+                              if (rating != null && rating!.isNotEmpty)
+                                const SizedBox(width: 6),
                               Flexible(
                                 child: Text(
-                                  '• $duration',
+                                  rating != null && rating!.isNotEmpty
+                                      ? '• $duration'
+                                      : duration!,
                                   style: TextStyle(
                                     fontSize: 11,
                                     color: colorScheme.onSurfaceVariant,

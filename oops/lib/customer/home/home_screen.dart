@@ -16,6 +16,8 @@ import '../../widgets/notification_bell.dart';
 import '../../widgets/language_selector_widget.dart';
 import '../../l10n/app_translations.dart';
 import '../../widgets/network_image_x.dart';
+import '../../widgets/trust_promises.dart';
+import '../../shared/utils/service_rating.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -574,6 +576,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
         SizedBox(height: 28),
         _buildQuickActionCards(),
+        SizedBox(height: 28),
+        const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 20),
+          child: TrustPromises(),
+        ),
         SizedBox(height: 32),
 
         // ── Featured Services ────────────────────────────────────────────────
@@ -776,6 +783,18 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   // ── Service Card Widget ────────────────────────────────────────────────────
+  /// Short description, plus duration when the description is short enough
+  /// to leave room for it. Falls back to a generic line only when both are empty.
+  String _serviceSubtitle(ServiceModel service) {
+    final parts = <String>[
+      if (service.shortDescription.isNotEmpty) service.shortDescription,
+      if (service.durationDisplay.isNotEmpty &&
+          service.shortDescription.length < 24)
+        service.durationDisplay,
+    ];
+    return parts.isEmpty ? 'Professional Service' : parts.join(' · ');
+  }
+
   Widget _buildServiceCard(ServiceModel service) {
     return GestureDetector(
       onTap: () => Navigator.pushNamed(
@@ -875,27 +894,25 @@ class _HomeScreenState extends State<HomeScreen> {
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      const SizedBox(width: 6),
-                      const Icon(Icons.star_rounded,
-                          size: 14, color: AppColors.textPrimary),
-                      const SizedBox(width: 2),
-                      Text(
-                        service.rating.toStringAsFixed(1),
-                        style: const TextStyle(
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.textPrimary,
+                      if (service.hasRealRating) ...[
+                        const SizedBox(width: 6),
+                        const Icon(Icons.star_rounded,
+                            size: 14, color: AppColors.textPrimary),
+                        const SizedBox(width: 2),
+                        Text(
+                          service.rating.toStringAsFixed(1),
+                          style: const TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.textPrimary,
+                          ),
                         ),
-                      ),
+                      ],
                     ],
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    service.shortDescription.isNotEmpty
-                        ? service.shortDescription
-                        : (service.durationDisplay.isNotEmpty
-                            ? service.durationDisplay
-                            : 'Professional Service'),
+                    _serviceSubtitle(service),
                     style: const TextStyle(
                       fontSize: 12.5,
                       color: AppColors.textSecondary,

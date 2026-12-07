@@ -1,5 +1,6 @@
 // File: lib/customer/categories/category_screen.dart
 
+import '../../shared/utils/service_rating.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -397,6 +398,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
       duration: durationDisplay,
       shortDescription: service.shortDescription,
       isFeatured: service.isFeatured,
+      rating: service.ratingLabel,
       onTap: () {
         Navigator.pushNamed(
           context,
