@@ -4,6 +4,7 @@ import '../../shared/navigation/bottom_nav_bar.dart';
 import '../../widgets/category_art.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../../app/routes/app_routes.dart';
 import '../../models/category_model.dart';
 import '../../shared/utils/category_helper.dart';
@@ -141,7 +142,10 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.slate50,
-      body: SafeArea(
+      body: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.light,
+        child: SafeArea(
+        top: false,
         child: RefreshIndicator(
           onRefresh: _fetchHomeData,
           color: AppColors.primary,
@@ -152,20 +156,10 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // ── Header Section ─────────────────────────────────────
+                // ── Header: location + actions + search (one coloured block) ──
                 _buildHeader(),
 
-                SizedBox(height: 16),
-
-                // ── Search Bar ─────────────────────────────────────────
-                _buildSearchBar(),
-
-                SizedBox(height: 20),
-
-                // ── Banner Carousel ────────────────────────────────────
-                _buildBannerCarousel(),
-
-                SizedBox(height: 24),
+                SizedBox(height: 22),
 
                 // ── Body Content (Loading / Error / Success) ───────────
                 if (_isLoading)
@@ -179,6 +173,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
           ),
+        ),
         ),
       ),
 
@@ -216,41 +211,43 @@ class _HomeScreenState extends State<HomeScreen> {
 
   // ── 1. Header Section ──────────────────────────────────────────────────────
   Widget _buildHeader() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+    // Urban-Company-style: one coloured block holding location, actions and search.
+    final topInset = MediaQuery.paddingOf(context).top;
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.fromLTRB(20, topInset + 12, 20, 20),
+      decoration: const BoxDecoration(
+        color: AppColors.primary,
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              // Location pill
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: AppColors.divider),
-                ),
+              Expanded(
                 child: Row(
-                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(LucideIcons.mapPin, size: 15, color: AppColors.primary),
-                    const SizedBox(width: 6),
-                    Text(
-                      'mumbai'.tr(context),
-                      style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.textPrimary,
+                    const Icon(LucideIcons.mapPin, size: 18, color: Colors.white),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        'mumbai'.tr(context),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: -0.2,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 2),
-                    const Icon(LucideIcons.chevronDown,
-                        size: 15, color: AppColors.textSecondary),
+                    const Icon(LucideIcons.chevronDown, size: 18, color: Colors.white),
                   ],
                 ),
               ),
-              const Spacer(),
               _roundIconButton(
                 icon: LucideIcons.globe,
                 onTap: () => LanguageSelectorWidget.show(context),
@@ -258,12 +255,11 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(width: 8),
               Container(
                 decoration: BoxDecoration(
-                  color: AppColors.surface,
+                  color: Colors.white.withValues(alpha: 0.18),
                   shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.divider),
                 ),
                 child: NotificationBell(
-                  iconColor: AppColors.textPrimary,
+                  iconColor: Colors.white,
                   iconSize: 20.0,
                   onBellPressed: () {
                     Navigator.pushNamed(context, AppRoutes.notifications);
@@ -276,9 +272,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Container(
                   width: 40,
                   height: 40,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: AppColors.primaryTint,
+                    color: Colors.white.withValues(alpha: 0.18),
                   ),
                   child: _profilePicUrl != null && _profilePicUrl!.isNotEmpty
                       ? ClipOval(
@@ -289,27 +285,17 @@ class _HomeScreenState extends State<HomeScreen> {
                             fit: BoxFit.cover,
                             errorBuilder: (context, error, stackTrace) => const Icon(
                                 LucideIcons.user,
-                                color: AppColors.primary,
+                                color: Colors.white,
                                 size: 20),
                           ),
                         )
-                      : const Icon(LucideIcons.user,
-                          color: AppColors.primary, size: 20),
+                      : const Icon(LucideIcons.user, color: Colors.white, size: 20),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 22),
-          Text(
-            'welcometoally'.tr(context).tr(context),
-            style: const TextStyle(
-              fontSize: 26,
-              height: 1.2,
-              fontWeight: FontWeight.w800,
-              letterSpacing: -0.6,
-              color: AppColors.textPrimary,
-            ),
-          ),
+          const SizedBox(height: 18),
+          _buildSearchBar(),
         ],
       ),
     );
@@ -322,61 +308,42 @@ class _HomeScreenState extends State<HomeScreen> {
         width: 40,
         height: 40,
         decoration: BoxDecoration(
-          color: AppColors.surface,
+          color: Colors.white.withValues(alpha: 0.18),
           shape: BoxShape.circle,
-          border: Border.all(color: AppColors.divider),
         ),
-        child: Icon(icon, size: 20, color: AppColors.textPrimary),
+        child: Icon(icon, size: 20, color: Colors.white),
       ),
     );
   }
 
-  // ── 2. Search Bar ──────────────────────────────────────────────────────────
+  // ── 2. Search Bar (sits inside the header) ─────────────────────────────────
   Widget _buildSearchBar() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: GestureDetector(
-        onTap: () => Navigator.pushNamed(context, AppRoutes.customerSearch),
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(18, 8, 8, 8),
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: AppColors.divider),
-            boxShadow: const [
-              BoxShadow(
-                color: AppColors.black08,
-                blurRadius: 18,
-                offset: Offset(0, 6),
-              ),
-            ],
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  'searchplaceholder'.tr(context).tr(context),
-                  style: const TextStyle(
-                    color: AppColors.textSecondary,
-                    fontSize: 14.5,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+    return GestureDetector(
+      onTap: () => Navigator.pushNamed(context, AppRoutes.customerSearch),
+      child: Container(
+        height: 50,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Row(
+          children: [
+            const Icon(LucideIcons.search, color: AppColors.textSecondary, size: 20),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                'searchplaceholder'.tr(context).tr(context),
+                style: const TextStyle(
+                  color: AppColors.textSecondary,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w500,
                 ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
-              const SizedBox(width: 10),
-              Container(
-                width: 38,
-                height: 38,
-                decoration: const BoxDecoration(
-                  color: AppColors.primary,
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(LucideIcons.search, color: Colors.white, size: 18),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -575,18 +542,39 @@ class _HomeScreenState extends State<HomeScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildQuickActionCards(),
-        SizedBox(height: 24),
-
-        // ── Featured Categories ──────────────────────────────────────────────
-        _buildSectionHeader(
-          'featured_categories'.tr(context),
-          onViewAll: () => Navigator.pushNamed(context, AppRoutes.customerCategories),
-        ),
-        SizedBox(height: 12),
+        // ── Categories (straight under the header, no title; like Urban Company) ──
         _buildCategoriesList(model.featuredCategories),
+        Align(
+          alignment: Alignment.centerRight,
+          child: Padding(
+            padding: const EdgeInsets.only(right: 20, top: 4),
+            child: GestureDetector(
+              onTap: () => Navigator.pushNamed(context, AppRoutes.customerCategories),
+              behavior: HitTestBehavior.opaque,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('viewall'.tr(context).tr(context),
+                    style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.primary),
+                  ),
+                  const SizedBox(width: 2),
+                  const Icon(LucideIcons.chevronRight, size: 16, color: AppColors.primary),
+                ],
+              ),
+            ),
+          ),
+        ),
 
         SizedBox(height: 28),
+
+        // ── In the spotlight: promo banners ─────────────────────────────────
+        _buildSectionHeader('in_the_spotlight'.tr(context)),
+        SizedBox(height: 14),
+        _buildBannerCarousel(),
+
+        SizedBox(height: 28),
+        _buildQuickActionCards(),
+        SizedBox(height: 32),
 
         // ── Featured Services ────────────────────────────────────────────────
         _buildSectionHeader(
@@ -639,9 +627,9 @@ class _HomeScreenState extends State<HomeScreen> {
           Text(
             title,
             style: const TextStyle(
-              fontSize: 19,
-              fontWeight: FontWeight.w800,
-              letterSpacing: -0.3,
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+              letterSpacing: -0.5,
               color: AppColors.textPrimary,
             ),
           ),
