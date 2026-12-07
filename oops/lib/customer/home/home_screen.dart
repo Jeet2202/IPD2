@@ -196,7 +196,7 @@ class _HomeScreenState extends State<HomeScreen> {
             width: 56,
             height: 56,
             decoration: BoxDecoration(
-              color: AppColors.aiAccent,
+              color: AppColors.slate900,
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
@@ -532,8 +532,9 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildQuickActionCards() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Expanded(
             child: _quickActionCard(
@@ -561,7 +562,8 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -942,7 +944,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionHeader('Loading Categories...'),
+        _buildSectionHeader('featured_categories'.tr(context)),
         SizedBox(height: 12),
         SizedBox(
           height: 95,
@@ -963,7 +965,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         SizedBox(height: 28),
-        _buildSectionHeader('Loading Services...'),
+        _buildSectionHeader('featured_services'.tr(context)),
         SizedBox(height: 12),
         SizedBox(
           height: 220,

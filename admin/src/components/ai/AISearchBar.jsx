@@ -3,7 +3,7 @@ import { Sparkles, Search, X, TrendingUp, Clock, Loader2 } from 'lucide-react';
 import { aiSearch } from '../../services/aiService';
 import { useNavigate } from 'react-router-dom';
 
-export default function AISearchBar({ placeholder = 'AI Search — services, workers, categories...' }) {
+export default function AISearchBar({ placeholder = 'Search services, workers, categories' }) {
   const [query, setQuery] = useState('');
   const [suggestions, setSuggestions] = useState([]);
   const [trending, setTrending] = useState([]);
@@ -100,11 +100,11 @@ export default function AISearchBar({ placeholder = 'AI Search — services, wor
     <div className="relative w-full" ref={panelRef}>
       {/* Input */}
       <div className={`flex items-center gap-2 bg-n50 border rounded-xl px-3 py-2 transition-all ${
-        isFocused ? 'border-ai ring-2 ring-ai/15 bg-white shadow-sm' : 'border-n200'
+        isFocused ? 'border-n300 ring-2 ring-primary/10 bg-white' : 'border-n200'
       }`}>
         {isSearching
-          ? <Loader2 className="w-4 h-4 text-ai animate-spin shrink-0" />
-          : <Sparkles className={`w-4 h-4 shrink-0 transition-colors ${isFocused ? 'text-ai' : 'text-n400'}`} />
+          ? <Loader2 className="w-4 h-4 text-n400 animate-spin shrink-0" />
+          : <Search className="w-4 h-4 shrink-0 text-n400" />
         }
         <input
           ref={inputRef}
@@ -126,12 +126,6 @@ export default function AISearchBar({ placeholder = 'AI Search — services, wor
             <X className="w-3.5 h-3.5" />
           </button>
         )}
-        <button
-          onClick={() => handleSearch()}
-          className="px-2.5 py-1 rounded-lg bg-ai text-white text-[11px] font-bold hover:bg-ai-dark transition-colors"
-        >
-          Search
-        </button>
       </div>
 
       {/* Dropdown Panel */}

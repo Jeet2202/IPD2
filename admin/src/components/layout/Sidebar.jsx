@@ -52,7 +52,7 @@ export default function Sidebar({
           {/* Desktop Collapse Button */}
           <button
             onClick={onToggleCollapse}
-            className="hidden lg:flex p-1.5 rounded-lg text-n500 hover:text-n900 hover:bg-n100 transition-colors"
+            className="hidden lg:flex p-1.5 rounded-lg text-n500 hover:text-n900 hover:bg-n100 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
             aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
             {isCollapsed ? (

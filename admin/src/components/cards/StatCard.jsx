@@ -23,13 +23,13 @@ export default function StatCard({
 }) {
   const tone = TONE[changeType] || TONE.negative;
   return (
-    <div className="bg-white rounded-xl border border-n200 p-4 sm:p-5 shadow-soft hover:shadow-lift hover:-translate-y-px transition-all duration-200 flex flex-col gap-3">
+    <div className="bg-white rounded-xl border border-n200 p-4 sm:p-5 shadow-soft flex flex-col gap-3 h-full min-w-0">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-[13px] font-medium text-n500 leading-snug">{title}</p>
+        <p className="text-[13px] font-medium text-n500 leading-snug truncate" title={title}>{title}</p>
         {Icon && <Icon className="w-4 h-4 text-n400 shrink-0" />}
       </div>
 
-      <h3 className="text-2xl sm:text-[28px] font-semibold text-n900 tracking-tight leading-none tabular-nums">
+      <h3 className="text-2xl font-semibold text-n900 tracking-tight leading-none tabular-nums whitespace-nowrap">
         {value}
       </h3>
 

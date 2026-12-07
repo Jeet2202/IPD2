@@ -87,12 +87,12 @@ export default function Revenue() {
     <PageContainer title="Revenue & Commission" subtitle="Monitor platform earnings, service fees and professional commission.">
       <div className="space-y-6">
         {/* Primary Revenue Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
-          <StatCard title="Gross Transaction Value" value={fmt(REVENUE_SUMMARY.grossTransactionValue)} change="+18%" changeType="positive" icon={IndianRupee} iconBg="bg-primary-surface" iconColor="text-primary" />
+        <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+          <StatCard title="Gross Value (GTV)" value={fmt(REVENUE_SUMMARY.grossTransactionValue)} change="+18%" changeType="positive" icon={IndianRupee} iconBg="bg-primary-surface" iconColor="text-primary" />
           <StatCard title="Platform Revenue" value={fmt(REVENUE_SUMMARY.platformRevenue)} change="+12%" changeType="positive" icon={TrendingUp} iconBg="bg-success-surface" iconColor="text-success" />
           <StatCard title="Worker Earnings" value={fmt(REVENUE_SUMMARY.workerEarnings)} change="89.9% of GTV" changeType="positive" icon={Wallet} iconBg="bg-info-surface" iconColor="text-sky" />
           <StatCard title="Refunded Amount" value={fmt(REVENUE_SUMMARY.refundedAmount)} change="8 cases" changeType="danger" icon={RotateCcw} iconBg="bg-danger-surface" iconColor="text-danger" />
-          <StatCard title="Net Platform Revenue" value={fmt(REVENUE_SUMMARY.netPlatformRevenue)} change="After refunds" changeType="positive" icon={TrendingUp} iconBg="bg-purple-surface" iconColor="text-purple" />
+          <StatCard title="Net Revenue" value={fmt(REVENUE_SUMMARY.netPlatformRevenue)} change="After refunds" changeType="positive" icon={TrendingUp} iconBg="bg-purple-surface" iconColor="text-purple" />
         </div>
 
         {/* Revenue Trend Chart */}

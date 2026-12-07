@@ -146,13 +146,9 @@ export default function AIAssistantWidget() {
         aria-label="Open AI Assistant"
       >
         <div className="relative">
-          <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-lift shadow-ai/30 overflow-hidden ring-4 ring-white hover:ring-ai/30 transition-all duration-200">
+          <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-lift overflow-hidden transition-shadow duration-200 hover:shadow-xl">
             <AiMark />
           </div>
-          {/* Online dot */}
-          <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-success rounded-full ring-2 ring-white flex items-center justify-center">
-            <span className="w-2 h-2 bg-success rounded-full" />
-          </span>
         </div>
       </button>
 

@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
 import {
   Menu,
   Bell,
@@ -9,11 +8,9 @@ import {
   LogOut,
   Shield,
 } from 'lucide-react';
-import { NAVIGATION_ITEMS } from '../../constants/navigation';
 import AISearchBar from '../ai/AISearchBar';
 
 export default function Navbar({ onOpenMobileSidebar }) {
-  const location = useLocation();
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const dropdownRef = useRef(null);
 
@@ -28,23 +25,10 @@ export default function Navbar({ onOpenMobileSidebar }) {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Compute page title dynamically from route
-  const getPageTitle = () => {
-    // Longest matching nav path wins, so detail pages (/admin/jobs/JOB-1) show "Jobs".
-    let best = null;
-    for (const group of NAVIGATION_ITEMS) {
-      for (const item of group.items) {
-        const hit = location.pathname === item.path || location.pathname.startsWith(item.path + '/');
-        if (hit && (!best || item.path.length > best.path.length)) best = item;
-      }
-    }
-    return best ? best.name : 'Dashboard';
-  };
-
   return (
-    <header className="h-16 bg-white/85 backdrop-blur-md border-b border-n200 sticky top-0 z-30 px-4 lg:px-8 flex items-center justify-between gap-4">
-      {/* Left: Mobile Toggle & Page Title */}
-      <div className="flex items-center gap-3">
+    <header className="h-16 bg-white border-b border-n200 sticky top-0 z-30 px-4 lg:px-8 flex items-center justify-between gap-4">
+      {/* Left: Mobile Toggle & Global search (page title lives in each page's header) */}
+      <div className="flex items-center gap-3 flex-1 min-w-0">
         <button
           onClick={onOpenMobileSidebar}
           className="p-2 rounded-xl text-n500 hover:text-n900 hover:bg-n100 lg:hidden"
@@ -53,16 +37,9 @@ export default function Navbar({ onOpenMobileSidebar }) {
           <Menu className="w-5 h-5" />
         </button>
 
-        <div className="flex flex-col">
-          <h1 className="text-base lg:text-lg font-semibold text-n900 tracking-tight">
-            {getPageTitle()}
-          </h1>
+        <div className="hidden md:flex flex-1 max-w-md">
+          <AISearchBar />
         </div>
-      </div>
-
-      {/* Center: Global search bar */}
-      <div className="hidden md:flex flex-1 max-w-md mx-4">
-        <AISearchBar />
       </div>
 
       {/* Right: Notifications & Profile */}
