@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 import '../app/theme/app_colors.dart';
@@ -221,7 +219,58 @@ class AllyLogo extends StatelessWidget {
   }
 }
 
-/// Branded loader: the saw glides back and forth across the "A".
+/// Sawdust + ground shadow drawn in the same 100×100 box as [_MarkPainter].
+class _SawdustPainter extends CustomPainter {
+  final double t; // 0..1 loop progress
+  final double stroke; // -1 (pulled back) .. 1 (pushed through)
+  final Color dust;
+
+  /// false: ground shadow (drawn behind the mark); true: flakes (drawn on top).
+  final bool flakes;
+
+  const _SawdustPainter({required this.t, required this.stroke, required this.dust, required this.flakes});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final s = size.shortestSide / 100;
+    canvas.save();
+    canvas.translate((size.width - 100 * s) / 2, (size.height - 100 * s) / 2);
+
+    if (!flakes) {
+      // Ground shadow: widens slightly as the saw pushes through.
+      final shadowW = (58 + 6 * stroke) * s;
+      canvas.drawOval(
+        Rect.fromCenter(center: Offset(50 * s, 99 * s), width: shadowW, height: 5 * s),
+        Paint()..color = const Color(0x1A0B1B3F),
+      );
+      canvas.restore();
+      return;
+    }
+
+    // Sawdust: small flakes falling from where the blade bites the letter.
+    const count = 7;
+    for (var i = 0; i < count; i++) {
+      final p = (t * 1.6 + i / count) % 1.0; // each flake has its own phase
+      final side = i.isEven ? -1.0 : 1.0;
+      final drift = side * (3 + (i % 3) * 2.2) * p;
+      final x = (61 + drift) * s;
+      final y = (70 + 26 * p * p) * s; // gentle gravity
+      final alpha = (1 - p) * 0.9;
+      canvas.drawCircle(
+        Offset(x, y),
+        (1.0 + (i % 3) * 0.35) * s,
+        Paint()..color = dust.withValues(alpha: alpha),
+      );
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_SawdustPainter o) => o.t != t || o.stroke != stroke;
+}
+
+/// Branded loader: the saw cuts through the "A" (fast push, slower pull),
+/// sawdust falls from the cut and a soft shadow breathes underneath.
 class AllyLoader extends StatefulWidget {
   final double size;
   final String? message;
@@ -236,7 +285,7 @@ class _AllyLoaderState extends State<AllyLoader>
     with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1100),
+    duration: const Duration(milliseconds: 900),
   )..repeat();
 
   @override
@@ -245,20 +294,37 @@ class _AllyLoaderState extends State<AllyLoader>
     super.dispose();
   }
 
+  /// -1..1 saw position: quick push (first 40% of the loop), slower pull back.
+  static double _stroke(double t) {
+    if (t < 0.4) return -1 + 2 * Curves.easeOutCubic.transform(t / 0.4);
+    return 1 - 2 * Curves.easeInOutSine.transform((t - 0.4) / 0.6);
+  }
+
   @override
   Widget build(BuildContext context) {
     final loader = AnimatedBuilder(
       animation: _c,
-      builder: (_, __) => CustomPaint(
-        size: Size.square(widget.size),
-        painter: _MarkPainter(
-          letter: AppColors.primary,
-          blade: AppColors.primaryBorder,
-          handle: AppColors.primaryDeep,
-          cutout: Colors.white,
-          bladeShift: 5.5 * math.sin(_c.value * 2 * math.pi),
-        ),
-      ),
+      builder: (_, __) {
+        final stroke = _stroke(_c.value);
+        return SizedBox.square(
+          dimension: widget.size,
+          child: CustomPaint(
+            foregroundPainter: _SawdustPainter(
+                t: _c.value, stroke: stroke, dust: AppColors.primaryLight, flakes: true),
+            child: CustomPaint(
+              painter: _SawdustPainter(
+                  t: _c.value, stroke: stroke, dust: AppColors.primaryLight, flakes: false),
+              foregroundPainter: _MarkPainter(
+                letter: AppColors.primary,
+                blade: AppColors.primaryBorder,
+                handle: AppColors.primaryDeep,
+                cutout: Colors.white,
+                bladeShift: 8 * stroke,
+              ),
+            ),
+          ),
+        );
+      },
     );
 
     if (widget.message == null) return loader;

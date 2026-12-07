@@ -13,6 +13,7 @@ import '../../../services/job_application_service.dart';
 import '../../../l10n/app_translations.dart';
 import '../../../widgets/language_selector_widget.dart';
 import '../../../widgets/app_loader.dart';
+import '../../../widgets/nearby_search_loader.dart';
 
 class MyBookingsScreen extends StatefulWidget {
   const MyBookingsScreen({super.key});
@@ -734,7 +735,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                     ),
                     child: Row(
                       children: [
-                        Icon(LucideIcons.hourglass, size: 15, color: AppColors.warningDark),
+                        const NearbySearchLoader(size: 22, compact: true, color: AppColors.warningDark),
                         SizedBox(width: 8),
                         Text('looking_for_available_workers_nearby'.tr(context),
                           style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.amber800),

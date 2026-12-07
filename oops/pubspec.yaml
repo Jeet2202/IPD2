@@ -80,6 +80,7 @@ flutter:
     - assets/images/workers/
     - assets/lottie/
     - assets/icons/
+    - assets/icons/fluent/
     - assets/illustrations/
     - assets/animations/
     - .env.development

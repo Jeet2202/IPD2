@@ -139,6 +139,38 @@ class CategoryHelper {
     return 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=500&auto=format&fit=crop&q=80';
   }
 
+  // 3D category art bundled from Microsoft Fluent Emoji (MIT, see
+  // assets/icons/fluent/LICENSE). Keyword order matters: first match wins.
+  static const List<MapEntry<String, String>> _category3d = [
+    MapEntry('electric', 'high_voltage'),
+    MapEntry('wiring', 'high_voltage'),
+    MapEntry('plumb', 'plunger'),
+    MapEntry('pest', 'cockroach'),
+    MapEntry('clean', 'broom'),
+    MapEntry('paint', 'paintbrush'),
+    MapEntry('carpent', 'carpentry_saw'),
+    MapEntry('furniture', 'carpentry_saw'),
+    MapEntry('ac', 'snowflake'),
+    MapEntry('air-condition', 'snowflake'),
+    MapEntry('appliance', 'toolbox'),
+    MapEntry('repair', 'toolbox'),
+    MapEntry('home', 'house'),
+    MapEntry('general', 'house'),
+  ];
+
+  /// Bundled 3D illustration for a category, or null when none fits
+  /// (callers then fall back to the photo / icon).
+  static String? getCategory3dAsset(String categorySlugOrName) {
+    final slug = _normalizeSlug(categorySlugOrName);
+    for (final e in _category3d) {
+      final hit = e.key == 'ac'
+          ? (slug == 'ac' || slug.startsWith('ac-') || slug.contains('-ac-') || slug.endsWith('-ac'))
+          : slug.contains(e.key);
+      if (hit) return 'assets/icons/fluent/${e.value}.png';
+    }
+    return null;
+  }
+
   static String getServiceImageUrl(String serviceSlug, String categorySlug, String name) {
     final sSlug = _normalizeSlug(serviceSlug.isNotEmpty ? serviceSlug : name);
     if (_serviceImageMap.containsKey(sSlug)) {

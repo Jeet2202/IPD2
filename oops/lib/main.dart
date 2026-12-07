@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -16,6 +17,12 @@ import 'services/in_app_notification_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Show the bundled Fluent Emoji (MIT) notice on Flutter's built-in Licenses page.
+  LicenseRegistry.addLicense(() async* {
+    final text = await rootBundle.loadString('assets/icons/fluent/LICENSE');
+    yield LicenseEntryWithLineBreaks(['Microsoft Fluent Emoji (3D category icons)'], text);
+  });
 
   // Load environment variables via flutter_dotenv
   await EnvironmentConfig.initialize();

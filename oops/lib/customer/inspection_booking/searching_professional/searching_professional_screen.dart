@@ -6,6 +6,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../l10n/app_translations.dart';
+import '../../../widgets/nearby_search_loader.dart';
 
 class SearchingProfessionalScreen extends StatefulWidget {
   const SearchingProfessionalScreen({super.key});
@@ -62,58 +63,8 @@ class _SearchingProfessionalScreenState extends State<SearchingProfessionalScree
                   children: [
                     SizedBox(height: 20),
 
-                    // ── Animated Radar / Pulse Graphic ──────────────────
-                    AnimatedBuilder(
-                      animation: _pulseController,
-                      builder: (context, child) {
-                        return Stack(
-                          alignment: Alignment.center,
-                          children: [
-                            // Outer Ring 2
-                            Transform.scale(
-                              scale: 1.0 + (_pulseController.value * 0.4),
-                              child: Container(
-                                width: 180,
-                                height: 180,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: AppColors.primary.withValues(alpha: 0.12 * (1 - _pulseController.value)),
-                                ),
-                              ),
-                            ),
-                            // Outer Ring 1
-                            Transform.scale(
-                              scale: 1.0 + (_pulseController.value * 0.2),
-                              child: Container(
-                                width: 140,
-                                height: 140,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: AppColors.primary.withValues(alpha: 0.2 * (1 - _pulseController.value)),
-                                ),
-                              ),
-                            ),
-                            // Inner Core Icon
-                            Container(
-                              width: 90,
-                              height: 90,
-                              decoration: BoxDecoration(
-                                color: AppColors.primary,
-                                shape: BoxShape.circle,
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: AppColors.black10,
-                                    blurRadius: 20,
-                                    offset: const Offset(0, 8),
-                                  ),
-                                ],
-                              ),
-                              child: Icon(LucideIcons.hardHat, color: Colors.white, size: 44),
-                            ),
-                          ],
-                        );
-                      },
-                    ),
+                    // ── Pin dropping on a map: "finding someone near you" ──
+                    const NearbySearchLoader(size: 200),
 
                     SizedBox(height: 36),
 

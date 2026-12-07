@@ -675,63 +675,77 @@ class _HomeScreenState extends State<HomeScreen> {
       return _buildEmptySectionPlaceholder('No categories available');
     }
 
-    return SizedBox(
-      height: 95,
-      child: ListView.builder(
-        padding: EdgeInsets.symmetric(horizontal: 16),
-        scrollDirection: Axis.horizontal,
-        physics: const BouncingScrollPhysics(),
-        itemCount: categories.length,
+    // Urban-Company-style grid: 4 per row, full names (2 lines), 3D art tiles.
+    // Row height is derived from the tile width and the text scale, so two-line
+    // labels never overflow on narrow screens or with a large system font.
+    final shown = categories.take(8).toList();
+    const hPad = 20.0, gap = 10.0, labelGap = 6.0;
+    final tileW = (MediaQuery.sizeOf(context).width - hPad * 2 - gap * 3) / 4;
+    final labelH = MediaQuery.textScalerOf(context).scale(12 * 1.25) * 2;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: hPad),
+      child: GridView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        padding: EdgeInsets.zero,
+        itemCount: shown.length,
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 4,
+          crossAxisSpacing: gap,
+          mainAxisSpacing: 14,
+          mainAxisExtent: tileW + labelGap + labelH + 2,
+        ),
         itemBuilder: (context, index) {
-          final cat = categories[index];
-          return Padding(
-            padding: EdgeInsets.symmetric(horizontal: 6),
-            child: GestureDetector(
-              onTap: () => Navigator.pushNamed(
-                context,
-                AppRoutes.customerCategories,
-                arguments: {'category_id': cat.id, 'category_name': cat.name},
-              ),
-              child: SizedBox(
-                width: 76,
-                child: Column(
-                  children: [
-                    Container(
-                      width: 60,
-                      height: 60,
-                      decoration: BoxDecoration(
-                        color: cat.resolvedBgLight,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: cat.resolvedColor.withValues(alpha: 0.2)),
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(16),
-                        child: NetworkImageX(
-                          cat.resolvedImage,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => Icon(
-                            cat.resolvedIcon,
-                            color: cat.resolvedColor,
-                            size: 28,
+          final cat = shown[index];
+          final art = CategoryHelper.getCategory3dAsset(cat.slug.isNotEmpty ? cat.slug : cat.name);
+          return GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => Navigator.pushNamed(
+              context,
+              AppRoutes.customerCategories,
+              arguments: {'category_id': cat.id, 'category_name': cat.name},
+            ),
+            child: Column(
+              children: [
+                AspectRatio(
+                  aspectRatio: 1,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: AppColors.surface,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: AppColors.divider),
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    child: art != null
+                        ? Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: Image.asset(art, fit: BoxFit.contain, filterQuality: FilterQuality.medium),
+                          )
+                        : NetworkImageX(
+                            cat.resolvedImage,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) => Icon(
+                              cat.resolvedIcon,
+                              color: cat.resolvedColor,
+                              size: 28,
+                            ),
                           ),
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: 6),
-                    Text(
-                      AppTranslations.getLocalizedName(context, cat.name),
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.slate700,
-                      ),
-                      textAlign: TextAlign.center,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
+                  ),
                 ),
-              ),
+                const SizedBox(height: 6),
+                Text(
+                  AppTranslations.getLocalizedName(context, cat.name),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    height: 1.25,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.slate700,
+                  ),
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
             ),
           );
         },
