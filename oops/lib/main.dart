@@ -23,6 +23,10 @@ Future<void> main() async {
     final text = await rootBundle.loadString('assets/icons/fluent/LICENSE');
     yield LicenseEntryWithLineBreaks(['Microsoft Fluent Emoji (3D category icons)'], text);
   });
+  LicenseRegistry.addLicense(() async* {
+    final text = await rootBundle.loadString('assets/images/services/UNSPLASH_CREDITS.txt');
+    yield LicenseEntryWithLineBreaks(['Unsplash photos (service cards)'], text);
+  });
 
   // Load environment variables via flutter_dotenv
   await EnvironmentConfig.initialize();
