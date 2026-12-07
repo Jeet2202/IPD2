@@ -152,7 +152,7 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(e.message),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorDark,
         ),
       );
     } catch (e) {
@@ -164,7 +164,7 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('network_error_please_check_your'.tr(context)),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorDark,
         ),
       );
     }

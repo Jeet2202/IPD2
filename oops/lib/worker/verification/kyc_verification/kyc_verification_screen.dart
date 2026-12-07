@@ -156,7 +156,7 @@ class _WorkerKycVerificationScreenState
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(e.message),
-            backgroundColor: AppColors.error,
+            backgroundColor: AppColors.errorDark,
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -166,7 +166,7 @@ class _WorkerKycVerificationScreenState
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Failed to upload image: $e'),
-            backgroundColor: AppColors.error,
+            backgroundColor: AppColors.errorDark,
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -183,7 +183,7 @@ class _WorkerKycVerificationScreenState
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Please upload your identity document before submitting.'),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorDark,
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -218,7 +218,7 @@ class _WorkerKycVerificationScreenState
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(e.message),
-            backgroundColor: AppColors.error,
+            backgroundColor: AppColors.errorDark,
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -228,7 +228,7 @@ class _WorkerKycVerificationScreenState
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Failed to submit verification: $e'),
-            backgroundColor: AppColors.error,
+            backgroundColor: AppColors.errorDark,
             behavior: SnackBarBehavior.floating,
           ),
         );

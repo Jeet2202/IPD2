@@ -99,7 +99,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Failed to update availability: ${e.toString()}'),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorDark,
         ),
       );
     } finally {

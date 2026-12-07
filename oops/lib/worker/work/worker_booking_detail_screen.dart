@@ -208,7 +208,7 @@ class _WorkerBookingDetailScreenState
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(_friendlyError(e.toString())),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorDark,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         ),

@@ -46,7 +46,7 @@ class _InspectionSummaryScreenState extends State<InspectionSummaryScreen> {
       onFailure: (String message) {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(message), backgroundColor: AppColors.error),
+          SnackBar(content: Text(message), backgroundColor: AppColors.errorDark),
         );
         setState(() => _isSubmitting = false);
       },
@@ -111,7 +111,7 @@ class _InspectionSummaryScreenState extends State<InspectionSummaryScreen> {
         if (!mounted) return;
         setState(() => _isSubmitting = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.message), backgroundColor: AppColors.error),
+          SnackBar(content: Text(e.message), backgroundColor: AppColors.errorDark),
         );
         return;
       } catch (_) {
@@ -120,7 +120,7 @@ class _InspectionSummaryScreenState extends State<InspectionSummaryScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Could not create booking. Please try again.'),
-            backgroundColor: AppColors.error,
+            backgroundColor: AppColors.errorDark,
           ),
         );
         return;

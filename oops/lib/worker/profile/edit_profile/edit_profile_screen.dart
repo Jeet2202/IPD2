@@ -94,7 +94,7 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
       if (mounted) {
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${'failed_load_worker_profile'.tr(context)}$e'), backgroundColor: AppColors.error),
+          SnackBar(content: Text('${'failed_load_worker_profile'.tr(context)}$e'), backgroundColor: AppColors.errorDark),
         );
       }
     }
@@ -136,7 +136,7 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
       });
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${'photo_upload_failed'.tr(context)}$e'), backgroundColor: AppColors.error),
+          SnackBar(content: Text('${'photo_upload_failed'.tr(context)}$e'), backgroundColor: AppColors.errorDark),
         );
       }
     }
@@ -168,7 +168,7 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
       });
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${'failed_delete_photo'.tr(context)}$e'), backgroundColor: AppColors.error),
+          SnackBar(content: Text('${'failed_delete_photo'.tr(context)}$e'), backgroundColor: AppColors.errorDark),
         );
       }
     }
@@ -257,14 +257,14 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
       if (mounted) {
         setState(() => _isSaving = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.message), backgroundColor: AppColors.error),
+          SnackBar(content: Text(e.message), backgroundColor: AppColors.errorDark),
         );
       }
     } catch (e) {
       if (mounted) {
         setState(() => _isSaving = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${'failed_update_partner_profile'.tr(context)}$e'), backgroundColor: AppColors.error),
+          SnackBar(content: Text('${'failed_update_partner_profile'.tr(context)}$e'), backgroundColor: AppColors.errorDark),
         );
       }
     }

@@ -65,7 +65,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(msg),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorDark,
         ),
       );
     } finally {

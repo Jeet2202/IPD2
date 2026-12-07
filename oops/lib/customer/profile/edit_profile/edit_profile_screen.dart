@@ -82,7 +82,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       if (mounted) {
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to load profile: $e'), backgroundColor: AppColors.error),
+          SnackBar(content: Text('Failed to load profile: $e'), backgroundColor: AppColors.errorDark),
         );
       }
     }
@@ -155,7 +155,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       });
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Upload failed: $e'), backgroundColor: AppColors.error),
+          SnackBar(content: Text('Upload failed: $e'), backgroundColor: AppColors.errorDark),
         );
       }
     }
@@ -187,7 +187,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       });
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to delete photo: $e'), backgroundColor: AppColors.error),
+          SnackBar(content: Text('Failed to delete photo: $e'), backgroundColor: AppColors.errorDark),
         );
       }
     }
@@ -273,14 +273,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       if (mounted) {
         setState(() => _isSaving = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.message), backgroundColor: AppColors.error),
+          SnackBar(content: Text(e.message), backgroundColor: AppColors.errorDark),
         );
       }
     } catch (e) {
       if (mounted) {
         setState(() => _isSaving = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to update profile: $e'), backgroundColor: AppColors.error),
+          SnackBar(content: Text('Failed to update profile: $e'), backgroundColor: AppColors.errorDark),
         );
       }
     }

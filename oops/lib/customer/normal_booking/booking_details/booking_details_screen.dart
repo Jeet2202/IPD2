@@ -299,7 +299,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('please_enter_a_service_title'.tr(context)),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorDark,
         ),
       );
       return;
@@ -309,7 +309,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('please_provide_a_problem_description'.tr(context)),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorDark,
         ),
       );
       return;

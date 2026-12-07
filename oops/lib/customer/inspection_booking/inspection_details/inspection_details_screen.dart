@@ -223,7 +223,7 @@ class _InspectionDetailsScreenState extends State<InspectionDetailsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('please_describe_the_problem_symptoms'.tr(context)),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorDark,
         ),
       );
       return;
@@ -233,7 +233,7 @@ class _InspectionDetailsScreenState extends State<InspectionDetailsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('please_select_or_add_a'.tr(context)),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorDark,
         ),
       );
       return;

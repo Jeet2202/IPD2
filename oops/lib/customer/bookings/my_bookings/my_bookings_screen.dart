@@ -749,10 +749,15 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      '₹${b.estimatedPrice?.toStringAsFixed(0) ?? '0'}',
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.primary),
-                    ),
+                    (b.estimatedPrice ?? 0) > 0
+                        ? Text(
+                            '₹${b.estimatedPrice!.toStringAsFixed(0)}',
+                            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.primary),
+                          )
+                        : Text(
+                            'quote_pending'.tr(context),
+                            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textSecondary),
+                          ),
                     Row(
                       children: [
                         if ((b.status.toLowerCase() == 'pending' || b.status.toLowerCase() == 'requested') && b.workerId == null)
@@ -890,7 +895,7 @@ class _CustomerApplicantsModalState extends State<_CustomerApplicantsModal> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Failed to accept worker: $e'),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorDark,
         ),
       );
       setState(() {

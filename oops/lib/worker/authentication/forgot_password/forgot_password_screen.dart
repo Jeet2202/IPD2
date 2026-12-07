@@ -51,7 +51,7 @@ class _WorkerForgotPasswordScreenState extends State<WorkerForgotPasswordScreen>
       if (!mounted) return;
       final msg = e is ApiException ? e.message : '${'request_failed'.tr(context)}: $e';
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(msg), backgroundColor: AppColors.error),
+        SnackBar(content: Text(msg), backgroundColor: AppColors.errorDark),
       );
     } finally {
       if (mounted) setState(() => _loading = false);

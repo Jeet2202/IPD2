@@ -79,7 +79,7 @@ class _NotificationPreferencesScreenState extends State<NotificationPreferencesS
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Failed to save preferences: $e'),
-            backgroundColor: AppColors.error,
+            backgroundColor: AppColors.errorDark,
           ),
         );
       }

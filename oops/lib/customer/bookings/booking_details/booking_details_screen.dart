@@ -139,7 +139,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('Payment cancelled or failed: $message'),
-        backgroundColor: AppColors.error,
+        backgroundColor: AppColors.errorDark,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
@@ -185,7 +185,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Could not open payment window: ${e.toString()}'),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorDark,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         ),
@@ -396,7 +396,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Failed to confirm completion: ${e.toString()}'),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorDark,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         ),
@@ -439,7 +439,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text('Failed to submit review: ${e.toString()}'),
-              backgroundColor: AppColors.error,
+              backgroundColor: AppColors.errorDark,
               behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             ),

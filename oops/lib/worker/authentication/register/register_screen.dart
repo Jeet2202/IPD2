@@ -61,7 +61,7 @@ class _WorkerRegisterScreenState extends State<WorkerRegisterScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('please_accept_terms'.tr(context)),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorDark,
         ),
       );
       return;
@@ -118,7 +118,7 @@ class _WorkerRegisterScreenState extends State<WorkerRegisterScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(e.message),
-            backgroundColor: AppColors.error,
+            backgroundColor: AppColors.errorDark,
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -126,7 +126,7 @@ class _WorkerRegisterScreenState extends State<WorkerRegisterScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('${'partner_registration_failed'.tr(context)}: $e'),
-            backgroundColor: AppColors.error,
+            backgroundColor: AppColors.errorDark,
             behavior: SnackBarBehavior.floating,
           ),
         );

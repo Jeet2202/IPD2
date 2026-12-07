@@ -322,8 +322,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Widget _buildPersonalInfoCard() {
     final data = _profileData!;
-    final gender = (data['gender'] as String?)?.toUpperCase() ?? 'Not Set';
-    final lang = (data['preferred_language'] as String?)?.toUpperCase() ?? 'HI';
+    final rawGender = (data['gender'] as String?)?.trim() ?? '';
+    final gender = rawGender.isEmpty
+        ? 'Not Set'
+        : rawGender[0].toUpperCase() + rawGender.substring(1).toLowerCase().replaceAll('_', ' ');
+    const languageNames = {'en': 'English', 'hi': 'हिंदी (Hindi)', 'mr': 'मराठी (Marathi)'};
+    final langCode = ((data['preferred_language'] as String?) ?? 'hi').trim().toLowerCase();
+    final lang = languageNames[langCode] ?? langCode.toUpperCase();
     final dob = data['date_of_birth'] as String? ?? 'Not Set';
     final altPhone = data['alternate_phone'] as String? ?? 'Not Set';
     final addresses = data['addresses'] as List?;

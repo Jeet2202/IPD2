@@ -83,7 +83,7 @@ class _WorkerOtpScreenState extends State<WorkerOtpScreen> {
       if (!mounted) return;
       final msg = e is ApiException ? e.message : '${'resend_failed'.tr(context)}: $e';
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(msg), backgroundColor: AppColors.error),
+        SnackBar(content: Text(msg), backgroundColor: AppColors.errorDark),
       );
     }
   }
@@ -94,7 +94,7 @@ class _WorkerOtpScreenState extends State<WorkerOtpScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('please_enter_full_otp'.tr(context)),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorDark,
         ),
       );
       return;
@@ -104,7 +104,7 @@ class _WorkerOtpScreenState extends State<WorkerOtpScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('target_email_missing'.tr(context)),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorDark,
         ),
       );
       return;
@@ -154,7 +154,7 @@ class _WorkerOtpScreenState extends State<WorkerOtpScreen> {
       if (!mounted) return;
       final msg = e is ApiException ? e.message : '${'verification_failed'.tr(context)}: $e';
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(msg), backgroundColor: AppColors.error),
+        SnackBar(content: Text(msg), backgroundColor: AppColors.errorDark),
       );
     } finally {
       if (mounted) setState(() => _isLoading = false);

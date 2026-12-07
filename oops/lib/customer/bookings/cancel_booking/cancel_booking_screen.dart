@@ -54,7 +54,7 @@ class _CancelBookingScreenState extends State<CancelBookingScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Failed to cancel booking: $e'),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorDark,
         ),
       );
     }

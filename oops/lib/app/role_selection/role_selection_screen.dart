@@ -60,7 +60,7 @@ class RoleSelectionScreen extends StatelessWidget {
               _RoleCard(
                 icon: LucideIcons.hardHat,
                 title: 'I\'m a Worker / Partner',
-                subtitle: 'Join as an electrician, plumber,\npainter or other tradesman',
+                subtitle: 'Join as an electrician, plumber, painter or other tradesman',
                 iconBgColor: AppColors.successSurface,
                 iconColor: AppColors.success,
                 borderColor: AppColors.success,

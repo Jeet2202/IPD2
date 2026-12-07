@@ -108,7 +108,7 @@ class _WorkerIncomingJobsScreenState extends State<WorkerIncomingJobsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(errorMsg),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorDark,
           behavior: SnackBarBehavior.floating,
         ),
       );

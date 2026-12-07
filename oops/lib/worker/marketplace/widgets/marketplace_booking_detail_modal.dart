@@ -491,7 +491,7 @@ class _MarketplaceBookingDetailModalState
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(errorMsg),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorDark,
           behavior: SnackBarBehavior.floating,
         ),
       );

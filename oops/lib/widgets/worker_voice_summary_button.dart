@@ -74,7 +74,7 @@ class _WorkerVoiceSummaryButtonState extends State<WorkerVoiceSummaryButton>
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(error),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorDark,
           duration: const Duration(seconds: 3),
         ),
       );

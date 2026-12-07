@@ -77,7 +77,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to update preferences: $e'), backgroundColor: AppColors.error),
+          SnackBar(content: Text('Failed to update preferences: $e'), backgroundColor: AppColors.errorDark),
         );
       }
     }
@@ -169,12 +169,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         } on ApiException catch (e) {
                           setDialogState(() => _isActionLoading = false);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(e.message), backgroundColor: AppColors.error),
+                            SnackBar(content: Text(e.message), backgroundColor: AppColors.errorDark),
                           );
                         } catch (e) {
                           setDialogState(() => _isActionLoading = false);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('Failed: $e'), backgroundColor: AppColors.error),
+                            SnackBar(content: Text('Failed: $e'), backgroundColor: AppColors.errorDark),
                           );
                         }
                       },
@@ -218,7 +218,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               }
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.error,
+              backgroundColor: AppColors.errorDark,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
@@ -291,12 +291,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         } on ApiException catch (e) {
                           setDialogState(() => _isActionLoading = false);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(e.message), backgroundColor: AppColors.error),
+                            SnackBar(content: Text(e.message), backgroundColor: AppColors.errorDark),
                           );
                         } catch (e) {
                           setDialogState(() => _isActionLoading = false);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('Account deletion failed: $e'), backgroundColor: AppColors.error),
+                            SnackBar(content: Text('Account deletion failed: $e'), backgroundColor: AppColors.errorDark),
                           );
                         }
                       },

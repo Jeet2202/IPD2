@@ -51,7 +51,7 @@ class _CustomerResetPasswordScreenState extends State<CustomerResetPasswordScree
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('password_reset_session_expired_please'.tr(context)),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorDark,
         ),
       );
       return;
@@ -84,7 +84,7 @@ class _CustomerResetPasswordScreenState extends State<CustomerResetPasswordScree
       if (!mounted) return;
       final msg = e is ApiException ? e.message : 'Password reset failed: $e';
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(msg), backgroundColor: AppColors.error),
+        SnackBar(content: Text(msg), backgroundColor: AppColors.errorDark),
       );
     } finally {
       if (mounted) setState(() => _isLoading = false);

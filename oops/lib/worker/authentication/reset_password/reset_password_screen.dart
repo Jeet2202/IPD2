@@ -51,7 +51,7 @@ class _WorkerResetPasswordScreenState extends State<WorkerResetPasswordScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('session_expired_request_otp'.tr(context)),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorDark,
         ),
       );
       return;
@@ -84,7 +84,7 @@ class _WorkerResetPasswordScreenState extends State<WorkerResetPasswordScreen> {
       if (!mounted) return;
       final msg = e is ApiException ? e.message : '${'password_reset_failed'.tr(context)}: $e';
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(msg), backgroundColor: AppColors.error),
+        SnackBar(content: Text(msg), backgroundColor: AppColors.errorDark),
       );
     } finally {
       if (mounted) setState(() => _isLoading = false);
