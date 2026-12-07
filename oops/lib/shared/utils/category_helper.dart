@@ -171,8 +171,46 @@ class CategoryHelper {
     return null;
   }
 
+  // Services without their own photo borrow the closest matching one, so a
+  // category's cards are not all the same picture.
+  static const Map<String, String> _serviceImageAlias = {
+    'fan-repair': 'ceiling-fan-repair',
+    'light-installation': 'ceiling-fan-installation',
+    'mcb-replacement': 'ceiling-fan-repair',
+    'switch-board-repair': 'ceiling-fan-installation',
+    'house-wiring-inspection': 'ceiling-fan-repair',
+    'pipe-leakage-repair': 'tap-repair',
+    'bathroom-plumbing': 'tap-installation',
+    'water-tank-cleaning': 'drain-cleaning',
+    'ac-service': 'ac-installation',
+    'ac-compressor-repair': 'ac-deep-cleaning',
+    'ac-water-leakage': 'ac-gas-refill',
+    'sofa-cleaning': 'kitchen-cleaning',
+    'office-cleaning': 'deep-home-cleaning',
+    'balcony-cleaning': 'bathroom-cleaning',
+    'exterior-painting': 'texture-painting',
+    'ceiling-painting': 'interior-painting',
+    'room-repainting': 'interior-painting',
+    'waterproof-coating': 'texture-painting',
+    'cabinet-installation': 'furniture-repair',
+    'wooden-shelf-installation': 'furniture-repair',
+    'window-repair': 'door-installation',
+    'lock-installation': 'door-installation',
+    'microwave-repair': 'washing-machine-repair',
+    'induction-repair': 'refrigerator-repair',
+    'water-purifier-service': 'refrigerator-repair',
+    'tv-installation': 'washing-machine-repair',
+    'mosquito-control': 'termite-treatment',
+    'rodent-control': 'cockroach-control',
+    'bed-bug-treatment': 'termite-treatment',
+    'general-pest-control': 'cockroach-control',
+  };
+
   static String getServiceImageUrl(String serviceSlug, String categorySlug, String name) {
-    final sSlug = _normalizeSlug(serviceSlug.isNotEmpty ? serviceSlug : name);
+    var sSlug = _normalizeSlug(serviceSlug.isNotEmpty ? serviceSlug : name);
+    if (!_serviceImageMap.containsKey(sSlug) && _serviceImageAlias.containsKey(sSlug)) {
+      sSlug = _serviceImageAlias[sSlug]!;
+    }
     if (_serviceImageMap.containsKey(sSlug)) {
       return _serviceImageMap[sSlug]!;
     }
