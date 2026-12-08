@@ -3,6 +3,7 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
+import '../../widgets/icon_3d.dart';
 import '../../app/routes/app_routes.dart';
 import '../../services/auth_service.dart';
 import '../../services/api_service.dart';
@@ -350,15 +351,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
         children: [
           Text('customerprofile'.tr(context).tr(context), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppColors.slate900)),
           const SizedBox(height: 16),
-          _InfoRow(icon: Icons.phone_android_rounded, label: 'alternate_phone'.tr(context), value: altPhone),
+          _InfoRow(icon3d: 'telephone_receiver', label: 'alternate_phone'.tr(context), value: altPhone),
           const SizedBox(height: 12),
-          _InfoRow(icon: LucideIcons.cake, label: 'date_of_birth'.tr(context), value: dob),
+          _InfoRow(icon3d: 'spiral_calendar', label: 'date_of_birth'.tr(context), value: dob),
           const SizedBox(height: 12),
-          _InfoRow(icon: LucideIcons.user, label: 'gender'.tr(context), value: gender),
+          _InfoRow(icon3d: 'bust_in_silhouette', label: 'gender'.tr(context), value: gender),
           const SizedBox(height: 12),
-          _InfoRow(icon: LucideIcons.globe, label: 'language'.tr(context), value: lang),
+          _InfoRow(icon3d: 'globe_with_meridians', label: 'language'.tr(context), value: lang),
           const SizedBox(height: 12),
-          _InfoRow(icon: LucideIcons.mapPin, label: 'service_address'.tr(context), value: defaultAddr),
+          _InfoRow(icon3d: 'round_pushpin', label: 'service_address'.tr(context), value: defaultAddr),
         ],
       ),
     );
@@ -374,12 +375,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
       child: Column(
         children: [
           _MenuItem(
-            icon: LucideIcons.globe,
+            icon3d: 'globe_with_meridians',
             title: 'select_language'.tr(context),
             onTap: () => LanguageSelectorWidget.show(context),
           ),
           _MenuItem(
-            icon: LucideIcons.user,
+            icon3d: 'pencil',
             title: 'edit_profile'.tr(context),
             onTap: () async {
               await Navigator.pushNamed(context, AppRoutes.editProfile);
@@ -387,12 +388,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
             },
           ),
           _MenuItem(
-            icon: LucideIcons.receipt,
+            icon3d: 'receipt',
             title: 'my_bookings'.tr(context),
             onTap: () => Navigator.pushNamed(context, AppRoutes.myBookings),
           ),
           _MenuItem(
-            icon: LucideIcons.mapPin,
+            icon3d: 'round_pushpin',
             title: 'saved_addresses'.tr(context),
             onTap: () async {
               await Navigator.pushNamed(context, AppRoutes.savedAddresses);
@@ -400,22 +401,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
             },
           ),
           _MenuItem(
-            icon: LucideIcons.lockKeyhole,
+            icon3d: 'locked',
             title: 'change_password'.tr(context),
             onTap: () => Navigator.pushNamed(context, AppRoutes.customerSettings),
           ),
           _MenuItem(
-            icon: LucideIcons.bell,
+            icon3d: 'bell',
             title: 'notifications'.tr(context),
             onTap: () => Navigator.pushNamed(context, AppRoutes.notifications),
           ),
           _MenuItem(
-            icon: LucideIcons.circleHelp,
+            icon3d: 'red_question_mark',
             title: 'help_support'.tr(context),
             onTap: () => Navigator.pushNamed(context, AppRoutes.helpSupport),
           ),
           _MenuItem(
-            icon: LucideIcons.logOut,
+            icon3d: 'door',
             title: 'logout'.tr(context),
             isRed: true,
             onTap: _showLogoutDialog,
@@ -512,18 +513,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
 }
 
 class _InfoRow extends StatelessWidget {
-  final IconData icon;
+  final String icon3d;
   final String label;
   final String value;
 
-  const _InfoRow({required this.icon, required this.label, required this.value});
+  const _InfoRow({required this.icon3d, required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 18, color: AppColors.primary),
+        Icon3D(icon3d, size: 22),
         const SizedBox(width: 12),
         Text(label, style: const TextStyle(fontSize: 13, color: AppColors.slate500)),
         const SizedBox(width: 12),
@@ -542,13 +543,13 @@ class _InfoRow extends StatelessWidget {
 }
 
 class _MenuItem extends StatelessWidget {
-  final IconData icon;
+  final String icon3d;
   final String title;
   final VoidCallback onTap;
   final bool isRed;
 
   const _MenuItem({
-    required this.icon,
+    required this.icon3d,
     required this.title,
     required this.onTap,
     this.isRed = false,
@@ -557,7 +558,7 @@ class _MenuItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Icon(icon, color: isRed ? AppColors.error : AppColors.slate600),
+      leading: Icon3D(icon3d, size: 30),
       title: Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: isRed ? AppColors.error : AppColors.slate900)),
       trailing: const Icon(LucideIcons.chevronRight, color: AppColors.slate400),
       onTap: onTap,

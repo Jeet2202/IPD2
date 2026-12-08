@@ -5892,7 +5892,10 @@ class AppTranslations {
     final langCode = locale.languageCode.toLowerCase();
 
     if (_localizedValues.containsKey(langCode) && _localizedValues[langCode]!.containsKey(key)) {
-      return _localizedValues[langCode]![key]!;
+      final value = _localizedValues[langCode]![key]!;
+      // "[HI] ..." / "[MR] ..." are untranslated placeholders: show the English
+      // text instead (and let alias keys resolve through it).
+      if (!value.startsWith('[HI] ') && !value.startsWith('[MR] ')) return value;
     }
     // Fallback to English
     return _localizedValues['en']?[key] ?? key;

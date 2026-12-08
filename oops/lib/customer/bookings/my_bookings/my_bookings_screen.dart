@@ -3,6 +3,7 @@ import '../../../utils/extensions.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../../../widgets/icon_3d.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../models/booking_model.dart';
@@ -425,7 +426,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
         ),
         child: Row(
           children: [
-            Icon(LucideIcons.shield, color: Colors.white, size: 32),
+            Icon3D('shield', size: 36),
             SizedBox(width: 14),
             Expanded(
               child: Column(
@@ -477,7 +478,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                     color: AppColors.primarySurface,
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(LucideIcons.calendar, size: 48, color: AppColors.primary),
+                  child: Icon3D('spiral_calendar', size: 64),
                 ),
                 SizedBox(height: 20),
                 Text(
@@ -625,7 +626,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                 SizedBox(height: 6),
                 Row(
                   children: [
-                    const Icon(LucideIcons.mapPin, size: 15, color: AppColors.textSecondary),
+                    const Icon3D('round_pushpin', size: 18),
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
@@ -640,7 +641,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                 const SizedBox(height: 4),
                 Row(
                   children: [
-                    const Icon(LucideIcons.clock, size: 15, color: AppColors.textSecondary),
+                    const Icon3D('alarm_clock', size: 18),
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
@@ -663,7 +664,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                     ),
                     child: Row(
                       children: [
-                        Icon(LucideIcons.badgeCheck, size: 16, color: AppColors.teal600),
+                        Icon3D('check_mark_button', size: 18),
                         SizedBox(width: 8),
                         Expanded(
                           child: Text('work_completed_by_worker_tap'.tr(context),
@@ -689,7 +690,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                       ),
                       child: Row(
                         children: [
-                          Icon(LucideIcons.users, size: 15, color: AppColors.primary),
+                          Icon3D('construction_worker', size: 20),
                           SizedBox(width: 8),
                           Expanded(
                             child: Text(
@@ -768,8 +769,8 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                                   _fetchBookings();
                                 }
                               },
-                              child: Text('cancel'.tr(context), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.slate500)),
                               style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8)),
+                              child: Text('cancel'.tr(context), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.slate500)),
                             ),
                           ),
                         ElevatedButton(

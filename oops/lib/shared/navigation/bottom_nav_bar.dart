@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../widgets/icon_3d.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../app/theme/app_colors.dart';
@@ -42,28 +43,44 @@ class BottomNavBar extends StatelessWidget {
           BottomNavigationBarItem(
             icon: const Padding(
               padding: EdgeInsets.only(bottom: 3),
-              child: Icon(LucideIcons.house),
+              child: Icon3D('house', size: 24, opacity: 0.55),
+            ),
+            activeIcon: const Padding(
+              padding: EdgeInsets.only(bottom: 3),
+              child: Icon3D('house', size: 28),
             ),
             label: 'home'.tr(context),
           ),
           BottomNavigationBarItem(
             icon: const Padding(
               padding: EdgeInsets.only(bottom: 3),
-              child: Icon(LucideIcons.calendarDays),
+              child: Icon3D('spiral_calendar', size: 24, opacity: 0.55),
+            ),
+            activeIcon: const Padding(
+              padding: EdgeInsets.only(bottom: 3),
+              child: Icon3D('spiral_calendar', size: 28),
             ),
             label: 'my_bookings'.tr(context),
           ),
           BottomNavigationBarItem(
             icon: const Padding(
               padding: EdgeInsets.only(bottom: 3),
-              child: Icon(LucideIcons.headset),
+              child: Icon3D('headphone', size: 24, opacity: 0.55),
+            ),
+            activeIcon: const Padding(
+              padding: EdgeInsets.only(bottom: 3),
+              child: Icon3D('headphone', size: 28),
             ),
             label: 'support'.tr(context),
           ),
           BottomNavigationBarItem(
             icon: const Padding(
               padding: EdgeInsets.only(bottom: 3),
-              child: Icon(LucideIcons.user),
+              child: Icon3D('bust_in_silhouette', size: 24, opacity: 0.55),
+            ),
+            activeIcon: const Padding(
+              padding: EdgeInsets.only(bottom: 3),
+              child: Icon3D('bust_in_silhouette', size: 28),
             ),
             label: 'profile'.tr(context),
           ),

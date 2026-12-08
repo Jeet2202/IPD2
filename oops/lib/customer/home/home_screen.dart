@@ -5,6 +5,7 @@ import '../../shared/navigation/bottom_nav_bar.dart';
 import '../../widgets/category_art.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../../widgets/icon_3d.dart';
 import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter/services.dart';
 import '../../app/routes/app_routes.dart';
@@ -537,7 +538,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _quickActionCard({
-    required IconData icon,
+    required String icon3d,
     required String title,
     required VoidCallback onTap,
   }) {
@@ -553,7 +554,7 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, color: AppColors.textPrimary, size: 22),
+            Icon3D(icon3d, size: 34),
             const SizedBox(height: 8),
             Text(
               title,
@@ -582,7 +583,7 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             Expanded(
               child: _quickActionCard(
-                icon: LucideIcons.circlePlus,
+                icon3d: 'hammer_and_wrench',
                 title: 'booknewservice'.tr(context).tr(context),
                 onTap: () => Navigator.pushNamed(
                   context,
@@ -594,7 +595,7 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(width: 10),
             Expanded(
               child: _quickActionCard(
-                icon: LucideIcons.search,
+                icon3d: 'magnifying_glass_tilted_left',
                 title: 'inspectionvisit'.tr(context).tr(context),
                 onTap: () => Navigator.pushNamed(
                   context,
