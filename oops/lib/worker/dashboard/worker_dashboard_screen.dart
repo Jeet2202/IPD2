@@ -232,6 +232,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
             getScreenData: () => {
               'worker_name': _dashboardData?.workerName ?? '',
               'availability': _dashboardData?.availability ?? 'unknown',
+              'is_available': _dashboardData?.isAvailable ?? false,
               'available_jobs': _dashboardData?.stats.availableJobs ?? 0,
               'active_applications': _dashboardData?.stats.activeApplications ?? 0,
               'recommended_jobs': _dashboardData?.stats.recommendedJobs ?? 0,

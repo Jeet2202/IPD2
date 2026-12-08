@@ -4,6 +4,7 @@ import '../../../utils/extensions.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../shared/utils/category_helper.dart';
+import '../../../widgets/network_image_x.dart';
 import 'package:flutter/material.dart';
 import '../../../../models/marketplace_booking_model.dart';
 import '../../../../l10n/app_translations.dart';
@@ -111,22 +112,34 @@ class MarketplaceBookingCard extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Container(
-                  width: 76,
-                  height: 76,
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: AppColors.slate100,
-                    borderRadius: BorderRadius.circular(18),
-                  ),
-                  child: Image.asset(
-                    CategoryHelper.getCategory3dAsset(
-                          booking.categorySlug.isNotEmpty
-                              ? booking.categorySlug
-                              : booking.serviceName,
-                        ) ??
-                        'assets/icons/fluent/toolbox.png',
-                    fit: BoxFit.contain,
+                // Photo of the actual job (falls back to the 3D trade icon), so the
+                // worker can tell a fan repair from a tap repair at a glance.
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(18),
+                  child: SizedBox(
+                    width: 92,
+                    height: 92,
+                    child: NetworkImageX(
+                      CategoryHelper.getServiceImageUrl(
+                        '',
+                        booking.categorySlug,
+                        booking.serviceName,
+                      ),
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => Container(
+                        color: AppColors.slate100,
+                        padding: const EdgeInsets.all(12),
+                        child: Image.asset(
+                          CategoryHelper.getCategory3dAsset(
+                                booking.categorySlug.isNotEmpty
+                                    ? booking.categorySlug
+                                    : booking.serviceName,
+                              ) ??
+                              'assets/icons/fluent/toolbox.png',
+                          fit: BoxFit.contain,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 14),
