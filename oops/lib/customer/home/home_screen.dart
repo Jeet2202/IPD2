@@ -145,7 +145,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       backgroundColor: AppColors.slate50,
       body: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle.light,
+        value: SystemUiOverlayStyle.dark,
         child: SafeArea(
         top: false,
         child: RefreshIndicator(
@@ -193,10 +193,10 @@ class _HomeScreenState extends State<HomeScreen> {
     final topInset = MediaQuery.paddingOf(context).top;
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.fromLTRB(20, topInset + 12, 20, 20),
+      padding: EdgeInsets.fromLTRB(20, topInset + 12, 20, 14),
       decoration: const BoxDecoration(
-        color: AppColors.primary,
-        borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
+        color: AppColors.surface,
+        border: Border(bottom: BorderSide(color: AppColors.divider)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -206,7 +206,7 @@ class _HomeScreenState extends State<HomeScreen> {
               Expanded(
                 child: Row(
                   children: [
-                    const Icon(LucideIcons.mapPin, size: 18, color: Colors.white),
+                    const Icon(LucideIcons.mapPin, size: 18, color: AppColors.textPrimary),
                     const SizedBox(width: 8),
                     Flexible(
                       child: Text(
@@ -217,12 +217,12 @@ class _HomeScreenState extends State<HomeScreen> {
                           fontSize: 18,
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.2,
-                          color: Colors.white,
+                          color: AppColors.textPrimary,
                         ),
                       ),
                     ),
                     const SizedBox(width: 2),
-                    const Icon(LucideIcons.chevronDown, size: 18, color: Colors.white),
+                    const Icon(LucideIcons.chevronDown, size: 18, color: AppColors.textPrimary),
                   ],
                 ),
               ),
@@ -233,11 +233,11 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(width: 8),
               Container(
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.18),
+                  color: AppColors.slate100,
                   shape: BoxShape.circle,
                 ),
                 child: NotificationBell(
-                  iconColor: Colors.white,
+                  iconColor: AppColors.textPrimary,
                   iconSize: 20.0,
                   onBellPressed: () {
                     Navigator.pushNamed(context, AppRoutes.notifications);
@@ -252,7 +252,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   height: 40,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Colors.white.withValues(alpha: 0.18),
+                    color: AppColors.slate100,
                   ),
                   child: _profilePicUrl != null && _profilePicUrl!.isNotEmpty
                       ? ClipOval(
@@ -263,16 +263,16 @@ class _HomeScreenState extends State<HomeScreen> {
                             fit: BoxFit.cover,
                             errorBuilder: (context, error, stackTrace) => const Icon(
                                 LucideIcons.user,
-                                color: Colors.white,
+                                color: AppColors.textPrimary,
                                 size: 20),
                           ),
                         )
-                      : const Icon(LucideIcons.user, color: Colors.white, size: 20),
+                      : const Icon(LucideIcons.user, color: AppColors.textPrimary, size: 20),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 14),
           _buildSearchBar(),
         ],
       ),
@@ -286,10 +286,10 @@ class _HomeScreenState extends State<HomeScreen> {
         width: 40,
         height: 40,
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.18),
+          color: AppColors.slate100,
           shape: BoxShape.circle,
         ),
-        child: Icon(icon, size: 20, color: Colors.white),
+        child: Icon(icon, size: 20, color: AppColors.textPrimary),
       ),
     );
   }
@@ -302,8 +302,8 @@ class _HomeScreenState extends State<HomeScreen> {
         height: 50,
         padding: const EdgeInsets.symmetric(horizontal: 16),
         decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(14),
+          color: AppColors.slate100,
+          borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
           children: [
