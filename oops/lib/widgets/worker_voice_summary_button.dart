@@ -175,12 +175,10 @@ class _WorkerVoiceSummaryButtonState extends State<WorkerVoiceSummaryButton>
       case VoiceSummaryState.idle:
         final isError = stateVal == VoiceSummaryState.error;
         return IconButton(
-          icon: Icon(
-            Icons.record_voice_over_rounded,
-            color: isError
-                ? AppColors.error
-                : AppColors.primary,
-            size: 24,
+          icon: Opacity(
+            opacity: isError ? 0.45 : 1,
+            child: Image.asset('assets/icons/fluent/speaker_high_volume.png',
+                width: 32, height: 32),
           ),
           tooltip: _tooltip(context),
           onPressed: _handleTap,

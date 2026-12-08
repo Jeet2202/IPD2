@@ -11,11 +11,15 @@ class NotificationBell extends StatefulWidget {
   final Color? iconColor;
   final double? iconSize;
 
+  /// Optional full-colour image shown instead of the line icon (worker app).
+  final String? imageAsset;
+
   const NotificationBell({
     super.key, 
     this.onBellPressed,
     this.iconColor,
     this.iconSize,
+    this.imageAsset,
   });
 
   @override
@@ -65,11 +69,14 @@ class _NotificationBellState extends State<NotificationBell> {
     return Stack(
       children: [
         IconButton(
-          icon: Icon(
-            LucideIcons.bell,
-            color: widget.iconColor ?? Colors.black87,
-            size: widget.iconSize ?? 24.0,
-          ),
+          icon: widget.imageAsset != null
+              ? Image.asset(widget.imageAsset!,
+                  width: widget.iconSize ?? 30.0, height: widget.iconSize ?? 30.0)
+              : Icon(
+                  LucideIcons.bell,
+                  color: widget.iconColor ?? Colors.black87,
+                  size: widget.iconSize ?? 24.0,
+                ),
           onPressed: () async {
             if (widget.onBellPressed != null) {
               widget.onBellPressed!();

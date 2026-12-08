@@ -140,11 +140,11 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
         ),
         actions: [
           IconButton(
-            icon: const Icon(LucideIcons.globe, color: AppColors.primary, size: 28),
+            icon: Image.asset('assets/icons/fluent/globe_with_meridians.png', width: 32, height: 32),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
-          const NotificationBell(),
+          const NotificationBell(imageAsset: 'assets/icons/fluent/bell.png', iconSize: 32),
           const SizedBox(width: 4),
         ],
       ),
@@ -298,11 +298,11 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
       child: Row(
         children: [
           Container(
-            padding: const EdgeInsets.all(4),
-            child: Icon(
-              isAvailable ? Icons.sensors_rounded : Icons.sensors_off_rounded,
-              color: isAvailable ? AppColors.successDark : const Color(0xFFE11D48),
-              size: 32,
+            padding: const EdgeInsets.all(2),
+            child: Image.asset(
+              isAvailable ? 'assets/icons/fluent/check_mark_button.png' : 'assets/icons/fluent/cross_mark.png',
+              width: 48,
+              height: 48,
             ),
           ),
           const SizedBox(width: 14),
@@ -351,11 +351,13 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
 
   Widget _buildStatisticsSection(WorkerDashboardData data) {
     // Plain numbers with thin dividers instead of three boxed cards.
-    Widget stat(String title, int value) {
+    Widget stat(String title, int value, String asset) {
       final words = title.split(' ').where((w) => w.isNotEmpty).toList();
       return Expanded(
         child: Column(
           children: [
+            Image.asset(asset, width: 44, height: 44),
+            const SizedBox(height: 6),
             Text(
               '$value',
               style: const TextStyle(
@@ -389,18 +391,18 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
     }
 
     const divider = SizedBox(
-      height: 56,
+      height: 80,
       child: VerticalDivider(width: 1, color: AppColors.slate200),
     );
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          stat('available_jobs'.tr(context), data.stats.availableJobs),
+          stat('available_jobs'.tr(context), data.stats.availableJobs, 'assets/icons/fluent/briefcase.png'),
           divider,
-          stat('recommended'.tr(context), data.stats.recommendedJobs),
+          stat('recommended'.tr(context), data.stats.recommendedJobs, 'assets/icons/fluent/star.png'),
           divider,
-          stat('applications'.tr(context), data.stats.activeApplications),
+          stat('applications'.tr(context), data.stats.activeApplications, 'assets/icons/fluent/spiral_notepad.png'),
         ],
       ),
     );
@@ -414,7 +416,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
       children: [
         Row(
           children: [
-            const Icon(LucideIcons.briefcase, color: AppColors.primary, size: 20),
+            Image.asset('assets/icons/fluent/briefcase.png', width: 30, height: 30),
             const SizedBox(width: 8),
             Text(
               'recommended_for_you'.tr(context),

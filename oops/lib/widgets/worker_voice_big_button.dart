@@ -102,8 +102,8 @@ class _WorkerVoiceBigButtonState extends State<WorkerVoiceBigButton> {
               Container(
                 width: 48,
                 height: 48,
-                decoration: const BoxDecoration(
-                  color: AppColors.slate900,
+                decoration: BoxDecoration(
+                  color: speaking || loading ? AppColors.slate900 : Colors.white,
                   shape: BoxShape.circle,
                 ),
                 child: loading
@@ -112,13 +112,14 @@ class _WorkerVoiceBigButtonState extends State<WorkerVoiceBigButton> {
                         child: CircularProgressIndicator(
                             strokeWidth: 3, color: Colors.white),
                       )
-                    : Icon(
-                        speaking
-                            ? Icons.stop_rounded
-                            : Icons.volume_up_rounded,
-                        size: 28,
-                        color: Colors.white,
-                      ),
+                    : speaking
+                        ? const Icon(Icons.stop_rounded,
+                            size: 30, color: Colors.white)
+                        : Padding(
+                            padding: const EdgeInsets.all(9),
+                            child: Image.asset(
+                                'assets/icons/fluent/speaker_high_volume.png'),
+                          ),
               ),
               const SizedBox(width: 14),
               Expanded(

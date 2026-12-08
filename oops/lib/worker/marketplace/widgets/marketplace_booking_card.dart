@@ -149,7 +149,7 @@ class MarketplaceBookingCard extends StatelessWidget {
                       const SizedBox(height: 8),
                       Row(
                         children: [
-                          const Icon(LucideIcons.mapPin, size: 20, color: AppColors.primary),
+                          Image.asset('assets/icons/fluent/round_pushpin.png', width: 24, height: 24),
                           const SizedBox(width: 6),
                           Expanded(
                             child: Text(
@@ -201,7 +201,7 @@ class MarketplaceBookingCard extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: 12),
                 child: Row(
                   children: [
-                    const Icon(LucideIcons.calendar, size: 14, color: AppColors.slate500),
+                    Image.asset('assets/icons/fluent/spiral_calendar.png', width: 22, height: 22),
                     const SizedBox(width: 6),
                     Text(
                       booking.scheduledDate?.prettyDate ?? 'ASAP',

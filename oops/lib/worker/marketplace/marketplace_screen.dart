@@ -364,7 +364,7 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
             },
           ),
           IconButton(
-            icon: const Icon(LucideIcons.globe, color: AppColors.primary),
+            icon: Image.asset('assets/icons/fluent/globe_with_meridians.png', width: 30, height: 30),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),

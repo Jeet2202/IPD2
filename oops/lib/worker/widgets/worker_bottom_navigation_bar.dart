@@ -1,6 +1,5 @@
 // File: lib/worker/widgets/worker_bottom_navigation_bar.dart
 
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import '../../app/routes/app_routes.dart';
 import '../../app/theme/app_colors.dart';
@@ -33,6 +32,16 @@ class WorkerBottomNavigationBar extends StatelessWidget {
     }
   }
 
+  /// Full-colour 3D picture per tab: dimmed when idle, full and larger when selected.
+  BottomNavigationBarItem _item(BuildContext context, String asset, String labelKey) {
+    final path = 'assets/icons/fluent/$asset.png';
+    return BottomNavigationBarItem(
+      icon: Opacity(opacity: 0.55, child: Image.asset(path, width: 30, height: 30)),
+      activeIcon: Image.asset(path, width: 36, height: 36),
+      label: labelKey.tr(context),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -53,7 +62,7 @@ class WorkerBottomNavigationBar extends StatelessWidget {
         elevation: 0,
         selectedFontSize: 10,
         unselectedFontSize: 10,
-        iconSize: 26,
+        iconSize: 30,
         selectedLabelStyle: const TextStyle(
           fontWeight: FontWeight.w700,
           fontSize: 10,
@@ -64,26 +73,11 @@ class WorkerBottomNavigationBar extends StatelessWidget {
         ),
         onTap: (index) => _onTabTapped(context, index),
         items: [
-          BottomNavigationBarItem(
-            icon: const Icon(LucideIcons.layoutDashboard),
-            label: 'home'.tr(context),
-          ),
-          BottomNavigationBarItem(
-            icon: const Icon(LucideIcons.store),
-            label: 'marketplace'.tr(context),
-          ),
-          BottomNavigationBarItem(
-            icon: const Icon(LucideIcons.briefcase),
-            label: 'work'.tr(context),
-          ),
-          BottomNavigationBarItem(
-            icon: const Icon(LucideIcons.wallet),
-            label: 'earnings'.tr(context),
-          ),
-          BottomNavigationBarItem(
-            icon: const Icon(LucideIcons.user),
-            label: 'profile'.tr(context),
-          ),
+          _item(context, 'house', 'home'),
+          _item(context, 'clipboard', 'marketplace'),
+          _item(context, 'hammer_and_wrench', 'work'),
+          _item(context, 'purse', 'earnings'),
+          _item(context, 'construction_worker', 'profile'),
         ],
       ),
       ),
