@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../services/auth_service.dart';
 import '../../utils/token_storage.dart';
 import '../../widgets/ally_logo.dart';
+import '../onboarding/worker_language_screen.dart';
 
 class WorkerSplashScreen extends StatefulWidget {
   const WorkerSplashScreen({super.key});
@@ -49,8 +50,10 @@ class _WorkerSplashScreenState extends State<WorkerSplashScreen>
           TokenStorage.clear();
         }
       }
+      final chosen = await WorkerLanguageScreen.hasChosen();
       if (mounted) {
-        Navigator.pushReplacementNamed(context, '/worker/onboarding/1');
+        Navigator.pushReplacementNamed(
+            context, chosen ? '/worker/onboarding/1' : '/worker/language');
       }
     });
   }

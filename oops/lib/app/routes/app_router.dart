@@ -53,6 +53,7 @@ import '../../customer/notifications/notification_center_screen.dart';
 
 // Worker Module Imports
 import '../../worker/splash/splash_screen.dart';
+import '../../worker/onboarding/worker_language_screen.dart';
 import '../../worker/onboarding/onboarding_page1.dart';
 import '../../worker/onboarding/onboarding_page2.dart';
 import '../../worker/onboarding/onboarding_page3.dart';
@@ -202,6 +203,9 @@ class AppRouter {
 
       case '/customer/onboarding/3':
         return _build(const OnboardingPage3(), settings);
+
+      case '/worker/language':
+        return _build(const WorkerLanguageScreen(), settings);
 
       case '/worker/onboarding/1':
         return _build(const WorkerOnboardingPage1(), settings);

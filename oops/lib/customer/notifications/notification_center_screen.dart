@@ -8,6 +8,7 @@ import '../../../services/notification_service.dart';
 import '../../../utils/token_storage.dart';
 import 'notification_preferences_screen.dart';
 import '../../l10n/app_translations.dart';
+import '../../shared/loaders/list_skeleton.dart';
 import '../../widgets/app_loader.dart';
 
 class NotificationCenterScreen extends StatefulWidget {
@@ -212,7 +213,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
 
   Widget _buildBody() {
     if (_isLoading) {
-      return const AppLoader();
+      return const ListSkeleton();
     }
     if (_errorMessage != null) {
       return Center(

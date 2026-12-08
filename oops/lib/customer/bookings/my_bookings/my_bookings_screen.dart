@@ -13,6 +13,8 @@ import '../../../services/job_application_service.dart';
 import '../../../l10n/app_translations.dart';
 import '../../../widgets/language_selector_widget.dart';
 import '../../../widgets/app_loader.dart';
+import '../../../widgets/friendly_error_view.dart';
+import '../../../shared/loaders/list_skeleton.dart';
 import '../../../widgets/nearby_search_loader.dart';
 
 class MyBookingsScreen extends StatefulWidget {
@@ -444,37 +446,13 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
 
   Widget _buildTabBody(int tabIndex) {
     if (_isLoading) {
-      return const AppLoader();
+      return const ListSkeleton();
     }
 
     if (_errorMessage != null) {
-      return Center(
-        child: Padding(
-          padding: EdgeInsets.all(32.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(LucideIcons.cloudOff, size: 56, color: AppColors.slate400),
-              SizedBox(height: 16),
-              Text(
-                _errorMessage!,
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 14),
-              ),
-              SizedBox(height: 20),
-              ElevatedButton.icon(
-                onPressed: _fetchBookings,
-                icon: Icon(LucideIcons.refreshCw),
-                label: Text('retry'.tr(context)),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                ),
-              ),
-            ],
-          ),
-        ),
+      return FriendlyErrorView(
+        onRetry: _fetchBookings,
+        messageKey: 'failed_to_load_bookings',
       );
     }
 
@@ -779,7 +757,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                         if ((b.status.toLowerCase() == 'pending' || b.status.toLowerCase() == 'requested') && b.workerId == null)
                           Padding(
                             padding: const EdgeInsets.only(right: 8.0),
-                            child: OutlinedButton.icon(
+                            child: TextButton(
                               onPressed: () async {
                                 final result = await Navigator.pushNamed(
                                   context,
@@ -790,13 +768,8 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                                   _fetchBookings();
                                 }
                               },
-                              icon: const Icon(LucideIcons.trash2, size: 16, color: AppColors.error),
-                              label: Text('cancel'.tr(context), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.error)),
-                              style: OutlinedButton.styleFrom(
-                                side: const BorderSide(color: AppColors.red300),
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-                              ),
+                              child: Text('cancel'.tr(context), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.slate500)),
+                              style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8)),
                             ),
                           ),
                         ElevatedButton(
