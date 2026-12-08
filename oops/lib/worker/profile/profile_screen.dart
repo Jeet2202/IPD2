@@ -1,5 +1,6 @@
 // File: lib/worker/profile/profile_screen.dart
 
+import '../../shared/utils/category_helper.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -311,7 +312,6 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
   Widget _buildHeroCard() {
     final data = _profileData!;
     final fullName = (data['full_name'] as String?) ?? 'Partner';
-    final email = (data['email'] as String?) ?? '';
     final phone = (data['phone'] as String?) ?? '';
     final photoUrl = data['profile_photo_url'] as String?;
     final expYears = (data['experience_years'] as num?)?.toDouble() ?? 0.0;
@@ -319,26 +319,26 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
     final rating = (data['rating'] as num?)?.toDouble() ?? 0.0;
 
     return Container(
-      padding: const EdgeInsets.all(20),
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
       decoration: BoxDecoration(
-        color: AppColors.primary,
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.black10,
-            blurRadius: 20,
-            offset: const Offset(0, 8),
-          ),
-        ],
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         children: [
           Row(
             children: [
               CircleAvatar(
-                radius: 36,                backgroundImage: (photoUrl != null && photoUrl.isNotEmpty) ? NetworkImage(photoUrl) : null,
+                radius: 42,
+                backgroundColor: AppColors.slate100,
+                backgroundImage: (photoUrl != null && photoUrl.isNotEmpty) ? NetworkImage(photoUrl) : null,
                 child: (photoUrl == null || photoUrl.isEmpty)
-                    ? const Icon(LucideIcons.user, size: 42, color: AppColors.primary)
+                    ? Padding(
+                        padding: const EdgeInsets.all(8),
+                        child: Image.asset('assets/icons/fluent/construction_worker.png'),
+                      )
                     : null,
               ),
               const SizedBox(width: 16),
@@ -351,36 +351,45 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
                         Flexible(
                           child: Text(
                             fullName,
+                            maxLines: 2,
                             style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 18,
-                              fontWeight: FontWeight.w700,
+                              color: AppColors.slate900,
+                              fontSize: 22,
+                              height: 1.15,
+                              fontWeight: FontWeight.w800,
                             ),
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
                         const SizedBox(width: 6),
-                        const Icon(LucideIcons.badgeCheck, color: Colors.white, size: 18),
+                        const Icon(LucideIcons.badgeCheck, color: AppColors.successDark, size: 22),
                       ],
                     ),
-                    const SizedBox(height: 4),
-                    Text(phone, style: const TextStyle(color: Colors.white70, fontSize: 13, fontWeight: FontWeight.w600)),
-                    const SizedBox(height: 2),
-                    Text(email, style: const TextStyle(color: Colors.white70, fontSize: 12), overflow: TextOverflow.ellipsis),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        const Icon(LucideIcons.phone, size: 16, color: AppColors.slate500),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(phone,
+                              style: const TextStyle(color: AppColors.slate600, fontSize: 15, fontWeight: FontWeight.w600),
+                              overflow: TextOverflow.ellipsis),
+                        ),
+                      ],
+                    ),
                   ],
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 20),
-          const Divider(color: Colors.white24, height: 1),
+          const SizedBox(height: 18),
+          const Divider(color: AppColors.slate200, height: 1),
           const SizedBox(height: 16),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _WorkerHeroStat(title: 'rating'.tr(context), value: rating > 0 ? rating.toStringAsFixed(1) : 'New', icon: Icons.star_rounded),
-              _WorkerHeroStat(title: 'experience'.tr(context), value: '${expYears.toStringAsFixed(expYears.truncateToDouble() == expYears ? 0 : 1)} yrs', icon: LucideIcons.briefcase),
-              _WorkerHeroStat(title: 'hourly_rate'.tr(context), value: hourlyRate != null && hourlyRate > 0 ? '₹${hourlyRate.toInt()}/hr' : 'flexible_rate'.tr(context), icon: LucideIcons.banknote),
+              _WorkerHeroStat(title: 'rating'.tr(context), value: rating > 0 ? rating.toStringAsFixed(1) : 'New', asset: 'assets/icons/fluent/star.png'),
+              _WorkerHeroStat(title: 'experience'.tr(context), value: '${expYears.toStringAsFixed(expYears.truncateToDouble() == expYears ? 0 : 1)} yrs', asset: 'assets/icons/fluent/briefcase.png'),
+              _WorkerHeroStat(title: 'hourly_rate'.tr(context), value: hourlyRate != null && hourlyRate > 0 ? '₹${hourlyRate.toInt()}/hr' : 'flexible_rate'.tr(context), asset: 'assets/icons/fluent/purse.png'),
             ],
           ),
         ],
@@ -490,26 +499,27 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
     final color = _getAvailabilityColor(availability);
     final label = _getAvailabilityLabel(availability);
 
+    final isOn = availability == 'available';
     return Container(
+      width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.08),
+        color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withValues(alpha: 0.3)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Row(
         children: [
-          Container(
-            width: 12,
-            height: 12,
-            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          Image.asset(isOn ? 'assets/icons/fluent/check_mark_button.png' : 'assets/icons/fluent/cross_mark.png', width: 36, height: 36),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(label, maxLines: 2, overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: color)),
           ),
-          const SizedBox(width: 10),
-          Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: color)),
-          const Spacer(),
-          Icon(LucideIcons.navigation, size: 14, color: color),
+          const Icon(LucideIcons.navigation, size: 18, color: AppColors.slate500),
           const SizedBox(width: 4),
-          Text('${radius.toInt()} ${'km_radius'.tr(context)}', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: color)),
+          Text('${radius.toInt()} ${'km_radius'.tr(context)}',
+              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate600)),
         ],
       ),
     );
@@ -520,16 +530,17 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
     final rawSkills = data['skills'] as List?;
     final rawSkillsList = rawSkills?.map((s) => s.toString().toLowerCase()).toList() ?? [];
 
-    final displaySkills = <String>[];
+    // (slug for the 3D picture, label)
+    final displaySkills = <(String, String)>[];
     bool hasAcOrAppliance = false;
     for (final s in rawSkillsList) {
       if (s == 'ac-repair' || s == 'appliance-repair') {
         if (!hasAcOrAppliance) {
           hasAcOrAppliance = true;
-          displaySkills.add('AC & Appliance Repair');
+          displaySkills.add(('ac-repair', 'AC & Appliance Repair'));
         }
       } else {
-        displaySkills.add(AppTranslations.getLocalizedName(context, s));
+        displaySkills.add((s, AppTranslations.getLocalizedName(context, s)));
       }
     }
 
@@ -537,6 +548,7 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
     final langs = rawLangs?.map((l) => l.toString().toUpperCase()).toList() ?? [];
 
     return Container(
+      width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -550,13 +562,33 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
           const SizedBox(height: 12),
           displaySkills.isNotEmpty
               ? Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: displaySkills.map((label) => Chip(
-                    label: Text(label, style: const TextStyle(fontSize: 12, color: AppColors.primaryDeep)),
-                    backgroundColor: AppColors.primarySurface,
-                    side: const BorderSide(color: AppColors.primaryBorder),
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                  spacing: 12,
+                  runSpacing: 14,
+                  children: displaySkills.map((sk) => SizedBox(
+                    width: 92,
+                    child: Column(
+                      children: [
+                        Container(
+                          width: 76,
+                          height: 76,
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: AppColors.slate100,
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                          child: Image.asset(
+                            CategoryHelper.getCategory3dAsset(sk.$1) ?? 'assets/icons/fluent/toolbox.png',
+                            fit: BoxFit.contain,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(sk.$2,
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 13, height: 1.2, fontWeight: FontWeight.w700, color: AppColors.slate900)),
+                      ],
+                    ),
                   )).toList(),
                 )
               : Text('no_skills_added'.tr(context), style: const TextStyle(fontSize: 12, color: AppColors.slate400)),
@@ -782,25 +814,28 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
 class _WorkerHeroStat extends StatelessWidget {
   final String title;
   final String value;
-  final IconData icon;
+  final String asset;
 
-  const _WorkerHeroStat({required this.title, required this.value, required this.icon});
+  const _WorkerHeroStat({required this.title, required this.value, required this.asset});
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 14, color: Colors.white70),
-            const SizedBox(width: 4),
-            Text(value, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white)),
-          ],
-        ),
-        const SizedBox(height: 2),
-        Text(title, style: const TextStyle(fontSize: 11, color: Colors.white70)),
-      ],
+    return Expanded(
+      child: Column(
+        children: [
+          Image.asset(asset, width: 40, height: 40),
+          const SizedBox(height: 6),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(value, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.slate900)),
+          ),
+          const SizedBox(height: 2),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.slate500)),
+          ),
+        ],
+      ),
     );
   }
 }
