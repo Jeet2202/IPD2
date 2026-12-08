@@ -3,6 +3,7 @@
 // Worker Work Module — displays all bookings assigned to the worker,
 // segmented by lifecycle status, with lifecycle action capabilities.
 
+import '../../widgets/friendly_error_view.dart';
 import '../../shared/utils/category_helper.dart';
 import '../../widgets/network_image_x.dart';
 import '../../utils/extensions.dart';
@@ -136,35 +137,7 @@ class _WorkerWorkScreenState extends State<WorkerWorkScreen>
       body: _isLoading
           ? const AppLoader()
           : _error != null
-              ? Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(LucideIcons.cloudOff, size: 48, color: AppColors.error),
-                      const SizedBox(height: 12),
-                      Text(
-                        _error!,
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 6),
-                      const Text(
-                        'Pull to refresh or try again.',
-                        style: TextStyle(fontSize: 12),
-                      ),
-                      const SizedBox(height: 16),
-                      ElevatedButton.icon(
-                        onPressed: _loadBookings,
-                        icon: const Icon(LucideIcons.refreshCw),
-                        label: const Text('Retry'),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primary,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                        ),
-                      ),
-                    ],
-                  ),
-                )
+              ? FriendlyErrorView(onRetry: _loadBookings)
               : RefreshIndicator(
                   color: AppColors.primary,
                   onRefresh: _loadBookings,

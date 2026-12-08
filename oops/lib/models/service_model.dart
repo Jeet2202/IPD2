@@ -14,8 +14,9 @@ class ServiceModel {
   final String durationDisplay;
   final int estimatedDurationMinutes;
   final String unit;
-  final double rating;
-  final int reviewCount;
+  /// Null when the backend sends no rating (no invented default).
+  final double? rating;
+  final int? reviewCount;
   final bool isFeatured;
   final bool isActive;
   final List<String> whatsIncluded;
@@ -35,8 +36,8 @@ class ServiceModel {
     this.durationDisplay = '',
     this.estimatedDurationMinutes = 0,
     this.unit = 'per service',
-    this.rating = 4.8,
-    this.reviewCount = 120,
+    this.rating,
+    this.reviewCount,
     this.isFeatured = false,
     this.isActive = true,
     this.whatsIncluded = const [],
@@ -77,8 +78,8 @@ class ServiceModel {
       durationDisplay: json['duration_display'] as String? ?? (durationMin > 0 ? '$durationMin min' : ''),
       estimatedDurationMinutes: durationMin,
       unit: json['unit'] as String? ?? 'per service',
-      rating: (json['rating'] as num?)?.toDouble() ?? 4.8,
-      reviewCount: json['review_count'] as int? ?? json['reviewCount'] as int? ?? 120,
+      rating: (json['rating'] as num?)?.toDouble(),
+      reviewCount: json['review_count'] as int? ?? json['reviewCount'] as int?,
       isFeatured: json['is_featured'] as bool? ?? false,
       isActive: json['is_active'] as bool? ?? json['isActive'] as bool? ?? true,
       whatsIncluded: incList,

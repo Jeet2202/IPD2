@@ -69,7 +69,6 @@ import '../../worker/profile/bank_details/bank_details_screen.dart';
 import '../../worker/verification/kyc_verification/kyc_verification_screen.dart';
 import '../../worker/verification/verification_status/verification_status_screen.dart';
 import '../../worker/verification/under_review/under_review_screen.dart';
-import '../../worker/dashboard/dashboard_screen.dart' hide WorkerDashboardScreen;
 import '../../worker/dashboard/worker_dashboard_screen.dart';
 import '../../worker/marketplace/marketplace_screen.dart';
 import '../../worker/work/worker_work_screen.dart';

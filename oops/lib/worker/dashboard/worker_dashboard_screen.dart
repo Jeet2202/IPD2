@@ -185,12 +185,6 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                       color: AppColors.slate900,
                     ),
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    _errorMessage!,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 12, color: AppColors.slate500),
-                  ),
                   const SizedBox(height: 20),
                   ElevatedButton.icon(
                     onPressed: _loadDashboardData,

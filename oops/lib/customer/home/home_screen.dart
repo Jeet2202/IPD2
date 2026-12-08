@@ -1010,7 +1010,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             size: 14, color: AppColors.textPrimary),
                         const SizedBox(width: 2),
                         Text(
-                          service.rating.toStringAsFixed(1),
+                          service.rating!.toStringAsFixed(1),
                           style: const TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w600,

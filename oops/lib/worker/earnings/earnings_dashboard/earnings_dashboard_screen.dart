@@ -14,6 +14,7 @@ import '../../../services/booking_service.dart';
 import '../../../shared/utils/category_helper.dart';
 import '../../../utils/extensions.dart';
 import '../../../widgets/app_loader.dart';
+import '../../../widgets/friendly_error_view.dart';
 import '../../../widgets/language_selector_widget.dart';
 import '../../../widgets/network_image_x.dart';
 import '../../widgets/worker_bottom_navigation_bar.dart';
@@ -134,29 +135,7 @@ class _WorkerEarningsDashboardScreenState
     );
   }
 
-  Widget _buildError() => Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Image.asset('${_icons}cross_mark.png', width: 64, height: 64),
-              const SizedBox(height: 14),
-              Text('failed_to_load_dashboard'.tr(context),
-                  maxLines: 3,
-                  textAlign: TextAlign.center,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.slate600)),
-              const SizedBox(height: 16),
-              ElevatedButton.icon(
-                onPressed: _load,
-                icon: const Icon(LucideIcons.refreshCw),
-                label: Text('retry'.tr(context)),
-              ),
-            ],
-          ),
-        ),
-      );
+  Widget _buildError() => FriendlyErrorView(onRetry: _load);
 
   Widget _buildEmpty() => ListView(
         physics: const AlwaysScrollableScrollPhysics(),

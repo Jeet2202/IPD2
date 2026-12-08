@@ -313,13 +313,16 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                       // Rating & Reviews Stats Row
                       Row(
                         children: [
-                          Icon(Icons.star_rounded, size: 18, color: AppColors.starRating),
-                          SizedBox(width: 4),
-                          Text('${service.rating}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
-                          Text(' (${service.reviewCount} reviews)', style: TextStyle(fontSize: 12)),
-                          SizedBox(width: 16),
-                          Container(width: 4, height: 4, decoration: BoxDecoration(color: AppColors.slate300, shape: BoxShape.circle)),
-                          SizedBox(width: 16),
+                          if (service.hasRealRating) ...[
+                            Icon(Icons.star_rounded, size: 18, color: AppColors.starRating),
+                            SizedBox(width: 4),
+                            Text(service.rating!.toStringAsFixed(1), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+                            if ((service.reviewCount ?? 0) > 0)
+                              Text(' (${service.reviewCount} reviews)', style: TextStyle(fontSize: 12)),
+                            SizedBox(width: 16),
+                            Container(width: 4, height: 4, decoration: BoxDecoration(color: AppColors.slate300, shape: BoxShape.circle)),
+                            SizedBox(width: 16),
+                          ],
                           Text('verified_pros'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.success)),
                         ],
                       ),
