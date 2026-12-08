@@ -631,15 +631,22 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w700,
-              letterSpacing: -0.5,
-              color: AppColors.textPrimary,
+          // Expanded so a long title wraps instead of overflowing into
+          // "View all" on narrow screens (360 dp) or long Hindi/Marathi text.
+          Expanded(
+            child: Text(
+              title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w700,
+                letterSpacing: -0.5,
+                color: AppColors.textPrimary,
+              ),
             ),
           ),
+          if (onViewAll != null) const SizedBox(width: 12),
           if (onViewAll != null)
             GestureDetector(
               onTap: onViewAll,
