@@ -1,3 +1,4 @@
+import '../../shared/utils/price_text.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../app/theme/app_colors.dart';
 import '../../shared/navigation/bottom_nav_bar.dart';
@@ -1032,9 +1033,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   const SizedBox(height: 5),
                   Text(
-                    service.priceRangeDisplay.isNotEmpty
-                        ? service.priceRangeDisplay
-                        : '₹${service.basePrice.toStringAsFixed(0)}',
+                    PriceText.clean(
+                      context,
+                      service.priceRangeDisplay.isNotEmpty
+                          ? service.priceRangeDisplay
+                          : '₹${service.basePrice.toStringAsFixed(0)}',
+                    ),
                     style: const TextStyle(
                       fontSize: 13.5,
                       fontWeight: FontWeight.w700,

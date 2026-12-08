@@ -1,5 +1,7 @@
 // File: lib/worker/profile/profile_screen.dart
 
+import '../../utils/localized_labels.dart';
+import '../../services/language_service.dart';
 import '../../shared/utils/category_helper.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../app/theme/app_colors.dart';
@@ -387,8 +389,8 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
           const SizedBox(height: 16),
           Row(
             children: [
-              _WorkerHeroStat(title: 'rating'.tr(context), value: rating > 0 ? rating.toStringAsFixed(1) : 'New', asset: 'assets/icons/fluent/star.png'),
-              _WorkerHeroStat(title: 'experience'.tr(context), value: '${expYears.toStringAsFixed(expYears.truncateToDouble() == expYears ? 0 : 1)} yrs', asset: 'assets/icons/fluent/briefcase.png'),
+              _WorkerHeroStat(title: 'rating'.tr(context), value: rating > 0 ? rating.toStringAsFixed(1) : LocalizedLabels.newRating(LanguageService.instance.currentLanguageCode), asset: 'assets/icons/fluent/star.png'),
+              _WorkerHeroStat(title: 'experience'.tr(context), value: LocalizedLabels.years(expYears.toStringAsFixed(expYears.truncateToDouble() == expYears ? 0 : 1), LanguageService.instance.currentLanguageCode), asset: 'assets/icons/fluent/briefcase.png'),
               _WorkerHeroStat(title: 'hourly_rate'.tr(context), value: hourlyRate != null && hourlyRate > 0 ? '₹${hourlyRate.toInt()}/hr' : 'flexible_rate'.tr(context), asset: 'assets/icons/fluent/purse.png'),
             ],
           ),

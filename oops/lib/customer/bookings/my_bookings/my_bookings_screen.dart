@@ -713,11 +713,16 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                         children: [
                           Icon(LucideIcons.users, size: 15, color: AppColors.primary),
                           SizedBox(width: 8),
-                          Text(
-                            '${b.applicantCount} worker${b.applicantCount == 1 ? '' : 's'} have applied — View Applicants',
-                            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primaryDark),
+                          Expanded(
+                            child: Text(
+                              b.applicantCount == 1
+                                  ? 'bk_applied_one'.tr(context)
+                                  : 'bk_applied_many'.tr(context).replaceAll('{n}', '${b.applicantCount}'),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primaryDark),
+                            ),
                           ),
-                          Spacer(),
                           Icon(LucideIcons.chevronRight, size: 12, color: AppColors.primary),
                         ],
                       ),
@@ -750,16 +755,26 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    (b.estimatedPrice ?? 0) > 0
-                        ? Text(
-                            '₹${b.estimatedPrice!.toStringAsFixed(0)}',
-                            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.primary),
-                          )
-                        : Text(
-                            'quote_pending'.tr(context),
-                            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textSecondary),
-                          ),
+                    // Expanded so the price/label shrinks instead of pushing the
+                    // buttons off the right edge on 360-411 dp phones.
+                    Expanded(
+                      child: (b.estimatedPrice ?? 0) > 0
+                          ? Text(
+                              '₹${b.estimatedPrice!.toStringAsFixed(0)}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.primary),
+                            )
+                          : Text(
+                              'quote_pending'.tr(context),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textSecondary),
+                            ),
+                    ),
+                    const SizedBox(width: 8),
                     Row(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
                         if ((b.status.toLowerCase() == 'pending' || b.status.toLowerCase() == 'requested') && b.workerId == null)
                           Padding(
@@ -776,11 +791,11 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                                 }
                               },
                               icon: const Icon(LucideIcons.trash2, size: 16, color: AppColors.error),
-                              label: const Text('Cancel', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.error)),
+                              label: Text('cancel'.tr(context), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.error)),
                               style: OutlinedButton.styleFrom(
                                 side: const BorderSide(color: AppColors.red300),
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                               ),
                             ),
                           ),
@@ -796,10 +811,11 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                             backgroundColor: b.isWorkCompleted ? AppColors.teal600 : AppColors.primarySurface,
                             foregroundColor: b.isWorkCompleted ? Colors.white : AppColors.primary,
                             elevation: 0,
+                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           ),
                           child: Text(
-                            b.isWorkCompleted ? 'Confirm Work' : 'View Details',
+                            b.isWorkCompleted ? 'Confirm Work' : 'view_details'.tr(context),
                             style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                           ),
                         ),

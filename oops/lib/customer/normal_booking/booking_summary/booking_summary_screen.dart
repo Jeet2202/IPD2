@@ -1,5 +1,6 @@
 // File: lib/customer/normal_booking/booking_summary/booking_summary_screen.dart
 
+import '../../../shared/utils/price_text.dart';
 import '../../../utils/extensions.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
@@ -198,7 +199,7 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
 
     final displayTitle = service?.name ?? _customTitle ?? 'Inspection Visit (${_categorySlug ?? "General"})';
     final priceDisplay = service != null
-        ? (service.priceRangeDisplay.isNotEmpty ? service.priceRangeDisplay : '₹${service.basePrice.toStringAsFixed(0)}')
+        ? PriceText.clean(context, service.priceRangeDisplay.isNotEmpty ? service.priceRangeDisplay : '₹${service.basePrice.toStringAsFixed(0)}')
         : (_customBudget != null ? '₹${_customBudget!.toStringAsFixed(0)} (Estimated)' : 'Free Visit / Quote Pending');
 
     return Scaffold(

@@ -1,5 +1,6 @@
 // File: lib/customer/normal_booking/booking_details/booking_details_screen.dart
 
+import '../../../shared/utils/price_text.dart';
 import '../../../utils/extensions.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
@@ -428,7 +429,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                           ),
                         ),
                         Text(
-                          service.priceRangeDisplay.isNotEmpty ? service.priceRangeDisplay : '₹${service.basePrice.toStringAsFixed(0)}',
+                          PriceText.clean(context, service.priceRangeDisplay.isNotEmpty ? service.priceRangeDisplay : '₹${service.basePrice.toStringAsFixed(0)}'),
                           style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.primary),
                         ),
                       ],

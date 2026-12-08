@@ -4,6 +4,8 @@
 // customer has confirmed). Nothing here is sample data: totals, the 7-day bars
 // and the recent-jobs list all come from the same bookings the Work screen uses.
 
+import '../../../utils/localized_labels.dart';
+import '../../../services/language_service.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -412,7 +414,8 @@ class _WorkerEarningsDashboardScreenState
     );
   }
 
-  static String _weekday(int d) => const ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][d - 1];
+  static String _weekday(int d) =>
+      LocalizedLabels.weekdayShort(d, LanguageService.instance.currentLanguageCode);
 }
 
 class _Earned {

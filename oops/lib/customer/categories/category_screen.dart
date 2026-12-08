@@ -1,5 +1,6 @@
 // File: lib/customer/categories/category_screen.dart
 
+import '../../shared/utils/price_text.dart';
 import '../../shared/utils/service_rating.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../app/theme/app_colors.dart';
@@ -387,7 +388,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
   }
 
   Widget _buildServiceRowCard(ServiceModel service) {
-    final priceDisplay = service.priceRangeDisplay.isNotEmpty ? service.priceRangeDisplay : '₹${service.basePrice.toStringAsFixed(0)}';
+    final priceDisplay = PriceText.clean(context, service.priceRangeDisplay.isNotEmpty ? service.priceRangeDisplay : '₹${service.basePrice.toStringAsFixed(0)}');
     final durationDisplay = service.durationDisplay.isNotEmpty ? service.durationDisplay : '${service.estimatedDurationMinutes} min';
 
     return ServiceCard(

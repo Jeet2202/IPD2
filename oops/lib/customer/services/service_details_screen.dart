@@ -1,5 +1,6 @@
 // File: lib/customer/services/service_details_screen.dart
 
+import '../../shared/utils/price_text.dart';
 import '../../shared/utils/service_rating.dart';
 import '../../utils/extensions.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -192,7 +193,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
     }
 
     final service = _service!;
-    final priceDisplay = service.priceRangeDisplay.isNotEmpty ? service.priceRangeDisplay : '₹${service.basePrice.toStringAsFixed(0)}';
+    final priceDisplay = PriceText.clean(context, service.priceRangeDisplay.isNotEmpty ? service.priceRangeDisplay : '₹${service.basePrice.toStringAsFixed(0)}');
     final durationDisplay = service.durationDisplay.isNotEmpty ? service.durationDisplay : '${service.estimatedDurationMinutes} min';
 
     return Scaffold(      body: Stack(
@@ -471,7 +472,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                               child: ServiceCard(
                                 title: relSrv.name,
                                 category: relSrv.categorySlug.replaceAll('-', ' '),
-                                price: relSrv.priceRangeDisplay,
+                                price: PriceText.clean(context, relSrv.priceRangeDisplay),
                                 imageUrl: relSrv.resolvedImage,
                                 duration: relSrv.durationDisplay,
                                 shortDescription: relSrv.shortDescription,

@@ -1,3 +1,4 @@
+import '../../shared/utils/price_text.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -440,7 +441,7 @@ class _SearchScreenState extends State<SearchScreen> {
         final title = srv['title'] as String? ?? srv['name'] as String? ?? 'Service';
         final catSlug = srv['category_slug'] as String? ?? 'General';
         final srvSlug = srv['slug'] as String? ?? '';
-        final priceDisplay = srv['price_range_display'] as String? ?? '₹${srv['base_price']}';
+        final priceDisplay = PriceText.clean(context, srv['price_range_display'] as String? ?? '₹${srv['base_price']}');
         final durationDisplay = srv['duration_display'] as String?;
         final rawImg = srv['service_image_url'] as String? ?? srv['service_image'] as String?;
         final imageUrl = (rawImg != null && rawImg.isNotEmpty)

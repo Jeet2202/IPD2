@@ -378,15 +378,22 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Text(
-                                          ticket != null ? '#${ticket.ticketId}' : 'Raise a Complaint / Ticket',
-                                          style: TextStyle(
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w800,
-                                            color: AppColors.slate900,
+                                        // Flexible so a long ticket id shrinks instead of
+                                        // pushing the status chip off the card.
+                                        Flexible(
+                                          child: Text(
+                                            ticket != null ? '#${ticket.ticketId}' : 'Raise a Complaint / Ticket',
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: TextStyle(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w800,
+                                              color: AppColors.slate900,
+                                            ),
                                           ),
                                         ),
-                                        if (ticket != null)
+                                        if (ticket != null) ...[
+                                          const SizedBox(width: 8),
                                           Container(
                                             padding: EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                                             decoration: BoxDecoration(
@@ -395,6 +402,7 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                                             ),
                                             child: Text(
                                               ticket.status.humanized,
+                                              maxLines: 1,
                                               style: TextStyle(
                                                 fontSize: 10,
                                                 fontWeight: FontWeight.w700,
@@ -402,6 +410,7 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                                               ),
                                             ),
                                           ),
+                                        ],
                                       ],
                                     ),
                                     SizedBox(height: 4),

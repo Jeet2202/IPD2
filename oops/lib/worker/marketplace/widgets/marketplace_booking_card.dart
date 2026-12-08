@@ -1,5 +1,6 @@
 // File: lib/worker/marketplace/widgets/marketplace_booking_card.dart
 
+import '../../../shared/utils/price_text.dart';
 import '../../../utils/extensions.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../app/theme/app_colors.dart';
@@ -295,26 +296,36 @@ class MarketplaceBookingCard extends StatelessWidget {
                         .withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(14),
                   ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        LucideIcons.indianRupee,
-                        size: 22,
-                        color: isInspection ? AppColors.violet600 : AppColors.successDark,
-                      ),
-                      const SizedBox(width: 2),
-                      Text(
-                        formattedPrice.replaceAll('₹', '').trim(),
-                        style: TextStyle(
-                          fontSize: 26,
-                          height: 1.0,
-                          fontWeight: FontWeight.w800,
-                          color: isInspection ? AppColors.violet600 : AppColors.successDark,
+                  child: PriceText.isZeroPrice(formattedPrice)
+                      // No price yet (quote still to be given): say so instead of "₹ 0".
+                      ? Text(
+                          'quote_pending'.tr(context),
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w800,
+                            color: isInspection ? AppColors.violet600 : AppColors.successDark,
+                          ),
+                        )
+                      : Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              LucideIcons.indianRupee,
+                              size: 22,
+                              color: isInspection ? AppColors.violet600 : AppColors.successDark,
+                            ),
+                            const SizedBox(width: 2),
+                            Text(
+                              formattedPrice.replaceAll('₹', '').trim(),
+                              style: TextStyle(
+                                fontSize: 26,
+                                height: 1.0,
+                                fontWeight: FontWeight.w800,
+                                color: isInspection ? AppColors.violet600 : AppColors.successDark,
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                    ],
-                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
