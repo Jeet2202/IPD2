@@ -10,7 +10,7 @@ import '../../services/worker_dashboard_service.dart';
 import '../../widgets/notification_bell.dart';
 import '../../l10n/app_translations.dart';
 import '../../widgets/language_selector_widget.dart';
-import '../../widgets/worker_voice_summary_button.dart';
+import '../../widgets/worker_voice_big_button.dart';
 import '../applications/worker_applications_screen.dart';
 import '../marketplace/widgets/marketplace_booking_card.dart';
 import '../marketplace/widgets/marketplace_booking_detail_modal.dart';
@@ -139,26 +139,10 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
           ],
         ),
         actions: [
-          WorkerVoiceSummaryButton(
-            screenName: 'dashboard',
-            getScreenData: () => {
-              'worker_name': _dashboardData?.workerName ?? '',
-              'availability': _dashboardData?.availability ?? 'unknown',
-              'available_jobs': _dashboardData?.stats.availableJobs ?? 0,
-              'active_applications': _dashboardData?.stats.activeApplications ?? 0,
-              'recommended_jobs': _dashboardData?.stats.recommendedJobs ?? 0,
-              'profile_completed': _dashboardData?.profileCompleted ?? false,
-            },
-          ),
           IconButton(
-            icon: const Icon(LucideIcons.globe, color: AppColors.primary),
+            icon: const Icon(LucideIcons.globe, color: AppColors.primary, size: 28),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
-          ),
-          IconButton(
-            icon: const Icon(LucideIcons.refreshCw, color: AppColors.slate500),
-            onPressed: _loadDashboardData,
-            tooltip: 'Refresh Dashboard',
           ),
           const NotificationBell(),
           const SizedBox(width: 4),
@@ -240,7 +224,22 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
           // Header Welcome Banner
           _buildHeaderWelcome(data),
 
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
+
+          // Listen card: audio summary for workers who prefer not to read
+          WorkerVoiceBigButton(
+            screenName: 'dashboard',
+            getScreenData: () => {
+              'worker_name': _dashboardData?.workerName ?? '',
+              'availability': _dashboardData?.availability ?? 'unknown',
+              'available_jobs': _dashboardData?.stats.availableJobs ?? 0,
+              'active_applications': _dashboardData?.stats.activeApplications ?? 0,
+              'recommended_jobs': _dashboardData?.stats.recommendedJobs ?? 0,
+              'profile_completed': _dashboardData?.profileCompleted ?? false,
+            },
+          ),
+
+          const SizedBox(height: 16),
 
           // Section 1: Availability Card
           _buildAvailabilityCard(data),
@@ -272,27 +271,17 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
   }
 
   Widget _buildHeaderWelcome(WorkerDashboardData data) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          '${'hello_worker'.tr(context)}, ${data.workerName}',
-          style: const TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.w800,
-            color: AppColors.slate900,
-            letterSpacing: -0.4,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          'discover_jobs_subtitle'.tr(context),
-          style: const TextStyle(
-            fontSize: 13,
-            color: AppColors.slate500,
-          ),
-        ),
-      ],
+    return Text(
+      '${'hello_worker'.tr(context)}, ${data.workerName}',
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      style: const TextStyle(
+        fontSize: 26,
+        height: 1.15,
+        fontWeight: FontWeight.w800,
+        color: AppColors.slate900,
+        letterSpacing: -0.4,
+      ),
     );
   }
 
@@ -302,24 +291,18 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: isAvailable ? AppColors.primarySurface : const Color(0xFFFFF1F2),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: isAvailable ? AppColors.primaryBorder : const Color(0xFFFECDD3),
-        ),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Row(
         children: [
           Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-            ),
+            padding: const EdgeInsets.all(4),
             child: Icon(
               isAvailable ? Icons.sensors_rounded : Icons.sensors_off_rounded,
-              color: isAvailable ? AppColors.primary : const Color(0xFFE11D48),
-              size: 26,
+              color: isAvailable ? AppColors.successDark : const Color(0xFFE11D48),
+              size: 32,
             ),
           ),
           const SizedBox(width: 14),
@@ -329,13 +312,17 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
               children: [
                 Row(
                   children: [
-                    Text(
+                    Expanded(
+                      child: Text(
                       isAvailable ? 'available_for_jobs'.tr(context) : 'offline_unavailable'.tr(context),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 15,
+                        fontSize: 19,
                         fontWeight: FontWeight.w800,
-                        color: isAvailable ? AppColors.primaryDeep : const Color(0xFF9F1239),
+                        color: isAvailable ? AppColors.successDark : const Color(0xFF9F1239),
                       ),
+                    ),
                     ),
                   ],
                 ),
@@ -353,6 +340,8 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
           ),
           Switch(
             value: isAvailable,
+            activeThumbColor: Colors.white,
+            activeTrackColor: AppColors.successDark,
             onChanged: _isTogglingAvailability ? null : _handleAvailabilityToggle,
           ),
         ],
@@ -361,76 +350,57 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
   }
 
   Widget _buildStatisticsSection(WorkerDashboardData data) {
-    return Row(
-      children: [
-        Expanded(
-          child: _buildStatCard(
-            title: 'available_jobs'.tr(context),
-            value: data.stats.availableJobs.toString(),
-            icon: LucideIcons.briefcase,
-            color: AppColors.primary,
-          ),
+    // Plain numbers with thin dividers instead of three boxed cards.
+    Widget stat(String title, int value) {
+      final words = title.split(' ').where((w) => w.isNotEmpty).toList();
+      return Expanded(
+        child: Column(
+          children: [
+            Text(
+              '$value',
+              style: const TextStyle(
+                fontSize: 34,
+                height: 1.0,
+                fontWeight: FontWeight.w800,
+                color: AppColors.slate900,
+              ),
+            ),
+            const SizedBox(height: 6),
+            for (final w in words)
+              SizedBox(
+                width: double.infinity,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    w,
+                    maxLines: 1,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      height: 1.25,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ),
+              ),
+          ],
         ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: _buildStatCard(
-            title: 'recommended'.tr(context),
-            value: data.stats.recommendedJobs.toString(),
-            icon: Icons.star_rounded,
-            color: AppColors.warningDark,
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: _buildStatCard(
-            title: 'applications'.tr(context),
-            value: data.stats.activeApplications.toString(),
-            icon: LucideIcons.clipboardList,
-            color: AppColors.successDark,
-          ),
-        ),
-      ],
-    );
-  }
+      );
+    }
 
-  Widget _buildStatCard({
-    required String title,
-    required String value,
-    required IconData icon,
-    required Color color,
-  }) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.slate200),
-      ),
-      child: Column(
+    const divider = SizedBox(
+      height: 56,
+      child: VerticalDivider(width: 1, color: AppColors.slate200),
+    );
+    return IntrinsicHeight(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: color, size: 20),
-          const SizedBox(height: 10),
-          Text(
-            value,
-            style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w800,
-              color: AppColors.slate900,
-            ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 12,
-              height: 1.25,
-              fontWeight: FontWeight.w500,
-              color: AppColors.textSecondary,
-            ),
-            maxLines: 2,
-            overflow: TextOverflow.visible,
-          ),
+          stat('available_jobs'.tr(context), data.stats.availableJobs),
+          divider,
+          stat('recommended'.tr(context), data.stats.recommendedJobs),
+          divider,
+          stat('applications'.tr(context), data.stats.activeApplications),
         ],
       ),
     );

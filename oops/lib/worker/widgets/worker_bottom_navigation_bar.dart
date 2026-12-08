@@ -40,23 +40,27 @@ class WorkerBottomNavigationBar extends StatelessWidget {
         color: AppColors.surface,
         border: Border(top: BorderSide(color: AppColors.divider)),
       ),
-      child: BottomNavigationBar(
+      // Keep tab labels at their designed size: with a large system font they
+      // otherwise truncate ("Marketpl...") on 360 dp phones.
+      child: MediaQuery(
+        data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling),
+        child: BottomNavigationBar(
         currentIndex: currentIndex,
         selectedItemColor: AppColors.primary,
         unselectedItemColor: AppColors.textSecondary,
         type: BottomNavigationBarType.fixed,
         backgroundColor: AppColors.surface,
         elevation: 0,
-        selectedFontSize: 11,
-        unselectedFontSize: 11,
-        iconSize: 22,
+        selectedFontSize: 10,
+        unselectedFontSize: 10,
+        iconSize: 26,
         selectedLabelStyle: const TextStyle(
           fontWeight: FontWeight.w700,
-          fontSize: 11,
+          fontSize: 10,
         ),
         unselectedLabelStyle: const TextStyle(
           fontWeight: FontWeight.w500,
-          fontSize: 11,
+          fontSize: 10,
         ),
         onTap: (index) => _onTabTapped(context, index),
         items: [
@@ -81,6 +85,7 @@ class WorkerBottomNavigationBar extends StatelessWidget {
             label: 'profile'.tr(context),
           ),
         ],
+      ),
       ),
     );
   }

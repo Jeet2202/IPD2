@@ -3,6 +3,7 @@
 import '../../../utils/extensions.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../app/theme/app_colors.dart';
+import '../../../shared/utils/category_helper.dart';
 import 'package:flutter/material.dart';
 import '../../../../models/marketplace_booking_model.dart';
 import '../../../../l10n/app_translations.dart';
@@ -54,161 +55,139 @@ class MarketplaceBookingCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Top Row: Category Badge, Recommended Badge, & Booking Number
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Expanded(
-                  child: Wrap(
-                    spacing: 6,
-                    runSpacing: 4,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: primaryColor.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              isInspection
-                                  ? LucideIcons.clipboardCheck
-                                  : isCustom
-                                      ? LucideIcons.squarePen
-                                      : LucideIcons.wrench,
-                              size: 14,
-                              color: primaryColor,
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              isInspection
-                                  ? 'inspection_visit'.tr(context)
-                                  : isCustom
-                                      ? 'custom_service_request'.tr(context)
-                                      : 'standard'.tr(context),
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w700,
-                                color: primaryColor,
-                              ),
-                            ),
-                          ],
+            // Only the states that change what the worker should do get a marker.
+            if (booking.hasApplied || booking.isRecommended || isInspection)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Row(
+                  children: [
+                    if (booking.hasApplied) ...[
+                      const Icon(LucideIcons.circleCheck,
+                          size: 20, color: AppColors.successDark),
+                      const SizedBox(width: 6),
+                      Text(
+                        'applied'.tr(context),
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.successDark,
                         ),
                       ),
-                      if (booking.hasApplied)
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: AppColors.emerald50,
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: AppColors.emerald200),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Icon(LucideIcons.circleCheck, size: 13, color: AppColors.successDark),
-                              const SizedBox(width: 3),
-                              Text(
-                                'applied'.tr(context),
-                                style: const TextStyle(
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w800,
-                                  color: AppColors.emerald700,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      if (booking.isRecommended)
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: AppColors.warningSurface,
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: AppColors.amber200),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Icon(Icons.star_rounded, size: 13, color: AppColors.warningDark),
-                              const SizedBox(width: 3),
-                              Text(
-                                'recommended'.tr(context),
-                                style: const TextStyle(
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w800,
-                                  color: AppColors.amber700,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+                      const SizedBox(width: 14),
                     ],
+                    if (booking.isRecommended) ...[
+                      const Icon(Icons.star_rounded,
+                          size: 22, color: AppColors.warningDark),
+                      const SizedBox(width: 4),
+                      Text(
+                        'recommended'.tr(context),
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.warningDark,
+                        ),
+                      ),
+                      const SizedBox(width: 14),
+                    ],
+                    if (isInspection) ...[
+                      Icon(LucideIcons.clipboardCheck,
+                          size: 20, color: primaryColor),
+                      const SizedBox(width: 6),
+                      Text(
+                        'inspection_visit'.tr(context),
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                          color: primaryColor,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+
+            // Job identity: big 3D picture of the trade + name + distance, so
+            // the job type can be recognised without reading.
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  width: 76,
+                  height: 76,
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: AppColors.slate100,
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: Image.asset(
+                    CategoryHelper.getCategory3dAsset(
+                          booking.categorySlug.isNotEmpty
+                              ? booking.categorySlug
+                              : booking.serviceName,
+                        ) ??
+                        'assets/icons/fluent/toolbox.png',
+                    fit: BoxFit.contain,
                   ),
                 ),
-                const SizedBox(width: 8),
-                Text(
-                  booking.bookingNumber,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.slate500,
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        AppTranslations.getLocalizedName(context, booking.serviceName),
+                        style: const TextStyle(
+                          fontSize: 18,
+                          height: 1.2,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.slate900,
+                          letterSpacing: -0.3,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          const Icon(LucideIcons.mapPin, size: 20, color: AppColors.primary),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              distanceText,
+                              style: const TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.slate700,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
                 ),
               ],
             ),
 
-            const SizedBox(height: 12),
-
-            // Service Name
-            Text(
-              AppTranslations.getLocalizedName(context, booking.serviceName),
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w800,
-                color: AppColors.slate900,
-                letterSpacing: -0.3,
-              ),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-
             const SizedBox(height: 10),
 
-            // Location & Distance Row
+            // Area name (kept, smaller)
             Row(
               children: [
-                const Icon(LucideIcons.mapPin, size: 16, color: AppColors.slate500),
-                const SizedBox(width: 4),
+                const Icon(LucideIcons.navigation, size: 14, color: AppColors.slate500),
+                const SizedBox(width: 6),
                 Expanded(
                   child: Text(
                     booking.address.approximateLocation,
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.slate700,
+                      color: AppColors.slate600,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: AppColors.slate100,
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Text(
-                    distanceText,
-                    style: const TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.slate500,
-                    ),
                   ),
                 ),
               ],
@@ -288,50 +267,67 @@ class MarketplaceBookingCard extends StatelessWidget {
 
             const SizedBox(height: 12),
 
-            // Bottom Row: Price & View Details CTA
+            // Big price, then one big green button
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'estimated_price'.tr(context),
-                      style: const TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.slate500,
-                      ),
-                    ),
-                    Text(
-                      formattedPrice,
-                      style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w800,
-                        color: isInspection ? AppColors.violet600 : AppColors.successDark,
-                      ),
-                    ),
-                  ],
-                ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   decoration: BoxDecoration(
-                    color: AppColors.primarySurface,
-                    borderRadius: BorderRadius.circular(10),
+                    color: (isInspection ? AppColors.violet600 : AppColors.successDark)
+                        .withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(14),
                   ),
                   child: Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
+                      Icon(
+                        LucideIcons.indianRupee,
+                        size: 22,
+                        color: isInspection ? AppColors.violet600 : AppColors.successDark,
+                      ),
+                      const SizedBox(width: 2),
                       Text(
-                        'view_details'.tr(context),
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.primary,
+                        formattedPrice.replaceAll('₹', '').trim(),
+                        style: TextStyle(
+                          fontSize: 26,
+                          height: 1.0,
+                          fontWeight: FontWeight.w800,
+                          color: isInspection ? AppColors.violet600 : AppColors.successDark,
                         ),
                       ),
-                      const SizedBox(width: 4),
-                      const Icon(LucideIcons.chevronRight, size: 12, color: AppColors.primary),
                     ],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Container(
+                    height: 52,
+                    decoration: BoxDecoration(
+                      color: AppColors.successDark,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    alignment: Alignment.center,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Flexible(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              'view_details'.tr(context),
+                              maxLines: 1,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w800,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        const Icon(LucideIcons.arrowRight, size: 20, color: Colors.white),
+                      ],
+                    ),
                   ),
                 ),
               ],
