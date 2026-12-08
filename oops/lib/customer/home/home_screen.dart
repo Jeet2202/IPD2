@@ -38,27 +38,27 @@ class _HomeScreenState extends State<HomeScreen> {
   String? _profilePicUrl;
 
   // Promos / Promotional Banners
+  // Warm accent for the home header (scoped to this screen, not the app theme).
+  static const Color _headerBg = Color(0xFFE5583C);
+
   final List<Map<String, dynamic>> _banners = [
     {
       'titleKey': 'summer_ac_offer',
       'subKey': 'summer_ac_sub',
       'code': 'USE: COOL30',
-      'bg': AppColors.primaryDeep,
-      'icon': LucideIcons.snowflake,
+      'image': 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=900&auto=format&fit=crop&q=80',
     },
     {
       'titleKey': 'inspection_before_repair',
       'subKey': 'diagnosis_at_99',
       'code': 'Book now',
-      'bg': AppColors.teal700,
-      'icon': LucideIcons.badgeCheck,
+      'image': 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=900&auto=format&fit=crop&q=80',
     },
     {
       'titleKey': 'home_deep_cleaning_offer',
       'subKey': 'home_deep_cleaning_sub',
       'code': '20% DISCOUNT',
-      'bg': AppColors.slate900,
-      'icon': LucideIcons.badgePercent,
+      'image': 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=900&auto=format&fit=crop&q=80',
     },
   ];
 
@@ -145,7 +145,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       backgroundColor: AppColors.slate50,
       body: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle.dark,
+        value: SystemUiOverlayStyle.light,
         child: SafeArea(
         top: false,
         child: RefreshIndicator(
@@ -161,17 +161,32 @@ class _HomeScreenState extends State<HomeScreen> {
                 // ── Header: location + actions + search (one coloured block) ──
                 _buildHeader(),
 
-                SizedBox(height: 22),
-
-                // ── Body Content (Loading / Error / Success) ───────────
-                if (_isLoading)
-                  _buildLoadingShimmer()
-                else if (_errorMessage != null)
-                  _buildErrorView()
-                else
-                  _buildHomeSections(),
-
-                SizedBox(height: 32),
+                // Rounded sheet that overlaps the coloured header (UC structure).
+                Stack(
+                  children: [
+                    Positioned(
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      height: 28,
+                      child: const ColoredBox(color: _headerBg),
+                    ),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.only(top: 22, bottom: 32),
+                      decoration: const BoxDecoration(
+                        color: AppColors.slate50,
+                        borderRadius:
+                            BorderRadius.vertical(top: Radius.circular(24)),
+                      ),
+                      child: _isLoading
+                          ? _buildLoadingShimmer()
+                          : _errorMessage != null
+                              ? _buildErrorView()
+                              : _buildHomeSections(),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
@@ -193,11 +208,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final topInset = MediaQuery.paddingOf(context).top;
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.fromLTRB(20, topInset + 12, 20, 14),
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
-        border: Border(bottom: BorderSide(color: AppColors.divider)),
-      ),
+      padding: EdgeInsets.fromLTRB(20, topInset + 12, 20, 18),
+      color: _headerBg,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -206,7 +218,7 @@ class _HomeScreenState extends State<HomeScreen> {
               Expanded(
                 child: Row(
                   children: [
-                    const Icon(LucideIcons.mapPin, size: 18, color: AppColors.textPrimary),
+                    const Icon(LucideIcons.mapPin, size: 18, color: Colors.white),
                     const SizedBox(width: 8),
                     Flexible(
                       child: Text(
@@ -217,12 +229,12 @@ class _HomeScreenState extends State<HomeScreen> {
                           fontSize: 18,
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.2,
-                          color: AppColors.textPrimary,
+                          color: Colors.white,
                         ),
                       ),
                     ),
                     const SizedBox(width: 2),
-                    const Icon(LucideIcons.chevronDown, size: 18, color: AppColors.textPrimary),
+                    const Icon(LucideIcons.chevronDown, size: 18, color: Colors.white),
                   ],
                 ),
               ),
@@ -233,11 +245,11 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(width: 8),
               Container(
                 decoration: BoxDecoration(
-                  color: AppColors.slate100,
+                  color: Colors.white.withValues(alpha: 0.22),
                   shape: BoxShape.circle,
                 ),
                 child: NotificationBell(
-                  iconColor: AppColors.textPrimary,
+                  iconColor: Colors.white,
                   iconSize: 20.0,
                   onBellPressed: () {
                     Navigator.pushNamed(context, AppRoutes.notifications);
@@ -252,7 +264,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   height: 40,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: AppColors.slate100,
+                    color: Colors.white.withValues(alpha: 0.22),
                   ),
                   child: _profilePicUrl != null && _profilePicUrl!.isNotEmpty
                       ? ClipOval(
@@ -263,17 +275,19 @@ class _HomeScreenState extends State<HomeScreen> {
                             fit: BoxFit.cover,
                             errorBuilder: (context, error, stackTrace) => const Icon(
                                 LucideIcons.user,
-                                color: AppColors.textPrimary,
+                                color: Colors.white,
                                 size: 20),
                           ),
                         )
-                      : const Icon(LucideIcons.user, color: AppColors.textPrimary, size: 20),
+                      : const Icon(LucideIcons.user, color: Colors.white, size: 20),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 14),
           _buildSearchBar(),
+          const SizedBox(height: 16),
+          _buildBannerCarousel(),
         ],
       ),
     );
@@ -286,10 +300,10 @@ class _HomeScreenState extends State<HomeScreen> {
         width: 40,
         height: 40,
         decoration: BoxDecoration(
-          color: AppColors.slate100,
+          color: Colors.white.withValues(alpha: 0.22),
           shape: BoxShape.circle,
         ),
-        child: Icon(icon, size: 20, color: AppColors.textPrimary),
+        child: Icon(icon, size: 20, color: Colors.white),
       ),
     );
   }
@@ -302,8 +316,8 @@ class _HomeScreenState extends State<HomeScreen> {
         height: 50,
         padding: const EdgeInsets.symmetric(horizontal: 16),
         decoration: BoxDecoration(
-          color: AppColors.slate100,
-          borderRadius: BorderRadius.circular(12),
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(14),
         ),
         child: Row(
           children: [
@@ -332,91 +346,115 @@ class _HomeScreenState extends State<HomeScreen> {
     return Column(
       children: [
         SizedBox(
-          height: 176,
+          height: 168,
           child: PageView.builder(
             controller: _bannerController,
             onPageChanged: (index) => setState(() => _currentBannerIndex = index),
             itemCount: _banners.length,
             itemBuilder: (context, index) {
               final banner = _banners[index];
-              return Container(
-                margin: EdgeInsets.symmetric(horizontal: 20),
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: banner['bg'] as Color,
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            (banner['titleKey'] as String).tr(context),
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 18,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: -0.3,
-                            ),
+              return Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      NetworkImageX(
+                        banner['image'] as String,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) =>
+                            const ColoredBox(color: AppColors.slate900),
+                      ),
+                      // Dark fade on the text side keeps the copy readable on any photo.
+                      const DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.centerLeft,
+                            end: Alignment.centerRight,
+                            colors: [Color(0xCC000000), Color(0x00000000)],
+                            stops: [0.0, 0.85],
                           ),
-                          SizedBox(height: 6),
-                          Text(
-                            (banner['subKey'] as String).tr(context),
-                            style: TextStyle(
-                              color: Colors.white.withOpacity(0.9),
-                              fontSize: 12,
-                            ),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          SizedBox(height: 10),
-                          Container(
-                            padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.25),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Text(
-                              banner['code'] as String,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 11,
-                                fontWeight: FontWeight.bold,
-                                letterSpacing: 0.2,
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(18),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              flex: 6,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    (banner['titleKey'] as String).tr(context),
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 18,
+                                      height: 1.15,
+                                      fontWeight: FontWeight.w800,
+                                      letterSpacing: -0.3,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    (banner['subKey'] as String).tr(context),
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 12,
+                                    ),
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  const SizedBox(height: 10),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 10, vertical: 4),
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.circular(6),
+                                    ),
+                                    child: Text(
+                                      banner['code'] as String,
+                                      style: const TextStyle(
+                                        color: AppColors.textPrimary,
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w800,
+                                        letterSpacing: 0.2,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                          ),
-                        ],
+                            const Spacer(flex: 4),
+                          ],
+                        ),
                       ),
-                    ),
-                    Icon(
-                      banner['icon'] as IconData,
-                      size: 64,
-                      color: Colors.white.withOpacity(0.3),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               );
             },
           ),
         ),
-        SizedBox(height: 10),
+        const SizedBox(height: 10),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: List.generate(
             _banners.length,
             (index) => AnimatedContainer(
               duration: const Duration(milliseconds: 300),
-              margin: EdgeInsets.symmetric(horizontal: 3),
+              margin: const EdgeInsets.symmetric(horizontal: 3),
               width: _currentBannerIndex == index ? 20 : 6,
               height: 6,
               decoration: BoxDecoration(
                 color: _currentBannerIndex == index
-                    ? AppColors.primary
-                    : AppColors.slate300,
+                    ? Colors.white
+                    : Colors.white.withValues(alpha: 0.45),
                 borderRadius: BorderRadius.circular(3),
               ),
             ),
@@ -540,12 +578,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
         SizedBox(height: 28),
 
-        // ── In the spotlight: promo banners ─────────────────────────────────
-        _buildSectionHeader('in_the_spotlight'.tr(context)),
-        SizedBox(height: 14),
-        _buildBannerCarousel(),
-
-        SizedBox(height: 28),
         _buildQuickActionCards(),
         SizedBox(height: 28),
         const Padding(
