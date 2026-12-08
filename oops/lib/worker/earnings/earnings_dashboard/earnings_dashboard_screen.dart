@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/theme/app_colors.dart';
+import '../../../config/demo_mode.dart';
 import '../../../l10n/app_translations.dart';
 import '../../../models/booking_model.dart';
 import '../../../services/booking_service.dart';
@@ -34,6 +35,7 @@ class _WorkerEarningsDashboardScreenState
   bool _loading = true;
   String? _error;
   List<_Earned> _jobs = [];
+  bool _sample = false;
 
   @override
   void initState() {
@@ -52,12 +54,15 @@ class _WorkerEarningsDashboardScreenState
         final amount = b.finalPrice ?? b.estimatedPrice ?? 0;
         final when = DateTime.tryParse(b.completedAt ?? '') ??
             DateTime.tryParse(b.scheduledDate ?? '');
-        return _Earned(b, amount.toDouble(), when);
+        return _Earned(b.serviceSnapshot.name, b.serviceSnapshot.categorySlug, amount.toDouble(), when);
       }).toList()
         ..sort((a, b) => (b.when ?? DateTime(2000)).compareTo(a.when ?? DateTime(2000)));
       if (!mounted) return;
+      // Demo switch: with no finished jobs yet, show clearly-marked sample figures.
+      final useSample = done.isEmpty && DemoMode.enabled;
       setState(() {
-        _jobs = done;
+        _jobs = useSample ? _sampleJobs() : done;
+        _sample = useSample;
         _loading = false;
       });
     } catch (e) {
@@ -67,6 +72,20 @@ class _WorkerEarningsDashboardScreenState
         _loading = false;
       });
     }
+  }
+
+  static List<_Earned> _sampleJobs() {
+    final now = DateTime.now();
+    DateTime ago(int d) => DateTime(now.year, now.month, now.day).subtract(Duration(days: d));
+    return [
+      _Earned('Ceiling Fan Installation', 'electrical', 450, now),
+      _Earned('Tap Repair', 'plumbing', 349, ago(1)),
+      _Earned('AC Service', 'ac-repair', 899, ago(1)),
+      _Earned('Deep Home Cleaning', 'cleaning', 1499, ago(3)),
+      _Earned('MCB Replacement', 'electrical', 600, ago(4)),
+      _Earned('Switch Board Repair', 'electrical', 520, ago(6)),
+      _Earned('Interior Painting', 'painting', 2400, ago(12)),
+    ];
   }
 
   double _sumSince(DateTime from) => _jobs
@@ -179,6 +198,25 @@ class _WorkerEarningsDashboardScreenState
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
       children: [
+        if (_sample)
+          Container(
+            margin: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: AppColors.warningSurface,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Row(
+              children: [
+                const Icon(LucideIcons.info, size: 18, color: AppColors.warningDark),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text('Sample data for demo',
+                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.warningDark)),
+                ),
+              ],
+            ),
+          ),
         // Total
         Container(
           padding: const EdgeInsets.all(20),
@@ -320,7 +358,6 @@ class _WorkerEarningsDashboardScreenState
       );
 
   Widget _jobRow(_Earned e, int index) {
-    final b = e.booking;
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
@@ -339,8 +376,8 @@ class _WorkerEarningsDashboardScreenState
               child: NetworkImageX(
                 CategoryHelper.getVariedServiceImageUrl(
                   '',
-                  b.serviceSnapshot.categorySlug,
-                  b.serviceSnapshot.name,
+                  e.categorySlug,
+                  e.name,
                   variant: index,
                 ),
                 fit: BoxFit.cover,
@@ -357,7 +394,7 @@ class _WorkerEarningsDashboardScreenState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(b.serviceSnapshot.name,
+                Text(e.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.slate900)),
@@ -379,8 +416,9 @@ class _WorkerEarningsDashboardScreenState
 }
 
 class _Earned {
-  final BookingModel booking;
+  final String name;
+  final String categorySlug;
   final double amount;
   final DateTime? when;
-  _Earned(this.booking, this.amount, this.when);
+  _Earned(this.name, this.categorySlug, this.amount, this.when);
 }

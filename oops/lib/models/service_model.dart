@@ -1,3 +1,4 @@
+import '../config/demo_mode.dart';
 import '../shared/utils/category_helper.dart';
 
 class ServiceModel {
@@ -78,8 +79,9 @@ class ServiceModel {
       durationDisplay: json['duration_display'] as String? ?? (durationMin > 0 ? '$durationMin min' : ''),
       estimatedDurationMinutes: durationMin,
       unit: json['unit'] as String? ?? 'per service',
-      rating: (json['rating'] as num?)?.toDouble(),
-      reviewCount: json['review_count'] as int? ?? json['reviewCount'] as int?,
+      // Demo switch: sample rating only when the backend sends none.
+      rating: (json['rating'] as num?)?.toDouble() ?? DemoMode.sampleRating(title),
+      reviewCount: json['review_count'] as int? ?? json['reviewCount'] as int? ?? DemoMode.sampleReviews(title),
       isFeatured: json['is_featured'] as bool? ?? false,
       isActive: json['is_active'] as bool? ?? json['isActive'] as bool? ?? true,
       whatsIncluded: incList,
