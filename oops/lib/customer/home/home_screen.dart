@@ -683,7 +683,8 @@ class _HomeScreenState extends State<HomeScreen> {
     // phone-frame, or with a large system font.
     final shown = categories.take(8).toList();
     const hPad = 20.0, gap = 10.0, labelGap = 6.0;
-    final labelH = MediaQuery.textScalerOf(context).scale(12 * 1.25) * 2;
+    // Room for 3 lines: long names such as "General Home Services" must not be cut.
+    final labelH = MediaQuery.textScalerOf(context).scale(12 * 1.25) * 3;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: hPad),
       child: LayoutBuilder(builder: (context, box) {
@@ -796,7 +797,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     color: AppColors.slate700,
                   ),
                   textAlign: TextAlign.center,
-                  maxLines: 2,
+                  maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                 ),
               ],
