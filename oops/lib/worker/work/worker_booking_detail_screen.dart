@@ -10,7 +10,6 @@ import '../../models/booking_model.dart';
 import '../../models/review_model.dart';
 import '../../services/booking_service.dart';
 import '../../services/review_service.dart';
-import '../../widgets/booking_lifecycle_stepper.dart';
 import '../../widgets/booking_timeline_widget.dart';
 import 'dart:async';
 import 'package:geolocator/geolocator.dart';
@@ -24,6 +23,7 @@ import 'worker_complete_job_dialog.dart';
 import '../../l10n/app_translations.dart';
 import '../../widgets/language_selector_widget.dart';
 import '../../widgets/network_image_x.dart';
+import '../../shared/utils/category_helper.dart';
 
 class WorkerBookingDetailScreen extends StatefulWidget {
   final BookingModel booking;
@@ -336,8 +336,8 @@ class _WorkerBookingDetailScreenState
         body: ListView(
           padding: EdgeInsets.fromLTRB(16, 16, 16, hasAction ? 100 : 24),
           children: [
-            // ── Lifecycle Stepper ─────────────────────────────────
-            BookingLifecycleStepper(booking: _booking),
+            // ── Job hero: photo, name, status, progress, price ────
+            _buildHero(),
             const SizedBox(height: 16),
 
             // ── Customer Rating & Review (if available) ───────────
@@ -453,6 +453,188 @@ class _WorkerBookingDetailScreenState
     }
   }
 
+  Color get _heroColor {
+    if (_booking.isCancelled) return AppColors.error;
+    if (_booking.isCustomerConfirmed) return AppColors.successDark;
+    if (_booking.isWorkCompleted) return AppColors.teal600;
+    if (_booking.isInProgress) return AppColors.amber800;
+    if (_booking.isArrived) return AppColors.violet600;
+    if (_booking.isWorkerEnRoute) return AppColors.aiAccent;
+    if (_booking.isAssigned) return AppColors.primary;
+    return AppColors.slate400;
+  }
+
+  String _heroStatus(BuildContext c) {
+    if (_booking.isCancelled) return 'st_cancelled'.tr(c);
+    if (_booking.isCustomerConfirmed) return 'st_done'.tr(c);
+    if (_booking.isWorkCompleted) return 'st_waiting'.tr(c);
+    if (_booking.isInProgress) return 'st_working'.tr(c);
+    if (_booking.isArrived) return 'st_arrived'.tr(c);
+    if (_booking.isWorkerEnRoute) return 'st_en_route'.tr(c);
+    if (_booking.isAssigned) return 'st_assigned'.tr(c);
+    return _booking.status.humanized;
+  }
+
+  int get _heroStep {
+    if (_booking.isCustomerConfirmed) return 5;
+    if (_booking.isWorkCompleted) return 4;
+    if (_booking.isInProgress) return 3;
+    if (_booking.isArrived) return 2;
+    if (_booking.isWorkerEnRoute) return 1;
+    return 0;
+  }
+
+  Widget _buildHero() {
+    final color = _heroColor;
+    final snap = _booking.serviceSnapshot;
+    final price = _booking.finalPrice ?? _booking.estimatedPrice ?? snap.baseMarketPrice;
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.slate200),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            height: 170,
+            width: double.infinity,
+            child: NetworkImageX(
+              CategoryHelper.getVariedServiceImageUrl('', snap.categorySlug, snap.name),
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => Container(
+                color: AppColors.slate100,
+                padding: const EdgeInsets.all(36),
+                child: Image.asset(
+                  CategoryHelper.getCategory3dAsset(
+                        snap.categorySlug.isNotEmpty ? snap.categorySlug : snap.name,
+                      ) ??
+                      'assets/icons/fluent/toolbox.png',
+                  fit: BoxFit.contain,
+                ),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  AppTranslations.getLocalizedName(context, snap.name),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 22, height: 1.2, fontWeight: FontWeight.w800, color: AppColors.slate900),
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    Container(width: 14, height: 14, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+                    const SizedBox(width: 8),
+                    Text(_heroStatus(context),
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: color)),
+                  ],
+                ),
+                if (!_booking.isCancelled) ...[
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      for (var i = 0; i < 5; i++) ...[
+                        Expanded(
+                          child: Container(
+                            height: 8,
+                            decoration: BoxDecoration(
+                              color: i < _heroStep ? color : AppColors.slate200,
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                          ),
+                        ),
+                        if (i < 4) const SizedBox(width: 4),
+                      ],
+                    ],
+                  ),
+                ],
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: AppColors.successDark.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(LucideIcons.indianRupee, size: 22, color: AppColors.successDark),
+                          const SizedBox(width: 2),
+                          Text(price.toStringAsFixed(0),
+                              style: const TextStyle(fontSize: 28, height: 1.0, fontWeight: FontWeight.w800, color: AppColors.successDark)),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    if (_booking.scheduledDate != null)
+                      Expanded(
+                        child: Row(
+                          children: [
+                            Image.asset('assets/icons/fluent/spiral_calendar.png', width: 28, height: 28),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                '${_booking.scheduledDate!.prettyDate}${_booking.scheduledTime != null ? '\n${_booking.scheduledTime}' : ''}',
+                                style: const TextStyle(fontSize: 14, height: 1.3, fontWeight: FontWeight.w700, color: AppColors.slate700),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _callCustomer(String phone) async {
+    final number = phone.replaceAll(RegExp(r'[^0-9+]'), '');
+    if (number.isEmpty) return;
+    final uri = Uri.parse('tel:$number');
+    if (!await launchUrl(uri)) {
+      _showSnackBar(phone);
+    }
+  }
+
+  Widget _bigAction({required IconData icon, required String label, required Color color, required VoidCallback onTap}) {
+    return Expanded(
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          height: 56,
+          decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(14)),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, color: Colors.white, size: 22),
+              const SizedBox(width: 8),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(label, maxLines: 1, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: Colors.white)),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildCustomerAddressCard() {
     final addr = _booking.addressSnapshot;
     return Card(
@@ -465,43 +647,37 @@ class _WorkerBookingDetailScreenState
           children: [
             Row(
               children: [
-                const Icon(LucideIcons.user, color: AppColors.primary, size: 18),
+                const Icon(LucideIcons.user, color: AppColors.slate900, size: 22),
                 const SizedBox(width: 8),
-                const Text(
-                  'Customer & Location',
-                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: AppColors.slate900),
-                ),
-                const Spacer(),
-                InkWell(
-                  onTap: () => _openMapsForAddress(addr),
-                  borderRadius: BorderRadius.circular(10),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                    decoration: BoxDecoration(
-                      color: AppColors.primarySurface,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: AppColors.primaryBorder),
-                    ),
-                    child: const Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(LucideIcons.navigation, size: 14, color: AppColors.primary),
-                        SizedBox(width: 4),
-                        Text(
-                          'Open Maps',
-                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary),
-                        ),
-                      ],
-                    ),
+                Expanded(
+                  child: Text(
+                    addr.fullName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 19, color: AppColors.slate900),
                   ),
                 ),
               ],
             ),
-            const Divider(height: 16),
-            _infoRow(LucideIcons.user, addr.fullName),
-            const SizedBox(height: 6),
-            _infoRow(LucideIcons.phone, addr.phone),
-            const SizedBox(height: 6),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                _bigAction(
+                  icon: LucideIcons.phone,
+                  label: addr.phone.isEmpty ? '—' : 'Call',
+                  color: AppColors.successDark,
+                  onTap: () => _callCustomer(addr.phone),
+                ),
+                const SizedBox(width: 10),
+                _bigAction(
+                  icon: LucideIcons.navigation,
+                  label: 'Maps',
+                  color: AppColors.primary,
+                  onTap: () => _openMapsForAddress(addr),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
             InkWell(
               onTap: () => _openMapsForAddress(addr),
               borderRadius: BorderRadius.circular(8),
@@ -520,8 +696,9 @@ class _WorkerBookingDetailScreenState
                       child: Text(
                         addr.shortAddress.isNotEmpty ? addr.shortAddress : 'Customer Location',
                         style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
+                          fontSize: 16,
+                          height: 1.3,
+                          fontWeight: FontWeight.w700,
                           color: AppColors.slate900,
                         ),
                       ),
@@ -691,12 +868,12 @@ class _WorkerBookingDetailScreenState
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 15, color: AppColors.slate500),
-        const SizedBox(width: 8),
+        Icon(icon, size: 20, color: AppColors.slate500),
+        const SizedBox(width: 10),
         Expanded(
           child: Text(
             text,
-            style: const TextStyle(fontSize: 13, color: AppColors.slate700),
+            style: const TextStyle(fontSize: 15, height: 1.3, color: AppColors.slate700),
           ),
         ),
       ],
@@ -908,24 +1085,24 @@ class _WorkerBookingDetailScreenState
     VoidCallback action;
 
     if (_booking.isAssigned) {
-      label = 'Start Travel';
-      icon = LucideIcons.car;
-      color = AppColors.primary;
+      label = 'act_start_travel'.tr(context);
+      icon = LucideIcons.navigation;
+      color = AppColors.successDark;
       action = _handleStartTravel;
     } else if (_booking.isWorkerEnRoute) {
-      label = 'Mark Arrived';
-      icon = LucideIcons.mapPin;
-      color = AppColors.violet600;
+      label = 'act_arrived'.tr(context);
+      icon = LucideIcons.mapPinCheck;
+      color = AppColors.successDark;
       action = _handleArrived;
     } else if (_booking.isArrived) {
-      label = 'Start Work';
-      icon = LucideIcons.wrench;
-      color = AppColors.amber800;
+      label = 'act_start_work'.tr(context);
+      icon = LucideIcons.play;
+      color = AppColors.successDark;
       action = _handleStartWork;
     } else {
-      label = 'Complete Work';
+      label = 'act_finish_work'.tr(context);
       icon = LucideIcons.circleCheck;
-      color = AppColors.teal600;
+      color = AppColors.successDark;
       action = _handleCompleteWork;
     }
 
@@ -948,13 +1125,13 @@ class _WorkerBookingDetailScreenState
                 )
               : Icon(icon, size: 20),
           label: Text(
-            _isActionLoading ? 'Updating...' : label,
-            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+            _isActionLoading ? '...' : label,
+            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 19),
           ),
           style: ElevatedButton.styleFrom(
             backgroundColor: color,
             foregroundColor: Colors.white,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
             elevation: 0,
           ),
         ),
