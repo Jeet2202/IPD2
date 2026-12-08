@@ -43,6 +43,7 @@ export default function ServiceCategories() {
           slug: c.slug,
           description: c.description || '',
           displayOrder: null,
+          etaMinutes: c.eta_minutes ?? null,
           status: c.is_active === false ? 'Inactive' : 'Active',
           servicesCount: null,
           workersCount: null,
@@ -65,6 +66,7 @@ export default function ServiceCategories() {
     name: '',
     description: '',
     displayOrder: 1,
+    etaMinutes: '',
     status: 'Active',
   });
   const [modalConfig, setModalConfig] = useState({ isOpen: false });
@@ -90,6 +92,7 @@ export default function ServiceCategories() {
       name: '',
       description: '',
       displayOrder: categories.length + 1,
+      etaMinutes: '',
       status: 'Active',
     });
     setIsFormModalOpen(true);
@@ -101,6 +104,7 @@ export default function ServiceCategories() {
       name: cat.name,
       description: cat.description,
       displayOrder: cat.displayOrder ?? '',
+      etaMinutes: cat.etaMinutes ?? '',
       status: cat.status,
     });
     setIsFormModalOpen(true);
@@ -116,6 +120,7 @@ export default function ServiceCategories() {
           name: formData.name.trim(),
           description: formData.description.trim() || null,
           is_active: formData.status === 'Active',
+          ...(Number(formData.etaMinutes) > 0 ? { eta_minutes: Number(formData.etaMinutes) } : {}),
           ...(typeof editingCategory.displayOrder === 'number' ? { display_order: formData.displayOrder } : {}),
         };
         setIsSaving(true);
@@ -139,6 +144,7 @@ export default function ServiceCategories() {
         name: formData.name.trim(),
         ...(formData.description.trim() ? { description: formData.description.trim() } : {}),
         display_order: Math.max(0, Number(formData.displayOrder) || 0),
+        ...(Number(formData.etaMinutes) > 0 ? { eta_minutes: Number(formData.etaMinutes) } : {}),
         is_active: formData.status === 'Active',
       };
       setIsSaving(true);
@@ -460,6 +466,19 @@ export default function ServiceCategories() {
                     <option value="Inactive">Inactive</option>
                   </select>
                 </div>
+              </div>
+
+              <div className="space-y-1">
+                <label className="block font-bold text-n900">Typical arrival time (minutes)</label>
+                <input
+                  type="number"
+                  min="1"
+                  max="1440"
+                  value={formData.etaMinutes}
+                  onChange={(e) => setFormData({ ...formData, etaMinutes: e.target.value })}
+                  placeholder="Optional, e.g. 45. Shown on the customer app when set."
+                  className="w-full p-2.5 bg-n50 border border-n200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-primary/20"
+                />
               </div>
 
               <div className="flex items-center justify-end gap-3 pt-3 border-t border-n100">

@@ -46,13 +46,13 @@ class _HomeScreenState extends State<HomeScreen> {
       'titleKey': 'summer_ac_offer',
       'subKey': 'summer_ac_sub',
       'code': 'USE: COOL30',
-      'image': 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=900&auto=format&fit=crop&q=80',
+      'image': 'https://images.unsplash.com/photo-1642749776312-aa42ce20c9f5?w=900&auto=format&fit=crop&q=80',
     },
     {
       'titleKey': 'inspection_before_repair',
       'subKey': 'diagnosis_at_99',
       'code': 'Book now',
-      'image': 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=900&auto=format&fit=crop&q=80',
+      'image': 'https://images.unsplash.com/photo-1646640381839-02748ae8ddf0?w=900&auto=format&fit=crop&q=80',
     },
     {
       'titleKey': 'home_deep_cleaning_offer',
@@ -746,6 +746,27 @@ class _HomeScreenState extends State<HomeScreen> {
                                     fit: BoxFit.contain,
                                     filterQuality: FilterQuality.high),
                               ),
+                              if (cat.etaMinutes != null)
+                                Positioned(
+                                  bottom: 6,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 6, vertical: 2),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.surface,
+                                      borderRadius: BorderRadius.circular(6),
+                                      border: Border.all(color: AppColors.divider),
+                                    ),
+                                    child: Text(
+                                      '${cat.etaMinutes} mins',
+                                      style: const TextStyle(
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.secondaryDark,
+                                      ),
+                                    ),
+                                  ),
+                                ),
                             ],
                           )
                         : NetworkImageX(

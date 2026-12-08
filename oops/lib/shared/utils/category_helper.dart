@@ -61,7 +61,7 @@ class CategoryHelper {
       icon: LucideIcons.bug,
       color: Color(0xFFE11D48),
       bgLight: Color(0xFFFFE4E6),
-      imageUrl: 'https://images.unsplash.com/photo-1611284446314-60a55ac0d49d?w=500&auto=format&fit=crop&q=80',
+      imageUrl: 'https://images.unsplash.com/photo-1670989292166-8b20b9530438?w=500&auto=format&fit=crop&q=80',
     ),
   };
 
@@ -83,8 +83,8 @@ class CategoryHelper {
     'ac-deep-cleaning': 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=500&auto=format&fit=crop&q=80',
     'washing-machine-repair': 'https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?w=500&auto=format&fit=crop&q=80',
     'refrigerator-repair': 'https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=500&auto=format&fit=crop&q=80',
-    'cockroach-control': 'https://images.unsplash.com/photo-1611284446314-60a55ac0d49d?w=500&auto=format&fit=crop&q=80',
-    'termite-treatment': 'https://images.unsplash.com/photo-1611284446314-60a55ac0d49d?w=500&auto=format&fit=crop&q=80',
+    'cockroach-control': 'https://images.unsplash.com/photo-1670989292166-8b20b9530438?w=500&auto=format&fit=crop&q=80',
+    'termite-treatment': 'https://images.unsplash.com/photo-1670989292166-8b20b9530438?w=500&auto=format&fit=crop&q=80',
     // Unsplash (free licence); photographers are credited in assets/images/services/UNSPLASH_CREDITS.txt
     'fan-repair': 'https://images.unsplash.com/photo-1609519479841-5fd3b2884e17?w=500&auto=format&fit=crop&q=80',
     'light-installation': 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=500&auto=format&fit=crop&q=80',
