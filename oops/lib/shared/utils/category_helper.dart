@@ -245,7 +245,54 @@ class CategoryHelper {
     if (_serviceImageMap.containsKey(sSlug)) {
       return _serviceImageMap[sSlug]!;
     }
-    return getCategoryImageUrl(categorySlug.isNotEmpty ? categorySlug : name);
+    return getVariedServiceImageUrl(serviceSlug, categorySlug, name);
+  }
+
+  // Services (by key in [_serviceImageMap]) whose photos can stand in for a
+  // job/service that has no photo of its own, so unmatched items in one list do
+  // not all show the same picture.
+  static const Map<String, List<String>> _categoryPhotoPools = {
+    'electrical': ['ceiling-fan-installation', 'fan-repair', 'light-installation', 'mcb-replacement', 'switch-board-repair', 'house-wiring-inspection', 'ceiling-fan-repair'],
+    'plumbing': ['tap-installation', 'tap-repair', 'drain-cleaning', 'pipe-leakage-repair', 'bathroom-plumbing'],
+    'cleaning': ['deep-home-cleaning', 'kitchen-cleaning', 'bathroom-cleaning', 'sofa-cleaning', 'office-cleaning', 'balcony-cleaning', 'water-tank-cleaning'],
+    'painting': ['interior-painting', 'exterior-painting', 'texture-painting', 'ceiling-painting', 'room-repainting', 'waterproof-coating'],
+    'carpentry': ['furniture-repair', 'door-installation', 'cabinet-installation', 'wooden-shelf-installation', 'lock-installation', 'window-repair'],
+    'ac-repair': ['ac-service', 'ac-installation', 'ac-gas-refill', 'ac-deep-cleaning', 'ac-compressor-repair', 'ac-water-leakage'],
+    'appliance-repair': ['washing-machine-repair', 'refrigerator-repair', 'microwave-repair', 'induction-repair', 'tv-installation', 'water-purifier-service'],
+    'pest-control': ['general-pest-control', 'termite-treatment', 'cockroach-control', 'bed-bug-treatment', 'rodent-control', 'mosquito-control'],
+    'general': ['deep-home-cleaning', 'ceiling-fan-installation', 'tap-installation', 'interior-painting', 'furniture-repair', 'ac-service', 'light-installation', 'drain-cleaning'],
+  };
+
+  /// Photo for a service/job. A service with its own photo always gets it.
+  /// Otherwise a photo is picked from the category's pool, spread by the name
+  /// and by [variant] (pass the list index so neighbours differ).
+  static String getVariedServiceImageUrl(
+    String serviceSlug,
+    String categorySlug,
+    String name, {
+    int variant = 0,
+  }) {
+    var sSlug = _normalizeSlug(serviceSlug.isNotEmpty ? serviceSlug : name);
+    if (!_serviceImageMap.containsKey(sSlug) && _serviceImageAlias.containsKey(sSlug)) {
+      sSlug = _serviceImageAlias[sSlug]!;
+    }
+    if (_serviceImageMap.containsKey(sSlug)) return _serviceImageMap[sSlug]!;
+
+    final cat = _normalizeSlug(categorySlug.isNotEmpty ? categorySlug : name);
+    String? poolKey;
+    for (final k in _categoryPhotoPools.keys) {
+      if (k != 'general' && (cat.contains(k) || k.contains(cat))) {
+        poolKey = k;
+        break;
+      }
+    }
+    final pool = _categoryPhotoPools[poolKey ?? 'general']!;
+    var h = 0;
+    for (final c in name.codeUnits) {
+      h = (h * 31 + c) & 0x7fffffff;
+    }
+    final key = pool[(h + variant) % pool.length];
+    return _serviceImageMap[key] ?? getCategoryImageUrl(categorySlug.isNotEmpty ? categorySlug : name);
   }
 }
 

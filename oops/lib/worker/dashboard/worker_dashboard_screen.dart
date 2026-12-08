@@ -446,10 +446,11 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
           )
         else
           Column(
-            children: jobs.map((item) {
+            children: jobs.asMap().entries.map((e) {
               return MarketplaceBookingCard(
-                booking: item,
-                onTap: () => MarketplaceBookingDetailModal.show(context, item.id),
+                booking: e.value,
+                variant: e.key,
+                onTap: () => MarketplaceBookingDetailModal.show(context, e.value.id),
               );
             }).toList(),
           ),
@@ -585,10 +586,11 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
           )
         else
           Column(
-            children: jobs.map((item) {
+            children: jobs.asMap().entries.map((e) {
               return MarketplaceBookingCard(
-                booking: item,
-                onTap: () => MarketplaceBookingDetailModal.show(context, item.id),
+                booking: e.value,
+                variant: e.key,
+                onTap: () => MarketplaceBookingDetailModal.show(context, e.value.id),
               );
             }).toList(),
           ),

@@ -13,10 +13,14 @@ class MarketplaceBookingCard extends StatelessWidget {
   final MarketplaceBookingItem booking;
   final VoidCallback onTap;
 
+  /// Position in the list; spreads the fallback photos so neighbours differ.
+  final int variant;
+
   const MarketplaceBookingCard({
     super.key,
     required this.booking,
     required this.onTap,
+    this.variant = 0,
   });
 
   @override
@@ -120,10 +124,11 @@ class MarketplaceBookingCard extends StatelessWidget {
                     width: 92,
                     height: 92,
                     child: NetworkImageX(
-                      CategoryHelper.getServiceImageUrl(
+                      CategoryHelper.getVariedServiceImageUrl(
                         '',
                         booking.categorySlug,
                         booking.serviceName,
+                        variant: variant,
                       ),
                       fit: BoxFit.cover,
                       errorBuilder: (_, __, ___) => Container(

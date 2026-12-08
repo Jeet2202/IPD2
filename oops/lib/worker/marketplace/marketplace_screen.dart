@@ -953,15 +953,17 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
         physics: const AlwaysScrollableScrollPhysics(),
         children: [
           _buildSectionHeader('recommended_for_you'.tr(context), Icons.star_rounded, AppColors.warningDark),
-          ...recommendedJobs.map((b) => MarketplaceBookingCard(
-                booking: b,
-                onTap: () => MarketplaceBookingDetailModal.show(context, b.id),
+          ...recommendedJobs.asMap().entries.map((e) => MarketplaceBookingCard(
+                booking: e.value,
+                variant: e.key,
+                onTap: () => MarketplaceBookingDetailModal.show(context, e.value.id),
               )),
           const SizedBox(height: 12),
           _buildSectionHeader('other_available_jobs'.tr(context), LucideIcons.briefcase, AppColors.slate500),
-          ...otherJobs.map((b) => MarketplaceBookingCard(
-                booking: b,
-                onTap: () => MarketplaceBookingDetailModal.show(context, b.id),
+          ...otherJobs.asMap().entries.map((e) => MarketplaceBookingCard(
+                booking: e.value,
+                variant: recommendedJobs.length + e.key,
+                onTap: () => MarketplaceBookingDetailModal.show(context, e.value.id),
               )),
         ],
       );
@@ -975,6 +977,7 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
         final booking = _bookings[index];
         return MarketplaceBookingCard(
           booking: booking,
+          variant: index,
           onTap: () => MarketplaceBookingDetailModal.show(context, booking.id),
         );
       },
