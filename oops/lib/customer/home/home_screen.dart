@@ -719,15 +719,61 @@ class _HomeScreenState extends State<HomeScreen> {
                   aspectRatio: 1,
                   child: Container(
                     decoration: BoxDecoration(
-                      color: AppColors.surface,
-                      borderRadius: BorderRadius.circular(16),
+                      // Tinted per category, fading to white: gives the 3D icon a
+                      // coloured "stage" instead of a flat white card.
+                      gradient: art != null
+                          ? LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                CategoryHelper.getCategoryBgLight(
+                                    cat.slug.isNotEmpty ? cat.slug : cat.name),
+                                AppColors.surface,
+                              ],
+                            )
+                          : null,
+                      color: art != null ? null : AppColors.surface,
+                      borderRadius: BorderRadius.circular(18),
                       border: Border.all(color: AppColors.divider),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color(0x14000000),
+                          blurRadius: 10,
+                          offset: Offset(0, 4),
+                        ),
+                      ],
                     ),
                     clipBehavior: Clip.antiAlias,
                     child: art != null
-                        ? Padding(
-                            padding: const EdgeInsets.all(12),
-                            child: Image.asset(art, fit: BoxFit.contain, filterQuality: FilterQuality.medium),
+                        ? Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              // Soft ground shadow under the object.
+                              Positioned(
+                                bottom: tileW * 0.12,
+                                child: Container(
+                                  width: tileW * 0.46,
+                                  height: tileW * 0.09,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(100),
+                                    boxShadow: const [
+                                      BoxShadow(
+                                        color: Color(0x33000000),
+                                        blurRadius: 9,
+                                        spreadRadius: 1,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              Padding(
+                                padding: EdgeInsets.fromLTRB(
+                                    tileW * 0.1, tileW * 0.08, tileW * 0.1, tileW * 0.14),
+                                child: Image.asset(art,
+                                    fit: BoxFit.contain,
+                                    filterQuality: FilterQuality.high),
+                              ),
+                            ],
                           )
                         : NetworkImageX(
                             cat.resolvedImage,
