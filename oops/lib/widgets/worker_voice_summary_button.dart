@@ -14,6 +14,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../l10n/app_translations.dart';
 import '../services/language_service.dart';
 import '../services/voice_summary_service.dart';
 
@@ -70,12 +71,23 @@ class _WorkerVoiceSummaryButtonState extends State<WorkerVoiceSummaryButton>
     setState(() {});
 
     if (_service.state.value == VoiceSummaryState.error) {
-      final error = _service.lastError ?? 'Voice summary unavailable.';
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(error),
-          backgroundColor: AppColors.errorDark,
-          duration: const Duration(seconds: 3),
+          content: Row(
+            children: [
+              const Icon(Icons.volume_off_rounded, color: Colors.white, size: 26),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  'voice_unavailable'.tr(context),
+                  style: const TextStyle(fontSize: 16, height: 1.3),
+                ),
+              ),
+            ],
+          ),
+          backgroundColor: AppColors.slate900,
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 4),
         ),
       );
     }

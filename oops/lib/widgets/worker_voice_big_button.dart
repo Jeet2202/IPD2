@@ -43,9 +43,22 @@ class _WorkerVoiceBigButtonState extends State<WorkerVoiceBigButton> {
     if (_service.state.value == VoiceSummaryState.error) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(_service.lastError ?? 'Voice summary unavailable.'),
-          backgroundColor: AppColors.errorDark,
-          duration: const Duration(seconds: 3),
+          // Plain, friendly wording: the technical error stays in the logs.
+          content: Row(
+            children: [
+              const Icon(Icons.volume_off_rounded, color: Colors.white, size: 26),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  'voice_unavailable'.tr(context),
+                  style: const TextStyle(fontSize: 16, height: 1.3),
+                ),
+              ),
+            ],
+          ),
+          backgroundColor: AppColors.slate900,
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 4),
         ),
       );
     }
