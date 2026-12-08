@@ -4,6 +4,7 @@ import '../../shared/navigation/bottom_nav_bar.dart';
 import '../../widgets/category_art.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter/services.dart';
 import '../../app/routes/app_routes.dart';
 import '../../models/category_model.dart';
@@ -29,6 +30,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _currentNavIndex = 0;
   final PageController _bannerController = PageController();
+  bool _aiFabExpanded = true;
   int _currentBannerIndex = 0;
   Timer? _autoRefreshTimer;
 
@@ -151,7 +153,22 @@ class _HomeScreenState extends State<HomeScreen> {
         child: RefreshIndicator(
           onRefresh: _fetchHomeData,
           color: AppColors.primary,
-          child: SingleChildScrollView(
+          child: NotificationListener<UserScrollNotification>(
+            onNotification: (n) {
+              // Collapse the AI pill to an icon while scrolling down; expand it
+              // again when scrolling back up or near the top.
+              final expand = n.metrics.pixels < 80 ||
+                  n.direction == ScrollDirection.forward;
+              final collapse = n.direction == ScrollDirection.reverse &&
+                  n.metrics.pixels >= 80;
+              if (expand && !_aiFabExpanded) {
+                setState(() => _aiFabExpanded = true);
+              } else if (collapse && _aiFabExpanded) {
+                setState(() => _aiFabExpanded = false);
+              }
+              return false;
+            },
+            child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(
               parent: BouncingScrollPhysics(),
             ),
@@ -190,6 +207,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
           ),
+          ),
         ),
         ),
       ),
@@ -199,6 +217,9 @@ class _HomeScreenState extends State<HomeScreen> {
         currentIndex: _currentNavIndex,
         onTap: _onBottomNavTapped,
       ),
+      // ── AI assistant: labelled pill that collapses to an icon on scroll ──
+      floatingActionButton: _buildAiFab(),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
     );
   }
 
@@ -464,6 +485,56 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  Widget _buildAiFab() {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: GestureDetector(
+        onTap: () => Navigator.pushNamed(context, AppRoutes.customerAIAssistant),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOutCubic,
+          height: 50,
+          padding: EdgeInsets.symmetric(horizontal: _aiFabExpanded ? 18 : 14),
+          decoration: BoxDecoration(
+            color: AppColors.slate900,
+            borderRadius: BorderRadius.circular(999),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x33000000),
+                blurRadius: 16,
+                offset: Offset(0, 6),
+              ),
+            ],
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(LucideIcons.sparkles, color: Colors.white, size: 22),
+              AnimatedSize(
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeOutCubic,
+                child: _aiFabExpanded
+                    ? Padding(
+                        padding: const EdgeInsets.only(left: 8),
+                        child: Text(
+                          'ai_cta_button'.tr(context),
+                          maxLines: 1,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      )
+                    : const SizedBox.shrink(),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _quickActionCard({
     required IconData icon,
     required String title,
@@ -529,15 +600,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   AppRoutes.problemDetails,
                   arguments: {'booking_type': 'inspection_request'},
                 ),
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _quickActionCard(
-                icon: LucideIcons.messageCircle,
-                title: 'ai_assistant'.tr(context),
-                onTap: () =>
-                    Navigator.pushNamed(context, AppRoutes.customerAIAssistant),
               ),
             ),
           ],
