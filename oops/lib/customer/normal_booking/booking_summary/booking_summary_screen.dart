@@ -4,6 +4,7 @@ import '../../../shared/utils/price_text.dart';
 import '../../../utils/extensions.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
+import '../../../widgets/booking_step_bar.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_dimensions.dart';
@@ -212,15 +213,19 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
         ),
         title: Column(
           children: [
-            Text('bookingsummarystep2'.tr(context).tr(context),
+            Text('booking_summary_step2'.tr(context),
               style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary),
             ),
-            Text('bookingsummary'.tr(context).tr(context),
+            Text('booking_summary'.tr(context),
               style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
             ),
           ],
         ),
         centerTitle: true,
+        bottom: const PreferredSize(
+          preferredSize: Size.fromHeight(30),
+          child: BookingStepBar(current: 2),
+        ),
         actions: [
           IconButton(
             icon: Icon(LucideIcons.globe, color: AppColors.primary),
