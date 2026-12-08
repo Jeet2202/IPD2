@@ -184,30 +184,6 @@ class _HomeScreenState extends State<HomeScreen> {
         currentIndex: _currentNavIndex,
         onTap: _onBottomNavTapped,
       ),
-      // ── AI Assistant Floating Button ──────────────────────────────────
-      floatingActionButton: Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: GestureDetector(
-          onTap: () => Navigator.pushNamed(context, AppRoutes.customerAIAssistant),
-          child: Container(
-            width: 56,
-            height: 56,
-            decoration: BoxDecoration(
-              color: AppColors.slate900,
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.black10,
-                  blurRadius: 18,
-                  offset: const Offset(0, 8),
-                ),
-              ],
-            ),
-            child: const Icon(LucideIcons.sparkles, color: Colors.white, size: 24),
-          ),
-        ),
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
     );
   }
 
@@ -453,45 +429,34 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _quickActionCard({
     required IconData icon,
     required String title,
-    required String subtitle,
     required VoidCallback onTap,
-    bool filled = false,
   }) {
-    final fg = filled ? Colors.white : AppColors.textPrimary;
-    final sub = filled ? Colors.white.withValues(alpha: 0.82) : AppColors.textSecondary;
     return GestureDetector(
       onTap: onTap,
+      behavior: HitTestBehavior.opaque,
       child: Container(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
         decoration: BoxDecoration(
-          color: filled ? AppColors.primary : AppColors.surface,
-          borderRadius: BorderRadius.circular(20),
-          border: filled ? null : Border.all(color: AppColors.divider),
+          color: AppColors.slate100,
+          borderRadius: BorderRadius.circular(12),
         ),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: filled
-                    ? Colors.white.withValues(alpha: 0.18)
-                    : AppColors.primarySurface,
-                shape: BoxShape.circle,
+            Icon(icon, color: AppColors.textPrimary, size: 22),
+            const SizedBox(height: 8),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                color: AppColors.textPrimary,
+                fontSize: 12,
+                height: 1.25,
+                fontWeight: FontWeight.w600,
               ),
-              child: Icon(icon,
-                  color: filled ? Colors.white : AppColors.primary, size: 20),
             ),
-            const SizedBox(height: 14),
-            Text(title,
-                style: TextStyle(
-                    color: fg, fontSize: 15, fontWeight: FontWeight.w700)),
-            const SizedBox(height: 3),
-            Text(subtitle,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(color: sub, fontSize: 12, height: 1.35)),
           ],
         ),
       ),
@@ -504,33 +469,39 @@ class _HomeScreenState extends State<HomeScreen> {
       child: IntrinsicHeight(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            child: _quickActionCard(
-              filled: true,
-              icon: LucideIcons.circlePlus,
-              title: 'booknewservice'.tr(context).tr(context),
-              subtitle: 'customservicerequest'.tr(context).tr(context),
-              onTap: () => Navigator.pushNamed(
-                context,
-                AppRoutes.createBookingDetails,
-                arguments: {'booking_type': 'custom_service'},
+          children: [
+            Expanded(
+              child: _quickActionCard(
+                icon: LucideIcons.circlePlus,
+                title: 'booknewservice'.tr(context).tr(context),
+                onTap: () => Navigator.pushNamed(
+                  context,
+                  AppRoutes.createBookingDetails,
+                  arguments: {'booking_type': 'custom_service'},
+                ),
               ),
             ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: _quickActionCard(
-              icon: LucideIcons.search,
-              title: 'inspectionvisit'.tr(context).tr(context),
-              subtitle: 'unsurewhatisbroken'.tr(context).tr(context),
-              onTap: () => Navigator.pushNamed(
-                context,
-                AppRoutes.problemDetails,
-                arguments: {'booking_type': 'inspection_request'},
+            const SizedBox(width: 10),
+            Expanded(
+              child: _quickActionCard(
+                icon: LucideIcons.search,
+                title: 'inspectionvisit'.tr(context).tr(context),
+                onTap: () => Navigator.pushNamed(
+                  context,
+                  AppRoutes.problemDetails,
+                  arguments: {'booking_type': 'inspection_request'},
+                ),
               ),
             ),
-          ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: _quickActionCard(
+                icon: LucideIcons.messageCircle,
+                title: 'ai_assistant'.tr(context),
+                onTap: () =>
+                    Navigator.pushNamed(context, AppRoutes.customerAIAssistant),
+              ),
+            ),
           ],
         ),
       ),
@@ -583,45 +554,52 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         SizedBox(height: 32),
 
-        // ── Featured Services ────────────────────────────────────────────────
-        _buildSectionHeader(
-          'featured_services'.tr(context),
-          onViewAll: () => Navigator.pushNamed(context, AppRoutes.customerServices),
-        ),
-        SizedBox(height: 12),
-        _buildHorizontalServicesList(model.featuredServices, emptyMessage: 'No featured services available'),
-
-        SizedBox(height: 28),
-
-        // ── Popular Services ─────────────────────────────────────────────────
-        _buildSectionHeader(
-          'popular_services'.tr(context),
-          onViewAll: () => Navigator.pushNamed(context, AppRoutes.customerServices),
-        ),
-        SizedBox(height: 12),
-        _buildHorizontalServicesList(model.popularServices, emptyMessage: 'No popular services found'),
-
-        SizedBox(height: 28),
-
-        // ── Recommended Services ─────────────────────────────────────────────
-        _buildSectionHeader(
-          'recommended_for_you'.tr(context),
-          onViewAll: () => Navigator.pushNamed(context, AppRoutes.customerServices),
-        ),
-        SizedBox(height: 12),
-        _buildHorizontalServicesList(model.recommendedServices, emptyMessage: 'No recommendations at this moment'),
-
-        SizedBox(height: 28),
-
-        // ── Recently Added Services ──────────────────────────────────────────
-        _buildSectionHeader(
-          'recently_added_services'.tr(context),
-          onViewAll: () => Navigator.pushNamed(context, AppRoutes.customerServices),
-        ),
-        SizedBox(height: 12),
-        _buildHorizontalServicesList(model.recentServices, emptyMessage: 'No recent services found'),
+        // ── Rails: each service appears once on the home screen ──────────────
+        ..._buildServiceRails(model),
       ],
     );
+  }
+
+  /// Featured / Popular / Recommended / Recent rails. A service already shown in
+  /// an earlier rail is skipped, and an empty rail is hidden instead of showing
+  /// a placeholder. The FEATURED badge appears only on the Featured rail.
+  List<Widget> _buildServiceRails(HomeModel model) {
+    final seen = <String>{};
+    List<ServiceModel> fresh(List<ServiceModel> list) {
+      final out = <ServiceModel>[];
+      for (final s in list) {
+        if (seen.add(s.id)) out.add(s);
+      }
+      return out;
+    }
+
+    final rails = <(String, List<ServiceModel>, bool)>[
+      ('featured_services', fresh(model.featuredServices), true),
+      ('popular_services', fresh(model.popularServices), false),
+      ('recommended_for_you', fresh(model.recommendedServices), false),
+      ('recently_added_services', fresh(model.recentServices), false),
+    ];
+    final out = <Widget>[];
+    for (final (key, services, badge) in rails) {
+      if (services.isEmpty) continue;
+      out.addAll([
+        const SizedBox(height: 24),
+        _buildSectionHeader(
+          key.tr(context),
+          onViewAll: () => Navigator.pushNamed(context, AppRoutes.customerServices),
+        ),
+        const SizedBox(height: 12),
+        _buildHorizontalServicesList(services,
+            emptyMessage: '', showFeaturedBadge: badge),
+      ]);
+    }
+    if (out.isEmpty) {
+      out.addAll([
+        const SizedBox(height: 24),
+        _buildEmptySectionPlaceholder('No services available yet'),
+      ]);
+    }
+    return out;
   }
 
   // ── Section Header Widget ──────────────────────────────────────────────────
@@ -639,9 +617,9 @@ class _HomeScreenState extends State<HomeScreen> {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                fontSize: 22,
+                fontSize: 19,
                 fontWeight: FontWeight.w700,
-                letterSpacing: -0.5,
+                letterSpacing: -0.3,
                 color: AppColors.textPrimary,
               ),
             ),
@@ -720,56 +698,18 @@ class _HomeScreenState extends State<HomeScreen> {
                   aspectRatio: 1,
                   child: Container(
                     decoration: BoxDecoration(
-                      // Tinted per category, fading to white: gives the 3D icon a
-                      // coloured "stage" instead of a flat white card.
-                      gradient: art != null
-                          ? LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                CategoryHelper.getCategoryBgLight(
-                                    cat.slug.isNotEmpty ? cat.slug : cat.name),
-                                AppColors.surface,
-                              ],
-                            )
-                          : null,
-                      color: art != null ? null : AppColors.surface,
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: AppColors.divider),
-                      boxShadow: const [
-                        BoxShadow(
-                          color: Color(0x14000000),
-                          blurRadius: 10,
-                          offset: Offset(0, 4),
-                        ),
-                      ],
+                      // Flat light tile (Urban Company style): the 3D art does the talking.
+                      color: art != null ? AppColors.slate100 : AppColors.surface,
+                      borderRadius: BorderRadius.circular(14),
+                      border: art != null ? null : Border.all(color: AppColors.divider),
                     ),
                     clipBehavior: Clip.antiAlias,
                     child: art != null
                         ? Stack(
                             alignment: Alignment.center,
                             children: [
-                              // Soft ground shadow under the object.
-                              Positioned(
-                                bottom: tileW * 0.12,
-                                child: Container(
-                                  width: tileW * 0.46,
-                                  height: tileW * 0.09,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(100),
-                                    boxShadow: const [
-                                      BoxShadow(
-                                        color: Color(0x33000000),
-                                        blurRadius: 9,
-                                        spreadRadius: 1,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
                               Padding(
-                                padding: EdgeInsets.fromLTRB(
-                                    tileW * 0.1, tileW * 0.08, tileW * 0.1, tileW * 0.14),
+                                padding: EdgeInsets.all(tileW * 0.1),
                                 child: Image.asset(art,
                                     fit: BoxFit.contain,
                                     filterQuality: FilterQuality.high),
@@ -813,6 +753,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildHorizontalServicesList(
     List<ServiceModel> services, {
     required String emptyMessage,
+    bool showFeaturedBadge = false,
   }) {
     if (services.isEmpty) {
       return _buildEmptySectionPlaceholder(emptyMessage);
@@ -829,7 +770,7 @@ class _HomeScreenState extends State<HomeScreen> {
           final service = services[index];
           return Padding(
             padding: EdgeInsets.symmetric(horizontal: 6),
-            child: _buildServiceCard(service),
+            child: _buildServiceCard(service, showFeaturedBadge: showFeaturedBadge),
           );
         },
       ),
@@ -849,7 +790,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return parts.isEmpty ? 'Professional Service' : parts.join(' · ');
   }
 
-  Widget _buildServiceCard(ServiceModel service) {
+  Widget _buildServiceCard(ServiceModel service, {bool showFeaturedBadge = false}) {
     return GestureDetector(
       onTap: () => Navigator.pushNamed(
         context,
@@ -898,7 +839,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                   ),
                 ),
-                if (service.isFeatured)
+                if (showFeaturedBadge && service.isFeatured)
                   Positioned(
                     top: 10,
                     left: 10,
