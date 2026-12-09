@@ -6,6 +6,7 @@ import '../../widgets/category_art.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../widgets/icon_3d.dart';
+import '../../widgets/lucide_3d.dart';
 import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter/services.dart';
 import '../../app/routes/app_routes.dart';
@@ -336,7 +337,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return GestureDetector(
       onTap: () => Navigator.pushNamed(context, AppRoutes.customerSearch),
       child: Container(
-        height: 50,
+        height: 46,
         padding: const EdgeInsets.symmetric(horizontal: 16),
         decoration: BoxDecoration(
           color: AppColors.surface,
@@ -495,8 +496,8 @@ class _HomeScreenState extends State<HomeScreen> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 220),
           curve: Curves.easeOutCubic,
-          height: 50,
-          padding: EdgeInsets.symmetric(horizontal: _aiFabExpanded ? 18 : 14),
+          height: 40,
+          padding: EdgeInsets.symmetric(horizontal: _aiFabExpanded ? 14 : 11),
           decoration: BoxDecoration(
             color: AppColors.slate900,
             borderRadius: BorderRadius.circular(999),
@@ -511,7 +512,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(LucideIcons.sparkles, color: Colors.white, size: 22),
+              const Icon(LucideIcons.sparkles, color: Colors.white, size: 18),
               AnimatedSize(
                 duration: const Duration(milliseconds: 220),
                 curve: Curves.easeOutCubic,
@@ -523,8 +524,8 @@ class _HomeScreenState extends State<HomeScreen> {
                           maxLines: 1,
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       )
@@ -554,7 +555,7 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon3D(icon3d, size: 34),
+            Icon3D(icon3d, size: 26),
             const SizedBox(height: 8),
             Text(
               title,
@@ -630,10 +631,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text('viewall'.tr(context).tr(context),
-                    style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.primary),
+                    style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
                   ),
                   const SizedBox(width: 2),
-                  const Icon(LucideIcons.chevronRight, size: 16, color: AppColors.primary),
+                  const Icon(LucideIcons.chevronRight, size: 16, color: AppColors.textPrimary),
                 ],
               ),
             ),
@@ -795,7 +796,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Container(
                     decoration: BoxDecoration(
                       // Flat light tile (Urban Company style): the 3D art does the talking.
-                      color: art != null ? AppColors.slate100 : AppColors.surface,
+                      color: art != null ? Lucide3D.accentFor(art).withValues(alpha: 0.12) : AppColors.surface,
                       borderRadius: BorderRadius.circular(14),
                       border: art != null ? null : Border.all(color: AppColors.divider),
                     ),
@@ -805,10 +806,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             alignment: Alignment.center,
                             children: [
                               Padding(
-                                padding: EdgeInsets.all(tileW * 0.1),
-                                child: Image.asset(art,
-                                    fit: BoxFit.contain,
-                                    filterQuality: FilterQuality.high),
+                                padding: EdgeInsets.all(tileW * 0.24),
+                                child: Lucide3D(art.split('/').last.replaceAll('.png', ''), color: Lucide3D.accentFor(art)),
                               ),
                               if (cat.etaMinutes != null)
                                 Positioned(
@@ -877,7 +876,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     return SizedBox(
-      height: 212,
+      height: 176,
       child: ListView.builder(
         padding: EdgeInsets.symmetric(horizontal: 16),
         scrollDirection: Axis.horizontal,
@@ -915,7 +914,7 @@ class _HomeScreenState extends State<HomeScreen> {
         arguments: {'service_id': service.id, 'service': service},
       ),
       child: SizedBox(
-        width: 188,
+        width: 150,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -923,7 +922,7 @@ class _HomeScreenState extends State<HomeScreen> {
             Stack(
               children: [
                 Container(
-                  height: 124,
+                  height: 96,
                   width: double.infinity,
                   decoration: BoxDecoration(
                     color: AppColors.slate100,

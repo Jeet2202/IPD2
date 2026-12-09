@@ -180,7 +180,7 @@ class _LiveTrackingMapWidgetState extends State<LiveTrackingMapWidget> {
             padding: const EdgeInsets.all(16),
             child: Row(
               children: [
-                const Icon(LucideIcons.mapPin, color: AppColors.primary, size: 20),
+                const Icon(LucideIcons.mapPin, color: AppColors.textPrimary, size: 20),
                 const SizedBox(width: 8),
                 Text('live_worker_location'.tr(context),
                   style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: AppColors.slate900),

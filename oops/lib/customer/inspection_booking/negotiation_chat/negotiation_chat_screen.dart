@@ -62,7 +62,7 @@ class _NegotiationChatScreenState extends State<NegotiationChatScreen> {
             CircleAvatar(
               radius: 18,
               backgroundColor: AppColors.primaryTint,
-              child: Icon(LucideIcons.hardHat, color: AppColors.primary, size: 22),
+              child: Icon(LucideIcons.hardHat, color: AppColors.textPrimary, size: 22),
             ),
             SizedBox(width: 10),
             Column(
@@ -151,7 +151,7 @@ class _NegotiationChatScreenState extends State<NegotiationChatScreen> {
                       side: BorderSide(color: AppColors.primary),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     ),
-                    child: Text('counter_4700'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                    child: Text('counter_4700'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                   ),
                 ),
                 SizedBox(width: 10),
@@ -241,7 +241,7 @@ class _NegotiationChatScreenState extends State<NegotiationChatScreen> {
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.primaryBorder),
         boxShadow: [
-          BoxShadow(color: AppColors.primary.withOpacity(0.06), blurRadius: 12),
+          BoxShadow(color: AppColors.textPrimary.withOpacity(0.06), blurRadius: 12),
         ],
       ),
       child: Column(
@@ -249,7 +249,7 @@ class _NegotiationChatScreenState extends State<NegotiationChatScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('negotiation_status'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary)),
+              Text('negotiation_status'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
               Text(msg['time'] as String, style: TextStyle(fontSize: 10, color: AppColors.slate400)),
             ],
           ),

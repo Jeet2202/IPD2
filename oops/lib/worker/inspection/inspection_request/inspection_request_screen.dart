@@ -114,7 +114,7 @@ class WorkerInspectionRequestScreen extends StatelessWidget {
                         children: [
                           Container(
                             width: 52,
-                            height: 52,
+                            height: 46,
                             decoration: const BoxDecoration(
                               color: AppColors.violet100,
                               shape: BoxShape.circle,
@@ -297,7 +297,7 @@ class WorkerInspectionRequestScreen extends StatelessWidget {
               ),
               child: SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.pushNamed(

@@ -89,9 +89,9 @@ class _WorkInProgressScreenState extends State<WorkInProgressScreen> {
                   children: [
                     Container(
                       width: 52,
-                      height: 52,
+                      height: 46,
                       decoration: BoxDecoration(color: AppColors.primaryTint, shape: BoxShape.circle),
-                      child: Icon(LucideIcons.user, size: 32, color: AppColors.primary),
+                      child: Icon(LucideIcons.user, size: 32, color: AppColors.textPrimary),
                     ),
                     SizedBox(width: 14),
                     Expanded(
@@ -108,7 +108,7 @@ class _WorkInProgressScreenState extends State<WorkInProgressScreen> {
                       icon: Container(
                         padding: EdgeInsets.all(8),
                         decoration: BoxDecoration(color: AppColors.primarySurface, shape: BoxShape.circle),
-                        child: Icon(LucideIcons.phone, color: AppColors.primary, size: 18),
+                        child: Icon(LucideIcons.phone, color: AppColors.textPrimary, size: 18),
                       ),
                       onPressed: () {},
                     ),
@@ -133,7 +133,7 @@ class _WorkInProgressScreenState extends State<WorkInProgressScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text('work_progress'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
-                        Text('65'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                        Text('65'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                       ],
                     ),
                     SizedBox(height: 12),
@@ -163,7 +163,7 @@ class _WorkInProgressScreenState extends State<WorkInProgressScreen> {
                           children: [
                             Text('est_completion'.tr(context), style: TextStyle(fontSize: 11, color: AppColors.slate400)),
                             SizedBox(height: 2),
-                            Text('1115_am_15_mins'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                            Text('1115_am_15_mins'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                           ],
                         ),
                       ],
@@ -221,7 +221,7 @@ class _WorkInProgressScreenState extends State<WorkInProgressScreen> {
                             Container(
                               padding: EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                               decoration: BoxDecoration(color: AppColors.primarySurface, borderRadius: BorderRadius.circular(6)),
-                              child: Text('in_progress'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                              child: Text('in_progress'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                             ),
                         ],
                       ),
@@ -275,7 +275,7 @@ class _WorkInProgressScreenState extends State<WorkInProgressScreen> {
                       style: OutlinedButton.styleFrom(
                         padding: EdgeInsets.symmetric(vertical: 14),
                         side: BorderSide(color: AppColors.primary),
-                        foregroundColor: AppColors.primary,
+                        foregroundColor: AppColors.textPrimary,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                       ),
                     ),

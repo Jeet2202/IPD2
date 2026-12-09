@@ -1,3 +1,4 @@
+import 'package:oops/widgets/lucide_3d.dart';
 // File: lib/worker/work/worker_booking_detail_screen.dart
 
 import '../../utils/extensions.dart';
@@ -459,7 +460,7 @@ class _WorkerBookingDetailScreenState
     if (_booking.isWorkCompleted) return AppColors.teal600;
     if (_booking.isInProgress) return AppColors.amber800;
     if (_booking.isArrived) return AppColors.violet600;
-    if (_booking.isWorkerEnRoute) return AppColors.aiAccent;
+    if (_booking.isWorkerEnRoute) return AppColors.teal600;
     if (_booking.isAssigned) return AppColors.primary;
     return AppColors.slate400;
   }
@@ -499,7 +500,7 @@ class _WorkerBookingDetailScreenState
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
-            height: 170,
+            height: 130,
             width: double.infinity,
             child: NetworkImageX(
               CategoryHelper.getVariedServiceImageUrl('', snap.categorySlug, snap.name),
@@ -507,11 +508,11 @@ class _WorkerBookingDetailScreenState
               errorBuilder: (_, __, ___) => Container(
                 color: AppColors.slate100,
                 padding: const EdgeInsets.all(36),
-                child: Image.asset(
+                child: Lucide3D.asset(
                   CategoryHelper.getCategory3dAsset(
                         snap.categorySlug.isNotEmpty ? snap.categorySlug : snap.name,
                       ) ??
-                      'assets/icons/fluent/toolbox.png',
+                      'assets/icons/doodle/toolbox.png',
                   fit: BoxFit.contain,
                 ),
               ),
@@ -526,7 +527,7 @@ class _WorkerBookingDetailScreenState
                   AppTranslations.getLocalizedName(context, snap.name),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 22, height: 1.2, fontWeight: FontWeight.w800, color: AppColors.slate900),
+                  style: const TextStyle(fontSize: 18, height: 1.2, fontWeight: FontWeight.w700, color: AppColors.slate900),
                 ),
                 const SizedBox(height: 10),
                 Row(
@@ -560,7 +561,7 @@ class _WorkerBookingDetailScreenState
                 Row(
                   children: [
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                       decoration: BoxDecoration(
                         color: AppColors.successDark.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(14),
@@ -568,10 +569,10 @@ class _WorkerBookingDetailScreenState
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(LucideIcons.indianRupee, size: 22, color: AppColors.successDark),
+                          const Icon(LucideIcons.indianRupee, size: 16, color: AppColors.successDark),
                           const SizedBox(width: 2),
                           Text(price.toStringAsFixed(0),
-                              style: const TextStyle(fontSize: 28, height: 1.0, fontWeight: FontWeight.w800, color: AppColors.successDark)),
+                              style: const TextStyle(fontSize: 20, height: 1.0, fontWeight: FontWeight.w700, color: AppColors.successDark)),
                         ],
                       ),
                     ),
@@ -580,7 +581,7 @@ class _WorkerBookingDetailScreenState
                       Expanded(
                         child: Row(
                           children: [
-                            Image.asset('assets/icons/fluent/spiral_calendar.png', width: 28, height: 28),
+                            Lucide3D.asset('assets/icons/doodle/spiral_calendar.png', width: 28, height: 28),
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
@@ -615,17 +616,17 @@ class _WorkerBookingDetailScreenState
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          height: 56,
-          decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(14)),
+          height: 42,
+          decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(10)),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, color: Colors.white, size: 22),
+              Icon(icon, color: Colors.white, size: 17),
               const SizedBox(width: 8),
               Flexible(
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
-                  child: Text(label, maxLines: 1, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: Colors.white)),
+                  child: Text(label, maxLines: 1, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Colors.white)),
                 ),
               ),
             ],
@@ -654,7 +655,7 @@ class _WorkerBookingDetailScreenState
                     addr.fullName,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 19, color: AppColors.slate900),
+                    style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15, color: AppColors.slate900),
                   ),
                 ),
               ],
@@ -665,7 +666,7 @@ class _WorkerBookingDetailScreenState
                 _bigAction(
                   icon: LucideIcons.phone,
                   label: addr.phone.isEmpty ? '—' : 'Call',
-                  color: AppColors.successDark,
+                  color: AppColors.primary,
                   onTap: () => _callCustomer(addr.phone),
                 ),
                 const SizedBox(width: 10),
@@ -1019,7 +1020,7 @@ class _WorkerBookingDetailScreenState
       if (_booking.inspectionStatus == null || _booking.inspectionStatus == 'pending') {
         label = 'Accept Inspection Visit';
         icon = LucideIcons.circleCheck;
-        color = AppColors.successDark;
+        color = AppColors.primary;
         action = _handleAcceptInspection;
       } else if (_booking.inspectionStatus == 'accepted') {
         label = 'Schedule Visit Date/Time';
@@ -1058,7 +1059,7 @@ class _WorkerBookingDetailScreenState
         ),
         child: SizedBox(
           width: double.infinity,
-          height: 52,
+          height: 44,
           child: ElevatedButton.icon(
             onPressed: _isActionLoading ? null : action,
             icon: _isActionLoading
@@ -1114,7 +1115,7 @@ class _WorkerBookingDetailScreenState
       ),
       child: SizedBox(
         width: double.infinity,
-        height: 52,
+        height: 44,
         child: ElevatedButton.icon(
           onPressed: _isActionLoading ? null : action,
           icon: _isActionLoading
@@ -1126,12 +1127,12 @@ class _WorkerBookingDetailScreenState
               : Icon(icon, size: 20),
           label: Text(
             _isActionLoading ? '...' : label,
-            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 19),
+            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
           ),
           style: ElevatedButton.styleFrom(
             backgroundColor: color,
             foregroundColor: Colors.white,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             elevation: 0,
           ),
         ),
@@ -1148,7 +1149,7 @@ class _WorkerBookingDetailScreenState
       ),
       child: Container(
         width: double.infinity,
-        height: 52,
+        height: 44,
         decoration: BoxDecoration(
           color: AppColors.teal50,
           borderRadius: BorderRadius.circular(12),
@@ -1183,7 +1184,7 @@ class _WorkerBookingDetailScreenState
       ),
       child: Container(
         width: double.infinity,
-        height: 52,
+        height: 44,
         decoration: BoxDecoration(
           color: AppColors.green50,
           borderRadius: BorderRadius.circular(12),

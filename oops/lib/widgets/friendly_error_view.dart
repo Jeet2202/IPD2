@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'lucide_3d.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../app/theme/app_colors.dart';
@@ -23,7 +24,7 @@ class FriendlyErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Image.asset('assets/icons/fluent/cross_mark.png', width: 64, height: 64),
+            Lucide3D.asset('assets/icons/fluent/cross_mark.png', width: 56, height: 56),
             const SizedBox(height: 16),
             Text(
               messageKey.tr(context),
@@ -33,7 +34,7 @@ class FriendlyErrorView extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             SizedBox(
-              height: 52,
+              height: 46,
               child: ElevatedButton.icon(
                 onPressed: onRetry,
                 icon: const Icon(LucideIcons.refreshCw, size: 20),

@@ -176,7 +176,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
         centerTitle: true,
         actions: [
           IconButton(
-            icon: Icon(LucideIcons.globe, color: AppColors.primary),
+            icon: Icon(LucideIcons.globe, color: AppColors.textPrimary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
@@ -265,20 +265,35 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
             }
           },
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {
-          // "Book New Service" FAB is exclusively for Custom Service Requests
-          Navigator.pushNamed(
-            context,
-            AppRoutes.createBookingDetails,
-            arguments: {'booking_type': 'custom_service'},
-          );
-        },
-        backgroundColor: AppColors.primary,
-        foregroundColor: Colors.white,
-        icon: Icon(LucideIcons.plus),
-        label: Text('book_new_service'.tr(context),
-          style: TextStyle(fontWeight: FontWeight.w800),
+      floatingActionButton: Material(
+        color: AppColors.primary,
+        elevation: 3,
+        borderRadius: BorderRadius.circular(14),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: () {
+            // "Book New Service" FAB is exclusively for Custom Service Requests
+            Navigator.pushNamed(
+              context,
+              AppRoutes.createBookingDetails,
+              arguments: {'booking_type': 'custom_service'},
+            );
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(LucideIcons.plus, size: 16, color: Colors.white),
+                const SizedBox(width: 6),
+                Text('book_new_service'.tr(context),
+                    style: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 13,
+                        color: Colors.white)),
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -338,7 +353,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
               ),
               TextButton(
                 onPressed: () => Navigator.pushNamed(context, AppRoutes.customerCategories),
-                child: Text('view_all'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.primary)),
+                child: Text('view_all'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
               ),
             ],
           ),
@@ -388,9 +403,9 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                           children: [
                             Text(
                               '₹${srv.basePrice.toStringAsFixed(0)}',
-                              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary),
+                              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                             ),
-                            Icon(LucideIcons.arrowRight, size: 16, color: AppColors.primary),
+                            Icon(LucideIcons.arrowRight, size: 16, color: AppColors.textPrimary),
                           ],
                         ),
                       ],
@@ -426,7 +441,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
         ),
         child: Row(
           children: [
-            Icon3D('shield', size: 36),
+            Icon3D('shield', size: 28),
             SizedBox(width: 14),
             Expanded(
               child: Column(
@@ -478,7 +493,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                     color: AppColors.primarySurface,
                     shape: BoxShape.circle,
                   ),
-                  child: Icon3D('spiral_calendar', size: 64),
+                  child: Icon3D('spiral_calendar', size: 44),
                 ),
                 SizedBox(height: 20),
                 Text(
@@ -570,7 +585,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                         children: [
                           Text(
                             b.bookingNumber,
-                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary),
+                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                           ),
                           Container(
                             padding: EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -699,10 +714,10 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                                   : 'bk_applied_many'.tr(context).replaceAll('{n}', '${b.applicantCount}'),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primaryDark),
+                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                             ),
                           ),
-                          Icon(LucideIcons.chevronRight, size: 12, color: AppColors.primary),
+                          Icon(LucideIcons.chevronRight, size: 12, color: AppColors.textPrimary),
                         ],
                       ),
                     ),
@@ -742,7 +757,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                               '₹${b.estimatedPrice!.toStringAsFixed(0)}',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.primary),
+                              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                             )
                           : Text(
                               'quote_pending'.tr(context),
@@ -769,7 +784,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                                   _fetchBookings();
                                 }
                               },
-                              style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8)),
+                              style: TextButton.styleFrom(minimumSize: const Size(0, 36), padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6)),
                               child: Text('cancel'.tr(context), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.slate500)),
                             ),
                           ),
@@ -783,10 +798,11 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> with SingleTickerPr
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: b.isWorkCompleted ? AppColors.teal600 : AppColors.primarySurface,
-                            foregroundColor: b.isWorkCompleted ? Colors.white : AppColors.primary,
+                            foregroundColor: b.isWorkCompleted ? Colors.white : AppColors.textPrimary,
                             elevation: 0,
-                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                            minimumSize: const Size(0, 36),
+                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                           ),
                           child: Text(
                             b.isWorkCompleted ? 'Confirm Work' : 'view_details'.tr(context),

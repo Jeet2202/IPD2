@@ -184,7 +184,7 @@ class WorkerHelpCenterScreen extends StatelessWidget {
               // Report Issue Quick Trigger
               SizedBox(
                 width: double.infinity,
-                height: 52,
+                height: 46,
                 child: OutlinedButton.icon(
                   onPressed: () {
                     Navigator.pushNamed(context, '/worker/support/report-issue');

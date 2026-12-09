@@ -188,7 +188,7 @@ class _SelectAddressScreenState extends State<SelectAddressScreen> {
                 ),
                 child: SizedBox(
                   width: double.infinity,
-                  height: 52,
+                  height: 46,
                   child: ElevatedButton(
                     onPressed: _confirmSelection,
                     style: ElevatedButton.styleFrom(

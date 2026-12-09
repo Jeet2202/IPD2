@@ -51,7 +51,7 @@ class WorkCompletedScreen extends StatelessWidget {
 
                 Text('work_completed_successfully'.tr(context),
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.slate900, letterSpacing: -0.4),
+                  style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: AppColors.slate900, letterSpacing: -0.4),
                 ),
                 SizedBox(height: 6),
                 Text('ramesh_kumar_has_finished_the'.tr(context),
@@ -73,7 +73,7 @@ class WorkCompletedScreen extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          Icon(Icons.electrical_services_rounded, color: AppColors.primary, size: 22),
+                          Icon(Icons.electrical_services_rounded, color: AppColors.textPrimary, size: 22),
                           SizedBox(width: 10),
                           Expanded(
                             child: Text('switchboard_wiring_repair'.tr(context),
@@ -199,7 +199,7 @@ class WorkCompletedScreen extends StatelessWidget {
               ),
               child: SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () {
                     // Navigate to Payment

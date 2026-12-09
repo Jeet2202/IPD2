@@ -72,7 +72,7 @@ class _SearchingProfessionalScreenState extends State<SearchingProfessionalScree
                     Text('assigning_certified_inspector'.tr(context),
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontSize: 22,
+                        fontSize: 19,
                         fontWeight: FontWeight.w800,
                         color: AppColors.slate900,
                         letterSpacing: -0.5,
@@ -130,7 +130,7 @@ class _SearchingProfessionalScreenState extends State<SearchingProfessionalScree
                           ),
                           SizedBox(width: 10),
                           Text('est_waiting_time_0100_min'.tr(context),
-                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary),
+                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                           ),
                         ],
                       ),
@@ -147,7 +147,7 @@ class _SearchingProfessionalScreenState extends State<SearchingProfessionalScree
               padding: EdgeInsets.fromLTRB(24, 10, 24, 20),
               child: SizedBox(
                 width: double.infinity,
-                height: 52,
+                height: 46,
                 child: OutlinedButton(
                   onPressed: () => Navigator.pop(context),
                   style: OutlinedButton.styleFrom(

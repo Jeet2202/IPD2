@@ -375,7 +375,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           backgroundColor: AppColors.primaryTint,
                           backgroundImage: (photoUrl != null && photoUrl.isNotEmpty) ? NetworkImage(photoUrl) : null,
                           child: (photoUrl == null || photoUrl.isEmpty)
-                              ? Icon(LucideIcons.user, size: 32, color: AppColors.primary)
+                              ? Icon(LucideIcons.user, size: 32, color: AppColors.textPrimary)
                               : null,
                         ),
                         SizedBox(width: 14),
@@ -398,7 +398,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Profile Completion: $completion%', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primary)),
+                        Text('Profile Completion: $completion%', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
                         TextButton(
                           onPressed: () => Navigator.pushNamed(context, AppRoutes.customerProfile),
                           child: Text('view_full_profile'.tr(context)),
@@ -470,7 +470,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     SwitchListTile(
                       title: Text('push_notifications'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
                       value: _pushNotifications,
-                      activeThumbColor: AppColors.primary,
                       onChanged: (val) {
                         setState(() => _pushNotifications = val);
                         _updateNotificationPreferences();
@@ -480,7 +479,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     SwitchListTile(
                       title: Text('email_alerts'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
                       value: _emailNotifications,
-                      activeThumbColor: AppColors.primary,
                       onChanged: (val) {
                         setState(() => _emailNotifications = val);
                         _updateNotificationPreferences();
@@ -490,7 +488,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     SwitchListTile(
                       title: Text('sms_updates'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
                       value: _smsNotifications,
-                      activeThumbColor: AppColors.primary,
                       onChanged: (val) {
                         setState(() => _smsNotifications = val);
                         _updateNotificationPreferences();

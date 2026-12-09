@@ -72,6 +72,7 @@ class _WorkerReportIssueScreenState extends State<WorkerReportIssueScreen> {
               _buildFieldLabel('Associated Booking ID'),
               const SizedBox(height: 8),
               DropdownButtonFormField<String>(
+ isExpanded: true,
                 value: _selectedJob,
                 decoration: InputDecoration(
                   prefixIcon: const Icon(LucideIcons.briefcase,
@@ -104,6 +105,7 @@ class _WorkerReportIssueScreenState extends State<WorkerReportIssueScreen> {
               _buildFieldLabel('Issue Category'),
               const SizedBox(height: 8),
               DropdownButtonFormField<String>(
+ isExpanded: true,
                 value: _selectedCategory,
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.category_outlined,
@@ -214,7 +216,7 @@ class _WorkerReportIssueScreenState extends State<WorkerReportIssueScreen> {
               // Submit Ticket Button
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(

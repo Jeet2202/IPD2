@@ -135,6 +135,7 @@ class _WorkerCreateReportScreenState extends State<WorkerCreateReportScreen> {
               _buildFieldLabel('identified_root_cause'.tr(context)),
               const SizedBox(height: 8),
               DropdownButtonFormField<String>(
+ isExpanded: true,
                 value: _rootCause,
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.psychology_outlined,
@@ -260,7 +261,7 @@ class _WorkerCreateReportScreenState extends State<WorkerCreateReportScreen> {
               // Continue to Quotation Generation Button
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.pushNamed(

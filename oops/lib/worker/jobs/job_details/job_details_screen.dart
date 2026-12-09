@@ -47,7 +47,7 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                         children: [
                           Container(
                             width: 52,
-                            height: 52,
+                            height: 46,
                             decoration: BoxDecoration(
                               color: AppColors.primaryTint,
                               shape: BoxShape.circle,

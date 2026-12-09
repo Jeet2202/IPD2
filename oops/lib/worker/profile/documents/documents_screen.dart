@@ -130,7 +130,7 @@ class WorkerDocumentsScreen extends StatelessWidget {
               // Upload New Document Button
               SizedBox(
                 width: double.infinity,
-                height: 52,
+                height: 46,
                 child: OutlinedButton.icon(
                   onPressed: () => Navigator.pushNamed(context, '/worker/verification/kyc'),
                   icon: Icon(LucideIcons.fileUp, size: 18),

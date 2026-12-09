@@ -51,7 +51,7 @@ class _InspectionBookingCompletedScreenState extends State<InspectionBookingComp
 
               Text('repair_successfully_completed'.tr(context),
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.slate900, letterSpacing: -0.4),
+                style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: AppColors.slate900, letterSpacing: -0.4),
               ),
 
               SizedBox(height: 6),
@@ -116,7 +116,7 @@ class _InspectionBookingCompletedScreenState extends State<InspectionBookingComp
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text('total_amount_paid'.tr(context), style: TextStyle(fontSize: 14, color: AppColors.slate500)),
-                        Text('485000'.tr(context), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                        Text('485000'.tr(context), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                       ],
                     ),
                     SizedBox(height: 16),
@@ -163,7 +163,7 @@ class _InspectionBookingCompletedScreenState extends State<InspectionBookingComp
               // ── Action Buttons ─────────────────────────────────────────
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.pushNamedAndRemoveUntil(context, AppRoutes.customerHome, (route) => false);
@@ -182,7 +182,7 @@ class _InspectionBookingCompletedScreenState extends State<InspectionBookingComp
 
               TextButton(
                 onPressed: () => Navigator.pushNamed(context, AppRoutes.customerServices),
-                child: Text('book_another_inspection_service'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                child: Text('book_another_inspection_service'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
               ),
 
               SizedBox(height: 24),

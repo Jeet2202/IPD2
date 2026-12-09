@@ -188,7 +188,7 @@ class _PhoneInputWidgetState extends State<PhoneInputWidget> {
               children: [
                 Text(
                   _selectedCountry.flag,
-                  style: const TextStyle(fontSize: 20),
+                  style: const TextStyle(fontSize: 17),
                 ),
                 const SizedBox(width: 6),
                 Text(
@@ -342,7 +342,7 @@ class _CountryPickerBottomSheetState extends State<_CountryPickerBottomSheet> {
                   final country = _filtered[idx];
                   final isSelected = country.code == widget.selected.code;
                   return ListTile(
-                    leading: Text(country.flag, style: const TextStyle(fontSize: 26)),
+                    leading: Text(country.flag, style: const TextStyle(fontSize: 22)),
                     title: Text(
                       country.name,
                       style: TextStyle(
@@ -362,7 +362,7 @@ class _CountryPickerBottomSheetState extends State<_CountryPickerBottomSheet> {
                         ),
                         if (isSelected) ...[
                           const SizedBox(width: 8),
-                          const Icon(LucideIcons.circleCheck, color: AppColors.primary, size: 20),
+                          const Icon(LucideIcons.circleCheck, color: AppColors.textPrimary, size: 20),
                         ],
                       ],
                     ),

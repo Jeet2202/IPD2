@@ -1,3 +1,4 @@
+import 'package:oops/widgets/lucide_3d.dart';
 // File: lib/worker/marketplace/widgets/marketplace_booking_card.dart
 
 import '../../../shared/utils/price_text.dart';
@@ -26,13 +27,14 @@ class MarketplaceBookingCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isInspection = booking.isInspection || booking.bookingType == 'inspection_request';
+    final isInspection =
+        booking.isInspection || booking.bookingType == 'inspection_request';
     final isCustom = booking.bookingType == 'custom_service';
     final primaryColor = isInspection
         ? AppColors.violet500
         : isCustom
-            ? AppColors.warningDark
-            : AppColors.primary;
+        ? AppColors.warningDark
+        : AppColors.successDark;
     final formattedPrice = booking.estimatedPrice != null
         ? '₹ ${booking.estimatedPrice!.toStringAsFixed(0)}'
         : '₹ ${booking.baseMarketPrice.toStringAsFixed(0)}';
@@ -68,8 +70,11 @@ class MarketplaceBookingCard extends StatelessWidget {
                 child: Row(
                   children: [
                     if (booking.hasApplied) ...[
-                      const Icon(LucideIcons.circleCheck,
-                          size: 20, color: AppColors.successDark),
+                      const Icon(
+                        LucideIcons.circleCheck,
+                        size: 20,
+                        color: AppColors.successDark,
+                      ),
                       const SizedBox(width: 6),
                       Text(
                         'applied'.tr(context),
@@ -82,8 +87,11 @@ class MarketplaceBookingCard extends StatelessWidget {
                       const SizedBox(width: 14),
                     ],
                     if (booking.isRecommended) ...[
-                      const Icon(Icons.star_rounded,
-                          size: 22, color: AppColors.warningDark),
+                      const Icon(
+                        Icons.star_rounded,
+                        size: 22,
+                        color: AppColors.warningDark,
+                      ),
                       const SizedBox(width: 4),
                       Text(
                         'recommended'.tr(context),
@@ -96,8 +104,11 @@ class MarketplaceBookingCard extends StatelessWidget {
                       const SizedBox(width: 14),
                     ],
                     if (isInspection) ...[
-                      Icon(LucideIcons.clipboardCheck,
-                          size: 20, color: primaryColor),
+                      Icon(
+                        LucideIcons.clipboardCheck,
+                        size: 20,
+                        color: primaryColor,
+                      ),
                       const SizedBox(width: 6),
                       Text(
                         'inspection_visit'.tr(context),
@@ -120,10 +131,10 @@ class MarketplaceBookingCard extends StatelessWidget {
                 // Photo of the actual job (falls back to the 3D trade icon), so the
                 // worker can tell a fan repair from a tap repair at a glance.
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(14),
                   child: SizedBox(
-                    width: 92,
-                    height: 92,
+                    width: 72,
+                    height: 72,
                     child: NetworkImageX(
                       CategoryHelper.getVariedServiceImageUrl(
                         '',
@@ -135,47 +146,54 @@ class MarketplaceBookingCard extends StatelessWidget {
                       errorBuilder: (_, __, ___) => Container(
                         color: AppColors.slate100,
                         padding: const EdgeInsets.all(12),
-                        child: Image.asset(
+                        child: Lucide3D.asset(
                           CategoryHelper.getCategory3dAsset(
                                 booking.categorySlug.isNotEmpty
                                     ? booking.categorySlug
                                     : booking.serviceName,
                               ) ??
-                              'assets/icons/fluent/toolbox.png',
+                              'assets/icons/doodle/toolbox.png',
                           fit: BoxFit.contain,
                         ),
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(width: 14),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        AppTranslations.getLocalizedName(context, booking.serviceName),
+                        AppTranslations.getLocalizedName(
+                          context,
+                          booking.serviceName,
+                        ),
                         style: const TextStyle(
-                          fontSize: 18,
-                          height: 1.2,
-                          fontWeight: FontWeight.w800,
+                          fontSize: 15,
+                          height: 1.25,
+                          fontWeight: FontWeight.w700,
                           color: AppColors.slate900,
-                          letterSpacing: -0.3,
+                          letterSpacing: -0.2,
                         ),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 6),
                       Row(
                         children: [
-                          Image.asset('assets/icons/fluent/round_pushpin.png', width: 24, height: 24),
+                          Lucide3D.asset(
+                            'assets/icons/doodle/round_pushpin.png',
+                            width: 18,
+                            height: 18,
+                          ),
                           const SizedBox(width: 6),
                           Expanded(
                             child: Text(
                               distanceText,
                               style: const TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w700,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
                                 color: AppColors.slate700,
                               ),
                               maxLines: 1,
@@ -195,7 +213,11 @@ class MarketplaceBookingCard extends StatelessWidget {
             // Area name (kept, smaller)
             Row(
               children: [
-                const Icon(LucideIcons.navigation, size: 14, color: AppColors.slate500),
+                const Icon(
+                  LucideIcons.navigation,
+                  size: 14,
+                  color: AppColors.slate500,
+                ),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
@@ -220,7 +242,11 @@ class MarketplaceBookingCard extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: 12),
                 child: Row(
                   children: [
-                    Image.asset('assets/icons/fluent/spiral_calendar.png', width: 22, height: 22),
+                    Lucide3D.asset(
+                      'assets/icons/doodle/spiral_calendar.png',
+                      width: 16,
+                      height: 16,
+                    ),
                     const SizedBox(width: 6),
                     Text(
                       booking.scheduledDate?.prettyDate ?? 'ASAP',
@@ -232,7 +258,11 @@ class MarketplaceBookingCard extends StatelessWidget {
                     ),
                     if (booking.scheduledTime != null) ...[
                       const SizedBox(width: 8),
-                      const Icon(LucideIcons.clock, size: 14, color: AppColors.slate500),
+                      const Icon(
+                        LucideIcons.clock,
+                        size: 14,
+                        color: AppColors.slate500,
+                      ),
                       const SizedBox(width: 4),
                       Text(
                         booking.scheduledTime!,
@@ -247,7 +277,8 @@ class MarketplaceBookingCard extends StatelessWidget {
                 ),
               ),
 
-            if (booking.problemDescription != null && booking.problemDescription!.isNotEmpty) ...[
+            if (booking.problemDescription != null &&
+                booking.problemDescription!.isNotEmpty) ...[
               Container(
                 width: double.infinity,
                 margin: const EdgeInsets.only(bottom: 10),
@@ -261,7 +292,11 @@ class MarketplaceBookingCard extends StatelessWidget {
                   booking.problemDescription!,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 12, color: AppColors.slate600, height: 1.3),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppColors.slate600,
+                    height: 1.3,
+                  ),
                 ),
               ),
             ],
@@ -271,11 +306,19 @@ class MarketplaceBookingCard extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: 10),
                 child: Row(
                   children: [
-                    const Icon(LucideIcons.images, size: 14, color: AppColors.primary),
+                    const Icon(
+                      LucideIcons.images,
+                      size: 14,
+                      color: AppColors.successDark,
+                    ),
                     const SizedBox(width: 6),
                     Text(
                       '${booking.problemPhotos.length} ${'attached_photos'.tr(context)}',
-                      style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary),
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.successDark,
+                      ),
                     ),
                   ],
                 ),
@@ -290,10 +333,16 @@ class MarketplaceBookingCard extends StatelessWidget {
             Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
-                    color: (isInspection ? AppColors.violet600 : AppColors.successDark)
-                        .withValues(alpha: 0.12),
+                    color:
+                        (isInspection
+                                ? AppColors.violet600
+                                : AppColors.successDark)
+                            .withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: PriceText.isZeroPrice(formattedPrice)
@@ -301,9 +350,11 @@ class MarketplaceBookingCard extends StatelessWidget {
                       ? Text(
                           'quote_pending'.tr(context),
                           style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w800,
-                            color: isInspection ? AppColors.violet600 : AppColors.successDark,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: isInspection
+                                ? AppColors.violet600
+                                : AppColors.successDark,
                           ),
                         )
                       : Row(
@@ -311,52 +362,59 @@ class MarketplaceBookingCard extends StatelessWidget {
                           children: [
                             Icon(
                               LucideIcons.indianRupee,
-                              size: 22,
-                              color: isInspection ? AppColors.violet600 : AppColors.successDark,
+                              size: 16,
+                              color: isInspection
+                                  ? AppColors.violet600
+                                  : AppColors.successDark,
                             ),
                             const SizedBox(width: 2),
                             Text(
                               formattedPrice.replaceAll('₹', '').trim(),
                               style: TextStyle(
-                                fontSize: 26,
+                                fontSize: 20,
                                 height: 1.0,
                                 fontWeight: FontWeight.w800,
-                                color: isInspection ? AppColors.violet600 : AppColors.successDark,
+                                color: isInspection
+                                    ? AppColors.violet600
+                                    : AppColors.successDark,
                               ),
                             ),
                           ],
                         ),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Container(
-                    height: 52,
-                    decoration: BoxDecoration(
-                      color: AppColors.successDark,
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    alignment: Alignment.center,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Flexible(
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(
-                              'view_details'.tr(context),
-                              maxLines: 1,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w800,
-                                color: Colors.white,
-                              ),
+                const Spacer(),
+                Container(
+                  height: 36,
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  decoration: BoxDecoration(
+                    color: AppColors.successDark,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  alignment: Alignment.center,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            'view_details'.tr(context),
+                            maxLines: 1,
+                            style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.white,
                             ),
                           ),
                         ),
-                        const SizedBox(width: 6),
-                        const Icon(LucideIcons.arrowRight, size: 20, color: Colors.white),
-                      ],
-                    ),
+                      ),
+                      const SizedBox(width: 6),
+                      const Icon(
+                        LucideIcons.arrowRight,
+                        size: 15,
+                        color: Colors.white,
+                      ),
+                    ],
                   ),
                 ),
               ],

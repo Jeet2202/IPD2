@@ -92,7 +92,7 @@ class RevisedQuotationScreen extends StatelessWidget {
                             children: [
                               Text('revised_quote'.tr(context), style: TextStyle(fontSize: 12, color: AppColors.slate500)),
                               SizedBox(height: 2),
-                              Text('4850'.tr(context), style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                              Text('4850'.tr(context), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                             ],
                           ),
                         ],
@@ -128,7 +128,7 @@ class RevisedQuotationScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text('final_amount'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
-                          Text('485000'.tr(context), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                          Text('485000'.tr(context), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                         ],
                       ),
                     ],
@@ -146,11 +146,11 @@ class RevisedQuotationScreen extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      Icon(LucideIcons.shield, color: AppColors.primary, size: 22),
+                      Icon(LucideIcons.shield, color: AppColors.textPrimary, size: 22),
                       SizedBox(width: 12),
                       Expanded(
                         child: Text('includes_full_30day_ally_service'.tr(context),
-                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primaryDeep),
+                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
                         ),
                       ),
                     ],
@@ -177,7 +177,7 @@ class RevisedQuotationScreen extends StatelessWidget {
               ),
               child: SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () {
                     // Navigate to Repair Confirmation

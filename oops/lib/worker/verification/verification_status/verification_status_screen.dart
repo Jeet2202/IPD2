@@ -187,7 +187,7 @@ class WorkerVerificationStatusScreen extends StatelessWidget {
               // Contact Support Button
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: OutlinedButton.icon(
                   onPressed: () => Navigator.pushNamed(context, '/worker/support/help-center'),
                   icon: const Icon(LucideIcons.headset,

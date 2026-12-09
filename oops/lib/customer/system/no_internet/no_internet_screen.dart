@@ -29,14 +29,14 @@ class NoInternetScreen extends StatelessWidget {
                   color: AppColors.primarySurface,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(LucideIcons.wifiOff, color: AppColors.primary, size: 56),
+                child: Icon(LucideIcons.wifiOff, color: AppColors.textPrimary, size: 56),
               ),
 
               SizedBox(height: 28),
 
               Text('no_internet_connection'.tr(context),
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.slate900),
+                style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: AppColors.slate900),
               ),
 
               SizedBox(height: 8),
@@ -72,7 +72,7 @@ class NoInternetScreen extends StatelessWidget {
               // ── Action Buttons ──────────────────────────────────────
               SizedBox(
                 width: double.infinity,
-                height: 52,
+                height: 46,
                 child: ElevatedButton.icon(
                   onPressed: () {},
                   icon: Icon(LucideIcons.refreshCw, size: 20),
@@ -90,7 +90,7 @@ class NoInternetScreen extends StatelessWidget {
 
               SizedBox(
                 width: double.infinity,
-                height: 50,
+                height: 46,
                 child: TextButton(
                   onPressed: () {},
                   child: Text('open_network_settings'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate500)),

@@ -85,7 +85,7 @@ class _WorkerCompleteJobDialogState extends State<WorkerCompleteJobDialog> {
               const SizedBox(height: 20),
               Container(
                 width: 72,
-                height: 72,
+                height: 56,
                 decoration: const BoxDecoration(
                   color: AppColors.teal50,
                   shape: BoxShape.circle,
@@ -99,7 +99,7 @@ class _WorkerCompleteJobDialogState extends State<WorkerCompleteJobDialog> {
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontWeight: FontWeight.w800,
-                  fontSize: 22,
+                  fontSize: 18,
                   color: AppColors.slate900,
                 ),
               ),
@@ -139,7 +139,7 @@ class _WorkerCompleteJobDialogState extends State<WorkerCompleteJobDialog> {
 
               SizedBox(
                 width: double.infinity,
-                height: 64,
+                height: 46,
                 child: ElevatedButton.icon(
                   onPressed: _isSubmitting ? null : _submit,
                   icon: _isSubmitting

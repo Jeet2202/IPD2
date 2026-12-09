@@ -392,7 +392,7 @@ class _LocationFab extends StatelessWidget {
     return FloatingActionButton(
       heroTag: 'map_location_fab',
       mini: true,
-      foregroundColor: AppColors.primary,
+      foregroundColor: AppColors.textPrimary,
       elevation: 4,
       onPressed: isLoading ? null : onPressed,
       child: isLoading
@@ -508,7 +508,7 @@ class _BottomPanel extends StatelessWidget {
 
           Row(
             children: [
-              const Icon(LucideIcons.mapPin, color: AppColors.primary, size: 18),
+              const Icon(LucideIcons.mapPin, color: AppColors.textPrimary, size: 18),
               const SizedBox(width: 8),
               Text('selected_location'.tr(context),
                 style: const TextStyle(
@@ -557,7 +557,7 @@ class _BottomPanel extends StatelessWidget {
 
           SizedBox(
             width: double.infinity,
-            height: 52,
+            height: 46,
             child: ElevatedButton.icon(
               onPressed: onConfirm,
               icon: const Icon(LucideIcons.circleCheck, size: 20),

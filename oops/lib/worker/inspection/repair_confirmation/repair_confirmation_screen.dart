@@ -199,7 +199,7 @@ class WorkerRepairConfirmationScreen extends StatelessWidget {
               // Start Repair Execution Button
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.pushNamed(context, '/worker/jobs/start-work');

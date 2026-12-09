@@ -364,6 +364,7 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
                       Text('availability_status'.tr(context), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.slate900)),
                       const SizedBox(height: 6),
                       DropdownButtonFormField<String>(
+ isExpanded: true,
                         value: _availability,
                         decoration: InputDecoration(
                           border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
@@ -458,7 +459,6 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
                         min: 1.0,
                         max: 50.0,
                         divisions: 49,
-                        activeColor: AppColors.primary,
                         onChanged: (val) => setState(() => _workingRadiusKm = val),
                       ),
 
@@ -551,7 +551,7 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
                       // Save Button
                       SizedBox(
                         width: double.infinity,
-                        height: 52,
+                        height: 46,
                         child: ElevatedButton(
                           onPressed: _isSaving ? null : _saveWorkerProfile,
                           style: ElevatedButton.styleFrom(

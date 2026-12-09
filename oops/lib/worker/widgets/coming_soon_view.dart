@@ -1,3 +1,4 @@
+import 'package:oops/widgets/lucide_3d.dart';
 import 'package:flutter/material.dart';
 
 import '../../app/theme/app_colors.dart';
@@ -28,7 +29,7 @@ class WorkerComingSoonScreen extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Image.asset('assets/icons/fluent/hourglass_not_done.png',
+              Lucide3D.asset('assets/icons/doodle/hourglass_not_done.png',
                   width: 96, height: 96),
               const SizedBox(height: 20),
               Text(

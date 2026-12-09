@@ -88,7 +88,7 @@ class InspectorAssignedScreen extends StatelessWidget {
                                 shape: BoxShape.circle,
                                 border: Border.all(color: AppColors.primary, width: 2),
                               ),
-                              child: Icon(LucideIcons.hardHat, size: 44, color: AppColors.primary),
+                              child: Icon(LucideIcons.hardHat, size: 44, color: AppColors.textPrimary),
                             ),
                             Positioned(
                               bottom: 0,
@@ -111,7 +111,7 @@ class InspectorAssignedScreen extends StatelessWidget {
                               ),
                               SizedBox(height: 3),
                               Text('certified_electrical_inspector_8_yrs'.tr(context),
-                                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primary),
+                                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
                               ),
                               SizedBox(height: 6),
                               Row(
@@ -146,7 +146,7 @@ class InspectorAssignedScreen extends StatelessWidget {
                             icon: Icon(LucideIcons.phone, size: 18),
                             label: Text('call'.tr(context)),
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: AppColors.primary,
+                              foregroundColor: AppColors.textPrimary,
                               padding: EdgeInsets.symmetric(vertical: 12),
                               side: BorderSide(color: AppColors.primary),
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -160,7 +160,7 @@ class InspectorAssignedScreen extends StatelessWidget {
                             icon: Icon(LucideIcons.messageCircle, size: 18),
                             label: Text('chat'.tr(context)),
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: AppColors.primary,
+                              foregroundColor: AppColors.textPrimary,
                               padding: EdgeInsets.symmetric(vertical: 12),
                               side: BorderSide(color: AppColors.primary),
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -208,9 +208,9 @@ class InspectorAssignedScreen extends StatelessWidget {
                       ),
                       child: Column(
                         children: [
-                          Icon(LucideIcons.timer, color: AppColors.primary, size: 24),
+                          Icon(LucideIcons.timer, color: AppColors.textPrimary, size: 24),
                           SizedBox(height: 4),
-                          Text('14_mins'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                          Text('14_mins'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                         ],
                       ),
                     ),
@@ -222,7 +222,7 @@ class InspectorAssignedScreen extends StatelessWidget {
                           Text('diagnosis_verification_otp'.tr(context), style: TextStyle(fontSize: 12, color: AppColors.slate500)),
                           SizedBox(height: 2),
                           Text('7_3_9_1'.tr(context),
-                            style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: AppColors.slate900, letterSpacing: 6),
+                            style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.slate900, letterSpacing: 6),
                           ),
                           SizedBox(height: 2),
                           Text('provide_this_code_to_sunil'.tr(context), style: TextStyle(fontSize: 11, color: AppColors.slate400)),
@@ -268,7 +268,7 @@ class InspectorAssignedScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text('inspection_fee'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
-                        Text('99_waived_on_repair'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                        Text('99_waived_on_repair'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                       ],
                     ),
                   ],

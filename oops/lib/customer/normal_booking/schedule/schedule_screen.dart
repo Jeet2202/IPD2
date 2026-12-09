@@ -55,7 +55,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
         title: Column(
           children: [
             Text('step_3_of_4'.tr(context),
-              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary),
+              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
             ),
             Text('select_date_time'.tr(context),
               style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.slate900),
@@ -206,7 +206,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                       ElevatedButton(
                         onPressed: () => Navigator.pushNamed(context, AppRoutes.bookingAddress),
                         style: ElevatedButton.styleFrom(
-                          foregroundColor: AppColors.primary,
+                          foregroundColor: AppColors.textPrimary,
                           elevation: 0,
                           padding: EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -248,7 +248,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                   ),
                   child: Row(
                     children: [
-                      Icon(Icons.person_pin_rounded, color: AppColors.primary, size: 26),
+                      Icon(Icons.person_pin_rounded, color: AppColors.textPrimary, size: 26),
                       SizedBox(width: 14),
                       Expanded(
                         child: Column(
@@ -266,7 +266,6 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                       ),
                       Switch(
                         value: _preferPreviousPro,
-                        activeThumbColor: AppColors.primary,
                         onChanged: (val) => setState(() => _preferPreviousPro = val),
                       ),
                     ],
@@ -293,7 +292,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
               ),
               child: SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () {
                     final dateStr = '${selectedDate.year}-${selectedDate.month.toString().padLeft(2, '0')}-${selectedDate.day.toString().padLeft(2, '0')}';

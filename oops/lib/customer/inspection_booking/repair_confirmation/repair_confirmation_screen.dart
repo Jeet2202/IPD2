@@ -43,7 +43,7 @@ class RepairConfirmationScreen extends StatelessWidget {
               SizedBox(height: 18),
 
               Text('quotation_approved'.tr(context),
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.slate900, letterSpacing: -0.4),
+                style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: AppColors.slate900, letterSpacing: -0.4),
               ),
 
               SizedBox(height: 6),
@@ -85,7 +85,7 @@ class RepairConfirmationScreen extends StatelessWidget {
                           width: 44,
                           height: 44,
                           decoration: BoxDecoration(color: AppColors.primaryTint, shape: BoxShape.circle),
-                          child: Icon(LucideIcons.hardHat, color: AppColors.primary, size: 24),
+                          child: Icon(LucideIcons.hardHat, color: AppColors.textPrimary, size: 24),
                         ),
                         SizedBox(width: 12),
                         Expanded(
@@ -109,7 +109,7 @@ class RepairConfirmationScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text('agreed_total'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
-                        Text('485000'.tr(context), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                        Text('485000'.tr(context), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                       ],
                     ),
                     SizedBox(height: 6),
@@ -129,7 +129,7 @@ class RepairConfirmationScreen extends StatelessWidget {
               // ── Action Buttons ─────────────────────────────────────
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton.icon(
                   onPressed: () => Navigator.pushNamed(context, AppRoutes.repairTracking),
                   icon: Icon(LucideIcons.gauge, size: 20),
@@ -147,7 +147,7 @@ class RepairConfirmationScreen extends StatelessWidget {
 
               SizedBox(
                 width: double.infinity,
-                height: 50,
+                height: 46,
                 child: OutlinedButton(
                   onPressed: () => Navigator.pushNamed(context, AppRoutes.bookingDetails),
                   style: OutlinedButton.styleFrom(

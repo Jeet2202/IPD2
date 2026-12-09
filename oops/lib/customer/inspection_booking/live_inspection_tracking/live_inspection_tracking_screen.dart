@@ -53,7 +53,7 @@ class LiveInspectionTrackingScreen extends StatelessWidget {
                       ),
                       child: Row(
                         children: [
-                          Icon(LucideIcons.search, size: 16, color: AppColors.primary),
+                          Icon(LucideIcons.search, size: 16, color: AppColors.textPrimary),
                           SizedBox(width: 6),
                           Text('12_km_est_10_mins'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                         ],
@@ -102,7 +102,7 @@ class LiveInspectionTrackingScreen extends StatelessWidget {
                         children: [
                           Text('sunil_is_en_route_for'.tr(context), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.slate900)),
                           SizedBox(height: 2),
-                          Text('carrying_diagnostic_multimeter_kit'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primary)),
+                          Text('carrying_diagnostic_multimeter_kit'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
                         ],
                       ),
                       Container(
@@ -127,7 +127,7 @@ class LiveInspectionTrackingScreen extends StatelessWidget {
                           shape: BoxShape.circle,
                           border: Border.all(color: AppColors.primary, width: 1.5),
                         ),
-                        child: Icon(LucideIcons.hardHat, size: 28, color: AppColors.primary),
+                        child: Icon(LucideIcons.hardHat, size: 28, color: AppColors.textPrimary),
                       ),
                       SizedBox(width: 12),
                       Expanded(
@@ -144,7 +144,7 @@ class LiveInspectionTrackingScreen extends StatelessWidget {
                         icon: Container(
                           padding: EdgeInsets.all(8),
                           decoration: BoxDecoration(color: AppColors.primarySurface, shape: BoxShape.circle),
-                          child: Icon(LucideIcons.phone, color: AppColors.primary, size: 20),
+                          child: Icon(LucideIcons.phone, color: AppColors.textPrimary, size: 20),
                         ),
                         onPressed: () {
                           ScaffoldMessenger.of(context).showSnackBar(
@@ -156,7 +156,7 @@ class LiveInspectionTrackingScreen extends StatelessWidget {
                         icon: Container(
                           padding: EdgeInsets.all(8),
                           decoration: BoxDecoration(color: AppColors.primarySurface, shape: BoxShape.circle),
-                          child: Icon(LucideIcons.messageCircle, color: AppColors.primary, size: 20),
+                          child: Icon(LucideIcons.messageCircle, color: AppColors.textPrimary, size: 20),
                         ),
                         onPressed: () => Navigator.pushNamed(context, AppRoutes.customerChat),
                       ),

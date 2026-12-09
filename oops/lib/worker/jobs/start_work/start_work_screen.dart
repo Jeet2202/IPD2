@@ -225,7 +225,7 @@ class _WorkerStartWorkScreenState extends State<WorkerStartWorkScreen> {
               // Start Work Button
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: canStart
                       ? () {
@@ -287,7 +287,6 @@ class _WorkerStartWorkScreenState extends State<WorkerStartWorkScreen> {
         children: [
           Checkbox(
             value: value,
-            activeColor: AppColors.primary,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(5),
             ),

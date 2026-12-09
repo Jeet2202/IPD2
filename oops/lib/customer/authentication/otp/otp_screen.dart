@@ -214,7 +214,7 @@ class _OtpScreenState extends State<OtpScreen> {
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: AppColors.primary.withValues(alpha: 0.12),
+                      color: AppColors.textPrimary.withValues(alpha: 0.12),
                       blurRadius: 24,
                       offset: const Offset(0, 8),
                     ),
@@ -241,7 +241,7 @@ class _OtpScreenState extends State<OtpScreen> {
               Text('email_otp_verification'.tr(context),
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 26,
+                  fontSize: 22,
                   fontWeight: FontWeight.w800,
                   color: AppColors.slate900,
                   letterSpacing: -0.5,
@@ -274,7 +274,7 @@ class _OtpScreenState extends State<OtpScreen> {
                 children: List.generate(6, (index) {
                   return SizedBox(
                     width: 46,
-                    height: 56,
+                    height: 48,
                     child: TextFormField(
                       controller: _controllers[index],
                       focusNode: _focusNodes[index],
@@ -283,7 +283,7 @@ class _OtpScreenState extends State<OtpScreen> {
                       maxLength: 1,
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                       style: TextStyle(
-                        fontSize: 20,
+                        fontSize: 17,
                         fontWeight: FontWeight.w800,
                         color: AppColors.primary,
                       ),
@@ -342,7 +342,7 @@ class _OtpScreenState extends State<OtpScreen> {
 
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: _isLoading ? null : _verifyOtp,
                   style: ElevatedButton.styleFrom(

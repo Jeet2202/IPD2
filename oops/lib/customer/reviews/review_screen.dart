@@ -68,9 +68,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
                   children: [
                     Container(
                       width: 56,
-                      height: 56,
+                      height: 48,
                       decoration: BoxDecoration(color: AppColors.primaryTint, shape: BoxShape.circle),
-                      child: Icon(LucideIcons.user, size: 36, color: AppColors.primary),
+                      child: Icon(LucideIcons.user, size: 36, color: AppColors.textPrimary),
                     ),
                     SizedBox(width: 14),
                     Expanded(
@@ -116,7 +116,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
               SizedBox(height: 8),
               Text(
                 _getRatingLabel(_selectedRating),
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary),
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
               ),
 
               SizedBox(height: 28),
@@ -237,7 +237,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
               // ── Action Buttons ────────────────────────────────────────
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () => Navigator.pop(context),
                   style: ElevatedButton.styleFrom(

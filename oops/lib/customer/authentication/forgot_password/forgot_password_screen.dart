@@ -71,7 +71,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 16),
-              Text('reset_password'.tr(context), style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
+              Text('reset_password'.tr(context), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
               const SizedBox(height: 8),
               Text('enter_your_registered_email_address'.tr(context),
                 style: TextStyle(),

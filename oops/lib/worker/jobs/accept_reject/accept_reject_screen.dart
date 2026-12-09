@@ -141,7 +141,7 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
               // Accept Button
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: canAccept
                       ? () {
@@ -221,6 +221,7 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
               const SizedBox(height: 10),
 
               DropdownButtonFormField<String>(
+ isExpanded: true,
                 value: _selectedReason,
                 decoration: InputDecoration(
                   prefixIcon: const Icon(LucideIcons.circleHelp,
@@ -267,7 +268,7 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
               // Reject Button
               SizedBox(
                 width: double.infinity,
-                height: 52,
+                height: 46,
                 child: OutlinedButton(
                   onPressed: () {
                     Navigator.pop(context);
@@ -343,7 +344,6 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
         children: [
           Checkbox(
             value: value,
-            activeColor: AppColors.primary,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(5),
             ),
@@ -423,7 +423,7 @@ class _WorkerAcceptRejectScreenState extends State<WorkerAcceptRejectScreen> {
             const SizedBox(height: 24),
             SizedBox(
               width: double.infinity,
-              height: 50,
+              height: 46,
               child: ElevatedButton(
                 onPressed: () {
                   Navigator.pop(ctx);

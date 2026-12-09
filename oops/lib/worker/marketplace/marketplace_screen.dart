@@ -1,3 +1,4 @@
+import 'package:oops/widgets/lucide_3d.dart';
 // File: lib/worker/marketplace/marketplace_screen.dart
 
 import '../../utils/extensions.dart';
@@ -142,6 +143,16 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
         setState(() {
           _isLocationUpdating = false;
         });
+        final msg = e is LocationException
+            ? e.message
+            : 'Could not update your location. Please check GPS and internet, then try again.';
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(msg),
+            backgroundColor: AppColors.errorDark,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
       }
     }
   }
@@ -364,7 +375,7 @@ class _WorkerMarketplaceScreenState extends State<WorkerMarketplaceScreen> {
             },
           ),
           IconButton(
-            icon: Image.asset('assets/icons/fluent/globe_with_meridians.png', width: 30, height: 30),
+            icon: Lucide3D.asset('assets/icons/doodle/globe_with_meridians.png', width: 30, height: 30),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),

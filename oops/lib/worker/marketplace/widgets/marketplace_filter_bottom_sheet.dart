@@ -332,7 +332,6 @@ class _MarketplaceFilterBottomSheetState
                       min: 0,
                       max: 5000,
                       divisions: 50,
-                      activeColor: AppColors.primary,
                       inactiveColor: AppColors.slate200,
                       labels: RangeLabels(
                         '₹ ${_priceRange.start.toStringAsFixed(0)}',

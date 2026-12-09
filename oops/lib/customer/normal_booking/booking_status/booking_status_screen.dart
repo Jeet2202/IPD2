@@ -87,7 +87,7 @@ class BookingStatusScreen extends StatelessWidget {
                         children: [
                           Text('current_status'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primaryTint)),
                           SizedBox(height: 2),
-                          Text('work_in_progress'.tr(context), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Colors.white)),
+                          Text('work_in_progress'.tr(context), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Colors.white)),
                           SizedBox(height: 2),
                           Text('ramesh_is_currently_replacing_switchboard'.tr(context), style: TextStyle(fontSize: 12, color: AppColors.sky100)),
                         ],
@@ -214,7 +214,7 @@ class BookingStatusScreen extends StatelessWidget {
                       style: OutlinedButton.styleFrom(
                         padding: EdgeInsets.symmetric(vertical: 14),
                         side: BorderSide(color: AppColors.primary),
-                        foregroundColor: AppColors.primary,
+                        foregroundColor: AppColors.textPrimary,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                       ),
                     ),

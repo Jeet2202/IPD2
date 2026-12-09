@@ -298,7 +298,7 @@ class _RaiseComplaintScreenState extends State<RaiseComplaintScreen> {
                     // ── Submit Button ───────────────────────────────────────
                     SizedBox(
                       width: double.infinity,
-                      height: 52,
+                      height: 46,
                       child: ElevatedButton(
                         onPressed: _isSubmitting ? null : _submitTicket,
                         style: ElevatedButton.styleFrom(

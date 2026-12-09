@@ -353,7 +353,7 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
               // Mark Job Completed Button
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () {
                     _showCompletionSuccessDialog(context);

@@ -294,7 +294,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
   Widget _buildHeaderCard(String title) {
     final catImage = _categoryDetail?.resolvedImage ?? CategoryHelper.getCategoryImageUrl(title);
     final catIcon = _categoryDetail?.resolvedIcon ?? CategoryHelper.getCategoryIcon(title);
-    final catColor = _categoryDetail?.resolvedColor ?? CategoryHelper.getCategoryColor(title);
+    final catColor = AppColors.slate900;
 
     return Container(
       width: double.infinity,
@@ -319,7 +319,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+                  style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 6),
                 Text(
@@ -331,7 +331,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
           ),
           Container(
             width: 56,
-            height: 56,
+            height: 48,
             decoration: BoxDecoration(
               color: Colors.white.withOpacity(0.2),
               shape: BoxShape.circle,
@@ -456,7 +456,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                 color: AppColors.primarySurface,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.inventory_2_outlined, size: 48, color: AppColors.primary),
+              child: const Icon(Icons.inventory_2_outlined, size: 48, color: AppColors.textPrimary),
             ),
             const SizedBox(height: 16),
             Text('no_matching_services_found'.tr(context),

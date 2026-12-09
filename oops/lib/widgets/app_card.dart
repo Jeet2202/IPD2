@@ -58,7 +58,7 @@ class AppCard extends StatelessWidget {
         break;
       case AppCardVariant.highlighted:
         bg = AppColors.primarySurface;
-        border = AppColors.primary.withValues(alpha: 0.3);
+        border = AppColors.textPrimary.withValues(alpha: 0.3);
         shadows = null;
         break;
     }

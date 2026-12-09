@@ -214,7 +214,7 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
         title: Column(
           children: [
             Text('booking_summary_step2'.tr(context),
-              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary),
+              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
             ),
             Text('booking_summary'.tr(context),
               style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
@@ -228,7 +228,7 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
         ),
         actions: [
           IconButton(
-            icon: Icon(LucideIcons.globe, color: AppColors.primary),
+            icon: Icon(LucideIcons.globe, color: AppColors.textPrimary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
@@ -276,13 +276,13 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
                         borderRadius: BorderRadius.circular(12),
                         child: Container(
                           width: 50,
-                          height: 50,
+                          height: 46,
                           color: AppColors.slate100,
                           child: service != null
                               ? NetworkImageX(
                                   service.resolvedImage,
                                   fit: BoxFit.cover,
-                                  errorBuilder: (_, __, ___) => Icon(LucideIcons.hammer, color: AppColors.primary, size: 24),
+                                  errorBuilder: (_, __, ___) => Icon(LucideIcons.hammer, color: AppColors.textPrimary, size: 24),
                                 )
                               : Icon(
                                   _bookingType == 'inspection_request'
@@ -312,7 +312,7 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
                       ),
                       Text(
                         priceDisplay,
-                        style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.primary),
+                        style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                       ),
                     ],
                   ),
@@ -440,14 +440,14 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
                       SizedBox(height: 2),
                       Text(
                         priceDisplay,
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.primary),
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                       ),
                     ],
                   ),
-                  SizedBox(width: 20),
+                  SizedBox(width: 12),
                   Expanded(
                     child: SizedBox(
-                      height: 52,
+                      height: 46,
                       child: ElevatedButton(
                         onPressed: _isSubmitting ? null : _confirmAndBook,
                         style: ElevatedButton.styleFrom(
@@ -464,8 +464,12 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
                                 height: 22,
                                 child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
                               )
-                            : Text('confirmandbook'.tr(context).tr(context),
-                                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                            : FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text('confirmandbook'.tr(context).tr(context),
+                                    maxLines: 1,
+                                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+                                  ),
                               ),
                       ),
                     ),
@@ -500,7 +504,7 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
             children: [
               Row(
                 children: [
-                  Icon(icon, size: 18, color: AppColors.primary),
+                  Icon(icon, size: 18, color: AppColors.textPrimary),
                   SizedBox(width: 8),
                   Text(
                     title,
@@ -511,7 +515,7 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
               if (onChangeTap != null)
                 GestureDetector(
                   onTap: onChangeTap,
-                  child: Text('edit'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.primary)),
+                  child: Text('edit'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
                 ),
             ],
           ),

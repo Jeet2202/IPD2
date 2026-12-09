@@ -60,7 +60,7 @@ class WorkerNoInternetScreen extends StatelessWidget {
               // Retry Button
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(

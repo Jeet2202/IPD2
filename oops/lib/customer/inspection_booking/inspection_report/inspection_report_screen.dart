@@ -25,7 +25,7 @@ class InspectionReportScreen extends StatelessWidget {
         centerTitle: true,
         actions: [
           IconButton(
-            icon: Icon(LucideIcons.download, color: AppColors.primary),
+            icon: Icon(LucideIcons.download, color: AppColors.textPrimary),
             onPressed: () {},
           ),
         ],
@@ -54,14 +54,14 @@ class InspectionReportScreen extends StatelessWidget {
                       Container(
                         padding: EdgeInsets.all(12),
                         decoration: BoxDecoration(color: AppColors.primarySurface, borderRadius: BorderRadius.circular(16)),
-                        child: Icon(Icons.assessment_rounded, color: AppColors.primary, size: 30),
+                        child: Icon(Icons.assessment_rounded, color: AppColors.textPrimary, size: 30),
                       ),
                       SizedBox(width: 14),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('diagnosis_complete'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                            Text('diagnosis_complete'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                             SizedBox(height: 2),
                             Text('main_electrical_db_box'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                           ],
@@ -202,7 +202,7 @@ class InspectionReportScreen extends StatelessWidget {
               ),
               child: SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () => Navigator.pushNamed(context, AppRoutes.priceComparison),
                   style: ElevatedButton.styleFrom(

@@ -290,7 +290,7 @@ class WorkerNavigationScreen extends StatelessWidget {
                   // Swipe to Mark Arrived Action Button
                   SizedBox(
                     width: double.infinity,
-                    height: 54,
+                    height: 48,
                     child: ElevatedButton(
                       onPressed: () {
                         Navigator.pushNamed(

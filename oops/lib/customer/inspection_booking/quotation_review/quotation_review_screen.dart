@@ -25,7 +25,7 @@ class QuotationReviewScreen extends StatelessWidget {
         centerTitle: true,
         actions: [
           IconButton(
-            icon: Icon(LucideIcons.download, color: AppColors.primary),
+            icon: Icon(LucideIcons.download, color: AppColors.textPrimary),
             onPressed: () {},
           ),
         ],
@@ -52,7 +52,7 @@ class QuotationReviewScreen extends StatelessWidget {
                         width: 48,
                         height: 48,
                         decoration: BoxDecoration(color: AppColors.primaryTint, shape: BoxShape.circle),
-                        child: Icon(LucideIcons.hardHat, size: 28, color: AppColors.primary),
+                        child: Icon(LucideIcons.hardHat, size: 28, color: AppColors.textPrimary),
                       ),
                       SizedBox(width: 14),
                       Expanded(
@@ -102,7 +102,7 @@ class QuotationReviewScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text('final_quotation_total'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900)),
-                          Text('125000'.tr(context), style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                          Text('125000'.tr(context), style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                         ],
                       ),
                     ],
@@ -124,7 +124,7 @@ class QuotationReviewScreen extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          Icon(LucideIcons.shield, color: AppColors.primary, size: 20),
+                          Icon(LucideIcons.shield, color: AppColors.textPrimary, size: 20),
                           SizedBox(width: 8),
                           Text('includes_30day_warranty'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                         ],
@@ -155,7 +155,7 @@ class QuotationReviewScreen extends StatelessWidget {
               ),
               child: SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () => Navigator.pushNamed(context, AppRoutes.quotationDecision),
                   style: ElevatedButton.styleFrom(

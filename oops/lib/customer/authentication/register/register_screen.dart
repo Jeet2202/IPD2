@@ -166,7 +166,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 Text('create_account'.tr(context),
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 26,
+                    fontSize: 22,
                     fontWeight: FontWeight.w800,
                     color: AppColors.slate900,
                     letterSpacing: -0.5,
@@ -282,7 +282,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       child: Checkbox(
                         value: _acceptTerms,
                         onChanged: _isLoading ? null : (val) => setState(() => _acceptTerms = val ?? false),
-                        activeColor: AppColors.primary,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
                       ),
                     ),
@@ -297,7 +296,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           GestureDetector(
                             onTap: () => Navigator.pushNamed(context, AppRoutes.termsConditions),
                             child: Text('terms_of_service'.tr(context),
-                              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary),
+                              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                             ),
                           ),
                           Text('and'.tr(context),
@@ -306,7 +305,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           GestureDetector(
                             onTap: () => Navigator.pushNamed(context, AppRoutes.privacyPolicy),
                             child: Text('privacy_policy'.tr(context),
-                              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary),
+                              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                             ),
                           ),
                         ],
@@ -320,7 +319,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 // Create Account Button
                 SizedBox(
                   width: double.infinity,
-                  height: 54,
+                  height: 48,
                   child: ElevatedButton(
                     onPressed: _isLoading ? null : _submitRegister,
                     style: ElevatedButton.styleFrom(

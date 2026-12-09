@@ -84,7 +84,7 @@ class MarketPriceComparisonScreen extends StatelessWidget {
                             children: [
                               Text('${'sunil'.tr(context)}s Quote', style: TextStyle(fontSize: 12, color: AppColors.slate500)),
                               SizedBox(height: 4),
-                              Text('1250'.tr(context), style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: AppColors.slate900)),
+                              Text('1250'.tr(context), style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                             ],
                           ),
                           Column(
@@ -92,7 +92,7 @@ class MarketPriceComparisonScreen extends StatelessWidget {
                             children: [
                               Text('hsr_avg_market_rate'.tr(context), style: TextStyle(fontSize: 12, color: AppColors.slate500)),
                               SizedBox(height: 4),
-                              Text('1200_1350'.tr(context), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.primary)),
+                              Text('1200_1350'.tr(context), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.textPrimary)),
                             ],
                           ),
                         ],
@@ -131,7 +131,7 @@ class MarketPriceComparisonScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text('great_value'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.success)),
-                          Text('fair_market_price_ideal'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                          Text('fair_market_price_ideal'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                           Text('overpriced'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.error)),
                         ],
                       ),
@@ -152,16 +152,16 @@ class MarketPriceComparisonScreen extends StatelessWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(LucideIcons.sparkles, color: AppColors.primary, size: 22),
+                      Icon(LucideIcons.sparkles, color: AppColors.textPrimary, size: 22),
                       SizedBox(width: 12),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('ai_audit_explanation'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primaryDeep)),
+                            Text('ai_audit_explanation'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                             SizedBox(height: 4),
                             Text('this_quotation_is_100_compliant'.tr(context),
-                              style: TextStyle(fontSize: 12, color: AppColors.primaryDeep, height: 1.4),
+                              style: TextStyle(fontSize: 12, color: AppColors.textPrimary, height: 1.4),
                             ),
                           ],
                         ),
@@ -190,7 +190,7 @@ class MarketPriceComparisonScreen extends StatelessWidget {
               ),
               child: SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () => Navigator.pushNamed(context, AppRoutes.quotationReview),
                   style: ElevatedButton.styleFrom(

@@ -103,7 +103,6 @@ class _InspectionScheduleScreenState extends State<InspectionScheduleScreen> {
                         ),
                         Checkbox(
                           value: _isExpressVisit,
-                          activeColor: AppColors.primary,
                           onChanged: (val) => setState(() => _isExpressVisit = val!),
                         ),
                       ],
@@ -220,7 +219,6 @@ class _InspectionScheduleScreenState extends State<InspectionScheduleScreen> {
                       ),
                       Switch(
                         value: _preferSeniorTech,
-                        activeThumbColor: AppColors.primary,
                         onChanged: (val) => setState(() => _preferSeniorTech = val),
                       ),
                     ],
@@ -242,7 +240,7 @@ class _InspectionScheduleScreenState extends State<InspectionScheduleScreen> {
                       Container(
                         padding: EdgeInsets.all(10),
                         decoration: BoxDecoration(color: AppColors.primarySurface, borderRadius: BorderRadius.circular(12)),
-                        child: Icon(LucideIcons.mapPin, color: AppColors.primary, size: 20),
+                        child: Icon(LucideIcons.mapPin, color: AppColors.textPrimary, size: 20),
                       ),
                       SizedBox(width: 12),
                       Expanded(
@@ -257,7 +255,7 @@ class _InspectionScheduleScreenState extends State<InspectionScheduleScreen> {
                       ),
                       TextButton(
                         onPressed: () => Navigator.pushNamed(context, AppRoutes.savedAddresses),
-                        child: Text('change'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                        child: Text('change'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                       ),
                     ],
                   ),
@@ -283,7 +281,7 @@ class _InspectionScheduleScreenState extends State<InspectionScheduleScreen> {
               ),
               child: SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () {
                     final dateStr = '${selectedDate.year}-${selectedDate.month.toString().padLeft(2, '0')}-${selectedDate.day.toString().padLeft(2, '0')}';

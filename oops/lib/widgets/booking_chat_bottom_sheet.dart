@@ -121,17 +121,17 @@ class _BookingChatBottomSheetState extends State<BookingChatBottomSheet> {
           child: Wrap(
             children: [
               ListTile(
-                leading: Icon(LucideIcons.camera, color: AppColors.primary),
+                leading: Icon(LucideIcons.camera, color: AppColors.textPrimary),
                 title: Text('camera'.tr(context)),
                 onTap: () => _pickImage(ImageSource.camera),
               ),
               ListTile(
-                leading: Icon(LucideIcons.images, color: AppColors.primary),
+                leading: Icon(LucideIcons.images, color: AppColors.textPrimary),
                 title: Text('gallery'.tr(context)),
                 onTap: () => _pickImage(ImageSource.gallery),
               ),
               ListTile(
-                leading: Icon(LucideIcons.file, color: AppColors.primary),
+                leading: Icon(LucideIcons.file, color: AppColors.textPrimary),
                 title: Text('document_pdf'.tr(context)),
                 onTap: _pickDocument,
               ),
@@ -361,7 +361,7 @@ class _BookingChatBottomSheetState extends State<BookingChatBottomSheet> {
               child: Row(
                 children: [
                   IconButton(
-                    icon: Icon(LucideIcons.paperclip, color: AppColors.primary),
+                    icon: Icon(LucideIcons.paperclip, color: AppColors.textPrimary),
                     onPressed: _showAttachmentOptions,
                   ),
                   Expanded(

@@ -153,7 +153,7 @@ class _WorkerWalletScreenState extends State<WorkerWalletScreen> {
                     Text(
                       'amount_3450_00'.tr(context),
                       style: const TextStyle(
-                        fontSize: 36,
+                        fontSize: 28,
                         fontWeight: FontWeight.w700,
                         color: Colors.white,
                         letterSpacing: -0.8,
@@ -492,7 +492,7 @@ class _WorkerWalletScreenState extends State<WorkerWalletScreen> {
             const SizedBox(height: 24),
             SizedBox(
               width: double.infinity,
-              height: 52,
+              height: 46,
               child: ElevatedButton(
                 onPressed: () {
                   Navigator.pop(ctx);

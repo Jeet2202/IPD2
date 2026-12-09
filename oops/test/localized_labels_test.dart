@@ -6,8 +6,8 @@ void main() {
   // Regression: QA found "New" / "5 yrs" / weekday names / dates stayed English
   // for Hindi and Marathi workers.
   test('rating placeholder and years follow the language', () {
-    expect(LocalizedLabels.newRating('en'), 'New');
-    expect(LocalizedLabels.newRating('hi'), 'नया');
+    expect(LocalizedLabels.newRating('en'), 'None yet');
+    expect(LocalizedLabels.newRating('hi'), 'अभी नहीं');
     expect(LocalizedLabels.years('5', 'en'), '5 yrs');
     expect(LocalizedLabels.years('5', 'hi'), '5 वर्ष');
     expect(LocalizedLabels.years('5', 'mr'), '5 वर्षे');

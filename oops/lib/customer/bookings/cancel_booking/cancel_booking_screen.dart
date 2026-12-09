@@ -134,7 +134,6 @@ class _CancelBookingScreenState extends State<CancelBookingScreen> {
                         title: Text(reason, style: TextStyle(fontSize: 13, fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500, color: AppColors.slate900)),
                         value: reason,
                         groupValue: _selectedReason,
-                        activeColor: AppColors.primary,
                         onChanged: (val) => setState(() => _selectedReason = val!),
                       );
                     }).toList(),
@@ -191,7 +190,7 @@ class _CancelBookingScreenState extends State<CancelBookingScreen> {
               ),
               child: SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: (_isCancelling || bId == null)
                       ? null

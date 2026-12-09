@@ -161,7 +161,7 @@ class _WorkerForgotPasswordScreenState extends State<WorkerForgotPasswordScreen>
                 SizedBox(height: 28),
                 SizedBox(
                   width: double.infinity,
-                  height: 54,
+                  height: 48,
                   child: ElevatedButton(
                     onPressed: _loading ? null : _submit,
                     style: ElevatedButton.styleFrom(

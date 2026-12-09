@@ -462,7 +462,7 @@ class _MarketplaceBookingDetailModalState
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Application submitted successfully!'),
-          backgroundColor: AppColors.successDark,
+          backgroundColor: AppColors.primary,
         ),
       );
     } catch (e) {

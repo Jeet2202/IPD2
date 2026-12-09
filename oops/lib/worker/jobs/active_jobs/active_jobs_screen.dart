@@ -314,7 +314,7 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
                 // Mark Arrived Button
                 SizedBox(
                   width: double.infinity,
-                  height: 50,
+                  height: 46,
                   child: ElevatedButton(
                     onPressed: () {
                       ScaffoldMessenger.of(context).showSnackBar(

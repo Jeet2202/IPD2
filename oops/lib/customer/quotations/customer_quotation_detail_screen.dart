@@ -88,7 +88,7 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
         ),
         actions: [
           IconButton(
-            icon: Icon(LucideIcons.history, color: AppColors.primary),
+            icon: Icon(LucideIcons.history, color: AppColors.textPrimary),
             tooltip: 'View Audit Trail',
             onPressed: () {
               Navigator.push(
@@ -329,7 +329,7 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
                 child: w.profilePhotoUrl == null
                     ? Text(
                         w.fullName.isNotEmpty ? w.fullName[0].toUpperCase() : 'W',
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.primary),
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
                       )
                     : null,
               ),
@@ -417,7 +417,7 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
           ),
           Text(
             '₹${q.totalAmount.toStringAsFixed(0)}',
-            style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: AppColors.sky400),
+            style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.sky400),
           ),
         ],
       ),
@@ -439,7 +439,7 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
         children: [
           Row(
             children: [
-              Icon(LucideIcons.receipt, size: 18, color: AppColors.primary),
+              Icon(LucideIcons.receipt, size: 18, color: AppColors.textPrimary),
               SizedBox(width: 8),
               Text('itemized_pricing_breakdown'.tr(context),
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900),
@@ -504,7 +504,7 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
         children: [
           Row(
             children: [
-              Icon(LucideIcons.calendarRange, size: 18, color: AppColors.primary),
+              Icon(LucideIcons.calendarRange, size: 18, color: AppColors.textPrimary),
               SizedBox(width: 8),
               Text('schedule_validity'.tr(context),
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900),
@@ -533,7 +533,7 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
         children: [
           Row(
             children: [
-              Icon(LucideIcons.fileText, size: 18, color: AppColors.primary),
+              Icon(LucideIcons.fileText, size: 18, color: AppColors.textPrimary),
               SizedBox(width: 8),
               Text('scope_of_work_terms'.tr(context),
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900),

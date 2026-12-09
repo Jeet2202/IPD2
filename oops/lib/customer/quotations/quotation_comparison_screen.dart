@@ -58,12 +58,12 @@ class QuotationComparisonScreen extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    const Icon(LucideIcons.info, color: AppColors.primary, size: 20),
+                    const Icon(LucideIcons.info, color: AppColors.textPrimary, size: 20),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
                         'Comparing ${quotations.length} professional quotations side-by-side.',
-                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primaryDeep),
+                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
                       ),
                     ),
                   ],
@@ -169,7 +169,7 @@ class QuotationComparisonScreen extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   '₹${q.totalAmount.toStringAsFixed(0)}',
-                  style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.sky400),
+                  style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: AppColors.sky400),
                 ),
               ],
             ),

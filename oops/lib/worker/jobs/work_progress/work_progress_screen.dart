@@ -274,7 +274,7 @@ class _WorkerWorkProgressScreenState extends State<WorkerWorkProgressScreen> {
               // Customer Progress Notification Button
               SizedBox(
                 width: double.infinity,
-                height: 50,
+                height: 46,
                 child: OutlinedButton.icon(
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -301,7 +301,7 @@ class _WorkerWorkProgressScreenState extends State<WorkerWorkProgressScreen> {
               // Complete Job Button
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.pushNamed(context, '/worker/jobs/complete-work');

@@ -1,3 +1,4 @@
+import 'package:oops/widgets/lucide_3d.dart';
 // File: lib/worker/earnings/earnings_dashboard/earnings_dashboard_screen.dart
 //
 // Worker earnings, computed from the worker's own completed jobs (jobs the
@@ -32,7 +33,7 @@ class WorkerEarningsDashboardScreen extends StatefulWidget {
 
 class _WorkerEarningsDashboardScreenState
     extends State<WorkerEarningsDashboardScreen> {
-  static const _icons = 'assets/icons/fluent/';
+  static const _icons = 'assets/icons/doodle/';
 
   bool _loading = true;
   String? _error;
@@ -117,7 +118,7 @@ class _WorkerEarningsDashboardScreenState
         automaticallyImplyLeading: false,
         title: Row(
           children: [
-            Image.asset('${_icons}purse.png', width: 30, height: 30),
+            Lucide3D.asset('${_icons}purse.png', width: 30, height: 30),
             const SizedBox(width: 10),
             Text(
               'earnings'.tr(context),
@@ -131,7 +132,7 @@ class _WorkerEarningsDashboardScreenState
         ),
         actions: [
           IconButton(
-            icon: Image.asset('${_icons}globe_with_meridians.png', width: 30, height: 30),
+            icon: Lucide3D.asset('${_icons}globe_with_meridians.png', width: 30, height: 30),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
@@ -162,7 +163,7 @@ class _WorkerEarningsDashboardScreenState
         physics: const AlwaysScrollableScrollPhysics(),
         children: [
           SizedBox(height: MediaQuery.of(context).size.height * 0.18),
-          Center(child: Image.asset('${_icons}purse.png', width: 96, height: 96)),
+          Center(child: Lucide3D.asset('${_icons}purse.png', width: 64, height: 64)),
           const SizedBox(height: 18),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 40),
@@ -170,7 +171,7 @@ class _WorkerEarningsDashboardScreenState
               'earn_none'.tr(context),
               textAlign: TextAlign.center,
               style: const TextStyle(
-                  fontSize: 18, height: 1.35, fontWeight: FontWeight.w700, color: AppColors.slate600),
+                  fontSize: 16, height: 1.35, fontWeight: FontWeight.w700, color: AppColors.slate600),
             ),
           ),
         ],
@@ -229,7 +230,7 @@ class _WorkerEarningsDashboardScreenState
           ),
           child: Row(
             children: [
-              Image.asset('${_icons}purse.png', width: 64, height: 64),
+              Lucide3D.asset('${_icons}purse.png', width: 48, height: 48),
               const SizedBox(width: 16),
               Expanded(
                 child: Column(
@@ -243,7 +244,7 @@ class _WorkerEarningsDashboardScreenState
                       fit: BoxFit.scaleDown,
                       child: Text(_rupees(total),
                           style: const TextStyle(
-                              fontSize: 36,
+                              fontSize: 24,
                               height: 1.1,
                               fontWeight: FontWeight.w800,
                               color: AppColors.successDark)),
@@ -272,7 +273,7 @@ class _WorkerEarningsDashboardScreenState
         const SizedBox(height: 22),
         // 7-day bars
         Text('earn_last7'.tr(context),
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900)),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.slate900)),
         const SizedBox(height: 12),
         Container(
           padding: const EdgeInsets.fromLTRB(14, 16, 14, 12),
@@ -323,7 +324,7 @@ class _WorkerEarningsDashboardScreenState
         const SizedBox(height: 22),
         // Recent jobs
         Text('earn_recent'.tr(context),
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900)),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.slate900)),
         const SizedBox(height: 12),
         for (var i = 0; i < _jobs.length && i < 6; i++) _jobRow(_jobs[i], i),
         const SizedBox(height: 8),
@@ -346,7 +347,7 @@ class _WorkerEarningsDashboardScreenState
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(_rupees(v),
-                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.slate900)),
+                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900)),
               ),
               const SizedBox(height: 4),
               FittedBox(
@@ -374,7 +375,7 @@ class _WorkerEarningsDashboardScreenState
             borderRadius: BorderRadius.circular(12),
             child: SizedBox(
               width: 56,
-              height: 56,
+              height: 48,
               child: NetworkImageX(
                 CategoryHelper.getVariedServiceImageUrl(
                   '',
@@ -386,7 +387,7 @@ class _WorkerEarningsDashboardScreenState
                 errorBuilder: (_, __, ___) => Container(
                   color: AppColors.slate100,
                   padding: const EdgeInsets.all(8),
-                  child: Image.asset('${_icons}toolbox.png'),
+                  child: Lucide3D.asset('${_icons}toolbox.png'),
                 ),
               ),
             ),
@@ -408,7 +409,7 @@ class _WorkerEarningsDashboardScreenState
           ),
           const SizedBox(width: 8),
           Text('+${_rupees(e.amount)}',
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.successDark)),
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.successDark)),
         ],
       ),
     );

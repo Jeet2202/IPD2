@@ -71,7 +71,7 @@ class _QuotationDecisionScreenState extends State<QuotationDecisionScreen> {
                       children: [
                         Text('final_quotation'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primaryTint)),
                         SizedBox(height: 4),
-                        Text('125000'.tr(context), style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: Colors.white)),
+                        Text('125000'.tr(context), style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: Colors.white)),
                         SizedBox(height: 2),
                         Text('includes_havells_mcb_30day_warranty'.tr(context), style: TextStyle(fontSize: 11, color: AppColors.sky100)),
                       ],
@@ -89,7 +89,7 @@ class _QuotationDecisionScreenState extends State<QuotationDecisionScreen> {
               // ── 1. Accept Button ────────────────────────────────────
               SizedBox(
                 width: double.infinity,
-                height: 56,
+                height: 48,
                 child: ElevatedButton.icon(
                   onPressed: () => Navigator.pushNamed(context, AppRoutes.repairConfirmation),
                   icon: Icon(LucideIcons.circleCheck, size: 22),
@@ -112,7 +112,7 @@ class _QuotationDecisionScreenState extends State<QuotationDecisionScreen> {
                 label: Text(_isNegotiating ? 'Hide Negotiation Panel' : 'Negotiate / Counter Offer'),
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size(double.infinity, 52),
-                  foregroundColor: AppColors.primary,
+                  foregroundColor: AppColors.textPrimary,
                   side: BorderSide(color: AppColors.primary),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                 ),
@@ -137,7 +137,7 @@ class _QuotationDecisionScreenState extends State<QuotationDecisionScreen> {
                         keyboardType: TextInputType.number,
                         style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900),
                         decoration: InputDecoration(
-                          prefixIcon: Icon(LucideIcons.indianRupee, color: AppColors.primary, size: 18),
+                          prefixIcon: Icon(LucideIcons.indianRupee, color: AppColors.textPrimary, size: 18),
                           contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                           border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                         ),
@@ -184,7 +184,7 @@ class _QuotationDecisionScreenState extends State<QuotationDecisionScreen> {
               // ── 3. Reject Button ────────────────────────────────────
               SizedBox(
                 width: double.infinity,
-                height: 52,
+                height: 46,
                 child: OutlinedButton.icon(
                   onPressed: () {
                     showDialog(
@@ -227,11 +227,11 @@ class _QuotationDecisionScreenState extends State<QuotationDecisionScreen> {
                 ),
                 child: Row(
                   children: [
-                    Icon(LucideIcons.info, color: AppColors.primary, size: 20),
+                    Icon(LucideIcons.info, color: AppColors.textPrimary, size: 20),
                     SizedBox(width: 10),
                     Expanded(
                       child: Text('upon_accepting_sunil_will_immediately'.tr(context),
-                        style: TextStyle(fontSize: 12, color: AppColors.primaryDeep, height: 1.3),
+                        style: TextStyle(fontSize: 12, color: AppColors.textPrimary, height: 1.3),
                       ),
                     ),
                   ],

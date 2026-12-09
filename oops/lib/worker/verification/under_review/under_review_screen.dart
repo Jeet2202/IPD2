@@ -185,7 +185,7 @@ class WorkerUnderReviewScreen extends StatelessWidget {
               // Disabled Dashboard Button Placeholder
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: null, // Disabled until approved
                   style: ElevatedButton.styleFrom(
@@ -218,7 +218,7 @@ class WorkerUnderReviewScreen extends StatelessWidget {
               // Contact Support Button
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: OutlinedButton.icon(
                   onPressed: () => Navigator.pushNamed(context, '/worker/support/help-center'),
                   icon: const Icon(LucideIcons.headset,

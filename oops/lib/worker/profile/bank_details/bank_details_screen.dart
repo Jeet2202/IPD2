@@ -365,7 +365,7 @@ class _WorkerBankDetailsScreenState extends State<WorkerBankDetailsScreen> {
               // Save Details Button
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(

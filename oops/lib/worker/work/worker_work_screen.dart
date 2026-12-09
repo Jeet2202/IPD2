@@ -1,3 +1,4 @@
+import 'package:oops/widgets/lucide_3d.dart';
 // File: lib/worker/work/worker_work_screen.dart
 //
 // Worker Work Module — displays all bookings assigned to the worker,
@@ -84,7 +85,7 @@ class _WorkerWorkScreenState extends State<WorkerWorkScreen>
     return Scaffold(      appBar: AppBar(
         title: Row(
           children: [
-            Image.asset('assets/icons/fluent/hammer_and_wrench.png', width: 30, height: 30),
+            Lucide3D.asset('assets/icons/doodle/hammer_and_wrench.png', width: 30, height: 30),
             const SizedBox(width: 10),
             Text(
               'work'.tr(context),
@@ -128,9 +129,9 @@ class _WorkerWorkScreenState extends State<WorkerWorkScreen>
           indicatorColor: AppColors.successDark,
           indicatorWeight: 3,
           tabs: [
-            _tab('assets/icons/fluent/hammer_and_wrench.png', 'tab_active'.tr(context), _activeBookings.length),
-            _tab('assets/icons/fluent/hourglass_not_done.png', 'tab_waiting'.tr(context), _waitingBookings.length),
-            _tab('assets/icons/fluent/check_mark_button.png', 'tab_done'.tr(context), _completedBookings.length),
+            _tab('assets/icons/doodle/hammer_and_wrench.png', 'tab_active'.tr(context), _activeBookings.length),
+            _tab('assets/icons/doodle/hourglass_not_done.png', 'tab_waiting'.tr(context), _waitingBookings.length),
+            _tab('assets/icons/doodle/check_mark_button.png', 'tab_done'.tr(context), _completedBookings.length),
           ],
         ),
       ),
@@ -161,7 +162,7 @@ class _WorkerWorkScreenState extends State<WorkerWorkScreen>
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Image.asset(asset, width: 30, height: 30),
+          Lucide3D.asset(asset, width: 30, height: 30),
           const SizedBox(height: 2),
           FittedBox(
             fit: BoxFit.scaleDown,
@@ -185,7 +186,7 @@ class _WorkerWorkScreenState extends State<WorkerWorkScreen>
           Center(
             child: Column(
               children: [
-                Image.asset('assets/icons/fluent/hourglass_not_done.png', width: 84, height: 84),
+                Lucide3D.asset('assets/icons/doodle/hourglass_not_done.png', width: 84, height: 84),
                 const SizedBox(height: 16),
                 Text(
                   'no_jobs_here'.tr(context),
@@ -235,7 +236,7 @@ class _WorkerBookingCard extends StatelessWidget {
     if (booking.isWorkCompleted) return AppColors.teal600;
     if (booking.isInProgress) return AppColors.amber800;
     if (booking.isArrived) return AppColors.violet600;
-    if (booking.isWorkerEnRoute) return AppColors.aiAccent;
+    if (booking.isWorkerEnRoute) return AppColors.teal600;
     if (booking.isAssigned) return AppColors.primary;
     return AppColors.slate400;
   }
@@ -310,13 +311,13 @@ class _WorkerBookingCard extends StatelessWidget {
                       errorBuilder: (_, __, ___) => Container(
                         color: AppColors.slate100,
                         padding: const EdgeInsets.all(12),
-                        child: Image.asset(
+                        child: Lucide3D.asset(
                           CategoryHelper.getCategory3dAsset(
                                 booking.serviceSnapshot.categorySlug.isNotEmpty
                                     ? booking.serviceSnapshot.categorySlug
                                     : booking.serviceSnapshot.name,
                               ) ??
-                              'assets/icons/fluent/toolbox.png',
+                              'assets/icons/doodle/toolbox.png',
                         ),
                       ),
                     ),
@@ -401,7 +402,7 @@ class _WorkerBookingCard extends StatelessWidget {
               const SizedBox(height: 8),
               Row(
                 children: [
-                  Image.asset('assets/icons/fluent/spiral_calendar.png', width: 22, height: 22),
+                  Lucide3D.asset('assets/icons/doodle/spiral_calendar.png', width: 22, height: 22),
                   const SizedBox(width: 8),
                   Text(
                     '${booking.scheduledDate?.prettyDate}${booking.scheduledTime != null ? '  ${booking.scheduledTime}' : ''}',
@@ -415,19 +416,19 @@ class _WorkerBookingCard extends StatelessWidget {
               children: [
                 if (price != null) ...[
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                     decoration: BoxDecoration(
                       color: AppColors.successDark.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(LucideIcons.indianRupee, size: 20, color: AppColors.successDark),
+                        const Icon(LucideIcons.indianRupee, size: 15, color: AppColors.successDark),
                         const SizedBox(width: 2),
                         Text(
                           price.toStringAsFixed(0),
-                          style: const TextStyle(fontSize: 24, height: 1.0, fontWeight: FontWeight.w800, color: AppColors.successDark),
+                          style: const TextStyle(fontSize: 17, height: 1.0, fontWeight: FontWeight.w700, color: AppColors.successDark),
                         ),
                       ],
                     ),
@@ -437,16 +438,16 @@ class _WorkerBookingCard extends StatelessWidget {
                 if (action != null)
                   Expanded(
                     child: Container(
-                      height: 52,
+                      height: 40,
                       padding: const EdgeInsets.symmetric(horizontal: 10),
                       decoration: BoxDecoration(
                         color: waiting ? AppColors.slate100 : AppColors.successDark,
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(action.$2, size: 20, color: waiting ? AppColors.slate600 : Colors.white),
+                          Icon(action.$2, size: 16, color: waiting ? AppColors.slate600 : Colors.white),
                           const SizedBox(width: 8),
                           Flexible(
                             child: FittedBox(
@@ -455,8 +456,8 @@ class _WorkerBookingCard extends StatelessWidget {
                                 action.$1,
                                 maxLines: 1,
                                 style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w800,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
                                   color: waiting ? AppColors.slate600 : Colors.white,
                                 ),
                               ),

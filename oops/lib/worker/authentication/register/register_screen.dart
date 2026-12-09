@@ -300,7 +300,6 @@ class _WorkerRegisterScreenState extends State<WorkerRegisterScreen> {
                       child: Checkbox(
                         value: _acceptTerms,
                         onChanged: _isLoading ? null : (val) => setState(() => _acceptTerms = val ?? false),
-                        activeColor: AppColors.primary,
                       ),
                     ),
                     SizedBox(width: 8),
@@ -317,7 +316,7 @@ class _WorkerRegisterScreenState extends State<WorkerRegisterScreen> {
 
                 SizedBox(
                   width: double.infinity,
-                  height: 54,
+                  height: 48,
                   child: ElevatedButton(
                     onPressed: _isLoading ? null : _submitRegister,
                     style: ElevatedButton.styleFrom(

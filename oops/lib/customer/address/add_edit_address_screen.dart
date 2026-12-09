@@ -694,7 +694,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                 // ── Submit Button ─────────────────────────────────────
                 SizedBox(
                   width: double.infinity,
-                  height: 56,
+                  height: 48,
                   child: ElevatedButton(
                     onPressed: _isLoading ? null : _submit,
                     style: ElevatedButton.styleFrom(
@@ -898,7 +898,7 @@ class _SectionHeader extends StatelessWidget {
             color: AppColors.primarySurface,
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Icon(icon, size: 16, color: AppColors.primary),
+          child: Icon(icon, size: 16, color: AppColors.textPrimary),
         ),
         const SizedBox(width: 10),
         Text(

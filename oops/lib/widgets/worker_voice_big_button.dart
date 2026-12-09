@@ -1,3 +1,4 @@
+import 'package:oops/widgets/lucide_3d.dart';
 import 'package:flutter/material.dart';
 
 import '../app/theme/app_colors.dart';
@@ -114,11 +115,11 @@ class _WorkerVoiceBigButtonState extends State<WorkerVoiceBigButton> {
                       )
                     : speaking
                         ? const Icon(Icons.stop_rounded,
-                            size: 30, color: Colors.white)
+                            size: 24, color: Colors.white)
                         : Padding(
                             padding: const EdgeInsets.all(9),
-                            child: Image.asset(
-                                'assets/icons/fluent/speaker_high_volume.png'),
+                            child: Lucide3D.asset(
+                                'assets/icons/doodle/speaker_high_volume.png'),
                           ),
               ),
               const SizedBox(width: 14),
@@ -129,7 +130,7 @@ class _WorkerVoiceBigButtonState extends State<WorkerVoiceBigButton> {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: AppColors.slate900,
-                    fontSize: 18,
+                    fontSize: 16,
                     height: 1.2,
                     fontWeight: FontWeight.w800,
                   ),

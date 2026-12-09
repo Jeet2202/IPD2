@@ -33,7 +33,7 @@ class WorkerCard extends StatelessWidget {
         children: [
           Container(
             width: 52,
-            height: 52,
+            height: 46,
             decoration: BoxDecoration(
               color: colorScheme.primary.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(AppDimensions.radiusMd),

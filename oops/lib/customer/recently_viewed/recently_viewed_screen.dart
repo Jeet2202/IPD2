@@ -112,7 +112,7 @@ class RecentlyViewedScreen extends StatelessWidget {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                               decoration: BoxDecoration(color: AppColors.primarySurface, borderRadius: BorderRadius.circular(8)),
-                              child: Text(service['category'] as String, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                              child: Text(service['category'] as String, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                             ),
                             Text(service['time'] as String, style: const TextStyle(fontSize: 10, color: AppColors.slate400)),
                           ],
@@ -122,7 +122,7 @@ class RecentlyViewedScreen extends StatelessWidget {
                         const SizedBox(height: 6),
                         Row(
                           children: [
-                            Text(service['price'] as String, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                            Text(service['price'] as String, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                             const SizedBox(width: 12),
                             Text(service['rating'] as String, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                           ],

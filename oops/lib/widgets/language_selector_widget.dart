@@ -102,7 +102,7 @@ class LanguageSelectorWidget {
         ),
         child: Row(
           children: [
-            Text(flag, style: const TextStyle(fontSize: 24)),
+            Text(flag, style: const TextStyle(fontSize: 20)),
             const SizedBox(width: 14),
             Expanded(
               child: Column(
@@ -124,7 +124,7 @@ class LanguageSelectorWidget {
               ),
             ),
             if (isSelected)
-              const Icon(LucideIcons.circleCheck, color: AppColors.primary, size: 22),
+              const Icon(LucideIcons.circleCheck, color: AppColors.textPrimary, size: 22),
           ],
         ),
       ),

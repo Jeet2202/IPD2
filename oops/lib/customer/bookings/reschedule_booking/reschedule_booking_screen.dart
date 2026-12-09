@@ -79,7 +79,7 @@ class _RescheduleBookingScreenState extends State<RescheduleBookingScreen> {
                   ),
                   child: Row(
                     children: [
-                      Icon(LucideIcons.calendarDays, color: AppColors.primary, size: 28),
+                      Icon(LucideIcons.calendarDays, color: AppColors.textPrimary, size: 28),
                       SizedBox(width: 14),
                       Expanded(
                         child: Column(
@@ -102,7 +102,7 @@ class _RescheduleBookingScreenState extends State<RescheduleBookingScreen> {
                 SizedBox(height: 12),
 
                 SizedBox(
-                  height: 50,
+                  height: 46,
                   child: ListView.builder(
                     scrollDirection: Axis.horizontal,
                     itemCount: _dateCards.length,
@@ -274,7 +274,7 @@ class _RescheduleBookingScreenState extends State<RescheduleBookingScreen> {
               ),
               child: SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(

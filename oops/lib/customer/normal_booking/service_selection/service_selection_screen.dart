@@ -60,7 +60,7 @@ class _ServiceSelectionScreenState extends State<ServiceSelectionScreen> {
         title: Column(
           children: [
             Text('step_1_of_3'.tr(context),
-              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary),
+              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
             ),
             Text('service_selection'.tr(context),
               style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.slate900),
@@ -89,7 +89,7 @@ class _ServiceSelectionScreenState extends State<ServiceSelectionScreen> {
                     children: [
                       Container(
                         width: 56,
-                        height: 56,
+                        height: 48,
                         decoration: BoxDecoration(
                           color: AppColors.primary,
                           borderRadius: BorderRadius.circular(16),
@@ -106,7 +106,7 @@ class _ServiceSelectionScreenState extends State<ServiceSelectionScreen> {
                             ),
                             SizedBox(height: 3),
                             Text('est_price_149_499_3060'.tr(context),
-                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primary),
+                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
                             ),
                           ],
                         ),
@@ -227,9 +227,9 @@ class _ServiceSelectionScreenState extends State<ServiceSelectionScreen> {
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(LucideIcons.camera, color: AppColors.primary, size: 26),
+                              Icon(LucideIcons.camera, color: AppColors.textPrimary, size: 26),
                               SizedBox(height: 4),
-                              Text('add_photo'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                              Text('add_photo'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                             ],
                           ),
                         ),
@@ -302,7 +302,7 @@ class _ServiceSelectionScreenState extends State<ServiceSelectionScreen> {
               ),
               child: SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () => Navigator.pushNamed(context, AppRoutes.bookingSchedule),
                   style: ElevatedButton.styleFrom(

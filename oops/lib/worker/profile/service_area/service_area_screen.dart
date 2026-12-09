@@ -11,6 +11,8 @@ import '../../../customer/address/map_picker_screen.dart';
 import '../../../l10n/app_translations.dart';
 import '../../../widgets/language_selector_widget.dart';
 import 'package:latlong2/latlong.dart' as ll;
+import 'package:flutter_map/flutter_map.dart';
+import 'dart:math' as math;
 import '../../../widgets/app_loader.dart';
 
 class WorkerServiceAreaScreen extends StatefulWidget {
@@ -63,12 +65,34 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
             _detectedAddress =
                 '${'saved_location'.tr(context)} (${lat.toStringAsFixed(4)}, ${lng.toStringAsFixed(4)})';
           });
+          _resolveSavedAddress(LatLng(lat, lng));
         }
       }
     } catch (_) {
       // Silently ignore — default values remain
     } finally {
       if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  /// Replace the raw "Saved location (lat, lng)" text with a readable address.
+  Future<void> _resolveSavedAddress(LatLng point) async {
+    try {
+      final geo = await LocationService.instance.reverseGeocode(point);
+      final parts = <String>[
+        if (geo.addressLine != null) geo.addressLine!,
+        if (geo.city != null) geo.city!,
+        if (geo.state != null) geo.state!,
+      ];
+      if (!mounted || parts.isEmpty) return;
+      // Don't overwrite if the worker already picked a different spot meanwhile.
+      if (_detectedLocation?.latitude != point.latitude ||
+          _detectedLocation?.longitude != point.longitude) {
+        return;
+      }
+      setState(() => _detectedAddress = parts.join(', '));
+    } catch (_) {
+      // Keep the coordinates text.
     }
   }
 
@@ -345,7 +369,7 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
                     // ── Save Service Area Primary Action ─────────────────────
                     SizedBox(
                       width: double.infinity,
-                      height: 54,
+                      height: 48,
                       child: ElevatedButton(
                         onPressed: _isSaving ? null : _saveServiceArea,
                         style: ElevatedButton.styleFrom(
@@ -446,6 +470,52 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
     );
   }
 
+  /// Real OpenStreetMap preview centred on the detected base, with the working
+  /// radius drawn to scale (metres), so 5 km and 40 km actually look different.
+  Widget _buildRealMapPreview() {
+    final loc = _detectedLocation!;
+    final center = ll.LatLng(loc.latitude, loc.longitude);
+    final radiusM = _radius * 1000;
+    // Fit the circle inside the ~200px tall preview: metres/px at zoom z = 156543 * cos(lat) / 2^z
+    final zoom = (math.log(156543.03 * math.cos(center.latitude * math.pi / 180) * 170 / (radiusM * 2)) / math.ln2)
+        .clamp(5.0, 15.0);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(24),
+      child: FlutterMap(
+        key: ValueKey('${center.latitude}_${center.longitude}_${_radius.round()}'),
+        options: MapOptions(
+          initialCenter: center,
+          initialZoom: zoom,
+          interactionOptions: const InteractionOptions(flags: InteractiveFlag.none),
+        ),
+        children: [
+          TileLayer(
+            urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+            userAgentPackageName: 'com.yourally.ally',
+          ),
+          CircleLayer(circles: [
+            CircleMarker(
+              point: center,
+              radius: radiusM,
+              useRadiusInMeter: true,
+              color: AppColors.primary.withValues(alpha: 0.15),
+              borderColor: AppColors.successDark,
+              borderStrokeWidth: 2,
+            ),
+          ]),
+          MarkerLayer(markers: [
+            Marker(
+              point: center,
+              width: 40,
+              height: 40,
+              child: const Icon(Icons.location_on, color: AppColors.success, size: 40),
+            ),
+          ]),
+        ],
+      ),
+    );
+  }
+
   Widget _buildMapVisualizerCard() {
     return Container(
       height: 200,
@@ -465,6 +535,9 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
       child: Stack(
         alignment: Alignment.center,
         children: [
+          if (_detectedLocation != null)
+            _buildRealMapPreview()
+          else ...[
           // Background Map Pattern grid
           Opacity(
             opacity: 0.1,
@@ -501,6 +574,7 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
             ),
             child: Icon(LucideIcons.mapPin, color: Colors.white, size: 24),
           ),
+          ],
           // Floating Coverage Badge
           Positioned(
             bottom: 14,

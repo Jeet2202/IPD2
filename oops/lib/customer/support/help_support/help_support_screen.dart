@@ -233,7 +233,7 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
         centerTitle: true,
         actions: [
           IconButton(
-            icon: Icon(LucideIcons.globe, color: AppColors.primary),
+            icon: Icon(LucideIcons.globe, color: AppColors.textPrimary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
@@ -289,7 +289,7 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                         ),
                         child: Row(
                           children: [
-                            Icon(LucideIcons.search, color: AppColors.primary),
+                            Icon(LucideIcons.search, color: AppColors.textPrimary),
                             SizedBox(width: 10),
                             Expanded(
                               child: TextField(
@@ -511,7 +511,9 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                                 backgroundColor: AppColors.error,
                                 foregroundColor: Colors.white,
                                 elevation: 0,
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                                minimumSize: const Size(64, 38),
+                                padding: const EdgeInsets.symmetric(horizontal: 16),
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                               ),
                               child: Text('sos'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
                             ),

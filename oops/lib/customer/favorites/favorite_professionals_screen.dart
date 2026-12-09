@@ -124,9 +124,9 @@ class _FavoriteProfessionalsScreenState extends State<FavoriteProfessionalsScree
                                 children: [
                                   Container(
                                     width: 50,
-                                    height: 50,
+                                    height: 46,
                                     decoration: const BoxDecoration(color: AppColors.primaryTint, shape: BoxShape.circle),
-                                    child: const Icon(LucideIcons.hardHat, color: AppColors.primary, size: 28),
+                                    child: const Icon(LucideIcons.hardHat, color: AppColors.textPrimary, size: 28),
                                   ),
                                   const SizedBox(width: 14),
                                   Expanded(

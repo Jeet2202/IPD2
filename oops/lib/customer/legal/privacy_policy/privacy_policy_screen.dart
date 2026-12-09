@@ -100,14 +100,14 @@ class PrivacyPolicyScreen extends StatelessWidget {
 
               SizedBox(
                 width: double.infinity,
-                height: 52,
+                height: 46,
                 child: OutlinedButton.icon(
                   onPressed: () {},
                   icon: Icon(LucideIcons.download, size: 18),
                   label: Text('download_policy_pdf'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
                   style: OutlinedButton.styleFrom(
                     side: BorderSide(color: AppColors.primary),
-                    foregroundColor: AppColors.primary,
+                    foregroundColor: AppColors.textPrimary,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   ),
                 ),

@@ -84,7 +84,7 @@ class _SplashScreenState extends State<SplashScreen>
                   const Text(
                     'Ally',
                     style: TextStyle(
-                      fontSize: 30,
+                      fontSize: 26,
                       fontWeight: FontWeight.w800,
                       letterSpacing: -0.8,
                       color: AppColors.textPrimary,

@@ -86,7 +86,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(color: AppColors.primaryTint, shape: BoxShape.circle),
-                  child: Icon(LucideIcons.user, size: 24, color: AppColors.primary),
+                  child: Icon(LucideIcons.user, size: 24, color: AppColors.textPrimary),
                 ),
                 Positioned(
                   right: 0,
@@ -118,7 +118,7 @@ class _ChatScreenState extends State<ChatScreen> {
         ),
         actions: [
           IconButton(
-            icon: Icon(LucideIcons.phone, color: AppColors.primary),
+            icon: Icon(LucideIcons.phone, color: AppColors.textPrimary),
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text('dialing_ramesh_kumar_91_9876543210'.tr(context)), backgroundColor: AppColors.green600),

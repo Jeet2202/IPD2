@@ -118,7 +118,6 @@ class _WorkerPaymentAccountsScreenState
                           Radio<String>(
                             value: acc['id']!,
                             groupValue: _defaultAccountId,
-                            activeColor: AppColors.primary,
                             onChanged: (val) {
                               if (val != null) {
                                 setState(() => _defaultAccountId = val);

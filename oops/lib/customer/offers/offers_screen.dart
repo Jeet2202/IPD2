@@ -77,7 +77,7 @@ class _OffersScreenState extends State<OffersScreen> {
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.confirmation_number_outlined, color: AppColors.primary),
+                    Icon(Icons.confirmation_number_outlined, color: AppColors.textPrimary),
                     SizedBox(width: 12),
                     Expanded(
                       child: TextField(
@@ -99,7 +99,7 @@ class _OffersScreenState extends State<OffersScreen> {
                           SnackBar(content: Text('promo_code_applied_successfully'.tr(context)), backgroundColor: AppColors.green600),
                         );
                       },
-                      child: Text('apply'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                      child: Text('apply'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                     ),
                   ],
                 ),

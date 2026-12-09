@@ -61,7 +61,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                           SizedBox(height: 4),
                           Text(
                             '₹${finalPay.toStringAsFixed(0)}',
-                            style: TextStyle(fontSize: 32, fontWeight: FontWeight.w700, color: Colors.white),
+                            style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: Colors.white),
                           ),
                           SizedBox(height: 2),
                           Text('incl_of_all_taxes_gst'.tr(context), style: TextStyle(fontSize: 11, color: AppColors.blue300)),
@@ -91,7 +91,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       Container(
                         padding: EdgeInsets.all(10),
                         decoration: BoxDecoration(color: AppColors.primarySurface, borderRadius: BorderRadius.circular(12)),
-                        child: Icon(LucideIcons.wallet, color: AppColors.primary, size: 22),
+                        child: Icon(LucideIcons.wallet, color: AppColors.textPrimary, size: 22),
                       ),
                       SizedBox(width: 14),
                       Expanded(
@@ -202,7 +202,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
               ),
               child: SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () => Navigator.pushNamed(context, AppRoutes.searchingWorker),
                   style: ElevatedButton.styleFrom(
@@ -249,7 +249,6 @@ class _PaymentScreenState extends State<PaymentScreen> {
             Radio<String>(
               value: id,
               groupValue: _selectedMethod,
-              activeColor: AppColors.primary,
               onChanged: (val) => setState(() => _selectedMethod = val!),
             ),
             SizedBox(width: 6),

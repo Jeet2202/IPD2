@@ -79,7 +79,7 @@ class RepairTrackingScreen extends StatelessWidget {
                       width: 48,
                       height: 48,
                       decoration: BoxDecoration(color: AppColors.primaryTint, shape: BoxShape.circle),
-                      child: Icon(LucideIcons.hardHat, size: 28, color: AppColors.primary),
+                      child: Icon(LucideIcons.hardHat, size: 28, color: AppColors.textPrimary),
                     ),
                     SizedBox(width: 12),
                     Expanded(
@@ -88,7 +88,7 @@ class RepairTrackingScreen extends StatelessWidget {
                         children: [
                           Text('sunil_verma'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                           SizedBox(height: 2),
-                          Text('est_25_mins_remaining'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                          Text('est_25_mins_remaining'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                         ],
                       ),
                     ),
@@ -96,7 +96,7 @@ class RepairTrackingScreen extends StatelessWidget {
                       icon: Container(
                         padding: EdgeInsets.all(8),
                         decoration: BoxDecoration(color: AppColors.primarySurface, shape: BoxShape.circle),
-                        child: Icon(LucideIcons.phone, color: AppColors.primary, size: 18),
+                        child: Icon(LucideIcons.phone, color: AppColors.textPrimary, size: 18),
                       ),
                       onPressed: () {
                         ScaffoldMessenger.of(context).showSnackBar(
@@ -108,7 +108,7 @@ class RepairTrackingScreen extends StatelessWidget {
                       icon: Container(
                         padding: EdgeInsets.all(8),
                         decoration: BoxDecoration(color: AppColors.primarySurface, shape: BoxShape.circle),
-                        child: Icon(LucideIcons.messageCircle, color: AppColors.primary, size: 18),
+                        child: Icon(LucideIcons.messageCircle, color: AppColors.textPrimary, size: 18),
                       ),
                       onPressed: () => Navigator.pushNamed(context, AppRoutes.customerChat),
                     ),
@@ -134,7 +134,7 @@ class RepairTrackingScreen extends StatelessWidget {
                       children: [
                         Text('completion_verification_otp'.tr(context), style: TextStyle(fontSize: 11, color: AppColors.slate500)),
                         SizedBox(height: 2),
-                        Text('8_4_9_2'.tr(context), style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: AppColors.slate900, letterSpacing: 4)),
+                        Text('8_4_9_2'.tr(context), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.slate900, letterSpacing: 4)),
                       ],
                     ),
                     Icon(LucideIcons.shield, color: AppColors.green600, size: 28),
@@ -172,7 +172,7 @@ class RepairTrackingScreen extends StatelessWidget {
 
               SizedBox(
                 width: double.infinity,
-                height: 52,
+                height: 46,
                 child: ElevatedButton.icon(
                   onPressed: () => Navigator.pushNamed(context, AppRoutes.inspectionCompleted),
                   icon: Icon(LucideIcons.circleCheck, size: 20),

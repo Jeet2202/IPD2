@@ -135,7 +135,7 @@ class _WorkerCreateQuotationScreenState
                     Text(
                       '₹ ${_grandTotal.toStringAsFixed(0)}',
                       style: TextStyle(
-                        fontSize: 36,
+                        fontSize: 28,
                         fontWeight: FontWeight.w700,
                         color: Colors.white,
                         letterSpacing: -0.8,
@@ -317,7 +317,7 @@ class _WorkerCreateQuotationScreenState
               // Submit Quotation Button
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.pushNamed(

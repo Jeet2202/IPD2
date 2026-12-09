@@ -107,7 +107,7 @@ class LocationPermissionScreen extends StatelessWidget {
               Text('enable_location'.tr(context),
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 28,
+                  fontSize: 24,
                   fontWeight: FontWeight.w800,
                   color: AppColors.slate900,
                   letterSpacing: -0.6,
@@ -132,7 +132,7 @@ class LocationPermissionScreen extends StatelessWidget {
               // ── Large Allow Location Button ───────────────────────
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.pushReplacementNamed(context, AppRoutes.customerHome);
@@ -167,7 +167,7 @@ class LocationPermissionScreen extends StatelessWidget {
               // ── Enter Location Manually Button ────────────────────
               SizedBox(
                 width: double.infinity,
-                height: 52,
+                height: 46,
                 child: OutlinedButton(
                   onPressed: () {
                     Navigator.pushReplacementNamed(context, AppRoutes.customerHome);

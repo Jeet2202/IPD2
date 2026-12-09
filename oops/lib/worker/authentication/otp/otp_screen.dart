@@ -342,7 +342,7 @@ class _WorkerOtpScreenState extends State<WorkerOtpScreen> {
 
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: _isLoading ? null : _verifyOtp,
                   style: ElevatedButton.styleFrom(

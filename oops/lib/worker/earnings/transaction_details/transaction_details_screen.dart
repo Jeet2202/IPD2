@@ -60,7 +60,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                     Text(
                       'amount_850'.tr(context),
                       style: const TextStyle(
-                        fontSize: 34,
+                        fontSize: 28,
                         fontWeight: FontWeight.w700,
                         color: AppColors.emerald800,
                         letterSpacing: -0.5,

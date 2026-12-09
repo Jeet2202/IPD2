@@ -51,19 +51,7 @@ class ServiceCard extends StatelessWidget {
     return AppCard(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(AppDimensions.md),
-        decoration: BoxDecoration(
-          color: colorScheme.surface,
-          borderRadius: BorderRadius.circular(AppDimensions.radiusLg),
-          border: Border.all(color: theme.dividerColor),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.03),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
+        padding: EdgeInsets.zero,
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -124,7 +112,7 @@ class ServiceCard extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w700,
-                            color: effectiveIconColor,
+                            color: AppColors.slate500,
                             letterSpacing: 0.2,
                           ),
                           maxLines: 1,
@@ -173,20 +161,24 @@ class ServiceCard extends StatelessWidget {
                     ),
                   ],
                   const SizedBox(height: 6),
-                  Row(
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(
-                        child: Row(
+                      Row(
                           children: [
                             if (rating != null && rating!.isNotEmpty) ...[
                               const Icon(Icons.star_rounded, color: AppColors.starRating, size: 14),
                               const SizedBox(width: 4),
-                              Text(
-                                rating!,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                  color: colorScheme.onSurface,
+                              Flexible(
+                                child: Text(
+                                  rating!,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                    color: colorScheme.onSurface,
+                                  ),
                                 ),
                               ),
                             ],
@@ -209,14 +201,13 @@ class ServiceCard extends StatelessWidget {
                             ],
                           ],
                         ),
-                      ),
-                      const SizedBox(width: 8),
+                      const SizedBox(height: 4),
                       Text(
                         price,
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w800,
-                          color: colorScheme.primary,
+                          color: AppColors.slate900,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,

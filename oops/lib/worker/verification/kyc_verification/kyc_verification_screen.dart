@@ -432,6 +432,7 @@ class _WorkerKycVerificationScreenState
             const Text('Government ID Type', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate700)),
             const SizedBox(height: 6),
             DropdownButtonFormField<String>(
+ isExpanded: true,
               initialValue: _selectedIdType,
               items: _idTypeOptions.map((opt) => DropdownMenuItem(value: opt, child: Text(opt))).toList(),
               onChanged: (val) {
@@ -526,7 +527,7 @@ class _WorkerKycVerificationScreenState
             // Submit Button
             SizedBox(
               width: double.infinity,
-              height: 52,
+              height: 46,
               child: ElevatedButton(
                 onPressed: _isSubmitting ? null : _submitVerificationRequest,
                 style: ElevatedButton.styleFrom(

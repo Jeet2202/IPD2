@@ -222,13 +222,29 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
                       : _buildList(),
         ),
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: _navigateToAdd,
-        backgroundColor: _blue,
-        foregroundColor: Colors.white,
-        elevation: 4,
-        icon: Icon(LucideIcons.mapPinPlus),
-        label: Text('add_address'.tr(context), style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+      floatingActionButton: Material(
+        color: _blue,
+        elevation: 3,
+        borderRadius: BorderRadius.circular(14),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: _navigateToAdd,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(LucideIcons.mapPinPlus, size: 16, color: Colors.white),
+                const SizedBox(width: 6),
+                Text('add_address'.tr(context),
+                    style: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 13,
+                        color: Colors.white)),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -286,7 +302,7 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
                 ),
                 SizedBox(height: 24),
                 Text('no_saved_addresses'.tr(context),
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: _darkText),
+                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: _darkText),
                 ),
                 SizedBox(height: 10),
                 Text('add_your_home_office_or'.tr(context),
@@ -339,7 +355,7 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
                 ),
                 SizedBox(height: 24),
                 Text('something_went_wrong'.tr(context),
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: _darkText),
+                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: _darkText),
                 ),
                 SizedBox(height: 10),
                 Text(

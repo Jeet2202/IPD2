@@ -24,7 +24,7 @@ class InvoiceScreen extends StatelessWidget {
         centerTitle: true,
         actions: [
           IconButton(
-            icon: Icon(LucideIcons.share2, color: AppColors.primary),
+            icon: Icon(LucideIcons.share2, color: AppColors.textPrimary),
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text('sharing_tax_invoice_ksinv9812'.tr(context))),
@@ -59,9 +59,9 @@ class InvoiceScreen extends StatelessWidget {
                       children: [
                         Row(
                           children: [
-                            Icon(LucideIcons.hammer, color: AppColors.primary, size: 26),
+                            Icon(LucideIcons.hammer, color: AppColors.textPrimary, size: 26),
                             SizedBox(width: 8),
-                            Text('ally'.tr(context), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.slate900)),
+                            Text('ally'.tr(context), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                           ],
                         ),
                         Container(
@@ -103,7 +103,7 @@ class InvoiceScreen extends StatelessWidget {
                     // Professional & Service Info
                     Text('service_details'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                     SizedBox(height: 8),
-                    Text('switchboard_wiring_repair'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                    Text('switchboard_wiring_repair'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                     SizedBox(height: 4),
                     Text('assigned_professional_ramesh_kumar_electrician'.tr(context), style: TextStyle(fontSize: 12, color: AppColors.slate500)),
 
@@ -134,7 +134,7 @@ class InvoiceScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text('total_amount_paid'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
-                        Text('37700'.tr(context), style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                        Text('37700'.tr(context), style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                       ],
                     ),
                   ],
@@ -161,7 +161,7 @@ class InvoiceScreen extends StatelessWidget {
                       style: OutlinedButton.styleFrom(
                         padding: EdgeInsets.symmetric(vertical: 14),
                         side: BorderSide(color: AppColors.primary),
-                        foregroundColor: AppColors.primary,
+                        foregroundColor: AppColors.textPrimary,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                       ),
                     ),

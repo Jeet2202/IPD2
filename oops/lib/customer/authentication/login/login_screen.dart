@@ -107,7 +107,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 Text('welcome_back'.tr(context),
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 26,
+                    fontSize: 22,
                     fontWeight: FontWeight.w800,
                     color: AppColors.slate900,
                     letterSpacing: -0.5,
@@ -174,7 +174,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           child: Checkbox(
                             value: _rememberMe,
                             onChanged: (val) => setState(() => _rememberMe = val ?? true),
-                            activeColor: AppColors.primary,
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
                           ),
                         ),
@@ -206,7 +205,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 // Login Button
                 SizedBox(
                   width: double.infinity,
-                  height: 54,
+                  height: 48,
                   child: ElevatedButton(
                     onPressed: _isLoading ? null : _handleLogin,
                     style: ElevatedButton.styleFrom(

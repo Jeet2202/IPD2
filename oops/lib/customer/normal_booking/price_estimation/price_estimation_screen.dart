@@ -65,7 +65,7 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
         title: Column(
           children: [
             Text('step_4_of_4'.tr(context),
-              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary),
+              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
             ),
             Text('price_estimation'.tr(context),
               style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.slate900),
@@ -167,7 +167,7 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
                           SizedBox(height: 4),
                           Text(
                             '₹${totalEstimated.toStringAsFixed(0)}',
-                            style: TextStyle(fontSize: 32, fontWeight: FontWeight.w700, color: Colors.white),
+                            style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: Colors.white),
                           ),
                           SizedBox(height: 4),
                           Text('pay_after_service_completion'.tr(context),
@@ -203,7 +203,7 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
                   ),
                   child: Row(
                     children: [
-                      Icon(LucideIcons.tag, color: AppColors.primary, size: 20),
+                      Icon(LucideIcons.tag, color: AppColors.textPrimary, size: 20),
                       SizedBox(width: 10),
                       Expanded(
                         child: TextField(
@@ -340,7 +340,7 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
               ),
               child: SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () => Navigator.pushNamed(context, AppRoutes.bookingAddress),
                   style: ElevatedButton.styleFrom(

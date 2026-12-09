@@ -269,7 +269,7 @@ class _WorkerCustomerDecisionScreenState
               // Return to Dashboard Button
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: OutlinedButton(
                   onPressed: () {
                     Navigator.pushReplacementNamed(

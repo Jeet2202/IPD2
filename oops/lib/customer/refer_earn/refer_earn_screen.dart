@@ -45,7 +45,7 @@ class ReferEarnScreen extends StatelessWidget {
                     SizedBox(height: 12),
                     Text('earn_200_for_every_friend'.tr(context),
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Colors.white),
+                      style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Colors.white),
                     ),
                     SizedBox(height: 6),
                     Text('share_your_code_with_friends'.tr(context),
@@ -90,7 +90,7 @@ class ReferEarnScreen extends StatelessWidget {
                       label: Text('copy_code'.tr(context)),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.primarySurface,
-                        foregroundColor: AppColors.primary,
+                        foregroundColor: AppColors.textPrimary,
                         elevation: 0,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                       ),
@@ -151,7 +151,7 @@ class ReferEarnScreen extends StatelessWidget {
               // ── Share Button ────────────────────────────────────────
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton.icon(
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -191,7 +191,7 @@ class _RefStat extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text(val, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.primary)),
+        Text(val, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
         SizedBox(height: 2),
         Text(title, style: TextStyle(fontSize: 11, color: AppColors.slate500)),
       ],
@@ -213,7 +213,7 @@ class _StepRow extends StatelessWidget {
         CircleAvatar(
           radius: 14,
           backgroundColor: AppColors.primaryTint,
-          child: Text(num, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
+          child: Text(num, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
         ),
         SizedBox(width: 14),
         Expanded(

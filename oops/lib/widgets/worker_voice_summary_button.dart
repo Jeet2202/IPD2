@@ -1,3 +1,4 @@
+import 'package:oops/widgets/lucide_3d.dart';
 // File: lib/widgets/worker_voice_summary_button.dart
 //
 // Reusable AppBar speaker button for worker screens.
@@ -177,7 +178,7 @@ class _WorkerVoiceSummaryButtonState extends State<WorkerVoiceSummaryButton>
         return IconButton(
           icon: Opacity(
             opacity: isError ? 0.45 : 1,
-            child: Image.asset('assets/icons/fluent/speaker_high_volume.png',
+            child: Lucide3D.asset('assets/icons/doodle/speaker_high_volume.png',
                 width: 32, height: 32),
           ),
           tooltip: _tooltip(context),

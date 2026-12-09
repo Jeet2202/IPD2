@@ -58,15 +58,15 @@ class TermsConditionsScreen extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    Icon(LucideIcons.gavel, color: AppColors.primary),
+                    Icon(LucideIcons.gavel, color: AppColors.textPrimary),
                     SizedBox(width: 12),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('ally_legal_agreement'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primaryDeep)),
+                          Text('ally_legal_agreement'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                           SizedBox(height: 2),
-                          Text('last_updated_july_15_2026_2'.tr(context), style: TextStyle(fontSize: 11, color: AppColors.primaryDeep)),
+                          Text('last_updated_july_15_2026_2'.tr(context), style: TextStyle(fontSize: 11, color: AppColors.textPrimary)),
                         ],
                       ),
                     ),
@@ -100,7 +100,7 @@ class TermsConditionsScreen extends StatelessWidget {
 
               SizedBox(
                 width: double.infinity,
-                height: 52,
+                height: 46,
                 child: ElevatedButton.icon(
                   onPressed: () => Navigator.pop(context),
                   icon: Icon(LucideIcons.circleCheck, size: 18),

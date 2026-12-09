@@ -85,7 +85,7 @@ class OnboardingPage1 extends StatelessWidget {
                     Text('book_trustednprofessionals'.tr(context),
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontSize: 28,
+                        fontSize: 24,
                         fontWeight: FontWeight.w800,
                         color: AppColors.slate900,
                         letterSpacing: -0.6,

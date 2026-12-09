@@ -90,9 +90,9 @@ class _InspectionInProgressScreenState extends State<InspectionInProgressScreen>
                   children: [
                     Container(
                       width: 50,
-                      height: 50,
+                      height: 46,
                       decoration: BoxDecoration(color: AppColors.primaryTint, shape: BoxShape.circle),
-                      child: Icon(LucideIcons.hardHat, size: 30, color: AppColors.primary),
+                      child: Icon(LucideIcons.hardHat, size: 30, color: AppColors.textPrimary),
                     ),
                     SizedBox(width: 14),
                     Expanded(
@@ -109,7 +109,7 @@ class _InspectionInProgressScreenState extends State<InspectionInProgressScreen>
                       icon: Container(
                         padding: EdgeInsets.all(8),
                         decoration: BoxDecoration(color: AppColors.primarySurface, shape: BoxShape.circle),
-                        child: Icon(LucideIcons.phone, color: AppColors.primary, size: 18),
+                        child: Icon(LucideIcons.phone, color: AppColors.textPrimary, size: 18),
                       ),
                       onPressed: () {
                         ScaffoldMessenger.of(context).showSnackBar(
@@ -258,7 +258,7 @@ class _InspectionInProgressScreenState extends State<InspectionInProgressScreen>
                       style: OutlinedButton.styleFrom(
                         padding: EdgeInsets.symmetric(vertical: 14),
                         side: BorderSide(color: AppColors.primary),
-                        foregroundColor: AppColors.primary,
+                        foregroundColor: AppColors.textPrimary,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                       ),
                     ),
@@ -285,7 +285,7 @@ class _InspectionInProgressScreenState extends State<InspectionInProgressScreen>
 
               SizedBox(
                 width: double.infinity,
-                height: 52,
+                height: 46,
                 child: ElevatedButton.icon(
                   onPressed: () => Navigator.pushNamed(context, AppRoutes.inspectionReport),
                   icon: Icon(Icons.assessment_rounded, size: 20),

@@ -161,7 +161,7 @@ class _SystemStatusScreenState extends State<SystemStatusScreen> {
               Text(
                 cfg['title'] as String,
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.slate900),
+                style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: AppColors.slate900),
               ),
 
               const SizedBox(height: 8),
@@ -177,7 +177,7 @@ class _SystemStatusScreenState extends State<SystemStatusScreen> {
               // ── Primary Action ─────────────────────────────────────
               SizedBox(
                 width: double.infinity,
-                height: 52,
+                height: 46,
                 child: ElevatedButton(
                   onPressed: () {},
                   style: ElevatedButton.styleFrom(

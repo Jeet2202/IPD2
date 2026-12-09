@@ -121,6 +121,7 @@ class _WorkerProfessionalInformationScreenState
               _buildCardSection(
                 title: 'Primary Profession',
                 child: DropdownButtonFormField<String>(
+ isExpanded: true,
                   value: _selectedProfession,
                   decoration: InputDecoration(
                     prefixIcon: const Icon(LucideIcons.briefcase,
@@ -406,7 +407,7 @@ class _WorkerProfessionalInformationScreenState
               // Continue Button
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.pushNamed(context, '/worker/verification/kyc');

@@ -208,7 +208,7 @@ class _WorkerRevisedQuotationScreenState
               // Submit Revised Quotation Button
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.pushNamed(

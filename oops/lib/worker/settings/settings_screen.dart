@@ -441,14 +441,12 @@ class _WorkerSettingsScreenState extends State<WorkerSettingsScreen> {
                     SwitchListTile(
                       title: const Text('Job Request Notifications', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
                       value: _pushNotifications,
-                      activeThumbColor: AppColors.primary,
                       onChanged: (val) => setState(() => _pushNotifications = val),
                     ),
                     const Divider(color: AppColors.slate100, height: 1),
                     SwitchListTile(
                       title: const Text('Email Alerts & Payout Slips', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
                       value: _emailNotifications,
-                      activeThumbColor: AppColors.primary,
                       onChanged: (val) => setState(() => _emailNotifications = val),
                     ),
                   ],

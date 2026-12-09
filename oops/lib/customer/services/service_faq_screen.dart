@@ -109,7 +109,7 @@ class _ServiceFaqScreenState extends State<ServiceFaqScreen> {
                   decoration: const InputDecoration(
                     hintText: 'Search questions or keywords...',
                     hintStyle: TextStyle(fontSize: 14, color: AppColors.slate400),
-                    prefixIcon: Icon(LucideIcons.search, color: AppColors.primary, size: 20),
+                    prefixIcon: Icon(LucideIcons.search, color: AppColors.textPrimary, size: 20),
                     border: InputBorder.none,
                     enabledBorder: InputBorder.none,
                     focusedBorder: InputBorder.none,
@@ -179,7 +179,7 @@ class _ServiceFaqScreenState extends State<ServiceFaqScreen> {
                 ),
                 child: Column(
                   children: [
-                    Icon(LucideIcons.headset, size: 42, color: AppColors.primary),
+                    Icon(LucideIcons.headset, size: 42, color: AppColors.textPrimary),
                     SizedBox(height: 12),
                     Text('still_have_questions'.tr(context),
                       style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),

@@ -1,3 +1,4 @@
+import 'package:oops/widgets/lucide_3d.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -70,7 +71,7 @@ class _NotificationBellState extends State<NotificationBell> {
       children: [
         IconButton(
           icon: widget.imageAsset != null
-              ? Image.asset(widget.imageAsset!,
+              ? Lucide3D.asset(widget.imageAsset!,
                   width: widget.iconSize ?? 30.0, height: widget.iconSize ?? 30.0)
               : Icon(
                   LucideIcons.bell,

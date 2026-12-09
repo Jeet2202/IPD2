@@ -149,7 +149,7 @@ class _WorkerMarkArrivalScreenState extends State<WorkerMarkArrivalScreen> {
                   children: [
                     Container(
                       width: 52,
-                      height: 52,
+                      height: 46,
                       decoration: BoxDecoration(
                         color: _selfieCaptured
                             ? AppColors.successSurface
@@ -259,7 +259,7 @@ class _WorkerMarkArrivalScreenState extends State<WorkerMarkArrivalScreen> {
               // Continue to Start Work Button
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.pushNamed(context, '/worker/jobs/start-work');

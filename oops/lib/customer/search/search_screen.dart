@@ -265,7 +265,7 @@ class _SearchScreenState extends State<SearchScreen> {
               decoration: InputDecoration(
                 hintText: 'Search services, e.g. Fan, Tap, Cleaning...',
                 hintStyle: TextStyle(fontSize: 13),
-                prefixIcon: Icon(LucideIcons.search, color: AppColors.primary, size: 20),
+                prefixIcon: Icon(LucideIcons.search, color: AppColors.textPrimary, size: 20),
                 suffixIcon: _searchController.text.isNotEmpty
                     ? IconButton(
                         icon: Icon(LucideIcons.circleX, size: 18),
@@ -308,7 +308,7 @@ class _SearchScreenState extends State<SearchScreen> {
                         padding: EdgeInsets.all(6),
                         decoration: BoxDecoration(
                           color: _filterData.hasActiveFilters
-                              ? AppColors.primary.withValues(alpha: 0.15)
+                              ? AppColors.textPrimary.withValues(alpha: 0.15)
                               : AppColors.slate100,
                           borderRadius: BorderRadius.circular(AppDimensions.radiusSm),
                           border: Border.all(color: _filterData.hasActiveFilters ? AppColors.primary : Colors.transparent),

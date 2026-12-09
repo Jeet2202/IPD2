@@ -107,7 +107,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         centerTitle: true,
         actions: [
           IconButton(
-            icon: const Icon(LucideIcons.globe, color: AppColors.primary),
+            icon: const Icon(LucideIcons.globe, color: AppColors.textPrimary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
@@ -184,7 +184,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: (photoUrl == null || photoUrl.isEmpty)
                 ? Text(
                     _getInitials(fullName),
-                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.primary),
+                    style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                   )
                 : null,
           ),
@@ -205,7 +205,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     const SizedBox(width: 6),
                     const Tooltip(
                       message: 'Verified Account',
-                      child: Icon(LucideIcons.badgeCheck, color: AppColors.primary, size: 18),
+                      child: Icon(LucideIcons.badgeCheck, color: AppColors.textPrimary, size: 18),
                     ),
                   ],
                 ),
@@ -252,7 +252,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               percentage >= 100
                   ? const SizedBox(
                       width: 54,
-                      height: 54,
+                      height: 48,
                       child: Icon(LucideIcons.circleCheck, color: Colors.white, size: 54),
                     )
                   : Stack(
@@ -260,7 +260,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       children: [
                         SizedBox(
                           width: 54,
-                          height: 54,
+                          height: 48,
                           child: CircularProgressIndicator(
                             value: percentage / 100.0,
                             strokeWidth: 6,
@@ -388,7 +388,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             },
           ),
           _MenuItem(
-            icon3d: 'receipt',
+            icon3d: 'spiral_calendar',
             title: 'my_bookings'.tr(context),
             onTap: () => Navigator.pushNamed(context, AppRoutes.myBookings),
           ),
@@ -558,7 +558,7 @@ class _MenuItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Icon3D(icon3d, size: 30),
+      leading: Icon3D(icon3d, size: 24),
       title: Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: isRed ? AppColors.error : AppColors.slate900)),
       trailing: const Icon(LucideIcons.chevronRight, color: AppColors.slate400),
       onTap: onTap,

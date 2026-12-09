@@ -274,7 +274,7 @@ class _WorkerInspectionChecklistScreenState
               // Continue to Create Report Button
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.pushNamed(

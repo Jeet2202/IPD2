@@ -1,3 +1,4 @@
+import 'package:oops/widgets/lucide_3d.dart';
 // File: lib/worker/profile/profile_screen.dart
 
 import '../../utils/localized_labels.dart';
@@ -339,7 +340,7 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
                 child: (photoUrl == null || photoUrl.isEmpty)
                     ? Padding(
                         padding: const EdgeInsets.all(8),
-                        child: Image.asset('assets/icons/fluent/construction_worker.png'),
+                        child: Lucide3D.asset('assets/icons/doodle/construction_worker.png'),
                       )
                     : null,
               ),
@@ -356,7 +357,7 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
                             maxLines: 2,
                             style: const TextStyle(
                               color: AppColors.slate900,
-                              fontSize: 22,
+                              fontSize: 19,
                               height: 1.15,
                               fontWeight: FontWeight.w800,
                             ),
@@ -389,9 +390,9 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
           const SizedBox(height: 16),
           Row(
             children: [
-              _WorkerHeroStat(title: 'rating'.tr(context), value: rating > 0 ? rating.toStringAsFixed(1) : LocalizedLabels.newRating(LanguageService.instance.currentLanguageCode), asset: 'assets/icons/fluent/star.png'),
-              _WorkerHeroStat(title: 'experience'.tr(context), value: LocalizedLabels.years(expYears.toStringAsFixed(expYears.truncateToDouble() == expYears ? 0 : 1), LanguageService.instance.currentLanguageCode), asset: 'assets/icons/fluent/briefcase.png'),
-              _WorkerHeroStat(title: 'hourly_rate'.tr(context), value: hourlyRate != null && hourlyRate > 0 ? '₹${hourlyRate.toInt()}/hr' : 'flexible_rate'.tr(context), asset: 'assets/icons/fluent/purse.png'),
+              _WorkerHeroStat(title: 'rating'.tr(context), value: rating > 0 ? rating.toStringAsFixed(1) : LocalizedLabels.newRating(LanguageService.instance.currentLanguageCode), asset: 'assets/icons/doodle/star.png'),
+              _WorkerHeroStat(title: 'experience'.tr(context), value: LocalizedLabels.years(expYears.toStringAsFixed(expYears.truncateToDouble() == expYears ? 0 : 1), LanguageService.instance.currentLanguageCode), asset: 'assets/icons/doodle/briefcase.png'),
+              _WorkerHeroStat(title: 'hourly_rate'.tr(context), value: hourlyRate != null && hourlyRate > 0 ? '₹${hourlyRate.toInt()}/hr' : 'flexible_rate'.tr(context), asset: 'assets/icons/doodle/purse.png'),
             ],
           ),
         ],
@@ -424,7 +425,7 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
               percentage >= 100
                   ? const SizedBox(
                       width: 50,
-                      height: 50,
+                      height: 46,
                       child: Icon(LucideIcons.circleCheck, color: AppColors.success, size: 50),
                     )
                   : Stack(
@@ -432,7 +433,7 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
                       children: [
                         SizedBox(
                           width: 50,
-                          height: 50,
+                          height: 46,
                           child: CircularProgressIndicator(
                             value: percentage / 100.0,
                             strokeWidth: 6,
@@ -512,7 +513,7 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
       ),
       child: Row(
         children: [
-          Image.asset(isOn ? 'assets/icons/fluent/check_mark_button.png' : 'assets/icons/fluent/cross_mark.png', width: 36, height: 36),
+          Lucide3D.asset(isOn ? 'assets/icons/doodle/check_mark_button.png' : 'assets/icons/doodle/cross_mark.png', width: 36, height: 36),
           const SizedBox(width: 12),
           Expanded(
             child: Text(label, maxLines: 2, overflow: TextOverflow.ellipsis,
@@ -571,15 +572,15 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
                     child: Column(
                       children: [
                         Container(
-                          width: 76,
-                          height: 76,
+                          width: 56,
+                          height: 56,
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
                             color: AppColors.slate100,
                             borderRadius: BorderRadius.circular(18),
                           ),
-                          child: Image.asset(
-                            CategoryHelper.getCategory3dAsset(sk.$1) ?? 'assets/icons/fluent/toolbox.png',
+                          child: Lucide3D.asset(
+                            (CategoryHelper.getCategory3dAsset(sk.$1) ?? 'assets/icons/fluent/toolbox.png').replaceFirst('/fluent/', '/doodle/'),
                             fit: BoxFit.contain,
                           ),
                         ),
@@ -825,11 +826,11 @@ class _WorkerHeroStat extends StatelessWidget {
     return Expanded(
       child: Column(
         children: [
-          Image.asset(asset, width: 40, height: 40),
+          Lucide3D.asset(asset, width: 40, height: 40),
           const SizedBox(height: 6),
           FittedBox(
             fit: BoxFit.scaleDown,
-            child: Text(value, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.slate900)),
+            child: Text(value, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.slate900)),
           ),
           const SizedBox(height: 2),
           FittedBox(

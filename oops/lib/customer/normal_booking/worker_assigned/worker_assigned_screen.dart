@@ -88,7 +88,7 @@ class WorkerAssignedScreen extends StatelessWidget {
                                 shape: BoxShape.circle,
                                 border: Border.all(color: AppColors.primary, width: 2),
                               ),
-                              child: Icon(LucideIcons.user, size: 44, color: AppColors.primary),
+                              child: Icon(LucideIcons.user, size: 44, color: AppColors.textPrimary),
                             ),
                             Positioned(
                               bottom: 0,
@@ -111,7 +111,7 @@ class WorkerAssignedScreen extends StatelessWidget {
                               ),
                               SizedBox(height: 3),
                               Text('senior_electrician_6_yrs_exp'.tr(context),
-                                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.primary),
+                                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
                               ),
                               SizedBox(height: 6),
                               Row(
@@ -149,7 +149,7 @@ class WorkerAssignedScreen extends StatelessWidget {
                             icon: Icon(LucideIcons.phone, size: 18),
                             label: Text('call'.tr(context)),
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: AppColors.primary,
+                              foregroundColor: AppColors.textPrimary,
                               padding: EdgeInsets.symmetric(vertical: 12),
                               side: BorderSide(color: AppColors.primary),
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -163,7 +163,7 @@ class WorkerAssignedScreen extends StatelessWidget {
                             icon: Icon(LucideIcons.messageCircle, size: 18),
                             label: Text('chat'.tr(context)),
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: AppColors.primary,
+                              foregroundColor: AppColors.textPrimary,
                               padding: EdgeInsets.symmetric(vertical: 12),
                               side: BorderSide(color: AppColors.primary),
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -211,9 +211,9 @@ class WorkerAssignedScreen extends StatelessWidget {
                       ),
                       child: Column(
                         children: [
-                          Icon(LucideIcons.timer, color: AppColors.primary, size: 24),
+                          Icon(LucideIcons.timer, color: AppColors.textPrimary, size: 24),
                           SizedBox(height: 4),
-                          Text('18_mins'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                          Text('18_mins'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                         ],
                       ),
                     ),
@@ -225,7 +225,7 @@ class WorkerAssignedScreen extends StatelessWidget {
                           Text('work_start_verification_otp'.tr(context), style: TextStyle(fontSize: 12, color: AppColors.slate500)),
                           SizedBox(height: 2),
                           Text('4_8_2_9'.tr(context),
-                            style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: AppColors.slate900, letterSpacing: 6),
+                            style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.slate900, letterSpacing: 6),
                           ),
                           SizedBox(height: 2),
                           Text('share_this_code_with_ramesh'.tr(context), style: TextStyle(fontSize: 11, color: AppColors.slate400)),
@@ -271,7 +271,7 @@ class WorkerAssignedScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text('total_amount'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
-                        Text('377_cashupi_on_spot'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                        Text('377_cashupi_on_spot'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                       ],
                     ),
                   ],

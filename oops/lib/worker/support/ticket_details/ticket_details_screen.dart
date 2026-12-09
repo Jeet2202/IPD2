@@ -160,7 +160,7 @@ class WorkerTicketDetailsScreen extends StatelessWidget {
               // Action Button
               SizedBox(
                 width: double.infinity,
-                height: 52,
+                height: 46,
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.pushNamed(context, '/worker/support/live-chat');

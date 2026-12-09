@@ -188,7 +188,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
               child: ChoiceChip(
                 label: Text(filter),
                 selected: isSelected,
-                selectedColor: AppColors.primary.withOpacity(0.1),
+                selectedColor: AppColors.textPrimary.withOpacity(0.1),
                 labelStyle: TextStyle(
                   color: isSelected ? AppColors.primary : AppColors.slate500,
                   fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,

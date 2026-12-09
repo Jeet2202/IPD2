@@ -261,7 +261,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
                             padding: EdgeInsets.all(10),
                             decoration: BoxDecoration(
                               color: _filterData.hasActiveFilters
-                                  ? AppColors.primary.withValues(alpha: 0.15)
+                                  ? AppColors.textPrimary.withValues(alpha: 0.15)
                                   : AppColors.slate100,
                               borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
                               border: Border.all(
@@ -308,7 +308,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
                           label: Text(entry.value),
                           selected: isSelected,
                           onSelected: (_) => _onSortSelected(entry.key),
-                          selectedColor: AppColors.primary.withValues(alpha: 0.15),
+                          selectedColor: AppColors.textPrimary.withValues(alpha: 0.15),
                           backgroundColor: AppColors.slate100,
                           labelStyle: TextStyle(
                             fontSize: 12,

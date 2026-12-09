@@ -103,7 +103,7 @@ class WorkerPrivacyPolicyScreen extends StatelessWidget {
               ),
               child: SizedBox(
                 width: double.infinity,
-                height: 52,
+                height: 46,
                 child: ElevatedButton.icon(
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(

@@ -72,7 +72,7 @@ class WalletScreen extends StatelessWidget {
                       ],
                     ),
                     SizedBox(height: 6),
-                    Text('145000'.tr(context), style: TextStyle(fontSize: 32, fontWeight: FontWeight.w700, color: Colors.white)),
+                    Text('145000'.tr(context), style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: Colors.white)),
                     SizedBox(height: 16),
                     Divider(color: Colors.white24, height: 1),
                     SizedBox(height: 14),

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../widgets/icon_3d.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../app/theme/app_colors.dart';
 import '../../l10n/app_translations.dart';
@@ -43,44 +42,44 @@ class BottomNavBar extends StatelessWidget {
           BottomNavigationBarItem(
             icon: const Padding(
               padding: EdgeInsets.only(bottom: 3),
-              child: Icon3D('house', size: 24, opacity: 0.55),
+              child: Icon3D('house', size: 24, color: AppColors.slate500),
             ),
             activeIcon: const Padding(
               padding: EdgeInsets.only(bottom: 3),
-              child: Icon3D('house', size: 28),
+              child: Icon3D('house', size: 24, color: AppColors.primary),
             ),
             label: 'home'.tr(context),
           ),
           BottomNavigationBarItem(
             icon: const Padding(
               padding: EdgeInsets.only(bottom: 3),
-              child: Icon3D('spiral_calendar', size: 24, opacity: 0.55),
+              child: Icon3D('spiral_calendar', size: 24, color: AppColors.slate500),
             ),
             activeIcon: const Padding(
               padding: EdgeInsets.only(bottom: 3),
-              child: Icon3D('spiral_calendar', size: 28),
+              child: Icon3D('spiral_calendar', size: 24, color: AppColors.primary),
             ),
             label: 'my_bookings'.tr(context),
           ),
           BottomNavigationBarItem(
             icon: const Padding(
               padding: EdgeInsets.only(bottom: 3),
-              child: Icon3D('headphone', size: 24, opacity: 0.55),
+              child: Icon3D('headphone', size: 24, color: AppColors.slate500),
             ),
             activeIcon: const Padding(
               padding: EdgeInsets.only(bottom: 3),
-              child: Icon3D('headphone', size: 28),
+              child: Icon3D('headphone', size: 24, color: AppColors.primary),
             ),
             label: 'support'.tr(context),
           ),
           BottomNavigationBarItem(
             icon: const Padding(
               padding: EdgeInsets.only(bottom: 3),
-              child: Icon3D('bust_in_silhouette', size: 24, opacity: 0.55),
+              child: Icon3D('bust_in_silhouette', size: 24, color: AppColors.slate500),
             ),
             activeIcon: const Padding(
               padding: EdgeInsets.only(bottom: 3),
-              child: Icon3D('bust_in_silhouette', size: 28),
+              child: Icon3D('bust_in_silhouette', size: 24, color: AppColors.primary),
             ),
             label: 'profile'.tr(context),
           ),

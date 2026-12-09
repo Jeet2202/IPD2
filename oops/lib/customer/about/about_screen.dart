@@ -42,7 +42,7 @@ class AboutScreen extends StatelessWidget {
                     Container(
                       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                       decoration: BoxDecoration(color: AppColors.primarySurface, borderRadius: BorderRadius.circular(10)),
-                      child: Text('version_240_build_9021'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                      child: Text('version_240_build_9021'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                     ),
                   ],
                 ),
@@ -63,7 +63,7 @@ class AboutScreen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Icon(LucideIcons.target, color: AppColors.primary, size: 22),
+                        Icon(LucideIcons.target, color: AppColors.textPrimary, size: 22),
                         SizedBox(width: 10),
                         Text('our_mission'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                       ],
@@ -157,7 +157,7 @@ class _StatBox extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(val, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.primary)),
+          Text(val, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
           SizedBox(height: 4),
           Text(title, style: TextStyle(fontSize: 11, color: AppColors.slate500, fontWeight: FontWeight.w600)),
         ],

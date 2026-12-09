@@ -56,14 +56,14 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
                       children: [
                         Text('ally_pay_wallet'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.primaryTint)),
                         SizedBox(height: 4),
-                        Text('145000'.tr(context), style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: Colors.white)),
+                        Text('145000'.tr(context), style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: Colors.white)),
                         SizedBox(height: 2),
                         Text('instant_1click_checkout'.tr(context), style: TextStyle(fontSize: 11, color: AppColors.sky100)),
                       ],
                     ),
                     ElevatedButton(
                       onPressed: () => Navigator.pushNamed(context, AppRoutes.customerWallet),
-                      style: ElevatedButton.styleFrom(                        foregroundColor: AppColors.primary,
+                      style: ElevatedButton.styleFrom(                        foregroundColor: AppColors.textPrimary,
                         elevation: 0,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                       ),
@@ -114,7 +114,7 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
               // ── Add New Option ──────────────────────────────────────
               SizedBox(
                 width: double.infinity,
-                height: 52,
+                height: 46,
                 child: OutlinedButton.icon(
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -124,7 +124,7 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
                   icon: Icon(LucideIcons.plus, size: 20),
                   label: Text('add_new_card_or_upi'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.primary,
+                    foregroundColor: AppColors.textPrimary,
                     side: BorderSide(color: AppColors.primary),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   ),
@@ -168,7 +168,7 @@ class _PaymentTile extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(icon, color: AppColors.primary, size: 24),
+            Icon(icon, color: AppColors.textPrimary, size: 24),
             SizedBox(width: 14),
             Expanded(
               child: Column(

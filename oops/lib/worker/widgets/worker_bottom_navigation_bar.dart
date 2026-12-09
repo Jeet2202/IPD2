@@ -1,3 +1,4 @@
+import 'package:oops/widgets/lucide_3d.dart';
 // File: lib/worker/widgets/worker_bottom_navigation_bar.dart
 
 import 'package:flutter/material.dart';
@@ -34,10 +35,10 @@ class WorkerBottomNavigationBar extends StatelessWidget {
 
   /// Full-colour 3D picture per tab: dimmed when idle, full and larger when selected.
   BottomNavigationBarItem _item(BuildContext context, String asset, String labelKey) {
-    final path = 'assets/icons/fluent/$asset.png';
+    final path = 'assets/icons/doodle/$asset.png';
     return BottomNavigationBarItem(
-      icon: Opacity(opacity: 0.55, child: Image.asset(path, width: 30, height: 30)),
-      activeIcon: Image.asset(path, width: 36, height: 36),
+      icon: Opacity(opacity: 0.55, child: Lucide3D.asset(path, width: 30, height: 30)),
+      activeIcon: Lucide3D.asset(path, width: 36, height: 36),
       label: labelKey.tr(context),
     );
   }

@@ -97,7 +97,7 @@ class _CustomerQuotationsScreenState extends State<CustomerQuotationsScreen> {
         ),
         actions: [
           IconButton(
-            icon: Icon(LucideIcons.globe, color: AppColors.primary),
+            icon: Icon(LucideIcons.globe, color: AppColors.textPrimary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
@@ -245,7 +245,7 @@ class _CustomerQuotationsScreenState extends State<CustomerQuotationsScreen> {
                 child: w.profilePhotoUrl == null
                     ? Text(
                         w.fullName.isNotEmpty ? w.fullName[0].toUpperCase() : 'W',
-                        style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary),
+                        style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.textPrimary),
                       )
                     : null,
               ),
@@ -317,7 +317,7 @@ class _CustomerQuotationsScreenState extends State<CustomerQuotationsScreen> {
                     Text(
                       '₹${q.totalAmount.toStringAsFixed(0)}',
                       style: TextStyle(
-                        fontSize: 20,
+                        fontSize: 17,
                         fontWeight: FontWeight.w700,
                         color: AppColors.green700,
                       ),
@@ -383,7 +383,7 @@ class _CustomerQuotationsScreenState extends State<CustomerQuotationsScreen> {
                 padding: EdgeInsets.symmetric(vertical: 10),
               ),
               child: Text('view_detailed_quotation'.tr(context),
-                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary),
+                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
               ),
             ),
           ),

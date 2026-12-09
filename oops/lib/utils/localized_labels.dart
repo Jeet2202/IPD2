@@ -4,7 +4,7 @@ class LocalizedLabels {
   LocalizedLabels._();
 
   static String newRating(String lang) =>
-      lang == 'hi' ? 'नया' : (lang == 'mr' ? 'नवीन' : 'New');
+      lang == 'hi' ? 'अभी नहीं' : (lang == 'mr' ? 'अजून नाही' : 'None yet');
 
   /// "5 yrs" / "5 वर्ष" / "5 वर्षे".
   static String years(String value, String lang) =>

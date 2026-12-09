@@ -62,7 +62,7 @@ class InspectionIntroScreen extends StatelessWidget {
                             ),
                             SizedBox(height: 10),
                             Text('${'not_sure_what'.tr(context)}s Wrong?',
-                              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Colors.white, letterSpacing: -0.4),
+                              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Colors.white, letterSpacing: -0.4),
                             ),
                             SizedBox(height: 6),
                             Text('get_a_certified_expert_to'.tr(context),
@@ -111,7 +111,7 @@ class InspectionIntroScreen extends StatelessWidget {
                             ),
                             SizedBox(height: 2),
                             Text('100_waived_off_when_you'.tr(context),
-                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primary),
+                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
                             ),
                           ],
                         ),
@@ -184,7 +184,7 @@ class InspectionIntroScreen extends StatelessWidget {
               ),
               child: SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () => Navigator.pushNamed(context, AppRoutes.inspectionSchedule),
                   style: ElevatedButton.styleFrom(
@@ -265,7 +265,7 @@ class _BenefitRow extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(icon, color: AppColors.primary, size: 22),
+          Icon(icon, color: AppColors.textPrimary, size: 22),
           SizedBox(width: 12),
           Expanded(
             child: Column(

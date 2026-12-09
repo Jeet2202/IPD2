@@ -78,7 +78,7 @@ class WorkerSystemStatusScreen extends StatelessWidget {
               // Primary Action Button
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.pushReplacementNamed(
@@ -107,7 +107,7 @@ class WorkerSystemStatusScreen extends StatelessWidget {
               // Secondary Action / Support Button
               SizedBox(
                 width: double.infinity,
-                height: 50,
+                height: 46,
                 child: OutlinedButton(
                   onPressed: () {
                     Navigator.pushNamed(

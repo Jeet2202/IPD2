@@ -71,7 +71,7 @@ class BookingSuccessScreen extends StatelessWidget {
 
             Text('booking_successful'.tr(context),
               style: TextStyle(
-                fontSize: 24,
+                fontSize: 20,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -97,7 +97,7 @@ class BookingSuccessScreen extends StatelessWidget {
                   Text('booking_id_2'.tr(context), style: TextStyle(fontSize: 13)),
                   Text(
                     bookingNumber,
-                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.primary),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                   ),
                   SizedBox(width: 8),
                   GestureDetector(
@@ -107,7 +107,7 @@ class BookingSuccessScreen extends StatelessWidget {
                         SnackBar(content: Text('booking_id_copied_to_clipboard'.tr(context))),
                       );
                     },
-                    child: Icon(LucideIcons.copy, size: 16, color: AppColors.primary),
+                    child: Icon(LucideIcons.copy, size: 16, color: AppColors.textPrimary),
                   ),
                 ],
               ),
@@ -142,6 +142,7 @@ class BookingSuccessScreen extends StatelessWidget {
                     icon: LucideIcons.mapPin,
                     label: 'Address',
                     value: addressLine,
+                    stacked: true,
                   ),
                   Divider(height: 20, color: AppColors.divider),
                   _buildDetailRow(
@@ -180,7 +181,7 @@ class BookingSuccessScreen extends StatelessWidget {
             // Navigation Buttons
             SizedBox(
               width: double.infinity,
-              height: 52,
+              height: 46,
               child: ElevatedButton.icon(
                 onPressed: () {
                   Navigator.pushNamed(context, AppRoutes.customerBookings);
@@ -229,20 +230,47 @@ class BookingSuccessScreen extends StatelessWidget {
     required String label,
     String? value,
     Widget? valueWidget,
+    bool stacked = false,
   }) {
+    if (stacked) {
+      // Long text (address): label on top, value below on full width.
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 20, color: AppColors.textPrimary),
+          SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label, style: TextStyle(fontSize: 13)),
+                SizedBox(height: 4),
+                Text(
+                  value ?? '',
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, height: 1.35),
+                ),
+              ],
+            ),
+          ),
+        ],
+      );
+    }
     return Row(
       children: [
-        Icon(icon, size: 20, color: AppColors.primary),
+        Icon(icon, size: 20, color: AppColors.textPrimary),
         SizedBox(width: 10),
         Text(label, style: TextStyle(fontSize: 13)),
-        Spacer(),
-        if (valueWidget != null)
-          valueWidget
-        else
+        if (valueWidget != null) ...[
+          Spacer(),
+          valueWidget,
+        ] else
           Expanded(
             child: Text(
               value ?? '',
               textAlign: TextAlign.end,
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
             ),

@@ -249,7 +249,7 @@ class _WorkerResetPasswordScreenState extends State<WorkerResetPasswordScreen> {
 
                 SizedBox(
                   width: double.infinity,
-                  height: 54,
+                  height: 48,
                   child: ElevatedButton(
                     onPressed: _isLoading ? null : _submitReset,
                     style: ElevatedButton.styleFrom(

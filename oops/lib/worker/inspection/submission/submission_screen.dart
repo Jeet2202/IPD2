@@ -203,7 +203,7 @@ class WorkerInspectionSubmissionScreen extends StatelessWidget {
               // Primary Action: Return to Dashboard
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.pushReplacementNamed(
@@ -232,7 +232,7 @@ class WorkerInspectionSubmissionScreen extends StatelessWidget {
               // Secondary Action: Track Customer Decision
               SizedBox(
                 width: double.infinity,
-                height: 50,
+                height: 46,
                 child: OutlinedButton(
                   onPressed: () {
                     Navigator.pushNamed(

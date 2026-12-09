@@ -210,7 +210,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 ),
                 SizedBox(height: 24),
                 ListTile(
-                  leading: Icon(LucideIcons.camera, color: AppColors.primary),
+                  leading: Icon(LucideIcons.camera, color: AppColors.textPrimary),
                   title: Text('take_photo_camera'.tr(context)),
                   onTap: () {
                     Navigator.pop(context);
@@ -218,7 +218,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   },
                 ),
                 ListTile(
-                  leading: Icon(LucideIcons.images, color: AppColors.primary),
+                  leading: Icon(LucideIcons.images, color: AppColors.textPrimary),
                   title: Text('choose_from_gallery'.tr(context)),
                   onTap: () {
                     Navigator.pop(context);
@@ -332,7 +332,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                 child: _isUploadingPhoto
                                     ? const CircularProgressIndicator(color: AppColors.primary)
                                     : ((_profilePhotoUrl == null || _profilePhotoUrl!.isEmpty)
-                                        ? Icon(LucideIcons.user, size: 54, color: AppColors.primary)
+                                        ? Icon(LucideIcons.user, size: 54, color: AppColors.textPrimary)
                                         : null),
                               ),
                               Positioned(
@@ -401,7 +401,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         onTap: _selectDateOfBirth,
                         decoration: InputDecoration(
                           hintText: 'YYYY-MM-DD',
-                          suffixIcon: Icon(LucideIcons.calendar, color: AppColors.primary),
+                          suffixIcon: Icon(LucideIcons.calendar, color: AppColors.textPrimary),
                           border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                           contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                         ),
@@ -458,19 +458,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       SwitchListTile(
                         title: Text('push_notifications'.tr(context), style: TextStyle(fontSize: 13)),
                         value: _pushNotifications,
-                        activeThumbColor: AppColors.primary,
                         onChanged: (val) => setState(() => _pushNotifications = val),
                       ),
                       SwitchListTile(
                         title: Text('email_alerts'.tr(context), style: TextStyle(fontSize: 13)),
                         value: _emailNotifications,
-                        activeThumbColor: AppColors.primary,
                         onChanged: (val) => setState(() => _emailNotifications = val),
                       ),
                       SwitchListTile(
                         title: Text('sms_updates'.tr(context), style: TextStyle(fontSize: 13)),
                         value: _smsNotifications,
-                        activeThumbColor: AppColors.primary,
                         onChanged: (val) => setState(() => _smsNotifications = val),
                       ),
 
@@ -479,7 +476,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       // Save Button
                       SizedBox(
                         width: double.infinity,
-                        height: 52,
+                        height: 46,
                         child: ElevatedButton(
                           onPressed: _isSaving ? null : _saveProfile,
                           style: ElevatedButton.styleFrom(

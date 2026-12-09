@@ -1,3 +1,4 @@
+import 'package:oops/widgets/lucide_3d.dart';
 import '../../utils/extensions.dart';
 import '../../widgets/ally_logo.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -128,7 +129,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
               child: Text(
                 'partner'.tr(context).humanized,
                 style: const TextStyle(
-                  fontSize: 18,
+                  fontSize: 16,
                   fontWeight: FontWeight.w700,
                   letterSpacing: -0.3,
                   color: AppColors.textPrimary,
@@ -140,11 +141,11 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
         ),
         actions: [
           IconButton(
-            icon: Image.asset('assets/icons/fluent/globe_with_meridians.png', width: 32, height: 32),
+            icon: Lucide3D.asset('assets/icons/doodle/globe_with_meridians.png', width: 32, height: 32),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
-          const NotificationBell(imageAsset: 'assets/icons/fluent/bell.png', iconSize: 32),
+          const NotificationBell(imageAsset: 'assets/icons/doodle/bell.png', iconSize: 32),
           const SizedBox(width: 4),
         ],
       ),
@@ -271,7 +272,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
       style: const TextStyle(
-        fontSize: 26,
+        fontSize: 22,
         height: 1.15,
         fontWeight: FontWeight.w800,
         color: AppColors.slate900,
@@ -294,8 +295,8 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
         children: [
           Container(
             padding: const EdgeInsets.all(2),
-            child: Image.asset(
-              isAvailable ? 'assets/icons/fluent/check_mark_button.png' : 'assets/icons/fluent/cross_mark.png',
+            child: Lucide3D.asset(
+              isAvailable ? 'assets/icons/doodle/check_mark_button.png' : 'assets/icons/doodle/cross_mark.png',
               width: 48,
               height: 48,
             ),
@@ -313,7 +314,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 19,
+                        fontSize: 16,
                         fontWeight: FontWeight.w800,
                         color: isAvailable ? AppColors.successDark : const Color(0xFF9F1239),
                       ),
@@ -351,12 +352,12 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
       return Expanded(
         child: Column(
           children: [
-            Image.asset(asset, width: 44, height: 44),
+            Lucide3D.asset(asset, width: 44, height: 44),
             const SizedBox(height: 6),
             Text(
               '$value',
               style: const TextStyle(
-                fontSize: 34,
+                fontSize: 24,
                 height: 1.0,
                 fontWeight: FontWeight.w800,
                 color: AppColors.slate900,
@@ -393,11 +394,11 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          stat('available_jobs'.tr(context), data.stats.availableJobs, 'assets/icons/fluent/briefcase.png'),
+          stat('available_jobs'.tr(context), data.stats.availableJobs, 'assets/icons/doodle/briefcase.png'),
           divider,
-          stat('recommended'.tr(context), data.stats.recommendedJobs, 'assets/icons/fluent/star.png'),
+          stat('recommended'.tr(context), data.stats.recommendedJobs, 'assets/icons/doodle/star.png'),
           divider,
-          stat('applications'.tr(context), data.stats.activeApplications, 'assets/icons/fluent/spiral_notepad.png'),
+          stat('applications'.tr(context), data.stats.activeApplications, 'assets/icons/doodle/spiral_notepad.png'),
         ],
       ),
     );
@@ -411,7 +412,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
       children: [
         Row(
           children: [
-            Image.asset('assets/icons/fluent/briefcase.png', width: 30, height: 30),
+            Lucide3D.asset('assets/icons/doodle/briefcase.png', width: 30, height: 30),
             const SizedBox(width: 8),
             Text(
               'recommended_for_you'.tr(context),
@@ -516,7 +517,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
         Text(
           count.toString(),
           style: TextStyle(
-            fontSize: 18,
+            fontSize: 16,
             fontWeight: FontWeight.w800,
             color: color,
           ),

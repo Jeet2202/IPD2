@@ -196,7 +196,6 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
                           child: Checkbox(
                             value: _rememberMe,
                             onChanged: (val) => setState(() => _rememberMe = val ?? false),
-                            activeColor: AppColors.primary,
                           ),
                         ),
                         SizedBox(width: 8),
@@ -220,7 +219,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
 
                 SizedBox(
                   width: double.infinity,
-                  height: 54,
+                  height: 48,
                   child: ElevatedButton(
                     onPressed: _isLoading ? null : _handleLogin,
                     style: ElevatedButton.styleFrom(

@@ -271,7 +271,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                             ),
                             child: Text(
                               service.categorySlug.humanized,
-                              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary),
+                              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                             ),
                           ),
                           if (service.isFeatured) ...[
@@ -300,7 +300,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                       // Service Title
                       Text(
                         service.name,
-                        style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+                        style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
                       ),
                       if (service.shortDescription.isNotEmpty) ...[
                         SizedBox(height: 6),
@@ -350,7 +350,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                                     SizedBox(height: 2),
                                     Text(
                                       priceDisplay,
-                                      style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.primary),
+                                      style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: AppColors.textPrimary),
                                     ),
                                   ],
                                 ),
@@ -401,6 +401,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                         SizedBox(height: 28),
                       ],
 
+                      if (service.whatsIncluded.isNotEmpty) ...[
                       // What's Included
                       _buildSectionTitle('What\'s Included'),
                       SizedBox(height: 12),
@@ -427,6 +428,8 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
 
                       SizedBox(height: 24),
 
+                      ],
+                      if (service.whatsNotIncluded.isNotEmpty) ...[
                       // What's Not Included
                       _buildSectionTitle('What\'s Not Included'),
                       SizedBox(height: 12),
@@ -450,6 +453,8 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                           );
                         }).toList(),
                       ),
+                        SizedBox(height: 24),
+                      ],
 
                       SizedBox(height: 28),
 
@@ -524,7 +529,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                 children: [
                   SizedBox(
                     width: double.infinity,
-                    height: 50,
+                    height: 46,
                     child: ElevatedButton(
                       onPressed: () {
                         Navigator.pushNamed(
@@ -600,10 +605,10 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
           Container(
             padding: EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.1),
+              color: AppColors.textPrimary.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(icon, color: AppColors.primary, size: 22),
+            child: Icon(icon, color: AppColors.textPrimary, size: 22),
           ),
           SizedBox(width: 14),
           Expanded(

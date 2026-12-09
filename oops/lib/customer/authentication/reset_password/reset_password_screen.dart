@@ -140,7 +140,7 @@ class _CustomerResetPasswordScreenState extends State<CustomerResetPasswordScree
                 Text('set_new_password'.tr(context),
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 26,
+                    fontSize: 22,
                     fontWeight: FontWeight.w800,
                     color: AppColors.slate900,
                     letterSpacing: -0.5,
@@ -240,7 +240,7 @@ class _CustomerResetPasswordScreenState extends State<CustomerResetPasswordScree
 
                 SizedBox(
                   width: double.infinity,
-                  height: 54,
+                  height: 48,
                   child: ElevatedButton(
                     onPressed: _isLoading ? null : _submitReset,
                     style: ElevatedButton.styleFrom(

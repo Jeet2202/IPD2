@@ -189,7 +189,7 @@ class _InspectionSummaryScreenState extends State<InspectionSummaryScreen> {
                 Text(
                   '$catTitle inspection',
                   style: const TextStyle(
-                    fontSize: 26,
+                    fontSize: 22,
                     height: 1.15,
                     fontWeight: FontWeight.w800,
                     letterSpacing: -0.6,
@@ -220,7 +220,7 @@ class _InspectionSummaryScreenState extends State<InspectionSummaryScreen> {
                     children: [
                       Row(
                         children: [
-                          Icon(LucideIcons.calendar, size: 18, color: AppColors.primary),
+                          Icon(LucideIcons.calendar, size: 18, color: AppColors.textPrimary),
                           SizedBox(width: 10),
                           Text('schedule'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
                           Spacer(),
@@ -236,7 +236,7 @@ class _InspectionSummaryScreenState extends State<InspectionSummaryScreen> {
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Icon(LucideIcons.mapPin, size: 18, color: AppColors.primary),
+                          Icon(LucideIcons.mapPin, size: 18, color: AppColors.textPrimary),
                           SizedBox(width: 10),
                           Text('location'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
                           SizedBox(width: 12),
@@ -290,7 +290,7 @@ class _InspectionSummaryScreenState extends State<InspectionSummaryScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text('total_payable_now'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
-                          Text('₹${_inspectionCharge.toStringAsFixed(2)}', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                          Text('₹${_inspectionCharge.toStringAsFixed(2)}', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                         ],
                       ),
                     ],
@@ -309,11 +309,11 @@ class _InspectionSummaryScreenState extends State<InspectionSummaryScreen> {
                   ),
                   child: Row(
                     children: [
-                      Icon(LucideIcons.award, color: AppColors.primary, size: 24),
+                      Icon(LucideIcons.award, color: AppColors.textPrimary, size: 24),
                       SizedBox(width: 12),
                       Expanded(
                         child: Text('100_of_this_99_fee'.tr(context),
-                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primaryDeep, height: 1.3),
+                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textPrimary, height: 1.3),
                         ),
                       ),
                     ],
@@ -336,7 +336,7 @@ class _InspectionSummaryScreenState extends State<InspectionSummaryScreen> {
               ),
               child: SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: _isSubmitting ? null : _handlePaymentAndBooking,
                   style: ElevatedButton.styleFrom(

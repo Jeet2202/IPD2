@@ -15,9 +15,9 @@ class AppColors {
   static const Color primaryLight   = Color(0xFF4D88FF);
   static const Color primaryDark    = Color(0xFF0846CC);
   static const Color primaryDeep    = Color(0xFF062F8C); // headers / dark hero
-  static const Color primarySurface = Color(0xFFEAF1FF); // tinted bg
-  static const Color primaryTint    = Color(0xFFD6E4FF); // chips / selected
-  static const Color primaryBorder  = Color(0xFFADC8FF);
+  static const Color primarySurface = Color(0xFFF2F2F2); // tinted bg (neutral, not blue)
+  static const Color primaryTint    = Color(0xFFE8E8E8); // chips / selected (neutral)
+  static const Color primaryBorder  = Color(0xFFD4D4D4);
   static const Color accentSky      = Color(0xFF0A7FD0); // AA-contrast secondary blue
 
   static const Color secondary      = Color(0xFF10B981);
@@ -61,7 +61,7 @@ class AppColors {
   static const Color successSurface   = Color(0xFFD1FAE5);
   static const Color warningSurface   = Color(0xFFFEF3C7);
   static const Color errorSurface     = Color(0xFFFEE2E2);
-  static const Color infoSurface      = Color(0xFFEAF1FF);
+  static const Color infoSurface      = Color(0xFFF2F2F2);
 
   static const Color starRating     = Color(0xFFFBBF24);
 

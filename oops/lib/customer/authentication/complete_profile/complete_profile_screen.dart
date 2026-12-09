@@ -100,7 +100,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                         border: Border.all(color: AppColors.primary, width: 2.5),
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.primary.withOpacity(0.15),
+                            color: AppColors.textPrimary.withOpacity(0.15),
                             blurRadius: 16,
                             offset: const Offset(0, 6),
                           ),
@@ -186,6 +186,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
               _buildFieldLabel('Gender'),
               const SizedBox(height: 8),
               DropdownButtonFormField<String>(
+ isExpanded: true,
                 value: _selectedGender,
                 items: _genders.map((gender) {
                   return DropdownMenuItem(
@@ -237,7 +238,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
               // ── Continue Button ───────────────────────────────────
               SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 48,
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.pushNamed(context, AppRoutes.customerLocationPerm);

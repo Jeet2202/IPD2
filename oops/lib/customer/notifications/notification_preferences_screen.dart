@@ -170,7 +170,6 @@ class _NotificationPreferencesScreenState extends State<NotificationPreferencesS
         title: Text(title, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16, color: AppColors.slate900)),
         subtitle: Text(subtitle, style: TextStyle(fontSize: 13, color: AppColors.slate500)),
         value: value,
-        activeColor: AppColors.primary,
         onChanged: onChanged,
       ),
     );
@@ -208,7 +207,7 @@ class _NotificationPreferencesScreenState extends State<NotificationPreferencesS
               ),
               child: Text(
                 time,
-                style: TextStyle(fontWeight: FontWeight.w600, color: AppColors.primary),
+                style: TextStyle(fontWeight: FontWeight.w600, color: AppColors.textPrimary),
               ),
             ),
           ),

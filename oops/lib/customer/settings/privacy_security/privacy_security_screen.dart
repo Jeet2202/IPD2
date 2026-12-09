@@ -83,7 +83,7 @@ class _PrivacySecurityScreenState extends State<PrivacySecurityScreen> {
                 child: Column(
                   children: [
                     ListTile(
-                      leading: Icon(LucideIcons.fingerprint, color: AppColors.primary, size: 22),
+                      leading: Icon(LucideIcons.fingerprint, color: AppColors.textPrimary, size: 22),
                       title: Text('biometric_login'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                       subtitle: Text('unlock_app_using_face_id'.tr(context), style: TextStyle(fontSize: 11, color: AppColors.slate500)),
                       trailing: Switch(
@@ -93,7 +93,7 @@ class _PrivacySecurityScreenState extends State<PrivacySecurityScreen> {
                     ),
                     Divider(color: AppColors.slate100, height: 1),
                     ListTile(
-                      leading: Icon(Icons.phonelink_lock_rounded, color: AppColors.primary, size: 22),
+                      leading: Icon(Icons.phonelink_lock_rounded, color: AppColors.textPrimary, size: 22),
                       title: Text('twofactor_authentication_2fa'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                       subtitle: Text('otp_required_for_login_on'.tr(context), style: TextStyle(fontSize: 11, color: AppColors.slate500)),
                       trailing: Switch(
@@ -120,7 +120,7 @@ class _PrivacySecurityScreenState extends State<PrivacySecurityScreen> {
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.phone_iphone_rounded, color: AppColors.primary, size: 28),
+                    Icon(Icons.phone_iphone_rounded, color: AppColors.textPrimary, size: 28),
                     SizedBox(width: 14),
                     Expanded(
                       child: Column(
@@ -155,14 +155,14 @@ class _PrivacySecurityScreenState extends State<PrivacySecurityScreen> {
                 child: Column(
                   children: [
                     ListTile(
-                      leading: Icon(LucideIcons.download, color: AppColors.primary, size: 22),
+                      leading: Icon(LucideIcons.download, color: AppColors.textPrimary, size: 22),
                       title: Text('download_my_data'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                       subtitle: Text('request_a_copy_of_your'.tr(context), style: TextStyle(fontSize: 11, color: AppColors.slate500)),
                       onTap: () {},
                     ),
                     Divider(color: AppColors.slate100, height: 1),
                     ListTile(
-                      leading: Icon(LucideIcons.history, color: AppColors.primary, size: 22),
+                      leading: Icon(LucideIcons.history, color: AppColors.textPrimary, size: 22),
                       title: Text('clear_search_browsing_history'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                       onTap: () {},
                     ),
