@@ -11,7 +11,7 @@
 | AI service | FastAPI | see its README | Folder `ai-service/`. Used by the app's AI assistant and the admin AI widget. |
 | Push | Firebase Cloud Messaging | — | Needs `FIREBASE_CREDENTIALS_PATH`; **not configured in dev**. |
 | Payments | Razorpay | — | Keys `RAZORPAY_*`. See `documentation.md`. |
-| Email | SMTP (Gmail) | 587 | `backend/app/email/provider.py`. Needs `SMTP_*`. |
+| Email | Brevo REST API | 443 (HTTPS) | `backend/app/email/provider.py`. Needs `BREVO_API_KEY`, `SENDER_EMAIL`. |
 
 Health check: `GET /health`. Swagger UI: `/docs` and `/redoc` (disabled when
 `ENVIRONMENT=production`).
@@ -25,7 +25,7 @@ Feature modules, each usually has `models.py` (Beanie documents), `schemas.py`
 |--------|----------------|
 | `auth/` | Register, login, JWT, sessions, forgot/reset password, role dependencies (`CustomerDep`, `AdminUserDep`, ...). |
 | `otp/` | OTP generation, hashing, verification, resend cooldown. |
-| `email/` | SMTP provider and email templates. |
+| `email/` | Brevo email provider and email templates. |
 | `customer/`, `worker/` | Profiles, worker dashboard, availability, location. |
 | `address/` | Customer addresses (with lat/long). |
 | `category/`, `service/`, `home/` | Service catalogue and the aggregated home payload. |

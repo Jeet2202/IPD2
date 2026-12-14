@@ -41,7 +41,7 @@ Names only — values come from the owner.
 | `RATE_LIMIT_ENABLED` | Global rate limit; off by default (needs Redis). |
 
 Environment variables override `.env`. This is how you point a *second*
-backend instance at a different SMTP server for testing without editing
+backend instance with different email settings for testing without editing
 `.env` (see [09-testing.md](09-testing.md)).
 
 ## Flutter app (`oops/`)
