@@ -1,5 +1,7 @@
 // File: lib/worker/performance/ratings/ratings_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class WorkerRatingsScreen extends StatefulWidget {
@@ -51,13 +53,13 @@ class _WorkerRatingsScreenState extends State<WorkerRatingsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
           'Customer Ratings & Reviews',
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -75,15 +77,11 @@ class _WorkerRatingsScreenState extends State<WorkerRatingsScreen> {
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: AppColors.primary,
                   borderRadius: BorderRadius.circular(24),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF2563EB).withOpacity(0.25),
+                      color: AppColors.black10,
                       blurRadius: 20,
                       offset: const Offset(0, 8),
                     ),
@@ -98,7 +96,7 @@ class _WorkerRatingsScreenState extends State<WorkerRatingsScreen> {
                           '4.9 ★',
                           style: TextStyle(
                             fontSize: 38,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w700,
                             color: Colors.white,
                           ),
                         ),
@@ -144,20 +142,20 @@ class _WorkerRatingsScreenState extends State<WorkerRatingsScreen> {
                       child: FilterChip(
                         label: Text(filter),
                         selected: isSelected,
-                        selectedColor: const Color(0xFFEFF6FF),
-                        backgroundColor: const Color(0xFFF8FAFC),
+                        selectedColor: AppColors.primarySurface,
+                        backgroundColor: AppColors.slate50,
                         labelStyle: TextStyle(
                           fontSize: 12,
                           fontWeight:
                               isSelected ? FontWeight.w700 : FontWeight.w500,
                           color: isSelected
-                              ? const Color(0xFF2563EB)
-                              : const Color(0xFF475569),
+                              ? AppColors.primary
+                              : AppColors.slate600,
                         ),
                         side: BorderSide(
                           color: isSelected
-                              ? const Color(0xFF2563EB)
-                              : const Color(0xFFE2E8F0),
+                              ? AppColors.primary
+                              : AppColors.slate200,
                         ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
@@ -185,7 +183,7 @@ class _WorkerRatingsScreenState extends State<WorkerRatingsScreen> {
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
                     border:
-                        Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+                        Border.all(color: AppColors.slate100, width: 1.5),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withOpacity(0.03),
@@ -204,14 +202,14 @@ class _WorkerRatingsScreenState extends State<WorkerRatingsScreen> {
                             style: const TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF0F172A),
+                              color: AppColors.slate900,
                             ),
                           ),
                           Container(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 8, vertical: 2),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFFEF3C7),
+                              color: AppColors.warningSurface,
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
@@ -219,7 +217,7 @@ class _WorkerRatingsScreenState extends State<WorkerRatingsScreen> {
                               style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFFD97706),
+                                color: AppColors.warningDark,
                               ),
                             ),
                           ),
@@ -230,7 +228,7 @@ class _WorkerRatingsScreenState extends State<WorkerRatingsScreen> {
                         '${rev['service']} • ${rev['date']}',
                         style: const TextStyle(
                           fontSize: 11,
-                          color: Color(0xFF64748B),
+                          color: AppColors.slate500,
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -238,7 +236,7 @@ class _WorkerRatingsScreenState extends State<WorkerRatingsScreen> {
                         rev['comment']!,
                         style: const TextStyle(
                           fontSize: 13,
-                          color: Color(0xFF334155),
+                          color: AppColors.slate700,
                           height: 1.4,
                         ),
                       ),
@@ -247,13 +245,13 @@ class _WorkerRatingsScreenState extends State<WorkerRatingsScreen> {
                         Container(
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEFF6FF),
+                            color: AppColors.primarySurface,
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Row(
                             children: [
-                              const Icon(Icons.reply_rounded,
-                                  size: 16, color: Color(0xFF2563EB)),
+                              const Icon(LucideIcons.reply,
+                                  size: 16, color: AppColors.primary),
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
@@ -261,7 +259,7 @@ class _WorkerRatingsScreenState extends State<WorkerRatingsScreen> {
                                   style: const TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w600,
-                                    color: Color(0xFF2563EB),
+                                    color: AppColors.primary,
                                   ),
                                 ),
                               ),
@@ -275,15 +273,15 @@ class _WorkerRatingsScreenState extends State<WorkerRatingsScreen> {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
                                 content: Text('Opening reply editor...'),
-                                backgroundColor: Color(0xFF2563EB),
+                                backgroundColor: AppColors.primary,
                               ),
                             );
                           },
-                          icon: const Icon(Icons.reply_rounded, size: 14),
+                          icon: const Icon(LucideIcons.reply, size: 14),
                           label: const Text('Reply to Customer'),
                           style: OutlinedButton.styleFrom(
-                            foregroundColor: const Color(0xFF2563EB),
-                            side: const BorderSide(color: Color(0xFF2563EB)),
+                            foregroundColor: AppColors.primary,
+                            side: const BorderSide(color: AppColors.primary),
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 12, vertical: 6),
                             shape: RoundedRectangleBorder(

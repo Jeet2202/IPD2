@@ -23,7 +23,6 @@ import {
   ShieldCheck,
   Settings,
   Brain,
-  Sparkles,
 } from 'lucide-react';
 
 export const NAVIGATION_ITEMS = [

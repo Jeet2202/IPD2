@@ -1,3 +1,5 @@
+import '../../shared/utils/price_text.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../app/routes/app_routes.dart';
@@ -242,7 +244,7 @@ class _SearchScreenState extends State<SearchScreen> {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0.5,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded),
+          icon: Icon(LucideIcons.arrowLeft),
           onPressed: () => Navigator.pop(context),
         ),
         titleSpacing: 0,
@@ -251,7 +253,7 @@ class _SearchScreenState extends State<SearchScreen> {
           child: Container(
             height: 44,
             decoration: BoxDecoration(
-              color: const Color(0xFFF1F5F9),
+              color: AppColors.slate100,
               borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
               border: Border.all(color: AppColors.divider),
             ),
@@ -263,10 +265,10 @@ class _SearchScreenState extends State<SearchScreen> {
               decoration: InputDecoration(
                 hintText: 'Search services, e.g. Fan, Tap, Cleaning...',
                 hintStyle: TextStyle(fontSize: 13),
-                prefixIcon: Icon(Icons.search_rounded, color: AppColors.primary, size: 20),
+                prefixIcon: Icon(LucideIcons.search, color: AppColors.textPrimary, size: 20),
                 suffixIcon: _searchController.text.isNotEmpty
                     ? IconButton(
-                        icon: Icon(Icons.cancel_rounded, size: 18),
+                        icon: Icon(LucideIcons.circleX, size: 18),
                         onPressed: () {
                           _searchController.clear();
                           _onSearchChanged('');
@@ -274,6 +276,11 @@ class _SearchScreenState extends State<SearchScreen> {
                       )
                     : null,
                 border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                errorBorder: InputBorder.none,
+                disabledBorder: InputBorder.none,
+                filled: false,
                 isDense: true,
                 contentPadding: EdgeInsets.symmetric(vertical: 12),
               ),
@@ -301,14 +308,14 @@ class _SearchScreenState extends State<SearchScreen> {
                         padding: EdgeInsets.all(6),
                         decoration: BoxDecoration(
                           color: _filterData.hasActiveFilters
-                              ? AppColors.primary.withValues(alpha: 0.15)
-                              : const Color(0xFFF1F5F9),
+                              ? AppColors.textPrimary.withValues(alpha: 0.15)
+                              : AppColors.slate100,
                           borderRadius: BorderRadius.circular(AppDimensions.radiusSm),
                           border: Border.all(color: _filterData.hasActiveFilters ? AppColors.primary : Colors.transparent),
                         ),
                         child: Row(
                           children: [
-                            Icon(Icons.tune_rounded, size: 16, color: _filterData.hasActiveFilters ? AppColors.primary : AppColors.textPrimary),
+                            Icon(LucideIcons.slidersHorizontal, size: 16, color: _filterData.hasActiveFilters ? AppColors.primary : AppColors.textPrimary),
                             SizedBox(width: 4),
                             Text('filter_sort'.tr(context),
                               style: TextStyle(
@@ -353,7 +360,7 @@ class _SearchScreenState extends State<SearchScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text('recent_searches'.tr(context),
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                 ),
                 GestureDetector(
                   onTap: () => setState(() => _recentSearches.clear()),
@@ -369,7 +376,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 return ListTile(
                   contentPadding: EdgeInsets.zero,
                   dense: true,
-                  leading: Icon(Icons.history_rounded, color: AppColors.textHint, size: 20),
+                  leading: Icon(LucideIcons.history, color: AppColors.textHint, size: 20),
                   title: Text(term, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
                   trailing: Icon(Icons.north_west_rounded, color: AppColors.textHint, size: 16),
                   onTap: () => _onSelectSearchTerm(term),
@@ -381,7 +388,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
           // Popular Searches
           Text('popular_searches'.tr(context),
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
           ),
           SizedBox(height: 12),
           Wrap(
@@ -391,7 +398,7 @@ class _SearchScreenState extends State<SearchScreen> {
               return ActionChip(
                 label: Text(term),
                 labelStyle: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-                backgroundColor: const Color(0xFFF1F5F9),
+                backgroundColor: AppColors.slate100,
                 padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(20),
@@ -434,7 +441,7 @@ class _SearchScreenState extends State<SearchScreen> {
         final title = srv['title'] as String? ?? srv['name'] as String? ?? 'Service';
         final catSlug = srv['category_slug'] as String? ?? 'General';
         final srvSlug = srv['slug'] as String? ?? '';
-        final priceDisplay = srv['price_range_display'] as String? ?? '₹${srv['base_price']}';
+        final priceDisplay = PriceText.clean(context, srv['price_range_display'] as String? ?? '₹${srv['base_price']}');
         final durationDisplay = srv['duration_display'] as String?;
         final rawImg = srv['service_image_url'] as String? ?? srv['service_image'] as String?;
         final imageUrl = (rawImg != null && rawImg.isNotEmpty)
@@ -484,7 +491,7 @@ class _SearchScreenState extends State<SearchScreen> {
               width: 64,
               height: 64,
               decoration: BoxDecoration(
-                color: Colors.grey.shade200,
+                color: AppColors.slate200,
                 borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
               ),
             ),
@@ -494,11 +501,11 @@ class _SearchScreenState extends State<SearchScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(width: 80, height: 10, color: Colors.grey.shade200),
+                  Container(width: 80, height: 10, color: AppColors.slate200),
                   SizedBox(height: 8),
-                  Container(width: 140, height: 14, color: Colors.grey.shade200),
+                  Container(width: 140, height: 14, color: AppColors.slate200),
                   SizedBox(height: 8),
-                  Container(width: 100, height: 12, color: Colors.grey.shade200),
+                  Container(width: 100, height: 12, color: AppColors.slate200),
                 ],
               ),
             ),
@@ -540,7 +547,7 @@ class _SearchScreenState extends State<SearchScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.cloud_off_rounded, size: 64, color: AppColors.error),
+                Icon(LucideIcons.cloudOff, size: 64, color: AppColors.error),
                 SizedBox(height: 16),
                 Text('search_failed'.tr(context),
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
@@ -554,7 +561,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 SizedBox(height: 20),
                 ElevatedButton.icon(
                   onPressed: () => _performSearch(query: _currentQuery, page: 1),
-                  icon: Icon(Icons.refresh_rounded, size: 18),
+                  icon: Icon(LucideIcons.refreshCw, size: 18),
                   label: Text('try_again'.tr(context)),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
@@ -581,7 +588,7 @@ class _SearchScreenState extends State<SearchScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.search_off_rounded, size: 72, color: AppColors.textHint),
+                Icon(LucideIcons.searchX, size: 72, color: AppColors.textHint),
                 SizedBox(height: 16),
                 Text('no_matching_services_found_2'.tr(context),
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../l10n/app_translations.dart';
+import '../app/theme/app_colors.dart';
 
 class ReviewDialog extends StatefulWidget {
   final String bookingId;
@@ -86,7 +87,7 @@ class _ReviewDialogState extends State<ReviewDialog> {
                 constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
                 icon: Icon(
                   starVal <= rating ? Icons.star_rounded : Icons.star_outline_rounded,
-                  color: Colors.amber,
+                  color: AppColors.warning,
                   size: 24,
                 ),
                 onPressed: () => onChanged(starVal),
@@ -113,7 +114,7 @@ class _ReviewDialogState extends State<ReviewDialog> {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: Colors.grey.shade300,
+                color: AppColors.slate300,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -124,7 +125,7 @@ class _ReviewDialogState extends State<ReviewDialog> {
           ),
           const SizedBox(height: 4),
           Text('your_feedback_helps_maintain_quality'.tr(context),
-            style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey.shade600),
+            style: theme.textTheme.bodySmall?.copyWith(color: AppColors.slate600),
           ),
           const SizedBox(height: 16),
           _buildStarRating('Overall Rating', _overall, (val) => setState(() => _overall = val)),

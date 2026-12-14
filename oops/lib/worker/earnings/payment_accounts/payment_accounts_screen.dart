@@ -1,5 +1,9 @@
 // File: lib/worker/earnings/payment_accounts/payment_accounts_screen.dart
 
+import '../../../config/demo_mode.dart';
+import '../../widgets/coming_soon_view.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../../l10n/app_translations.dart';
 
@@ -38,15 +42,17 @@ class _WorkerPaymentAccountsScreenState
 
   @override
   Widget build(BuildContext context) {
+    // Demo data switch: without it this screen has no real data to show.
+    if (!DemoMode.enabled) return const WorkerComingSoonScreen(titleKey: 'earnings');
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'payout_accounts_management'.tr(context),
           style: const TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -65,7 +71,7 @@ class _WorkerPaymentAccountsScreenState
                 style: const TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                   letterSpacing: -0.4,
                 ),
               ),
@@ -74,7 +80,7 @@ class _WorkerPaymentAccountsScreenState
                 'select_primary_account_desc'.tr(context),
                 style: const TextStyle(
                   fontSize: 13,
-                  color: Color(0xFF64748B),
+                  color: AppColors.slate500,
                 ),
               ),
 
@@ -89,13 +95,13 @@ class _WorkerPaymentAccountsScreenState
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? const Color(0xFFEFF6FF)
+                        ? AppColors.primarySurface
                         : Colors.white,
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
                       color: isSelected
-                          ? const Color(0xFF2563EB)
-                          : const Color(0xFFE2E8F0),
+                          ? AppColors.primary
+                          : AppColors.slate200,
                       width: isSelected ? 1.5 : 1,
                     ),
                     boxShadow: [
@@ -112,7 +118,6 @@ class _WorkerPaymentAccountsScreenState
                           Radio<String>(
                             value: acc['id']!,
                             groupValue: _defaultAccountId,
-                            activeColor: const Color(0xFF2563EB),
                             onChanged: (val) {
                               if (val != null) {
                                 setState(() => _defaultAccountId = val);
@@ -123,17 +128,17 @@ class _WorkerPaymentAccountsScreenState
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
                               color: isBank
-                                  ? const Color(0xFFDBEAFE)
-                                  : const Color(0xFFD1FAE5),
+                                  ? AppColors.primaryTint
+                                  : AppColors.successSurface,
                               shape: BoxShape.circle,
                             ),
                             child: Icon(
                               isBank
-                                  ? Icons.account_balance_rounded
-                                  : Icons.qr_code_rounded,
+                                  ? LucideIcons.landmark
+                                  : LucideIcons.qrCode,
                               color: isBank
-                                  ? const Color(0xFF2563EB)
-                                  : const Color(0xFF10B981),
+                                  ? AppColors.primary
+                                  : AppColors.success,
                               size: 20,
                             ),
                           ),
@@ -147,7 +152,7 @@ class _WorkerPaymentAccountsScreenState
                                   style: const TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w700,
-                                    color: Color(0xFF0F172A),
+                                    color: AppColors.slate900,
                                   ),
                                 ),
                                 const SizedBox(height: 2),
@@ -155,7 +160,7 @@ class _WorkerPaymentAccountsScreenState
                                   acc['subtitle']!,
                                   style: const TextStyle(
                                     fontSize: 12,
-                                    color: Color(0xFF64748B),
+                                    color: AppColors.slate500,
                                   ),
                                 ),
                               ],
@@ -166,7 +171,7 @@ class _WorkerPaymentAccountsScreenState
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 8, vertical: 3),
                               decoration: BoxDecoration(
-                                color: const Color(0xFF2563EB),
+                                color: AppColors.primary,
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Text(
@@ -181,7 +186,7 @@ class _WorkerPaymentAccountsScreenState
                         ],
                       ),
                       const SizedBox(height: 12),
-                      const Divider(color: Color(0xFFE2E8F0)),
+                      const Divider(color: AppColors.slate200),
                       const SizedBox(height: 6),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -190,7 +195,7 @@ class _WorkerPaymentAccountsScreenState
                             'holder_prefix'.tr(context).replaceAll('{}', acc['holder'] ?? ''),
                             style: const TextStyle(
                               fontSize: 11,
-                              color: Color(0xFF94A3B8),
+                              color: AppColors.slate400,
                             ),
                           ),
                           Row(
@@ -213,7 +218,7 @@ class _WorkerPaymentAccountsScreenState
                                 child: Text(
                                   'remove'.tr(context),
                                   style: const TextStyle(
-                                      fontSize: 12, color: Color(0xFFEF4444)),
+                                      fontSize: 12, color: AppColors.error),
                                 ),
                               ),
                             ],
@@ -236,14 +241,14 @@ class _WorkerPaymentAccountsScreenState
                         Navigator.pushNamed(
                             context, '/worker/profile/bank-details');
                       },
-                      icon: const Icon(Icons.add_rounded, size: 18),
+                      icon: const Icon(LucideIcons.plus, size: 18),
                       label: Text('add_bank_ac'.tr(context)),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: const Color(0xFF2563EB),
-                        side: const BorderSide(color: Color(0xFF2563EB)),
+                        foregroundColor: AppColors.primary,
+                        side: const BorderSide(color: AppColors.primary),
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                     ),
@@ -255,14 +260,14 @@ class _WorkerPaymentAccountsScreenState
                         Navigator.pushNamed(
                             context, '/worker/profile/bank-details');
                       },
-                      icon: const Icon(Icons.add_rounded, size: 18),
+                      icon: const Icon(LucideIcons.plus, size: 18),
                       label: Text('add_upi_vpa'.tr(context)),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: const Color(0xFF0EA5E9),
-                        side: const BorderSide(color: Color(0xFF0EA5E9)),
+                        foregroundColor: AppColors.accentSky,
+                        side: const BorderSide(color: AppColors.accentSky),
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                     ),

@@ -1,9 +1,12 @@
 // File: lib/worker/quotations/quotation_form_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../models/quotation_model.dart';
 import '../../services/quotation_service.dart';
+import '../../widgets/app_loader.dart';
 
 class QuotationFormScreen extends StatefulWidget {
   final String bookingId;
@@ -130,7 +133,7 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Discount cannot exceed total charges'),
-          backgroundColor: Color(0xFFDC2626),
+          backgroundColor: AppColors.errorDark,
         ),
       );
       return;
@@ -196,7 +199,7 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
                 ? 'Quotation saved as DRAFT successfully'
                 : 'Quotation SUBMITTED successfully!',
           ),
-          backgroundColor: isDraft ? const Color(0xFF2563EB) : const Color(0xFF059669),
+          backgroundColor: isDraft ? AppColors.primary : AppColors.successDark,
         ),
       );
 
@@ -219,10 +222,10 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
     final titleText = _isReadOnly ? 'Quotation Details' : 'Create Quotation';
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Column(
@@ -233,18 +236,18 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF0F172A),
+                color: AppColors.slate900,
               ),
             ),
             Text(
               'Ref: ${widget.bookingNumber}',
-              style: const TextStyle(fontSize: 11, color: Color(0xFF64748B)),
+              style: const TextStyle(fontSize: 11, color: AppColors.slate500),
             ),
           ],
         ),
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator(color: Color(0xFF2563EB)))
+          ? const AppLoader()
           : SafeArea(
               child: Form(
                 key: _formKey,
@@ -261,7 +264,7 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
                     // Section 1: Scope & Description
                     _buildSectionCard(
                       title: '1. Work Scope & Description',
-                      icon: Icons.description_outlined,
+                      icon: LucideIcons.fileText,
                       child: Column(
                         children: [
                           _buildTextField(
@@ -291,7 +294,7 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
                     // Section 2: Pricing Breakdown
                     _buildSectionCard(
                       title: '2. Professional Cost Breakdown (₹)',
-                      icon: Icons.payments_outlined,
+                      icon: LucideIcons.banknote,
                       child: Column(
                         children: [
                           Row(
@@ -362,7 +365,7 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
                     // Section 3: Schedule & Validity
                     _buildSectionCard(
                       title: '3. Schedule & Validity',
-                      icon: Icons.date_range_rounded,
+                      icon: LucideIcons.calendarRange,
                       child: Column(
                         children: [
                           Row(
@@ -417,19 +420,19 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
   }
 
   Widget _buildHeaderBanner() {
-    String statusLabel = 'NEW DRAFT';
-    Color statusBg = const Color(0xFFEFF6FF);
-    Color statusFg = const Color(0xFF2563EB);
+    String statusLabel = 'New draft';
+    Color statusBg = AppColors.primarySurface;
+    Color statusFg = AppColors.primary;
 
     if (_existingQuotation != null) {
       if (_existingQuotation!.isSubmitted) {
         statusLabel = 'SUBMITTED (READ-ONLY)';
-        statusBg = const Color(0xFFECFDF5);
-        statusFg = const Color(0xFF059669);
+        statusBg = AppColors.emerald50;
+        statusFg = AppColors.successDark;
       } else if (_existingQuotation!.isDraft) {
-        statusLabel = 'SAVED DRAFT';
-        statusBg = const Color(0xFFFEF3C7);
-        statusFg = const Color(0xFFD97706);
+        statusLabel = 'Saved draft';
+        statusBg = AppColors.warningSurface;
+        statusFg = AppColors.warningDark;
       }
     }
 
@@ -438,7 +441,7 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -452,13 +455,13 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.slate900,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   'Booking Ref: ${widget.bookingNumber}',
-                  style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                  style: const TextStyle(fontSize: 12, color: AppColors.slate500),
                 ),
               ],
             ),
@@ -488,18 +491,18 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFFFEE2E2),
+        color: AppColors.errorSurface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFFCA5A5)),
+        border: Border.all(color: AppColors.red300),
       ),
       child: Row(
         children: [
-          const Icon(Icons.error_outline_rounded, color: Color(0xFFDC2626), size: 20),
+          const Icon(LucideIcons.circleAlert, color: AppColors.errorDark, size: 20),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
               _errorMessage!,
-              style: const TextStyle(fontSize: 12, color: Color(0xFF991B1B)),
+              style: const TextStyle(fontSize: 12, color: AppColors.red800),
             ),
           ),
         ],
@@ -517,21 +520,21 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(icon, size: 18, color: const Color(0xFF2563EB)),
+              Icon(icon, size: 18, color: AppColors.primary),
               const SizedBox(width: 8),
               Text(
                 title,
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                 ),
               ),
             ],
@@ -547,11 +550,7 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF1E293B), Color(0xFF0F172A)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        color: AppColors.slate800,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
@@ -567,7 +566,7 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
           const SizedBox(height: 6),
           _buildSummaryRow('Taxes & Levies', '+ ₹${_tax.toStringAsFixed(0)}', Colors.white70),
           const SizedBox(height: 6),
-          _buildSummaryRow('Discount Offered', '- ₹${_discount.toStringAsFixed(0)}', const Color(0xFF34D399)),
+          _buildSummaryRow('Discount Offered', '- ₹${_discount.toStringAsFixed(0)}', AppColors.secondaryLight),
           const Divider(height: 20, color: Colors.white24),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -584,8 +583,8 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
                 '₹${_calculatedTotal.toStringAsFixed(0)}',
                 style: const TextStyle(
                   fontSize: 22,
-                  fontWeight: FontWeight.w900,
-                  color: Color(0xFF38BDF8),
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.sky400,
                 ),
               ),
             ],
@@ -624,7 +623,7 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
       children: [
         Text(
           label,
-          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF475569)),
+          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.slate600),
         ),
         const SizedBox(height: 6),
         TextFormField(
@@ -632,24 +631,24 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
           maxLines: maxLines,
           readOnly: readOnly,
           validator: validator,
-          style: const TextStyle(fontSize: 14, color: Color(0xFF0F172A)),
+          style: const TextStyle(fontSize: 14, color: AppColors.slate900),
           decoration: InputDecoration(
             hintText: hint,
-            hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
+            hintStyle: const TextStyle(fontSize: 13, color: AppColors.slate400),
             filled: true,
-            fillColor: readOnly ? const Color(0xFFF1F5F9) : Colors.white,
+            fillColor: readOnly ? AppColors.slate100 : Colors.white,
             contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+              borderSide: const BorderSide(color: AppColors.slate300),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+              borderSide: const BorderSide(color: AppColors.slate300),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(color: Color(0xFF2563EB), width: 1.5),
+              borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
             ),
           ),
         ),
@@ -667,7 +666,7 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
       children: [
         Text(
           label,
-          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF475569)),
+          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.slate600),
         ),
         const SizedBox(height: 6),
         TextFormField(
@@ -675,22 +674,22 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
           keyboardType: TextInputType.number,
           readOnly: readOnly,
           onChanged: (_) => setState(() {}),
-          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF0F172A)),
+          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.slate900),
           decoration: InputDecoration(
             filled: true,
-            fillColor: readOnly ? const Color(0xFFF1F5F9) : Colors.white,
+            fillColor: readOnly ? AppColors.slate100 : Colors.white,
             contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+              borderSide: const BorderSide(color: AppColors.slate300),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+              borderSide: const BorderSide(color: AppColors.slate300),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(color: Color(0xFF2563EB), width: 1.5),
+              borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
             ),
           ),
         ),
@@ -713,7 +712,7 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
       children: [
         Text(
           label,
-          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF475569)),
+          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.slate600),
         ),
         const SizedBox(height: 6),
         InkWell(
@@ -731,18 +730,18 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
             decoration: BoxDecoration(
-              color: readOnly ? const Color(0xFFF1F5F9) : Colors.white,
+              color: readOnly ? AppColors.slate100 : Colors.white,
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: const Color(0xFFCBD5E1)),
+              border: Border.all(color: AppColors.slate300),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
                   text,
-                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF0F172A)),
+                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.slate900),
                 ),
-                const Icon(Icons.calendar_today_rounded, size: 16, color: Color(0xFF64748B)),
+                const Icon(LucideIcons.calendar, size: 16, color: AppColors.slate500),
               ],
             ),
           ),
@@ -759,18 +758,18 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
             onPressed: _isSaving ? null : () => _submitOrSave(isDraft: true),
             style: OutlinedButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 14),
-              side: const BorderSide(color: Color(0xFF64748B)),
+              side: const BorderSide(color: AppColors.slate500),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
             child: _isSaving
                 ? const SizedBox(
                     height: 18,
                     width: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF64748B)),
+                    child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.slate500),
                   )
                 : const Text(
                     'Save Draft',
-                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFF475569)),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate600),
                   ),
           ),
         ),
@@ -779,7 +778,7 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
           child: ElevatedButton(
             onPressed: _isSaving ? null : () => _submitOrSave(isDraft: false),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF059669),
+              backgroundColor: AppColors.successDark,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(vertical: 14),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -792,7 +791,7 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
                   )
                 : const Text(
                     'Submit Quotation',
-                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                   ),
           ),
         ),

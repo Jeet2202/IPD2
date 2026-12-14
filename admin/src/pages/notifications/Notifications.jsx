@@ -78,32 +78,32 @@ export default function Notifications() {
   const getNotificationIcon = (type) => {
     switch (type) {
       case 'Verification':
-        return <BadgeCheck className="w-5 h-5 text-[#2563EB]" />;
+        return <BadgeCheck className="w-5 h-5 text-primary" />;
       case 'Pricing':
-        return <ShieldAlert className="w-5 h-5 text-[#EA580C]" />;
+        return <ShieldAlert className="w-5 h-5 text-orange" />;
       case 'Complaints':
-        return <MessageSquareWarning className="w-5 h-5 text-[#DC2626]" />;
+        return <MessageSquareWarning className="w-5 h-5 text-danger-dark" />;
       case 'Payments':
-        return <CreditCard className="w-5 h-5 text-[#16A34A]" />;
+        return <CreditCard className="w-5 h-5 text-success" />;
       case 'System':
       default:
-        return <AlertCircle className="w-5 h-5 text-[#9333EA]" />;
+        return <AlertCircle className="w-5 h-5 text-purple" />;
     }
   };
 
   const getNotificationBg = (type) => {
     switch (type) {
       case 'Verification':
-        return 'bg-[#EFF6FF] border-[#BFDBFE]';
+        return 'bg-primary-surface border-primary-border';
       case 'Pricing':
-        return 'bg-[#FFF7ED] border-[#FFEDD5]';
+        return 'bg-orange-surface border-orange-surface';
       case 'Complaints':
-        return 'bg-[#FEF2F2] border-[#FCA5A5]';
+        return 'bg-danger-surface border-danger-border';
       case 'Payments':
-        return 'bg-[#DCFCE7] border-[#BBF7D0]';
+        return 'bg-success-surface border-success-border';
       case 'System':
       default:
-        return 'bg-[#FAF5FF] border-[#E9D5FF]';
+        return 'bg-purple-surface border-purple-border';
     }
   };
 
@@ -113,7 +113,7 @@ export default function Notifications() {
         <div className="flex items-center gap-3">
           <span>Admin Notification Center</span>
           {unreadCount > 0 && (
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#EF4444] text-white">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-danger text-white">
               {unreadCount} Unread
             </span>
           )}
@@ -124,7 +124,7 @@ export default function Notifications() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setSettingsModalOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#64748B] hover:text-[#0F172A] bg-white border border-[#E2E8F0] rounded-xl hover:bg-[#F8FAFC] transition-colors"
+            className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-n500 hover:text-n900 bg-white border border-n200 rounded-xl hover:bg-n50 transition-colors"
           >
             <Sliders className="w-3.5 h-3.5" />
             Alert Settings
@@ -132,14 +132,14 @@ export default function Notifications() {
           <button
             onClick={handleMarkAllRead}
             disabled={unreadCount === 0}
-            className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-[#334155] bg-white border border-[#E2E8F0] hover:bg-[#F8FAFC] disabled:opacity-50 rounded-xl transition-colors shadow-2xs"
+            className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-n700 bg-white border border-n200 hover:bg-n50 disabled:opacity-50 rounded-xl transition-colors shadow-2xs"
           >
-            <CheckCheck className="w-3.5 h-3.5 text-[#16A34A]" />
+            <CheckCheck className="w-3.5 h-3.5 text-success" />
             Mark All Read
           </button>
           <button
             onClick={() => navigate('/admin/notifications/broadcast')}
-            className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-xl shadow-sm transition-colors"
+            className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-primary hover:bg-primary-dark rounded-xl shadow-sm transition-colors"
           >
             <Megaphone className="w-3.5 h-3.5" />
             Create Broadcast
@@ -149,7 +149,7 @@ export default function Notifications() {
     >
       <div className="space-y-6">
         {/* CATEGORY TABS */}
-        <div className="bg-white rounded-2xl p-2 border border-[#E2E8F0] shadow-2xs flex flex-wrap gap-1">
+        <div className="bg-white rounded-xl p-2 border border-n200 shadow-2xs flex flex-wrap gap-1">
           {[
             { id: 'All', label: 'All Notifications' },
             { id: 'Unread', label: `Unread (${unreadCount})` },
@@ -164,8 +164,8 @@ export default function Notifications() {
               onClick={() => setActiveTab(tab.id)}
               className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
                 activeTab === tab.id
-                  ? 'bg-[#2563EB] text-white shadow-sm'
-                  : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
+                  ? 'bg-primary-surface text-primary font-semibold'
+                  : 'text-n500 hover:text-n900 hover:bg-n50'
               }`}
             >
               {tab.label}
@@ -176,7 +176,7 @@ export default function Notifications() {
         {/* NOTIFICATIONS LIST */}
         <div className="space-y-3">
           {filteredNotifications.length === 0 ? (
-            <div className="bg-white rounded-2xl p-12 text-center border border-[#E2E8F0]">
+            <div className="bg-white rounded-xl p-12 text-center border border-n200">
               <EmptyState
                 icon={Bell}
                 title="You're all caught up!"
@@ -187,10 +187,10 @@ export default function Notifications() {
             filteredNotifications.map((notif) => (
               <div
                 key={notif.id}
-                className={`p-4 sm:p-5 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                className={`p-4 sm:p-5 rounded-xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                   notif.read
-                    ? 'bg-white border-[#E2E8F0]'
-                    : 'bg-[#F8FAFC] border-[#2563EB]/40 shadow-2xs ring-1 ring-[#2563EB]/10'
+                    ? 'bg-white border-n200'
+                    : 'bg-n50 border-primary/40 shadow-2xs ring-1 ring-primary/10'
                 }`}
               >
                 <div className="flex items-start gap-3.5">
@@ -207,29 +207,29 @@ export default function Notifications() {
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
                       <h4
-                        className={`text-sm font-extrabold ${
-                          notif.read ? 'text-[#334155]' : 'text-[#0F172A]'
+                        className={`text-sm font-bold ${
+                          notif.read ? 'text-n700' : 'text-n900'
                         }`}
                       >
                         {notif.title}
                       </h4>
                       {!notif.read && (
-                        <span className="w-2 h-2 rounded-full bg-[#2563EB] animate-pulse" />
+                        <span className="w-2 h-2 rounded-full bg-primary" />
                       )}
                       <PriorityBadge priority={notif.priority} />
                     </div>
 
-                    <p className="text-xs text-[#64748B] leading-relaxed">
+                    <p className="text-xs text-n500 leading-relaxed">
                       {notif.message}
                     </p>
 
-                    <div className="flex items-center gap-3 pt-1 text-[11px] text-[#94A3B8]">
+                    <div className="flex items-center gap-3 pt-1 text-[11px] text-n400">
                       <span className="flex items-center gap-1 font-medium">
                         <Clock className="w-3 h-3" />
                         {notif.ageString}
                       </span>
                       {notif.referenceId && (
-                        <span className="font-mono font-bold text-[#475569] bg-[#F1F5F9] px-2 py-0.5 rounded">
+                        <span className="font-mono font-bold text-n600 bg-n100 px-2 py-0.5 rounded">
                           {notif.referenceId}
                         </span>
                       )}
@@ -238,14 +238,14 @@ export default function Notifications() {
                 </div>
 
                 {/* Actions */}
-                <div className="flex items-center gap-2 shrink-0 border-t sm:border-t-0 pt-3 sm:pt-0 border-[#F1F5F9] justify-end">
+                <div className="flex items-center gap-2 shrink-0 border-t sm:border-t-0 pt-3 sm:pt-0 border-n100 justify-end">
                   {notif.actionRoute && (
                     <button
                       onClick={() => {
                         handleToggleRead(notif.id);
                         navigate(notif.actionRoute);
                       }}
-                      className="px-3.5 py-2 text-xs font-bold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-xl transition-colors flex items-center gap-1 shadow-2xs"
+                      className="px-3.5 py-2 text-xs font-bold text-white bg-primary hover:bg-primary-dark rounded-xl transition-colors flex items-center gap-1 shadow-2xs"
                     >
                       {notif.actionLabel || 'View Record'}{' '}
                       <ExternalLink className="w-3 h-3" />
@@ -254,7 +254,7 @@ export default function Notifications() {
 
                   <button
                     onClick={() => handleToggleRead(notif.id)}
-                    className="p-2 text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] rounded-xl transition-colors"
+                    className="p-2 text-n500 hover:text-n900 hover:bg-n100 rounded-xl transition-colors"
                     title={notif.read ? 'Mark Unread' : 'Mark Read'}
                   >
                     <Check className="w-4 h-4" />
@@ -262,7 +262,7 @@ export default function Notifications() {
 
                   <button
                     onClick={() => handleDeleteNotification(notif.id)}
-                    className="p-2 text-[#94A3B8] hover:text-[#DC2626] hover:bg-[#FEE2E2] rounded-xl transition-colors"
+                    className="p-2 text-n400 hover:text-danger-dark hover:bg-danger-surface rounded-xl transition-colors"
                     title="Dismiss Notification"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -281,7 +281,7 @@ export default function Notifications() {
         title="Admin Alert Preferences"
       >
         <div className="space-y-4 py-2 text-xs">
-          <p className="text-[#64748B]">
+          <p className="text-n500">
             Configure which operational events trigger instant admin alerts in this center.
           </p>
 
@@ -295,19 +295,19 @@ export default function Notifications() {
             ].map((item) => (
               <label
                 key={item.id}
-                className="flex items-center justify-between p-3 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl cursor-pointer"
+                className="flex items-center justify-between p-3 bg-n50 border border-n200 rounded-xl cursor-pointer"
               >
-                <span className="font-semibold text-[#0F172A]">{item.label}</span>
+                <span className="font-semibold text-n900">{item.label}</span>
                 <input
                   type="checkbox"
                   defaultChecked={item.defaultChecked}
-                  className="w-4 h-4 text-[#2563EB] rounded accent-[#2563EB]"
+                  className="w-4 h-4 text-primary rounded accent-primary"
                 />
               </label>
             ))}
           </div>
 
-          <div className="flex justify-end pt-3 border-t border-[#E2E8F0]">
+          <div className="flex justify-end pt-3 border-t border-n200">
             <button
               onClick={() => {
                 addToast({
@@ -317,7 +317,7 @@ export default function Notifications() {
                 });
                 setSettingsModalOpen(false);
               }}
-              className="px-4 py-2 text-xs font-bold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-xl shadow-sm"
+              className="px-4 py-2 text-xs font-bold text-white bg-primary hover:bg-primary-dark rounded-xl shadow-sm"
             >
               Save Preferences
             </button>

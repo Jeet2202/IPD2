@@ -1,3 +1,4 @@
+import 'package:oops/widgets/lucide_3d.dart';
 // File: lib/widgets/worker_voice_summary_button.dart
 //
 // Reusable AppBar speaker button for worker screens.
@@ -9,10 +10,12 @@
 //     getScreenData: () => {'available_jobs': 5, ...},
 //   )
 
+import '../app/theme/app_colors.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../l10n/app_translations.dart';
 import '../services/language_service.dart';
 import '../services/voice_summary_service.dart';
 
@@ -69,12 +72,23 @@ class _WorkerVoiceSummaryButtonState extends State<WorkerVoiceSummaryButton>
     setState(() {});
 
     if (_service.state.value == VoiceSummaryState.error) {
-      final error = _service.lastError ?? 'Voice summary unavailable.';
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(error),
-          backgroundColor: const Color(0xFFEF4444),
-          duration: const Duration(seconds: 3),
+          content: Row(
+            children: [
+              const Icon(Icons.volume_off_rounded, color: Colors.white, size: 26),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  'voice_unavailable'.tr(context),
+                  style: const TextStyle(fontSize: 16, height: 1.3),
+                ),
+              ),
+            ],
+          ),
+          backgroundColor: AppColors.slate900,
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 4),
         ),
       );
     }
@@ -124,12 +138,12 @@ class _WorkerVoiceSummaryButtonState extends State<WorkerVoiceSummaryButton>
                   child: CircularProgressIndicator(
                     strokeWidth: 2.5,
                     valueColor:
-                        AlwaysStoppedAnimation<Color>(Color(0xFF2563EB)),
+                        AlwaysStoppedAnimation<Color>(AppColors.primary),
                   ),
                 ),
                 const Icon(
                   Icons.record_voice_over_rounded,
-                  color: Color(0xFF2563EB),
+                  color: AppColors.primary,
                   size: 16,
                 ),
               ],
@@ -147,7 +161,7 @@ class _WorkerVoiceSummaryButtonState extends State<WorkerVoiceSummaryButton>
               child: IconButton(
                 icon: const Icon(
                   Icons.stop_circle_rounded,
-                  color: Color(0xFFF59E0B),
+                  color: AppColors.warning,
                   size: 28,
                 ),
                 tooltip: 'Stop',
@@ -162,12 +176,10 @@ class _WorkerVoiceSummaryButtonState extends State<WorkerVoiceSummaryButton>
       case VoiceSummaryState.idle:
         final isError = stateVal == VoiceSummaryState.error;
         return IconButton(
-          icon: Icon(
-            Icons.record_voice_over_rounded,
-            color: isError
-                ? const Color(0xFFEF4444)
-                : const Color(0xFF2563EB),
-            size: 24,
+          icon: Opacity(
+            opacity: isError ? 0.45 : 1,
+            child: Lucide3D.asset('assets/icons/doodle/speaker_high_volume.png',
+                width: 32, height: 32),
           ),
           tooltip: _tooltip(context),
           onPressed: _handleTap,

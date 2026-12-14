@@ -1,3 +1,5 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 import 'app_routes.dart';
@@ -51,6 +53,7 @@ import '../../customer/notifications/notification_center_screen.dart';
 
 // Worker Module Imports
 import '../../worker/splash/splash_screen.dart';
+import '../../worker/onboarding/worker_language_screen.dart';
 import '../../worker/onboarding/onboarding_page1.dart';
 import '../../worker/onboarding/onboarding_page2.dart';
 import '../../worker/onboarding/onboarding_page3.dart';
@@ -67,7 +70,6 @@ import '../../worker/profile/bank_details/bank_details_screen.dart';
 import '../../worker/verification/kyc_verification/kyc_verification_screen.dart';
 import '../../worker/verification/verification_status/verification_status_screen.dart';
 import '../../worker/verification/under_review/under_review_screen.dart';
-import '../../worker/dashboard/dashboard_screen.dart' hide WorkerDashboardScreen;
 import '../../worker/dashboard/worker_dashboard_screen.dart';
 import '../../worker/marketplace/marketplace_screen.dart';
 import '../../worker/work/worker_work_screen.dart';
@@ -201,6 +203,9 @@ class AppRouter {
 
       case '/customer/onboarding/3':
         return _build(const OnboardingPage3(), settings);
+
+      case '/worker/language':
+        return _build(const WorkerLanguageScreen(), settings);
 
       case '/worker/onboarding/1':
         return _build(const WorkerOnboardingPage1(), settings);
@@ -675,13 +680,13 @@ class AppRouter {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.map_outlined, size: 48, color: Color(0xFFCBD5E1)),
+                    const Icon(LucideIcons.map, size: 48, color: AppColors.slate300),
                     const SizedBox(height: 16),
                     Text('page_not_found'.tr(context),
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.slate900,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -689,7 +694,7 @@ class AppRouter {
                       'No route for "${settings.name}"',
                       style: const TextStyle(
                         fontSize: 13,
-                        color: Color(0xFF64748B),
+                        color: AppColors.slate500,
                       ),
                     ),
                   ],

@@ -48,6 +48,6 @@ export const INITIAL_PLATFORM_SETTINGS = {
   appearance: {
     theme: 'light', // light, dark, system
     sidebarStyle: 'default', // default, compact
-    accentColor: '#2563EB', // Blue
+    accentColor: '#0B5CFF', // Blue
   },
 };

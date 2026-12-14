@@ -1,9 +1,12 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../models/job_application_model.dart';
 import '../../services/job_application_service.dart';
 import '../quotations/quotation_form_screen.dart';
 import '../../l10n/app_translations.dart';
+import '../../widgets/app_loader.dart';
 
 class WorkerApplicationsScreen extends StatefulWidget {
   const WorkerApplicationsScreen({super.key});
@@ -75,12 +78,12 @@ class _WorkerApplicationsScreenState extends State<WorkerApplicationsScreen> {
           style: const TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w800,
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
           ),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh_rounded, color: Color(0xFF64748B)),
+            icon: const Icon(LucideIcons.refreshCw, color: AppColors.slate500),
             onPressed: _loadApplications,
             tooltip: 'Refresh Applications',
           ),
@@ -88,7 +91,7 @@ class _WorkerApplicationsScreenState extends State<WorkerApplicationsScreen> {
       ),
       body: SafeArea(
         child: RefreshIndicator(
-          color: const Color(0xFF2563EB),
+          color: AppColors.primary,
           onRefresh: _loadApplications,
           child: _buildBodyContent(),
         ),
@@ -98,9 +101,7 @@ class _WorkerApplicationsScreenState extends State<WorkerApplicationsScreen> {
 
   Widget _buildBodyContent() {
     if (_isLoading) {
-      return const Center(
-        child: CircularProgressIndicator(color: Color(0xFF2563EB)),
-      );
+      return const AppLoader();
     }
 
     if (_errorMessage != null) {
@@ -114,29 +115,29 @@ class _WorkerApplicationsScreenState extends State<WorkerApplicationsScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.error_outline_rounded, size: 52, color: Color(0xFFEF4444)),
+                  const Icon(LucideIcons.circleAlert, size: 52, color: AppColors.error),
                   const SizedBox(height: 16),
                   Text(
                     'failed_to_load_applications'.tr(context),
                     style: const TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.slate900,
                     ),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     _errorMessage!,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                    style: const TextStyle(fontSize: 12, color: AppColors.slate500),
                   ),
                   const SizedBox(height: 20),
                   ElevatedButton.icon(
                     onPressed: _loadApplications,
-                    icon: const Icon(Icons.refresh_rounded, size: 18),
+                    icon: const Icon(LucideIcons.refreshCw, size: 18),
                     label: Text('try_again'.tr(context)),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF2563EB),
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                       shape: RoundedRectangleBorder(
@@ -166,13 +167,13 @@ class _WorkerApplicationsScreenState extends State<WorkerApplicationsScreen> {
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: const BoxDecoration(
-                      color: Color(0xFFF1F5F9),
+                      color: AppColors.slate100,
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
-                      Icons.assignment_outlined,
+                      LucideIcons.clipboardList,
                       size: 44,
-                      color: Color(0xFF64748B),
+                      color: AppColors.slate500,
                     ),
                   ),
                   const SizedBox(height: 18),
@@ -181,7 +182,7 @@ class _WorkerApplicationsScreenState extends State<WorkerApplicationsScreen> {
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.slate900,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -190,7 +191,7 @@ class _WorkerApplicationsScreenState extends State<WorkerApplicationsScreen> {
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontSize: 13,
-                      color: Color(0xFF64748B),
+                      color: AppColors.slate500,
                       height: 1.4,
                     ),
                   ),
@@ -214,17 +215,17 @@ class _WorkerApplicationsScreenState extends State<WorkerApplicationsScreen> {
   }
 
   Widget _buildApplicationCard(JobApplicationItem item) {
-    Color statusBg = const Color(0xFFFEF3C7);
-    Color statusFg = const Color(0xFFD97706);
+    Color statusBg = AppColors.warningSurface;
+    Color statusFg = AppColors.warningDark;
     String statusText = 'pending_review'.tr(context);
 
     if (item.isAccepted) {
-      statusBg = const Color(0xFFD1FAE5);
-      statusFg = const Color(0xFF059669);
+      statusBg = AppColors.successSurface;
+      statusFg = AppColors.successDark;
       statusText = 'selected'.tr(context);
     } else if (item.isRejected) {
-      statusBg = const Color(0xFFFEE2E2);
-      statusFg = const Color(0xFFDC2626);
+      statusBg = AppColors.errorSurface;
+      statusFg = AppColors.errorDark;
       statusText = 'rejected'.tr(context);
     }
 
@@ -234,7 +235,7 @@ class _WorkerApplicationsScreenState extends State<WorkerApplicationsScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.03),
@@ -256,7 +257,7 @@ class _WorkerApplicationsScreenState extends State<WorkerApplicationsScreen> {
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.slate900,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -289,12 +290,12 @@ class _WorkerApplicationsScreenState extends State<WorkerApplicationsScreen> {
             style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF64748B),
+              color: AppColors.slate500,
             ),
           ),
 
           const SizedBox(height: 12),
-          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          const Divider(height: 1, color: AppColors.slate100),
           const SizedBox(height: 12),
 
           if (item.isAccepted) ...[
@@ -302,13 +303,13 @@ class _WorkerApplicationsScreenState extends State<WorkerApplicationsScreen> {
               width: double.infinity,
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: const Color(0xFFECFDF5),
+                color: AppColors.emerald50,
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: const Color(0xFFA7F3D0)),
+                border: Border.all(color: AppColors.emerald200),
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.emoji_events_rounded, color: Color(0xFF059669), size: 20),
+                  const Icon(LucideIcons.trophy, color: AppColors.successDark, size: 20),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
@@ -316,7 +317,7 @@ class _WorkerApplicationsScreenState extends State<WorkerApplicationsScreen> {
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF047857),
+                        color: AppColors.emerald700,
                       ),
                     ),
                   ),
@@ -332,21 +333,21 @@ class _WorkerApplicationsScreenState extends State<WorkerApplicationsScreen> {
               Expanded(
                 child: Row(
                   children: [
-                    const Icon(Icons.send_rounded, size: 14, color: Color(0xFF64748B)),
+                    const Icon(LucideIcons.send, size: 14, color: AppColors.slate500),
                     const SizedBox(width: 6),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           'applied_on'.tr(context),
-                          style: const TextStyle(fontSize: 10, color: Color(0xFF94A3B8)),
+                          style: const TextStyle(fontSize: 10, color: AppColors.slate400),
                         ),
                         Text(
                           '${item.appliedAt.day}/${item.appliedAt.month}/${item.appliedAt.year}',
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF334155),
+                            color: AppColors.slate700,
                           ),
                         ),
                       ],
@@ -357,21 +358,21 @@ class _WorkerApplicationsScreenState extends State<WorkerApplicationsScreen> {
               Expanded(
                 child: Row(
                   children: [
-                    const Icon(Icons.calendar_today_rounded, size: 14, color: Color(0xFF64748B)),
+                    const Icon(LucideIcons.calendar, size: 14, color: AppColors.slate500),
                     const SizedBox(width: 6),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           'scheduled_date'.tr(context),
-                          style: const TextStyle(fontSize: 10, color: Color(0xFF94A3B8)),
+                          style: const TextStyle(fontSize: 10, color: AppColors.slate400),
                         ),
                         Text(
                           item.scheduledDate ?? 'on_demand'.tr(context),
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF334155),
+                            color: AppColors.slate700,
                           ),
                         ),
                       ],
@@ -389,7 +390,7 @@ class _WorkerApplicationsScreenState extends State<WorkerApplicationsScreen> {
               width: double.infinity,
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: const Color(0xFFF8FAFC),
+                color: AppColors.slate50,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
@@ -397,7 +398,7 @@ class _WorkerApplicationsScreenState extends State<WorkerApplicationsScreen> {
                 style: const TextStyle(
                   fontSize: 11,
                   fontStyle: FontStyle.italic,
-                  color: Color(0xFF475569),
+                  color: AppColors.slate600,
                 ),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
@@ -425,10 +426,10 @@ class _WorkerApplicationsScreenState extends State<WorkerApplicationsScreen> {
                   _loadApplications();
                 }
               },
-              icon: const Icon(Icons.request_quote_rounded, size: 18),
+              icon: const Icon(LucideIcons.fileText, size: 18),
               label: Text('manage_quotation'.tr(context)),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF0F172A),
+                backgroundColor: AppColors.slate900,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 shape: RoundedRectangleBorder(

@@ -1,5 +1,7 @@
 // File: lib/worker/performance/job_history/job_history_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class WorkerJobHistoryScreen extends StatefulWidget {
@@ -42,13 +44,13 @@ class _WorkerJobHistoryScreenState extends State<WorkerJobHistoryScreen> {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
           'Completed Job History',
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -64,19 +66,19 @@ class _WorkerJobHistoryScreenState extends State<WorkerJobHistoryScreen> {
               child: TextField(
                 decoration: InputDecoration(
                   hintText: 'Search jobs by ID or customer name...',
-                  hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
+                  hintStyle: const TextStyle(color: AppColors.slate400, fontSize: 13),
                   prefixIcon:
-                      const Icon(Icons.search_rounded, color: Color(0xFF64748B)),
+                      const Icon(LucideIcons.search, color: AppColors.slate500),
                   filled: true,
-                  fillColor: const Color(0xFFF8FAFC),
+                  fillColor: AppColors.slate50,
                   contentPadding: const EdgeInsets.symmetric(vertical: 12),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                    borderSide: const BorderSide(color: AppColors.slate200),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: const BorderSide(color: Color(0xFF2563EB), width: 1.5),
+                    borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
                   ),
                 ),
               ),
@@ -95,7 +97,7 @@ class _WorkerJobHistoryScreenState extends State<WorkerJobHistoryScreen> {
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                          color: const Color(0xFFF1F5F9), width: 1.5),
+                          color: AppColors.slate100, width: 1.5),
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withOpacity(0.03),
@@ -114,14 +116,14 @@ class _WorkerJobHistoryScreenState extends State<WorkerJobHistoryScreen> {
                               style: const TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF2563EB),
+                                color: AppColors.primary,
                               ),
                             ),
                             Container(
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 8, vertical: 2),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFD1FAE5),
+                                color: AppColors.successSurface,
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: const Text(
@@ -129,7 +131,7 @@ class _WorkerJobHistoryScreenState extends State<WorkerJobHistoryScreen> {
                                 style: TextStyle(
                                   fontSize: 10,
                                   fontWeight: FontWeight.w800,
-                                  color: Color(0xFF10B981),
+                                  color: AppColors.success,
                                 ),
                               ),
                             ),
@@ -141,7 +143,7 @@ class _WorkerJobHistoryScreenState extends State<WorkerJobHistoryScreen> {
                           style: const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF0F172A),
+                            color: AppColors.slate900,
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -149,7 +151,7 @@ class _WorkerJobHistoryScreenState extends State<WorkerJobHistoryScreen> {
                           '${job['customer']} • ${job['date']}',
                           style: const TextStyle(
                             fontSize: 12,
-                            color: Color(0xFF64748B),
+                            color: AppColors.slate500,
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -161,7 +163,7 @@ class _WorkerJobHistoryScreenState extends State<WorkerJobHistoryScreen> {
                               style: const TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF10B981),
+                                color: AppColors.success,
                               ),
                             ),
                             OutlinedButton.icon(
@@ -169,12 +171,12 @@ class _WorkerJobHistoryScreenState extends State<WorkerJobHistoryScreen> {
                                 Navigator.pushNamed(
                                     context, '/worker/earnings/transaction-details');
                               },
-                              icon: const Icon(Icons.receipt_long_rounded,
+                              icon: const Icon(LucideIcons.receipt,
                                   size: 14),
                               label: const Text('Invoice'),
                               style: OutlinedButton.styleFrom(
-                                foregroundColor: const Color(0xFF2563EB),
-                                side: const BorderSide(color: Color(0xFF2563EB)),
+                                foregroundColor: AppColors.primary,
+                                side: const BorderSide(color: AppColors.primary),
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 10, vertical: 6),
                                 shape: RoundedRectangleBorder(

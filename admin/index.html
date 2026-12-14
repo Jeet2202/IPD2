@@ -4,9 +4,27 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>admin</title>
+    <meta name="theme-color" content="#0B5CFF" />
+    <title>Ally Admin</title>
+    <style>
+      #boot{position:fixed;inset:0;display:grid;place-items:center;background:#fff;z-index:9999;transition:opacity .25s ease}
+      #boot.done{opacity:0;pointer-events:none}
+      #boot svg{width:60px;height:60px}
+      #boot .saw{animation:saw 1.1s ease-in-out infinite}
+      @keyframes saw{0%,100%{transform:translate(0,0)}25%{transform:translate(5.1px,-2.1px)}75%{transform:translate(-5.1px,2.1px)}}
+    </style>
   </head>
   <body>
+    <div id="boot" aria-hidden="true">
+      <svg viewBox="0 0 100 100">
+        <path d="M12 94 41 10H59L88 94H69L50 36 31 94Z" fill="#0B5CFF"/>
+        <g class="saw">
+          <g fill="#fff" stroke="#fff" stroke-width="4.2" stroke-linejoin="round"><polygon points="30,60 94,34 94,48 91.3,56.66 83.33,52.33 80.63,60.99 72.67,56.67 69.96,65.32 62,61 59.3,69.66 51.33,65.33 48.63,73.99 40.67,69.67 37.97,78.32 30,74"/><path d="M4 70.8 34 58.6 36 77 6 88.5ZM16 73.8a4 6.5 0 1 0 8 0a4 6.5 0 1 0-8 0Z" fill-rule="evenodd"/></g>
+          <polygon points="30,60 94,34 94,48 91.3,56.66 83.33,52.33 80.63,60.99 72.67,56.67 69.96,65.32 62,61 59.3,69.66 51.33,65.33 48.63,73.99 40.67,69.67 37.97,78.32 30,74" fill="#ADC8FF" stroke="#ADC8FF" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M4 70.8 34 58.6 36 77 6 88.5ZM16 73.8a4 6.5 0 1 0 8 0a4 6.5 0 1 0-8 0Z" fill="#062F8C" stroke="#062F8C" stroke-width="1.2" stroke-linejoin="round" fill-rule="evenodd"/>
+        </g>
+      </svg>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

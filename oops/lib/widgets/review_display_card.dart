@@ -1,5 +1,7 @@
 // File: lib/widgets/review_display_card.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../models/review_model.dart';
 import '../l10n/app_translations.dart';
@@ -23,13 +25,13 @@ class ReviewDisplayCard extends StatelessWidget {
         Color color;
         if (rating >= starVal) {
           icon = Icons.star_rounded;
-          color = Colors.amber.shade700;
+          color = AppColors.amber700;
         } else if (rating >= starVal - 0.5) {
           icon = Icons.star_half_rounded;
-          color = Colors.amber.shade700;
+          color = AppColors.amber700;
         } else {
           icon = Icons.star_outline_rounded;
-          color = Colors.amber.shade200;
+          color = AppColors.amber200;
         }
         return Icon(icon, color: color, size: size);
       }),
@@ -40,23 +42,23 @@ class ReviewDisplayCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFFBEB),
+        color: AppColors.amber50,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: const Color(0xFFFDE68A)),
+        border: Border.all(color: AppColors.amber200),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
             '$label: ',
-            style: TextStyle(fontSize: 11, color: Color(0xFF78350F), fontWeight: FontWeight.w600),
+            style: TextStyle(fontSize: 11, color: AppColors.amber900, fontWeight: FontWeight.w600),
           ),
           Text(
             val.toStringAsFixed(1),
-            style: TextStyle(fontSize: 11, color: Color(0xFF92400E), fontWeight: FontWeight.w900),
+            style: TextStyle(fontSize: 11, color: AppColors.amber800, fontWeight: FontWeight.w700),
           ),
           SizedBox(width: 2),
-          Icon(Icons.star_rounded, size: 12, color: Colors.amber),
+          Icon(Icons.star_rounded, size: 12, color: AppColors.warning),
         ],
       ),
     );
@@ -69,10 +71,10 @@ class ReviewDisplayCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFFCD34D), width: 1.5),
+        border: Border.all(color: AppColors.amber300, width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: Colors.amber.withValues(alpha: 0.08),
+            color: AppColors.warning.withValues(alpha: 0.08),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -90,10 +92,10 @@ class ReviewDisplayCard extends StatelessWidget {
                   Container(
                     padding: EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFEF3C7),
+                      color: AppColors.warningSurface,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: Icon(Icons.stars_rounded, color: Colors.amber.shade800, size: 22),
+                    child: Icon(LucideIcons.star, color: AppColors.amber800, size: 22),
                   ),
                   SizedBox(width: 12),
                   Text(
@@ -101,7 +103,7 @@ class ReviewDisplayCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.slate900,
                     ),
                   ),
                 ],
@@ -109,9 +111,9 @@ class ReviewDisplayCard extends StatelessWidget {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: Colors.amber.shade50,
+                  color: AppColors.amber50,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: Colors.amber.shade300),
+                  border: Border.all(color: AppColors.amber300),
                 ),
                 child: Row(
                   children: [
@@ -119,12 +121,12 @@ class ReviewDisplayCard extends StatelessWidget {
                       review.overallRating.toStringAsFixed(1),
                       style: TextStyle(
                         fontSize: 13,
-                        fontWeight: FontWeight.w900,
-                        color: Colors.amber.shade900,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.amber900,
                       ),
                     ),
                     SizedBox(width: 3),
-                    Icon(Icons.star_rounded, size: 16, color: Colors.amber.shade700),
+                    Icon(Icons.star_rounded, size: 16, color: AppColors.amber700),
                   ],
                 ),
               ),
@@ -141,16 +143,16 @@ class ReviewDisplayCard extends StatelessWidget {
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFECFDF5),
+                    color: AppColors.emerald50,
                     borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: const Color(0xFFA7F3D0)),
+                    border: Border.all(color: AppColors.emerald200),
                   ),
                   child: Row(
                     children: [
-                      Icon(Icons.thumb_up_rounded, size: 12, color: Color(0xFF059669)),
+                      Icon(LucideIcons.thumbsUp, size: 12, color: AppColors.successDark),
                       SizedBox(width: 4),
                       Text('recommended'.tr(context),
-                        style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Color(0xFF047857)),
+                        style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.emerald700),
                       ),
                     ],
                   ),
@@ -179,7 +181,7 @@ class ReviewDisplayCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF0F172A),
+                color: AppColors.slate900,
               ),
             ),
           ],
@@ -191,7 +193,7 @@ class ReviewDisplayCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: 13,
                 fontStyle: FontStyle.italic,
-                color: Color(0xFF334155),
+                color: AppColors.slate700,
                 height: 1.4,
               ),
             ),

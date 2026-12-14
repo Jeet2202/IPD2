@@ -1,19 +1,26 @@
+import 'package:oops/widgets/lucide_3d.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../services/notification_service.dart';
 import '../services/in_app_notification_service.dart';
 import '../utils/token_storage.dart';
+import '../app/theme/app_colors.dart';
 
 class NotificationBell extends StatefulWidget {
   final VoidCallback? onBellPressed; // Usually navigates to NotificationCenter
   final Color? iconColor;
   final double? iconSize;
 
+  /// Optional full-colour image shown instead of the line icon (worker app).
+  final String? imageAsset;
+
   const NotificationBell({
     super.key, 
     this.onBellPressed,
     this.iconColor,
     this.iconSize,
+    this.imageAsset,
   });
 
   @override
@@ -63,11 +70,14 @@ class _NotificationBellState extends State<NotificationBell> {
     return Stack(
       children: [
         IconButton(
-          icon: Icon(
-            Icons.notifications_outlined,
-            color: widget.iconColor ?? Colors.black87,
-            size: widget.iconSize ?? 24.0,
-          ),
+          icon: widget.imageAsset != null
+              ? Lucide3D.asset(widget.imageAsset!,
+                  width: widget.iconSize ?? 30.0, height: widget.iconSize ?? 30.0)
+              : Icon(
+                  LucideIcons.bell,
+                  color: widget.iconColor ?? Colors.black87,
+                  size: widget.iconSize ?? 24.0,
+                ),
           onPressed: () async {
             if (widget.onBellPressed != null) {
               widget.onBellPressed!();
@@ -87,7 +97,7 @@ class _NotificationBellState extends State<NotificationBell> {
             child: Container(
               padding: const EdgeInsets.all(4),
               decoration: const BoxDecoration(
-                color: Colors.red,
+                color: AppColors.error,
                 shape: BoxShape.circle,
               ),
               constraints: const BoxConstraints(

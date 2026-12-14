@@ -1,9 +1,13 @@
 // File: lib/customer/quotations/quotation_history_timeline_screen.dart
 
+import '../../utils/extensions.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../models/quotation_model.dart';
 import '../../services/quotation_service.dart';
 import '../../l10n/app_translations.dart';
+import '../../widgets/app_loader.dart';
 
 class QuotationHistoryTimelineScreen extends StatefulWidget {
   final String quotationId;
@@ -62,10 +66,10 @@ class _QuotationHistoryTimelineScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Column(
@@ -75,12 +79,12 @@ class _QuotationHistoryTimelineScreenState
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF0F172A),
+                color: AppColors.slate900,
               ),
             ),
             Text(
               'Ref: ${widget.bookingNumber}',
-              style: TextStyle(fontSize: 11, color: Color(0xFF64748B)),
+              style: TextStyle(fontSize: 11, color: AppColors.slate500),
             ),
           ],
         ),
@@ -88,11 +92,9 @@ class _QuotationHistoryTimelineScreenState
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: _loadHistory,
-          color: const Color(0xFF2563EB),
+          color: AppColors.primary,
           child: _isLoading
-              ? Center(
-                  child: CircularProgressIndicator(color: Color(0xFF2563EB)),
-                )
+              ? const AppLoader()
               : _errorMessage != null
                   ? _buildErrorView()
                   : _logs.isEmpty
@@ -128,19 +130,19 @@ class _QuotationHistoryTimelineScreenState
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.error_outline_rounded,
-                size: 56, color: Color(0xFFDC2626)),
+            Icon(LucideIcons.circleAlert,
+                size: 56, color: AppColors.errorDark),
             SizedBox(height: 16),
             Text(
               _errorMessage!,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 14, color: Color(0xFF64748B)),
+              style: TextStyle(fontSize: 14, color: AppColors.slate500),
             ),
             SizedBox(height: 20),
             ElevatedButton(
               onPressed: _loadHistory,
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF2563EB),
+                backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
               ),
               child: Text('retry'.tr(context)),
@@ -161,19 +163,19 @@ class _QuotationHistoryTimelineScreenState
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.history_rounded, size: 64, color: Color(0xFF94A3B8)),
+            Icon(LucideIcons.history, size: 64, color: AppColors.slate400),
             SizedBox(height: 16),
             Text('no_history_events_found'.tr(context),
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF0F172A),
+                color: AppColors.slate900,
               ),
             ),
             SizedBox(height: 8),
             Text('audit_log_entries_for_this'.tr(context),
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+              style: TextStyle(fontSize: 13, color: AppColors.slate500),
             ),
           ],
         ),
@@ -210,7 +212,7 @@ class _QuotationHistoryTimelineScreenState
                 Expanded(
                   child: Container(
                     width: 2,
-                    color: const Color(0xFFCBD5E1),
+                    color: AppColors.slate300,
                   ),
                 ),
             ],
@@ -225,8 +227,8 @@ class _QuotationHistoryTimelineScreenState
               padding: EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: const Color(0xFFE2E8F0)),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: AppColors.slate200),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withOpacity(0.02),
@@ -247,7 +249,7 @@ class _QuotationHistoryTimelineScreenState
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF0F172A),
+                          color: AppColors.slate900,
                         ),
                       ),
                       _buildActorBadge(log.actorRole),
@@ -262,7 +264,7 @@ class _QuotationHistoryTimelineScreenState
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF64748B),
+                      color: AppColors.slate500,
                     ),
                   ),
 
@@ -275,8 +277,8 @@ class _QuotationHistoryTimelineScreenState
                           _buildStatusPill(log.previousStatus!, isOld: true),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 6),
-                            child: Icon(Icons.arrow_forward_rounded,
-                                size: 14, color: Color(0xFF94A3B8)),
+                            child: Icon(LucideIcons.arrowRight,
+                                size: 14, color: AppColors.slate400),
                           ),
                         ],
                         _buildStatusPill(log.newStatus, isOld: false),
@@ -290,14 +292,14 @@ class _QuotationHistoryTimelineScreenState
                       width: double.infinity,
                       padding: EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF1F5F9),
+                        color: AppColors.slate100,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
                         log.notes!,
                         style: TextStyle(
                           fontSize: 12,
-                          color: Color(0xFF334155),
+                          color: AppColors.slate700,
                           height: 1.3,
                         ),
                       ),
@@ -323,16 +325,16 @@ class _QuotationHistoryTimelineScreenState
             : 'Admin';
 
     final bg = isCustomer
-        ? const Color(0xFFEFF6FF)
+        ? AppColors.primarySurface
         : isWorker
-            ? const Color(0xFFF0FDF4)
-            : const Color(0xFFF5F3FF);
+            ? AppColors.green50
+            : AppColors.aiSurface;
 
     final fg = isCustomer
-        ? const Color(0xFF2563EB)
+        ? AppColors.primary
         : isWorker
-            ? const Color(0xFF166534)
-            : const Color(0xFF7C3AED);
+            ? AppColors.green800
+            : AppColors.violet600;
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -351,15 +353,15 @@ class _QuotationHistoryTimelineScreenState
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: isOld ? const Color(0xFFE2E8F0) : const Color(0xFFE0F2FE),
+        color: isOld ? AppColors.slate200 : AppColors.sky100,
         borderRadius: BorderRadius.circular(6),
       ),
       child: Text(
-        status.toUpperCase(),
+        status.humanized,
         style: TextStyle(
           fontSize: 10,
           fontWeight: FontWeight.w800,
-          color: isOld ? const Color(0xFF64748B) : const Color(0xFF0369A1),
+          color: isOld ? AppColors.slate500 : AppColors.sky700,
         ),
       ),
     );
@@ -380,57 +382,57 @@ class _QuotationHistoryTimelineScreenState
         return _EventStyle(
           title: 'Quotation Created',
           icon: Icons.note_add_rounded,
-          bgColor: const Color(0xFFEFF6FF),
-          fgColor: const Color(0xFF2563EB),
+          bgColor: AppColors.primarySurface,
+          fgColor: AppColors.primary,
         );
       case 'updated':
         return _EventStyle(
           title: 'Quotation Updated',
-          icon: Icons.edit_note_rounded,
-          bgColor: const Color(0xFFF5F3FF),
-          fgColor: const Color(0xFF7C3AED),
+          icon: LucideIcons.squarePen,
+          bgColor: AppColors.aiSurface,
+          fgColor: AppColors.violet600,
         );
       case 'submitted':
         return _EventStyle(
           title: 'Quotation Submitted',
-          icon: Icons.send_rounded,
-          bgColor: const Color(0xFFFEF3C7),
-          fgColor: const Color(0xFFD97706),
+          icon: LucideIcons.send,
+          bgColor: AppColors.warningSurface,
+          fgColor: AppColors.warningDark,
         );
       case 'accepted':
         return _EventStyle(
           title: 'Quotation Accepted',
-          icon: Icons.check_circle_rounded,
-          bgColor: const Color(0xFFD1FAE5),
-          fgColor: const Color(0xFF059669),
+          icon: LucideIcons.circleCheck,
+          bgColor: AppColors.successSurface,
+          fgColor: AppColors.successDark,
         );
       case 'worker_assigned':
         return _EventStyle(
           title: 'Worker Assigned',
-          icon: Icons.person_add_alt_1_rounded,
-          bgColor: const Color(0xFFECFDF5),
-          fgColor: const Color(0xFF047857),
+          icon: LucideIcons.userPlus,
+          bgColor: AppColors.emerald50,
+          fgColor: AppColors.emerald700,
         );
       case 'rejected':
         return _EventStyle(
           title: 'Quotation Rejected',
-          icon: Icons.cancel_rounded,
-          bgColor: const Color(0xFFFEE2E2),
-          fgColor: const Color(0xFFDC2626),
+          icon: LucideIcons.circleX,
+          bgColor: AppColors.errorSurface,
+          fgColor: AppColors.errorDark,
         );
       case 'expired':
         return _EventStyle(
           title: 'Quotation Expired',
           icon: Icons.timer_off_rounded,
-          bgColor: const Color(0xFFF1F5F9),
-          fgColor: const Color(0xFF64748B),
+          bgColor: AppColors.slate100,
+          fgColor: AppColors.slate500,
         );
       default:
         return _EventStyle(
           title: 'Event Logged',
-          icon: Icons.info_outline_rounded,
-          bgColor: const Color(0xFFF1F5F9),
-          fgColor: const Color(0xFF475569),
+          icon: LucideIcons.info,
+          bgColor: AppColors.slate100,
+          fgColor: AppColors.slate600,
         );
     }
   }

@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import '../../app/routes/app_routes.dart';
 
@@ -34,7 +35,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       leading: showBackButton
           ? IconButton(
               icon: Icon(
-                Icons.arrow_back_ios_new_rounded,
+                LucideIcons.chevronLeft,
                 size: 20,
                 color: theme.appBarTheme.iconTheme?.color,
               ),

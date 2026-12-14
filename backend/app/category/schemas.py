@@ -156,6 +156,13 @@ class CategoryCreateRequest(BaseModel):
         description="Hex color code (#RRGGBB)",
         examples=["#FF5722"],
     )
+    eta_minutes: int | None = Field(
+        default=None,
+        ge=1,
+        le=1440,
+        description="Typical arrival time in minutes (optional)",
+        examples=[45],
+    )
     image_url: str | None = Field(
         default=None,
         max_length=1024,
@@ -252,6 +259,12 @@ class CategoryUpdateRequest(BaseModel):
     color_code: str | None = Field(
         default=None,
         description="Updated color code",
+    )
+    eta_minutes: int | None = Field(
+        default=None,
+        ge=1,
+        le=1440,
+        description="Updated typical arrival time in minutes",
     )
     image_url: str | None = Field(
         default=None,
@@ -706,6 +719,7 @@ class CategoryResponse(BaseModel):
     display_order: int = Field(..., description="Sort position")
     is_active: bool = Field(..., description="Visibility status")
     color_code: str | None = Field(None, description="Hex color code")
+    eta_minutes: int | None = Field(None, description="Typical arrival time in minutes")
     image_url: str | None = Field(None, description="Image URL")
     image_public_id: str | None = Field(None, description="Image public ID")
     service_count: int = Field(default=0, description="Active services in category")

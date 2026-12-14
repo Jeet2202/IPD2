@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import Avatar from '../../components/common/Avatar';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   Search,
@@ -19,8 +20,10 @@ import StatusBadge from '../../components/common/StatusBadge';
 import EmptyState from '../../components/common/EmptyState';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import { adminService } from '../../services/adminService';
+import { useToast } from '../../components/common/ToastContext';
 
 export default function Customers() {
+  const { addToast } = useToast();
   const navigate = useNavigate();
 
   // State management for dataset, search, filters & pagination
@@ -106,17 +109,17 @@ export default function Customers() {
       subtitle="Manage customer accounts and platform activity."
       action={
         <button
-          onClick={() => alert('Exporting customer report as CSV...')}
-          className="flex items-center gap-2 bg-white hover:bg-[#F8FAFC] text-[#0F172A] px-4 py-2 rounded-xl border border-[#E2E8F0] shadow-xs text-xs font-extrabold transition-colors"
+          onClick={() => addToast({ title: 'Notice', message: 'Exporting customer report as CSV...', type: 'info' })}
+          className="flex items-center gap-2 bg-white hover:bg-n50 text-n900 px-4 py-2 rounded-xl border border-n200 shadow-xs text-xs font-bold transition-colors"
         >
-          <Download className="w-4 h-4 text-[#2563EB]" />
+          <Download className="w-4 h-4 text-primary" />
           <span>Export Customers</span>
         </button>
       }
     >
       <div className="space-y-6">
         {/* ── Summary Cards ────────────────────────────────────────── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           <StatCard
             title="Total Customers"
             value="12,480"
@@ -124,8 +127,8 @@ export default function Customers() {
             changeType="positive"
             description="Registered on platform"
             icon={UserCheck}
-            iconBg="bg-[#EFF6FF]"
-            iconColor="text-[#2563EB]"
+            iconBg="bg-primary-surface"
+            iconColor="text-primary"
           />
           <StatCard
             title="Active Accounts"
@@ -134,8 +137,8 @@ export default function Customers() {
             changeType="positive"
             description="Good standing"
             icon={UserCheck}
-            iconBg="bg-[#DCFCE7]"
-            iconColor="text-[#16A34A]"
+            iconBg="bg-success-surface"
+            iconColor="text-success"
           />
           <StatCard
             title="Blocked Customers"
@@ -144,8 +147,8 @@ export default function Customers() {
             changeType="danger"
             description="Access restricted"
             icon={UserX}
-            iconBg="bg-[#FEE2E2]"
-            iconColor="text-[#EF4444]"
+            iconBg="bg-danger-surface"
+            iconColor="text-danger"
           />
           <StatCard
             title="New This Month"
@@ -154,34 +157,34 @@ export default function Customers() {
             changeType="positive"
             description="Recent signups"
             icon={Calendar}
-            iconBg="bg-[#E0F2FE]"
-            iconColor="text-[#0EA5E9]"
+            iconBg="bg-info-surface"
+            iconColor="text-sky"
           />
         </div>
 
         {/* ── Search & Filter Controls ──────────────────────────────── */}
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-xs flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-n200 p-4 shadow-xs flex flex-col md:flex-row items-center justify-between gap-4">
           {/* Search Field */}
           <div className="relative w-full md:w-80">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8]" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-n400" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search by name, phone or email..."
-              className="w-full pl-10 pr-4 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB]"
+              className="w-full pl-10 pr-4 py-2 bg-n50 border border-n200 rounded-xl text-xs text-n900 placeholder-n400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
             />
           </div>
 
           {/* Filter Dropdowns */}
           <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
             {/* Status Filter */}
-            <div className="flex items-center gap-2 bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1.5 rounded-xl text-xs">
-              <span className="text-[#64748B] font-semibold">Status:</span>
+            <div className="flex items-center gap-2 bg-n50 border border-n200 px-3 py-1.5 rounded-xl text-xs">
+              <span className="text-n500 font-semibold">Status:</span>
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="bg-transparent font-bold text-[#0F172A] focus:outline-none cursor-pointer"
+                className="bg-transparent font-bold text-n900 focus:outline-none cursor-pointer"
               >
                 <option value="All">All Statuses</option>
                 <option value="Active">Active</option>
@@ -191,12 +194,12 @@ export default function Customers() {
             </div>
 
             {/* Registration Date Filter */}
-            <div className="flex items-center gap-2 bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1.5 rounded-xl text-xs">
-              <span className="text-[#64748B] font-semibold">Joined:</span>
+            <div className="flex items-center gap-2 bg-n50 border border-n200 px-3 py-1.5 rounded-xl text-xs">
+              <span className="text-n500 font-semibold">Joined:</span>
               <select
                 value={dateFilter}
                 onChange={(e) => setDateFilter(e.target.value)}
-                className="bg-transparent font-bold text-[#0F172A] focus:outline-none cursor-pointer"
+                className="bg-transparent font-bold text-n900 focus:outline-none cursor-pointer"
               >
                 <option value="All Time">All Time</option>
                 <option value="Today">Today</option>
@@ -206,12 +209,12 @@ export default function Customers() {
             </div>
 
             {/* Sort Filter */}
-            <div className="flex items-center gap-2 bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1.5 rounded-xl text-xs">
-              <span className="text-[#64748B] font-semibold">Sort:</span>
+            <div className="flex items-center gap-2 bg-n50 border border-n200 px-3 py-1.5 rounded-xl text-xs">
+              <span className="text-n500 font-semibold">Sort:</span>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="bg-transparent font-bold text-[#0F172A] focus:outline-none cursor-pointer"
+                className="bg-transparent font-bold text-n900 focus:outline-none cursor-pointer"
               >
                 <option value="Newest">Newest First</option>
                 <option value="Oldest">Oldest First</option>
@@ -223,11 +226,11 @@ export default function Customers() {
 
         {/* ── Customer Data Table ────────────────────────────────────── */}
         {filteredCustomers.length > 0 ? (
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-xs overflow-hidden">
+          <div className="bg-white rounded-xl border border-n200 shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#64748B] font-bold uppercase tracking-wider">
+                  <tr className="bg-n50 border-b border-n200 text-n500 font-bold">
                     <th className="py-3.5 px-4">Customer</th>
                     <th className="py-3.5 px-4">Contact</th>
                     <th className="py-3.5 px-4">Location</th>
@@ -238,25 +241,21 @@ export default function Customers() {
                     <th className="py-3.5 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F1F5F9] font-medium text-[#0F172A]">
+                <tbody className="divide-y divide-n100 font-medium text-n900">
                   {filteredCustomers.map((customer) => (
                     <tr
                       key={customer.id}
-                      className="hover:bg-[#F8FAFC] transition-colors group"
+                      className="hover:bg-n50 transition-colors group"
                     >
                       {/* Customer Info */}
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
-                          <img
-                            src={customer.avatar}
-                            alt={customer.name}
-                            className="w-9 h-9 rounded-xl object-cover ring-1 ring-[#E2E8F0]"
-                          />
+                          <Avatar src={customer.avatar} name={customer.name} className="w-9 h-9 rounded-xl object-cover ring-1 ring-n200" />
                           <div>
-                            <p className="font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+                            <p className="font-bold text-n900 group-hover:text-primary transition-colors">
                               {customer.name}
                             </p>
-                            <p className="text-[10px] text-[#64748B] font-semibold">
+                            <p className="text-[11px] text-n500 font-semibold">
                               {customer.id}
                             </p>
                           </div>
@@ -265,29 +264,29 @@ export default function Customers() {
 
                       {/* Contact */}
                       <td className="py-3.5 px-4">
-                        <p className="font-semibold text-[#0F172A]">{customer.phone}</p>
-                        <p className="text-[11px] text-[#64748B]">{customer.email}</p>
+                        <p className="font-semibold text-n900">{customer.phone}</p>
+                        <p className="text-[11px] text-n500">{customer.email}</p>
                       </td>
 
                       {/* Location */}
-                      <td className="py-3.5 px-4 text-[#475569]">
+                      <td className="py-3.5 px-4 text-n600">
                         {customer.location}
                       </td>
 
                       {/* Bookings Count */}
                       <td className="py-3.5 px-4 text-center">
-                        <span className="px-2.5 py-1 rounded-lg bg-[#F1F5F9] text-[#0F172A] font-extrabold text-xs">
+                        <span className="px-2.5 py-1 rounded-lg bg-n100 text-n900 font-bold text-xs">
                           {customer.totalBookings}
                         </span>
                       </td>
 
                       {/* Total Spent */}
-                      <td className="py-3.5 px-4 font-extrabold text-[#0F172A]">
+                      <td className="py-3.5 px-4 font-bold text-n900">
                         ₹{customer.totalSpent.toLocaleString()}
                       </td>
 
                       {/* Joined Date */}
-                      <td className="py-3.5 px-4 text-[#64748B]">
+                      <td className="py-3.5 px-4 text-n500">
                         {customer.joinedDate}
                       </td>
 
@@ -301,7 +300,7 @@ export default function Customers() {
                         <div className="inline-flex items-center gap-1">
                           <button
                             onClick={() => navigate(`/admin/customers/${customer.id}`)}
-                            className="p-1.5 rounded-lg text-[#2563EB] hover:bg-[#EFF6FF] transition-colors font-bold text-xs flex items-center gap-1"
+                            className="p-1.5 rounded-lg text-primary hover:bg-primary-surface transition-colors font-bold text-xs flex items-center gap-1"
                             title="View Customer Details"
                           >
                             <Eye className="w-4 h-4" />
@@ -315,7 +314,7 @@ export default function Customers() {
                                   activeMenuId === customer.id ? null : customer.id
                                 )
                               }
-                              className="p-1.5 rounded-lg text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
+                              className="p-1.5 rounded-lg text-n500 hover:text-n900 hover:bg-n100"
                               aria-label="Actions menu"
                             >
                               <MoreVertical className="w-4 h-4" />
@@ -324,7 +323,7 @@ export default function Customers() {
                             {/* Actions Dropdown */}
                             {activeMenuId === customer.id && (
                               <div
-                                className="absolute right-0 mt-1 w-44 bg-white rounded-xl border border-[#E2E8F0] shadow-xl py-1 z-30 text-left animate-in fade-in zoom-in-95 duration-100"
+                                className="absolute right-0 mt-1 w-44 bg-white rounded-xl border border-n200 shadow-lift py-1 z-30 text-left animate-in fade-in zoom-in-95 duration-100"
                                 onMouseLeave={() => setActiveMenuId(null)}
                               >
                                 <button
@@ -332,9 +331,9 @@ export default function Customers() {
                                     setActiveMenuId(null);
                                     navigate(`/admin/customers/${customer.id}`);
                                   }}
-                                  className="w-full px-3 py-2 text-xs font-semibold text-[#475569] hover:bg-[#F8FAFC] flex items-center gap-2"
+                                  className="w-full px-3 py-2 text-xs font-semibold text-n600 hover:bg-n50 flex items-center gap-2"
                                 >
-                                  <Eye className="w-3.5 h-3.5 text-[#2563EB]" />
+                                  <Eye className="w-3.5 h-3.5 text-primary" />
                                   View Profile
                                 </button>
 
@@ -344,7 +343,7 @@ export default function Customers() {
                                       setActiveMenuId(null);
                                       handleToggleStatus(customer, 'Active');
                                     }}
-                                    className="w-full px-3 py-2 text-xs font-semibold text-[#16A34A] hover:bg-[#DCFCE7] flex items-center gap-2"
+                                    className="w-full px-3 py-2 text-xs font-semibold text-success hover:bg-success-surface flex items-center gap-2"
                                   >
                                     <UserCheck className="w-3.5 h-3.5" />
                                     Unblock Customer
@@ -364,7 +363,7 @@ export default function Customers() {
                                           handleToggleStatus(customer, 'Blocked'),
                                       });
                                     }}
-                                    className="w-full px-3 py-2 text-xs font-semibold text-[#EF4444] hover:bg-[#FEF2F2] flex items-center gap-2"
+                                    className="w-full px-3 py-2 text-xs font-semibold text-danger hover:bg-danger-surface flex items-center gap-2"
                                   >
                                     <UserX className="w-3.5 h-3.5" />
                                     Block Account
@@ -386,7 +385,7 @@ export default function Customers() {
                                           handleToggleStatus(customer, 'Suspended'),
                                       });
                                     }}
-                                    className="w-full px-3 py-2 text-xs font-semibold text-[#D97706] hover:bg-[#FEF3C7] flex items-center gap-2"
+                                    className="w-full px-3 py-2 text-xs font-semibold text-warning hover:bg-warning-surface flex items-center gap-2"
                                   >
                                     <UserMinus className="w-3.5 h-3.5" />
                                     Suspend Account
@@ -404,25 +403,25 @@ export default function Customers() {
             </div>
 
             {/* Pagination Footer */}
-            <div className="p-4 border-t border-[#F1F5F9] bg-[#F8FAFC] flex items-center justify-between text-xs text-[#64748B]">
+            <div className="p-4 border-t border-n100 bg-n50 flex items-center justify-between text-xs text-n500">
               <span>
-                Showing <strong className="text-[#0F172A]">1-{filteredCustomers.length}</strong> of{' '}
-                <strong className="text-[#0F172A]">{filteredCustomers.length}</strong> customers
+                Showing <strong className="text-n900">1-{filteredCustomers.length}</strong> of{' '}
+                <strong className="text-n900">{filteredCustomers.length}</strong> customers
               </span>
 
               <div className="flex items-center gap-1.5 font-bold">
                 <button
                   disabled
-                  className="px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-[#94A3B8] cursor-not-allowed"
+                  className="px-3 py-1.5 rounded-lg border border-n200 bg-white text-n400 cursor-not-allowed"
                 >
                   Previous
                 </button>
-                <button className="px-3 py-1.5 rounded-lg bg-[#2563EB] text-white">
+                <button className="px-3 py-1.5 rounded-lg bg-primary text-white">
                   1
                 </button>
                 <button
                   disabled
-                  className="px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-[#94A3B8] cursor-not-allowed"
+                  className="px-3 py-1.5 rounded-lg border border-n200 bg-white text-n400 cursor-not-allowed"
                 >
                   Next
                 </button>
@@ -440,7 +439,7 @@ export default function Customers() {
                   setStatusFilter('All');
                   setDateFilter('All Time');
                 }}
-                className="px-4 py-2 bg-[#2563EB] text-white text-xs font-bold rounded-xl shadow-xs"
+                className="px-4 py-2 bg-primary text-white text-xs font-bold rounded-xl shadow-xs"
               >
                 Reset Filters
               </button>

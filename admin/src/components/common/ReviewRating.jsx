@@ -23,9 +23,9 @@ export default function ReviewRating({ rating, size = 'sm', showValue = true }) 
             className={`${currentSize} ${
               star <= Math.round(numericRating)
                 ? isLowRating
-                  ? 'fill-[#EF4444] text-[#EF4444]'
-                  : 'fill-[#F59E0B] text-[#F59E0B]'
-                : 'fill-[#E2E8F0] text-[#CBD5E1]'
+                  ? 'fill-danger text-danger'
+                  : 'fill-warning text-warning'
+                : 'fill-n200 text-n300'
             }`}
           />
         ))}
@@ -33,7 +33,7 @@ export default function ReviewRating({ rating, size = 'sm', showValue = true }) 
       {showValue && (
         <span
           className={`text-xs font-bold ${
-            isLowRating ? 'text-[#DC2626]' : 'text-[#0F172A]'
+            isLowRating ? 'text-danger-dark' : 'text-n900'
           }`}
         >
           {numericRating.toFixed(1)}

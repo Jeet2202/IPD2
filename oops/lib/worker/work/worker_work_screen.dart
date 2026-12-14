@@ -1,8 +1,14 @@
+import 'package:oops/widgets/lucide_3d.dart';
 // File: lib/worker/work/worker_work_screen.dart
 //
 // Worker Work Module — displays all bookings assigned to the worker,
 // segmented by lifecycle status, with lifecycle action capabilities.
 
+import '../../widgets/friendly_error_view.dart';
+import '../../shared/utils/category_helper.dart';
+import '../../widgets/network_image_x.dart';
+import '../../utils/extensions.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import '../../app/theme/app_colors.dart';
 import '../../models/booking_model.dart';
@@ -12,6 +18,7 @@ import '../../widgets/language_selector_widget.dart';
 import '../../widgets/worker_voice_summary_button.dart';
 import '../widgets/worker_bottom_navigation_bar.dart';
 import 'worker_booking_detail_screen.dart';
+import '../../widgets/app_loader.dart';
 
 class WorkerWorkScreen extends StatefulWidget {
   const WorkerWorkScreen({super.key});
@@ -78,8 +85,8 @@ class _WorkerWorkScreenState extends State<WorkerWorkScreen>
     return Scaffold(      appBar: AppBar(
         title: Row(
           children: [
-            const Icon(Icons.work_rounded, color: AppColors.primary, size: 22),
-            const SizedBox(width: 8),
+            Lucide3D.asset('assets/icons/doodle/hammer_and_wrench.png', width: 30, height: 30),
+            const SizedBox(width: 10),
             Text(
               'work'.tr(context),
               style: const TextStyle(
@@ -105,61 +112,33 @@ class _WorkerWorkScreenState extends State<WorkerWorkScreen>
             },
           ),
           IconButton(
-            icon: const Icon(Icons.language_rounded, color: AppColors.primary),
+            icon: const Icon(LucideIcons.globe, color: AppColors.primary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
           IconButton(
-            icon: const Icon(Icons.refresh_rounded),
+            icon: const Icon(LucideIcons.refreshCw),
             onPressed: _loadBookings,
             tooltip: 'Refresh',
           ),
         ],
         bottom: TabBar(
           controller: _tabController,
-          labelColor: AppColors.primary,
+          labelColor: AppColors.slate900,
           unselectedLabelColor: AppColors.textHint,
-          indicatorColor: AppColors.primary,
-          labelStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+          indicatorColor: AppColors.successDark,
+          indicatorWeight: 3,
           tabs: [
-            Tab(text: '${'active_bookings'.tr(context)} (${_activeBookings.length})'),
-            Tab(text: '${'pending'.tr(context)} (${_waitingBookings.length})'),
-            Tab(text: '${'completed'.tr(context)} (${_completedBookings.length})'),
+            _tab('assets/icons/doodle/hammer_and_wrench.png', 'tab_active'.tr(context), _activeBookings.length),
+            _tab('assets/icons/doodle/hourglass_not_done.png', 'tab_waiting'.tr(context), _waitingBookings.length),
+            _tab('assets/icons/doodle/check_mark_button.png', 'tab_done'.tr(context), _completedBookings.length),
           ],
         ),
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
+          ? const AppLoader()
           : _error != null
-              ? Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.cloud_off_rounded, size: 48, color: AppColors.error),
-                      const SizedBox(height: 12),
-                      Text(
-                        _error!,
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 6),
-                      const Text(
-                        'Pull to refresh or try again.',
-                        style: TextStyle(fontSize: 12),
-                      ),
-                      const SizedBox(height: 16),
-                      ElevatedButton.icon(
-                        onPressed: _loadBookings,
-                        icon: const Icon(Icons.refresh_rounded),
-                        label: const Text('Retry'),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primary,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                        ),
-                      ),
-                    ],
-                  ),
-                )
+              ? FriendlyErrorView(onRetry: _loadBookings)
               : RefreshIndicator(
                   color: AppColors.primary,
                   onRefresh: _loadBookings,
@@ -176,6 +155,28 @@ class _WorkerWorkScreenState extends State<WorkerWorkScreen>
     );
   }
 
+  /// Picture + word + count, so a tab can be understood without reading.
+  Tab _tab(String asset, String label, int count) {
+    return Tab(
+      height: 72,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Lucide3D.asset(asset, width: 30, height: 30),
+          const SizedBox(height: 2),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              '$label  $count',
+              maxLines: 1,
+              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildList(List<BookingModel> bookings, String emptyMessage) {
     if (bookings.isEmpty) {
       return ListView(
@@ -185,11 +186,11 @@ class _WorkerWorkScreenState extends State<WorkerWorkScreen>
           Center(
             child: Column(
               children: [
-                const Icon(Icons.work_off_outlined, size: 56, color: Color(0xFFCBD5E1)),
+                Lucide3D.asset('assets/icons/doodle/hourglass_not_done.png', width: 84, height: 84),
                 const SizedBox(height: 16),
                 Text(
-                  emptyMessage,
-                  style: const TextStyle(fontSize: 14, color: Color(0xFF94A3B8)),
+                  'no_jobs_here'.tr(context),
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.slate600),
                   textAlign: TextAlign.center,
                 ),
               ],
@@ -206,6 +207,7 @@ class _WorkerWorkScreenState extends State<WorkerWorkScreen>
       itemBuilder: (context, index) {
         return _WorkerBookingCard(
           booking: bookings[index],
+          variant: index,
           onTap: () async {
             final updated = await Navigator.push<bool>(
               context,
@@ -224,170 +226,248 @@ class _WorkerWorkScreenState extends State<WorkerWorkScreen>
 class _WorkerBookingCard extends StatelessWidget {
   final BookingModel booking;
   final VoidCallback onTap;
+  final int variant;
 
-  const _WorkerBookingCard({required this.booking, required this.onTap});
+  const _WorkerBookingCard({required this.booking, required this.onTap, this.variant = 0});
 
   Color get _statusColor {
-    if (booking.isCancelled) return Colors.red;
-    if (booking.isCustomerConfirmed) return Colors.green;
-    if (booking.isWorkCompleted) return Colors.teal;
-    if (booking.isInProgress) return Colors.amber.shade800;
-    if (booking.isArrived) return Colors.purple;
-    if (booking.isWorkerEnRoute) return Colors.indigo;
-    if (booking.isAssigned) return Colors.blue;
-    return Colors.grey;
+    if (booking.isCancelled) return AppColors.error;
+    if (booking.isCustomerConfirmed) return AppColors.successDark;
+    if (booking.isWorkCompleted) return AppColors.teal600;
+    if (booking.isInProgress) return AppColors.amber800;
+    if (booking.isArrived) return AppColors.violet600;
+    if (booking.isWorkerEnRoute) return AppColors.teal600;
+    if (booking.isAssigned) return AppColors.primary;
+    return AppColors.slate400;
   }
 
-  String get _statusLabel {
-    if (booking.isCancelled) return 'CANCELLED';
-    if (booking.isCustomerConfirmed) return 'COMPLETED';
-    if (booking.isWorkCompleted) return 'AWAITING CONFIRMATION';
-    if (booking.isInProgress) return 'IN PROGRESS';
-    if (booking.isArrived) return 'ARRIVED';
-    if (booking.isWorkerEnRoute) return 'EN ROUTE';
-    if (booking.isAssigned) return 'ASSIGNED';
-    return booking.status.toUpperCase();
+  String _statusLabel(BuildContext c) {
+    if (booking.isCancelled) return 'st_cancelled'.tr(c);
+    if (booking.isCustomerConfirmed) return 'st_done'.tr(c);
+    if (booking.isWorkCompleted) return 'st_waiting'.tr(c);
+    if (booking.isInProgress) return 'st_working'.tr(c);
+    if (booking.isArrived) return 'st_arrived'.tr(c);
+    if (booking.isWorkerEnRoute) return 'st_en_route'.tr(c);
+    if (booking.isAssigned) return 'st_assigned'.tr(c);
+    return booking.status.humanized;
   }
 
-  String get _nextAction {
-    if (booking.isAssigned) return 'Tap to Start Travel →';
-    if (booking.isWorkerEnRoute) return 'Tap to Mark Arrived →';
-    if (booking.isArrived) return 'Tap to Start Work →';
-    if (booking.isInProgress) return 'Tap to Complete Work →';
-    if (booking.isWorkCompleted) return 'Waiting for customer confirmation';
-    if (booking.isCustomerConfirmed) return 'View customer rating & review →';
-    return '';
+  /// 0..5: how far along the job is (drives the progress dots).
+  int get _step {
+    if (booking.isCustomerConfirmed) return 5;
+    if (booking.isWorkCompleted) return 4;
+    if (booking.isInProgress) return 3;
+    if (booking.isArrived) return 2;
+    if (booking.isWorkerEnRoute) return 1;
+    return 0;
+  }
+
+  /// (label, icon) of the next thing the worker should do.
+  (String, IconData)? _action(BuildContext c) {
+    if (booking.isAssigned) return ('act_start_travel'.tr(c), LucideIcons.navigation);
+    if (booking.isWorkerEnRoute) return ('act_arrived'.tr(c), LucideIcons.mapPinCheck);
+    if (booking.isArrived) return ('act_start_work'.tr(c), LucideIcons.play);
+    if (booking.isInProgress) return ('act_finish_work'.tr(c), LucideIcons.circleCheck);
+    if (booking.isWorkCompleted) return ('act_waiting_customer'.tr(c), LucideIcons.hourglass);
+    if (booking.isCustomerConfirmed) return ('act_view_review'.tr(c), LucideIcons.star);
+    return null;
   }
 
   @override
   Widget build(BuildContext context) {
+    final action = _action(context);
+    final waiting = booking.isWorkCompleted;
+    final price = booking.estimatedPrice;
+    final color = _statusColor;
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        margin: const EdgeInsets.only(bottom: 12),
+        margin: const EdgeInsets.only(bottom: 14),
+        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFFE2E8F0)),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.04),
-              blurRadius: 8,
-              offset: const Offset(0, 2),
-            ),
-          ],
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: AppColors.slate200),
         ),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Status Header Bar
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              decoration: BoxDecoration(
-                color: _statusColor.withValues(alpha: 0.08),
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    booking.bookingNumber,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w800,
-                      color: Color(0xFF0F172A),
-                      fontSize: 13,
-                    ),
-                  ),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                    decoration: BoxDecoration(
-                      color: _statusColor.withValues(alpha: 0.15),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      _statusLabel,
-                      style: TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w800,
-                        color: _statusColor,
+            Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(18),
+                  child: SizedBox(
+                    width: 88,
+                    height: 88,
+                    child: NetworkImageX(
+                      CategoryHelper.getVariedServiceImageUrl(
+                        '',
+                        booking.serviceSnapshot.categorySlug,
+                        booking.serviceSnapshot.name,
+                        variant: variant,
+                      ),
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => Container(
+                        color: AppColors.slate100,
+                        padding: const EdgeInsets.all(12),
+                        child: Lucide3D.asset(
+                          CategoryHelper.getCategory3dAsset(
+                                booking.serviceSnapshot.categorySlug.isNotEmpty
+                                    ? booking.serviceSnapshot.categorySlug
+                                    : booking.serviceSnapshot.name,
+                              ) ??
+                              'assets/icons/doodle/toolbox.png',
+                        ),
                       ),
                     ),
                   ),
-                ],
-              ),
-            ),
-            // Card Body
-            Padding(
-              padding: const EdgeInsets.all(14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    booking.serviceSnapshot.name,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 15,
-                      color: Color(0xFF0F172A),
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Row(
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.location_on_outlined, size: 14, color: Color(0xFF64748B)),
-                      const SizedBox(width: 4),
-                      Expanded(
-                        child: Text(
-                          booking.addressSnapshot.shortAddress,
-                          style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                      Text(
+                        booking.serviceSnapshot.name,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontSize: 18,
+                          height: 1.2,
+                          color: AppColors.slate900,
                         ),
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Container(
+                            width: 12,
+                            height: 12,
+                            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+                          ),
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: Text(
+                              _statusLabel(context),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: color),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
-                  if (booking.scheduledDate != null) ...[
-                    const SizedBox(height: 4),
-                    Row(
+                ),
+              ],
+            ),
+            if (!booking.isCancelled) ...[
+              const SizedBox(height: 14),
+              // Five dots: travelling, reached, working, finished, confirmed.
+              Row(
+                children: [
+                  for (var i = 0; i < 5; i++) ...[
+                    Expanded(
+                      child: Container(
+                        height: 6,
+                        decoration: BoxDecoration(
+                          color: i < _step ? color : AppColors.slate200,
+                          borderRadius: BorderRadius.circular(3),
+                        ),
+                      ),
+                    ),
+                    if (i < 4) const SizedBox(width: 4),
+                  ],
+                ],
+              ),
+            ],
+            const SizedBox(height: 14),
+            Row(
+              children: [
+                const Icon(LucideIcons.navigation, size: 18, color: AppColors.slate500),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    booking.addressSnapshot.shortAddress,
+                    style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.slate600),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
+            if (booking.scheduledDate != null) ...[
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Lucide3D.asset('assets/icons/doodle/spiral_calendar.png', width: 22, height: 22),
+                  const SizedBox(width: 8),
+                  Text(
+                    '${booking.scheduledDate?.prettyDate}${booking.scheduledTime != null ? '  ${booking.scheduledTime}' : ''}',
+                    style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.slate600),
+                  ),
+                ],
+              ),
+            ],
+            const SizedBox(height: 14),
+            Row(
+              children: [
+                if (price != null) ...[
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: AppColors.successDark.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.calendar_today_outlined, size: 14, color: Color(0xFF64748B)),
-                        const SizedBox(width: 4),
+                        const Icon(LucideIcons.indianRupee, size: 15, color: AppColors.successDark),
+                        const SizedBox(width: 2),
                         Text(
-                          '${booking.scheduledDate}${booking.scheduledTime != null ? '  ${booking.scheduledTime}' : ''}',
-                          style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                          price.toStringAsFixed(0),
+                          style: const TextStyle(fontSize: 17, height: 1.0, fontWeight: FontWeight.w700, color: AppColors.successDark),
                         ),
                       ],
                     ),
-                  ],
-                  const SizedBox(height: 10),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      if (booking.estimatedPrice != null)
-                        Text(
-                          '₹${booking.estimatedPrice!.toStringAsFixed(0)}',
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w800,
-                            fontSize: 15,
-                            color: Color(0xFF2563EB),
-                          ),
-                        ),
-                      if (_nextAction.isNotEmpty)
-                        Expanded(
-                          child: Text(
-                            _nextAction,
-                            textAlign: TextAlign.end,
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 1,
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
-                              color: booking.isWorkCompleted ? Colors.teal : const Color(0xFF2563EB),
+                  ),
+                  const SizedBox(width: 12),
+                ],
+                if (action != null)
+                  Expanded(
+                    child: Container(
+                      height: 40,
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      decoration: BoxDecoration(
+                        color: waiting ? AppColors.slate100 : AppColors.successDark,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(action.$2, size: 16, color: waiting ? AppColors.slate600 : Colors.white),
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                action.$1,
+                                maxLines: 1,
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  color: waiting ? AppColors.slate600 : Colors.white,
+                                ),
+                              ),
                             ),
                           ),
-                        ),
-                    ],
+                        ],
+                      ),
+                    ),
                   ),
-                ],
-              ),
+              ],
             ),
           ],
         ),

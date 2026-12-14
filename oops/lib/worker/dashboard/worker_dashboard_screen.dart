@@ -1,3 +1,8 @@
+import 'package:oops/widgets/lucide_3d.dart';
+import '../../utils/extensions.dart';
+import '../../widgets/ally_logo.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../app/routes/app_routes.dart';
@@ -6,11 +11,12 @@ import '../../services/worker_dashboard_service.dart';
 import '../../widgets/notification_bell.dart';
 import '../../l10n/app_translations.dart';
 import '../../widgets/language_selector_widget.dart';
-import '../../widgets/worker_voice_summary_button.dart';
+import '../../widgets/worker_voice_big_button.dart';
 import '../applications/worker_applications_screen.dart';
 import '../marketplace/widgets/marketplace_booking_card.dart';
 import '../marketplace/widgets/marketplace_booking_detail_modal.dart';
 import '../widgets/worker_bottom_navigation_bar.dart';
+import '../../widgets/app_loader.dart';
 
 class WorkerDashboardScreen extends StatefulWidget {
   final VoidCallback? onNavigateToMarketplace;
@@ -94,7 +100,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Failed to update availability: ${e.toString()}'),
-          backgroundColor: const Color(0xFFEF4444),
+          backgroundColor: AppColors.errorDark,
         ),
       );
     } finally {
@@ -109,7 +115,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(
         elevation: 0,
         titleSpacing: 0,
@@ -117,15 +123,16 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             const SizedBox(width: 16),
-            const Icon(Icons.build_circle_rounded, color: Color(0xFF2563EB), size: 22),
-            const SizedBox(width: 8),
+            const AllyLogo(size: 30),
+            const SizedBox(width: 10),
             Flexible(
               child: Text(
-                'worker_dashboard'.tr(context),
+                'partner'.tr(context).humanized,
                 style: const TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: -0.3,
+                  color: AppColors.textPrimary,
                 ),
                 overflow: TextOverflow.ellipsis,
               ),
@@ -133,34 +140,18 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
           ],
         ),
         actions: [
-          WorkerVoiceSummaryButton(
-            screenName: 'dashboard',
-            getScreenData: () => {
-              'worker_name': _dashboardData?.workerName ?? '',
-              'availability': _dashboardData?.availability ?? 'unknown',
-              'available_jobs': _dashboardData?.stats.availableJobs ?? 0,
-              'active_applications': _dashboardData?.stats.activeApplications ?? 0,
-              'recommended_jobs': _dashboardData?.stats.recommendedJobs ?? 0,
-              'profile_completed': _dashboardData?.profileCompleted ?? false,
-            },
-          ),
           IconButton(
-            icon: const Icon(Icons.language_rounded, color: Color(0xFF2563EB)),
+            icon: Lucide3D.asset('assets/icons/doodle/globe_with_meridians.png', width: 32, height: 32),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
-          IconButton(
-            icon: const Icon(Icons.refresh_rounded, color: Color(0xFF64748B)),
-            onPressed: _loadDashboardData,
-            tooltip: 'Refresh Dashboard',
-          ),
-          const NotificationBell(),
+          const NotificationBell(imageAsset: 'assets/icons/doodle/bell.png', iconSize: 32),
           const SizedBox(width: 4),
         ],
       ),
       body: SafeArea(
         child: RefreshIndicator(
-          color: const Color(0xFF2563EB),
+          color: AppColors.primary,
           onRefresh: _loadDashboardData,
           child: _buildBody(),
         ),
@@ -171,9 +162,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
 
   Widget _buildBody() {
     if (_isLoading) {
-      return const Center(
-        child: CircularProgressIndicator(color: Color(0xFF2563EB)),
-      );
+      return const AppLoader();
     }
 
     if (_errorMessage != null) {
@@ -187,29 +176,23 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.cloud_off_rounded, size: 52, color: Color(0xFFEF4444)),
+                  const Icon(LucideIcons.cloudOff, size: 52, color: AppColors.error),
                   const SizedBox(height: 16),
                   Text(
                     'failed_to_load_dashboard'.tr(context),
                     style: const TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.slate900,
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    _errorMessage!,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
                   ),
                   const SizedBox(height: 20),
                   ElevatedButton.icon(
                     onPressed: _loadDashboardData,
-                    icon: const Icon(Icons.refresh_rounded, size: 18),
+                    icon: const Icon(LucideIcons.refreshCw, size: 18),
                     label: Text('retry_loading'.tr(context)),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF2563EB),
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                       shape: RoundedRectangleBorder(
@@ -236,7 +219,23 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
           // Header Welcome Banner
           _buildHeaderWelcome(data),
 
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
+
+          // Listen card: audio summary for workers who prefer not to read
+          WorkerVoiceBigButton(
+            screenName: 'dashboard',
+            getScreenData: () => {
+              'worker_name': _dashboardData?.workerName ?? '',
+              'availability': _dashboardData?.availability ?? 'unknown',
+              'is_available': _dashboardData?.isAvailable ?? false,
+              'available_jobs': _dashboardData?.stats.availableJobs ?? 0,
+              'active_applications': _dashboardData?.stats.activeApplications ?? 0,
+              'recommended_jobs': _dashboardData?.stats.recommendedJobs ?? 0,
+              'profile_completed': _dashboardData?.profileCompleted ?? false,
+            },
+          ),
+
+          const SizedBox(height: 16),
 
           // Section 1: Availability Card
           _buildAvailabilityCard(data),
@@ -268,27 +267,17 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
   }
 
   Widget _buildHeaderWelcome(WorkerDashboardData data) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          '${'hello_worker'.tr(context)}, ${data.workerName}',
-          style: const TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.w800,
-            color: Color(0xFF0F172A),
-            letterSpacing: -0.4,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          'discover_jobs_subtitle'.tr(context),
-          style: const TextStyle(
-            fontSize: 13,
-            color: Color(0xFF64748B),
-          ),
-        ),
-      ],
+    return Text(
+      '${'hello_worker'.tr(context)}, ${data.workerName}',
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      style: const TextStyle(
+        fontSize: 22,
+        height: 1.15,
+        fontWeight: FontWeight.w800,
+        color: AppColors.slate900,
+        letterSpacing: -0.4,
+      ),
     );
   }
 
@@ -298,24 +287,18 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: isAvailable ? const Color(0xFFEFF6FF) : const Color(0xFFFFF1F2),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: isAvailable ? const Color(0xFFBFDBFE) : const Color(0xFFFECDD3),
-        ),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Row(
         children: [
           Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Icon(
-              isAvailable ? Icons.sensors_rounded : Icons.sensors_off_rounded,
-              color: isAvailable ? const Color(0xFF2563EB) : const Color(0xFFE11D48),
-              size: 26,
+            padding: const EdgeInsets.all(2),
+            child: Lucide3D.asset(
+              isAvailable ? 'assets/icons/doodle/check_mark_button.png' : 'assets/icons/doodle/cross_mark.png',
+              width: 48,
+              height: 48,
             ),
           ),
           const SizedBox(width: 14),
@@ -325,13 +308,17 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
               children: [
                 Row(
                   children: [
-                    Text(
+                    Expanded(
+                      child: Text(
                       isAvailable ? 'available_for_jobs'.tr(context) : 'offline_unavailable'.tr(context),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 15,
+                        fontSize: 16,
                         fontWeight: FontWeight.w800,
-                        color: isAvailable ? const Color(0xFF1E40AF) : const Color(0xFF9F1239),
+                        color: isAvailable ? AppColors.successDark : const Color(0xFF9F1239),
                       ),
+                    ),
                     ),
                   ],
                 ),
@@ -341,7 +328,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFF64748B),
+                    color: AppColors.slate500,
                   ),
                 ),
               ],
@@ -349,8 +336,9 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
           ),
           Switch(
             value: isAvailable,
+            activeThumbColor: Colors.white,
+            activeTrackColor: AppColors.successDark,
             onChanged: _isTogglingAvailability ? null : _handleAvailabilityToggle,
-            activeColor: const Color(0xFF2563EB),
           ),
         ],
       ),
@@ -358,75 +346,59 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
   }
 
   Widget _buildStatisticsSection(WorkerDashboardData data) {
-    return Row(
-      children: [
-        Expanded(
-          child: _buildStatCard(
-            title: 'available_jobs'.tr(context),
-            value: data.stats.availableJobs.toString(),
-            icon: Icons.work_outline_rounded,
-            color: const Color(0xFF2563EB),
-          ),
+    // Plain numbers with thin dividers instead of three boxed cards.
+    Widget stat(String title, int value, String asset) {
+      final words = title.split(' ').where((w) => w.isNotEmpty).toList();
+      return Expanded(
+        child: Column(
+          children: [
+            Lucide3D.asset(asset, width: 44, height: 44),
+            const SizedBox(height: 6),
+            Text(
+              '$value',
+              style: const TextStyle(
+                fontSize: 24,
+                height: 1.0,
+                fontWeight: FontWeight.w800,
+                color: AppColors.slate900,
+              ),
+            ),
+            const SizedBox(height: 6),
+            for (final w in words)
+              SizedBox(
+                width: double.infinity,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    w,
+                    maxLines: 1,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      height: 1.25,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ),
+              ),
+          ],
         ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: _buildStatCard(
-            title: 'recommended'.tr(context),
-            value: data.stats.recommendedJobs.toString(),
-            icon: Icons.star_rounded,
-            color: const Color(0xFFD97706),
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: _buildStatCard(
-            title: 'applications'.tr(context),
-            value: data.stats.activeApplications.toString(),
-            icon: Icons.assignment_outlined,
-            color: const Color(0xFF059669),
-          ),
-        ),
-      ],
-    );
-  }
+      );
+    }
 
-  Widget _buildStatCard({
-    required String title,
-    required String value,
-    required IconData icon,
-    required Color color,
-  }) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
-      ),
-      child: Column(
+    const divider = SizedBox(
+      height: 80,
+      child: VerticalDivider(width: 1, color: AppColors.slate200),
+    );
+    return IntrinsicHeight(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: color, size: 20),
-          const SizedBox(height: 10),
-          Text(
-            value,
-            style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w800,
-              color: Color(0xFF0F172A),
-            ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
-              color: Color(0xFF64748B),
-            ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
+          stat('available_jobs'.tr(context), data.stats.availableJobs, 'assets/icons/doodle/briefcase.png'),
+          divider,
+          stat('recommended'.tr(context), data.stats.recommendedJobs, 'assets/icons/doodle/star.png'),
+          divider,
+          stat('applications'.tr(context), data.stats.activeApplications, 'assets/icons/doodle/spiral_notepad.png'),
         ],
       ),
     );
@@ -440,14 +412,14 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
       children: [
         Row(
           children: [
-            const Icon(Icons.auto_awesome_rounded, color: Color(0xFFD97706), size: 20),
+            Lucide3D.asset('assets/icons/doodle/briefcase.png', width: 30, height: 30),
             const SizedBox(width: 8),
             Text(
               'recommended_for_you'.tr(context),
               style: const TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF0F172A),
+                color: AppColors.slate900,
               ),
             ),
           ],
@@ -460,19 +432,20 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFE2E8F0)),
+              border: Border.all(color: AppColors.slate200),
             ),
             child: Text(
               'no_recommended_jobs'.tr(context),
-              style: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+              style: const TextStyle(fontSize: 13, color: AppColors.slate500),
             ),
           )
         else
           Column(
-            children: jobs.map((item) {
+            children: jobs.asMap().entries.map((e) {
               return MarketplaceBookingCard(
-                booking: item,
-                onTap: () => MarketplaceBookingDetailModal.show(context, item.id),
+                booking: e.value,
+                variant: e.key,
+                onTap: () => MarketplaceBookingDetailModal.show(context, e.value.id),
               );
             }).toList(),
           ),
@@ -488,7 +461,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -498,14 +471,14 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
             children: [
               Row(
                 children: [
-                  const Icon(Icons.assignment_rounded, color: Color(0xFF2563EB), size: 20),
+                  const Icon(LucideIcons.clipboardList, color: AppColors.primary, size: 20),
                   const SizedBox(width: 8),
                   Text(
                     'my_applications'.tr(context),
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.slate900,
                     ),
                   ),
                 ],
@@ -527,10 +500,10 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _buildAppCountTile('total'.tr(context), appSummary.total, const Color(0xFF3B82F6)),
-              _buildAppCountTile('pending'.tr(context), appSummary.pending, const Color(0xFFD97706)),
-              _buildAppCountTile('accepted'.tr(context), appSummary.accepted, const Color(0xFF059669)),
-              _buildAppCountTile('rejected'.tr(context), appSummary.rejected, const Color(0xFFDC2626)),
+              _buildAppCountTile('total'.tr(context), appSummary.total, AppColors.primaryLight),
+              _buildAppCountTile('pending'.tr(context), appSummary.pending, AppColors.warningDark),
+              _buildAppCountTile('accepted'.tr(context), appSummary.accepted, AppColors.successDark),
+              _buildAppCountTile('rejected'.tr(context), appSummary.rejected, AppColors.errorDark),
             ],
           ),
         ],
@@ -544,7 +517,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
         Text(
           count.toString(),
           style: TextStyle(
-            fontSize: 18,
+            fontSize: 16,
             fontWeight: FontWeight.w800,
             color: color,
           ),
@@ -555,7 +528,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
           style: const TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w600,
-            color: Color(0xFF64748B),
+            color: AppColors.slate500,
           ),
         ),
       ],
@@ -576,7 +549,7 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
               style: const TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF0F172A),
+                color: AppColors.slate900,
               ),
             ),
             TextButton(
@@ -599,19 +572,20 @@ class _WorkerDashboardScreenState extends State<WorkerDashboardScreen> {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFE2E8F0)),
+              border: Border.all(color: AppColors.slate200),
             ),
             child: Text(
               'no_marketplace_jobs'.tr(context),
-              style: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+              style: const TextStyle(fontSize: 13, color: AppColors.slate500),
             ),
           )
         else
           Column(
-            children: jobs.map((item) {
+            children: jobs.asMap().entries.map((e) {
               return MarketplaceBookingCard(
-                booking: item,
-                onTap: () => MarketplaceBookingDetailModal.show(context, item.id),
+                booking: e.value,
+                variant: e.key,
+                onTap: () => MarketplaceBookingDetailModal.show(context, e.value.id),
               );
             }).toList(),
           ),

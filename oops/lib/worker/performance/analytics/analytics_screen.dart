@@ -1,5 +1,7 @@
 // File: lib/worker/performance/analytics/analytics_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class WorkerAnalyticsScreen extends StatelessWidget {
@@ -9,13 +11,13 @@ class WorkerAnalyticsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
           'Performance Analytics',
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -36,8 +38,8 @@ class WorkerAnalyticsScreen extends StatelessWidget {
                     child: _buildKpiTile(
                       label: 'Acceptance Rate',
                       value: '96.5%',
-                      icon: Icons.check_circle_rounded,
-                      color: const Color(0xFF10B981),
+                      icon: LucideIcons.circleCheck,
+                      color: AppColors.success,
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -45,8 +47,8 @@ class WorkerAnalyticsScreen extends StatelessWidget {
                     child: _buildKpiTile(
                       label: 'Completion Rate',
                       value: '99.2%',
-                      icon: Icons.task_alt_rounded,
-                      color: const Color(0xFF2563EB),
+                      icon: LucideIcons.circleCheck,
+                      color: AppColors.primary,
                     ),
                   ),
                 ],
@@ -58,8 +60,8 @@ class WorkerAnalyticsScreen extends StatelessWidget {
                     child: _buildKpiTile(
                       label: 'Cancellation Rate',
                       value: '0.8%',
-                      icon: Icons.cancel_rounded,
-                      color: const Color(0xFFEF4444),
+                      icon: LucideIcons.circleX,
+                      color: AppColors.error,
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -68,7 +70,7 @@ class WorkerAnalyticsScreen extends StatelessWidget {
                       label: 'Average Rating',
                       value: '4.9 ★',
                       icon: Icons.star_rounded,
-                      color: const Color(0xFFF59E0B),
+                      color: AppColors.warning,
                     ),
                   ),
                 ],
@@ -82,7 +84,7 @@ class WorkerAnalyticsScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+                  border: Border.all(color: AppColors.slate100, width: 1.5),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.03),
@@ -98,7 +100,7 @@ class WorkerAnalyticsScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.slate900,
                       ),
                     ),
                     const SizedBox(height: 20),
@@ -134,8 +136,8 @@ class WorkerAnalyticsScreen extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.slate100, width: 1.5),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.03),
@@ -153,7 +155,7 @@ class WorkerAnalyticsScreen extends StatelessWidget {
             style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w800,
-              color: Color(0xFF0F172A),
+              color: AppColors.slate900,
             ),
           ),
           const SizedBox(height: 2),
@@ -162,7 +164,7 @@ class WorkerAnalyticsScreen extends StatelessWidget {
             style: const TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF64748B),
+              color: AppColors.slate500,
             ),
           ),
         ],
@@ -177,7 +179,7 @@ class WorkerAnalyticsScreen extends StatelessWidget {
           height: 90 * factor,
           width: 24,
           decoration: BoxDecoration(
-            color: isMax ? const Color(0xFF2563EB) : const Color(0xFF93C5FD),
+            color: isMax ? AppColors.primary : AppColors.blue300,
             borderRadius: BorderRadius.circular(6),
           ),
         ),
@@ -187,7 +189,7 @@ class WorkerAnalyticsScreen extends StatelessWidget {
           style: TextStyle(
             fontSize: 12,
             fontWeight: isMax ? FontWeight.w700 : FontWeight.w500,
-            color: isMax ? const Color(0xFF2563EB) : const Color(0xFF64748B),
+            color: isMax ? AppColors.primary : AppColors.slate500,
           ),
         ),
       ],

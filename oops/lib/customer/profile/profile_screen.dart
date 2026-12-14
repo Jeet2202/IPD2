@@ -1,6 +1,9 @@
 // File: lib/customer/profile/profile_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
+import '../../widgets/icon_3d.dart';
 import '../../app/routes/app_routes.dart';
 import '../../services/auth_service.dart';
 import '../../services/api_service.dart';
@@ -86,10 +89,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () {
             if (Navigator.canPop(context)) {
               Navigator.pop(context);
@@ -99,17 +102,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
           },
         ),
         title: Text('profile'.tr(context).tr(context),
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
         actions: [
           IconButton(
-            icon: const Icon(Icons.language_rounded, color: Color(0xFF2563EB)),
+            icon: const Icon(LucideIcons.globe, color: AppColors.textPrimary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
           IconButton(
-            icon: const Icon(Icons.settings_outlined, color: Color(0xFF0F172A)),
+            icon: const Icon(LucideIcons.settings, color: AppColors.slate900),
             onPressed: () => Navigator.pushNamed(context, AppRoutes.customerSettings),
           ),
         ],
@@ -117,7 +120,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: _loadProfile,
-          color: const Color(0xFF2563EB),
+          color: AppColors.primary,
           child: _isLoading
               ? _buildSkeletonLoader()
               : _errorMessage != null
@@ -167,7 +170,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
         boxShadow: [
           BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 16, offset: const Offset(0, 4)),
         ],
@@ -176,12 +179,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
         children: [
           CircleAvatar(
             radius: 36,
-            backgroundColor: const Color(0xFFDBEAFE),
+            backgroundColor: AppColors.primaryTint,
             backgroundImage: (photoUrl != null && photoUrl.isNotEmpty) ? NetworkImage(photoUrl) : null,
             child: (photoUrl == null || photoUrl.isEmpty)
                 ? Text(
                     _getInitials(fullName),
-                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Color(0xFF2563EB)),
+                    style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                   )
                 : null,
           ),
@@ -195,21 +198,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Flexible(
                       child: Text(
                         fullName,
-                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: Color(0xFF0F172A)),
+                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.slate900),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     const SizedBox(width: 6),
                     const Tooltip(
                       message: 'Verified Account',
-                      child: Icon(Icons.verified_rounded, color: Color(0xFF2563EB), size: 18),
+                      child: Icon(LucideIcons.badgeCheck, color: AppColors.textPrimary, size: 18),
                     ),
                   ],
                 ),
                 const SizedBox(height: 4),
-                Text(phone, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF64748B))),
+                Text(phone, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.slate500)),
                 const SizedBox(height: 2),
-                Text(email, style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8)), overflow: TextOverflow.ellipsis),
+                Text(email, style: const TextStyle(fontSize: 12, color: AppColors.slate400), overflow: TextOverflow.ellipsis),
               ],
             ),
           ),
@@ -231,17 +234,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: isCompleted
-              ? [const Color(0xFF10B981), const Color(0xFF059669)]
-              : [const Color(0xFF2563EB), const Color(0xFF1D4ED8)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        color: isCompleted ? AppColors.success : AppColors.primary,
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: (isCompleted ? const Color(0xFF10B981) : const Color(0xFF2563EB)).withValues(alpha: 0.25),
+            color: (isCompleted ? AppColors.success : AppColors.primary).withValues(alpha: 0.25),
             blurRadius: 16,
             offset: const Offset(0, 6),
           ),
@@ -255,15 +252,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
               percentage >= 100
                   ? const SizedBox(
                       width: 54,
-                      height: 54,
-                      child: Icon(Icons.check_circle_rounded, color: Colors.white, size: 54),
+                      height: 48,
+                      child: Icon(LucideIcons.circleCheck, color: Colors.white, size: 54),
                     )
                   : Stack(
                       alignment: Alignment.center,
                       children: [
                         SizedBox(
                           width: 54,
-                          height: 54,
+                          height: 48,
                           child: CircularProgressIndicator(
                             value: percentage / 100.0,
                             strokeWidth: 6,
@@ -273,7 +270,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         Text(
                           '$percentage%',
-                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: Colors.white),
+                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white),
                         ),
                       ],
                     ),
@@ -309,7 +306,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 padding: const EdgeInsets.only(bottom: 4.0),
                 child: Row(
                   children: [
-                    const Icon(Icons.add_circle_outline_rounded, color: Colors.white70, size: 14),
+                    const Icon(LucideIcons.circlePlus, color: Colors.white70, size: 14),
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(s, style: const TextStyle(fontSize: 11, color: Color(0xE6FFFFFF))),
@@ -326,8 +323,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Widget _buildPersonalInfoCard() {
     final data = _profileData!;
-    final gender = (data['gender'] as String?)?.toUpperCase() ?? 'Not Set';
-    final lang = (data['preferred_language'] as String?)?.toUpperCase() ?? 'HI';
+    final rawGender = (data['gender'] as String?)?.trim() ?? '';
+    final gender = rawGender.isEmpty
+        ? 'Not Set'
+        : rawGender[0].toUpperCase() + rawGender.substring(1).toLowerCase().replaceAll('_', ' ');
+    const languageNames = {'en': 'English', 'hi': 'हिंदी (Hindi)', 'mr': 'मराठी (Marathi)'};
+    final langCode = ((data['preferred_language'] as String?) ?? 'hi').trim().toLowerCase();
+    final lang = languageNames[langCode] ?? langCode.toUpperCase();
     final dob = data['date_of_birth'] as String? ?? 'Not Set';
     final altPhone = data['alternate_phone'] as String? ?? 'Not Set';
     final addresses = data['addresses'] as List?;
@@ -342,22 +344,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('customerprofile'.tr(context).tr(context), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+          Text('customerprofile'.tr(context).tr(context), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppColors.slate900)),
           const SizedBox(height: 16),
-          _InfoRow(icon: Icons.phone_android_rounded, label: 'alternate_phone'.tr(context), value: altPhone),
+          _InfoRow(icon3d: 'telephone_receiver', label: 'alternate_phone'.tr(context), value: altPhone),
           const SizedBox(height: 12),
-          _InfoRow(icon: Icons.cake_rounded, label: 'date_of_birth'.tr(context), value: dob),
+          _InfoRow(icon3d: 'spiral_calendar', label: 'date_of_birth'.tr(context), value: dob),
           const SizedBox(height: 12),
-          _InfoRow(icon: Icons.person_outline_rounded, label: 'gender'.tr(context), value: gender),
+          _InfoRow(icon3d: 'bust_in_silhouette', label: 'gender'.tr(context), value: gender),
           const SizedBox(height: 12),
-          _InfoRow(icon: Icons.language_rounded, label: 'language'.tr(context), value: lang),
+          _InfoRow(icon3d: 'globe_with_meridians', label: 'language'.tr(context), value: lang),
           const SizedBox(height: 12),
-          _InfoRow(icon: Icons.location_on_outlined, label: 'service_address'.tr(context), value: defaultAddr),
+          _InfoRow(icon3d: 'round_pushpin', label: 'service_address'.tr(context), value: defaultAddr),
         ],
       ),
     );
@@ -368,17 +370,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         children: [
           _MenuItem(
-            icon: Icons.language_rounded,
+            icon3d: 'globe_with_meridians',
             title: 'select_language'.tr(context),
             onTap: () => LanguageSelectorWidget.show(context),
           ),
           _MenuItem(
-            icon: Icons.person_outline_rounded,
+            icon3d: 'pencil',
             title: 'edit_profile'.tr(context),
             onTap: () async {
               await Navigator.pushNamed(context, AppRoutes.editProfile);
@@ -386,12 +388,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
             },
           ),
           _MenuItem(
-            icon: Icons.receipt_long_rounded,
+            icon3d: 'spiral_calendar',
             title: 'my_bookings'.tr(context),
             onTap: () => Navigator.pushNamed(context, AppRoutes.myBookings),
           ),
           _MenuItem(
-            icon: Icons.location_on_outlined,
+            icon3d: 'round_pushpin',
             title: 'saved_addresses'.tr(context),
             onTap: () async {
               await Navigator.pushNamed(context, AppRoutes.savedAddresses);
@@ -399,22 +401,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
             },
           ),
           _MenuItem(
-            icon: Icons.lock_reset_rounded,
+            icon3d: 'locked',
             title: 'change_password'.tr(context),
             onTap: () => Navigator.pushNamed(context, AppRoutes.customerSettings),
           ),
           _MenuItem(
-            icon: Icons.notifications_none_rounded,
+            icon3d: 'bell',
             title: 'notifications'.tr(context),
             onTap: () => Navigator.pushNamed(context, AppRoutes.notifications),
           ),
           _MenuItem(
-            icon: Icons.help_outline_rounded,
+            icon3d: 'red_question_mark',
             title: 'help_support'.tr(context),
             onTap: () => Navigator.pushNamed(context, AppRoutes.helpSupport),
           ),
           _MenuItem(
-            icon: Icons.logout_rounded,
+            icon3d: 'door',
             title: 'logout'.tr(context),
             isRed: true,
             onTap: _showLogoutDialog,
@@ -455,18 +457,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.cloud_off_rounded, size: 64, color: Color(0xFF94A3B8)),
+            const Icon(LucideIcons.cloudOff, size: 64, color: AppColors.slate400),
             const SizedBox(height: 16),
-            Text('failed_to_load_profile'.tr(context), style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+            Text('failed_to_load_profile'.tr(context), style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.slate900)),
             const SizedBox(height: 8),
-            Text(_errorMessage ?? 'Network error', textAlign: TextAlign.center, style: const TextStyle(fontSize: 13, color: Color(0xFF64748B))),
+            Text(_errorMessage ?? 'Network error', textAlign: TextAlign.center, style: const TextStyle(fontSize: 13, color: AppColors.slate500)),
             const SizedBox(height: 24),
             ElevatedButton.icon(
               onPressed: _loadProfile,
-              icon: const Icon(Icons.refresh_rounded),
+              icon: const Icon(LucideIcons.refreshCw),
               label: Text('retry_2'.tr(context).tr(context)),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF2563EB),
+                backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
@@ -487,7 +489,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text('cancel_2'.tr(context).tr(context), style: const TextStyle(color: Color(0xFF64748B))),
+            child: Text('cancel_2'.tr(context).tr(context), style: const TextStyle(color: AppColors.slate500)),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -498,7 +500,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               }
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFEF4444),
+              backgroundColor: AppColors.error,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
@@ -511,26 +513,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
 }
 
 class _InfoRow extends StatelessWidget {
-  final IconData icon;
+  final String icon3d;
   final String label;
   final String value;
 
-  const _InfoRow({required this.icon, required this.label, required this.value});
+  const _InfoRow({required this.icon3d, required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 18, color: const Color(0xFF2563EB)),
+        Icon3D(icon3d, size: 22),
         const SizedBox(width: 12),
-        Text(label, style: const TextStyle(fontSize: 13, color: Color(0xFF64748B))),
+        Text(label, style: const TextStyle(fontSize: 13, color: AppColors.slate500)),
         const SizedBox(width: 12),
         Expanded(
           child: Text(
             value,
             textAlign: TextAlign.end,
-            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
+            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.slate900),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
@@ -541,13 +543,13 @@ class _InfoRow extends StatelessWidget {
 }
 
 class _MenuItem extends StatelessWidget {
-  final IconData icon;
+  final String icon3d;
   final String title;
   final VoidCallback onTap;
   final bool isRed;
 
   const _MenuItem({
-    required this.icon,
+    required this.icon3d,
     required this.title,
     required this.onTap,
     this.isRed = false,
@@ -556,9 +558,9 @@ class _MenuItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Icon(icon, color: isRed ? const Color(0xFFEF4444) : const Color(0xFF475569)),
-      title: Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: isRed ? const Color(0xFFEF4444) : const Color(0xFF0F172A))),
-      trailing: const Icon(Icons.chevron_right_rounded, color: Color(0xFF94A3B8)),
+      leading: Icon3D(icon3d, size: 24),
+      title: Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: isRed ? AppColors.error : AppColors.slate900)),
+      trailing: const Icon(LucideIcons.chevronRight, color: AppColors.slate400),
       onTap: onTap,
     );
   }

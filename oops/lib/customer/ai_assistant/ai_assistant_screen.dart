@@ -3,6 +3,7 @@
 // Full-screen AI Assistant for Customer role — Phase 5.5
 // Grounded in live Ally platform data via RAG pipeline
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import '../../app/theme/app_colors.dart';
 import '../../services/ai_service.dart';
@@ -104,7 +105,7 @@ class _AIAssistantScreenState extends State<AIAssistantScreen> {
   Widget build(BuildContext context) {
     return Scaffold(      appBar: AppBar(        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded),
+          icon: Icon(LucideIcons.arrowLeft),
           onPressed: () => Navigator.pop(context),
         ),
         title: Row(
@@ -113,18 +114,16 @@ class _AIAssistantScreenState extends State<AIAssistantScreen> {
               width: 36,
               height: 36,
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF7C3AED), Color(0xFF2563EB)],
-                ),
+                color: AppColors.violet600,
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 18),
+              child: Icon(LucideIcons.sparkles, color: Colors.white, size: 18),
             ),
             SizedBox(width: 10),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('ally_ai'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                Text('ally_ai'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                 Text('grounded_ai_assistant'.tr(context), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600)),
               ],
             ),
@@ -132,7 +131,7 @@ class _AIAssistantScreenState extends State<AIAssistantScreen> {
         ),
         actions: [
           IconButton(
-            icon: Icon(Icons.refresh_rounded),
+            icon: Icon(LucideIcons.refreshCw),
             onPressed: () {
               setState(() {
                 _messages.clear();
@@ -219,10 +218,10 @@ class _MessageBubble extends StatelessWidget {
               width: 30,
               height: 30,
               decoration: BoxDecoration(
-                gradient: const LinearGradient(colors: [Color(0xFF7C3AED), Color(0xFF2563EB)]),
+                color: AppColors.violet600,
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 14),
+              child: Icon(LucideIcons.sparkles, color: Colors.white, size: 14),
             ),
             SizedBox(width: 8),
           ],
@@ -234,13 +233,13 @@ class _MessageBubble extends StatelessWidget {
                   padding: EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   decoration: BoxDecoration(
                     color: isUser
-                        ? const Color(0xFF2563EB)
+                        ? AppColors.primary
                         : message.isError
-                            ? const Color(0xFFFEE2E2)
+                            ? AppColors.errorSurface
                             : Colors.white,
                     borderRadius: BorderRadius.only(
-                      topLeft: const Radius.circular(18),
-                      topRight: const Radius.circular(18),
+                      topLeft: const Radius.circular(20),
+                      topRight: const Radius.circular(20),
                       bottomLeft: Radius.circular(isUser ? 18 : 4),
                       bottomRight: Radius.circular(isUser ? 4 : 18),
                     ),
@@ -252,7 +251,7 @@ class _MessageBubble extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
-                      color: isUser ? Colors.white : message.isError ? const Color(0xFF7F1D1D) : AppColors.textPrimary,
+                      color: isUser ? Colors.white : message.isError ? AppColors.red900 : AppColors.textPrimary,
                       height: 1.45,
                     ),
                   ),
@@ -267,15 +266,15 @@ class _MessageBubble extends StatelessWidget {
                             margin: EdgeInsets.only(right: 6),
                             padding: EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFD1FAE5),
+                              color: AppColors.successSurface,
                               borderRadius: BorderRadius.circular(999),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(Icons.verified_rounded, size: 10, color: Color(0xFF059669)),
+                                Icon(LucideIcons.badgeCheck, size: 10, color: AppColors.successDark),
                                 SizedBox(width: 3),
-                                Text('verified_data'.tr(context), style: TextStyle(fontSize: 9, fontWeight: FontWeight.w800, color: Color(0xFF059669))),
+                                Text('verified_data'.tr(context), style: TextStyle(fontSize: 9, fontWeight: FontWeight.w700, color: AppColors.successDark)),
                               ],
                             ),
                           ),
@@ -304,17 +303,17 @@ class _TypingBubble extends StatelessWidget {
         Container(
           width: 30, height: 30,
           decoration: BoxDecoration(
-            gradient: const LinearGradient(colors: [Color(0xFF7C3AED), Color(0xFF2563EB)]),
+            color: AppColors.violet600,
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 14),
+          child: Icon(LucideIcons.sparkles, color: Colors.white, size: 14),
         ),
         SizedBox(width: 8),
         Container(
           padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: const BorderRadius.only(topLeft: Radius.circular(18), topRight: Radius.circular(18), bottomRight: Radius.circular(18), bottomLeft: Radius.circular(4)),
+            borderRadius: const BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20), bottomRight: Radius.circular(20), bottomLeft: Radius.circular(4)),
             border: Border.all(color: AppColors.divider),
           ),
           child: const _DotAnimation(),
@@ -396,11 +395,11 @@ class _SuggestedPrompts extends StatelessWidget {
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF5F3FF),
+                  color: AppColors.aiSurface,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFDDD6FE)),
+                  border: Border.all(color: AppColors.violet200),
                 ),
-                child: Text(p, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF7C3AED))),
+                child: Text(p, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.violet600)),
               ),
             )).toList(),
           ),
@@ -439,7 +438,7 @@ class _InputBar extends StatelessWidget {
                 contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: BorderSide(color: AppColors.divider)),
                 enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: BorderSide(color: AppColors.divider)),
-                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: BorderSide(color: Color(0xFF7C3AED), width: 1.5)),
+                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: BorderSide(color: AppColors.violet600, width: 1.5)),
               ),
             ),
           ),
@@ -449,15 +448,15 @@ class _InputBar extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: [Color(0xFF7C3AED), Color(0xFF2563EB)]),
-              borderRadius: BorderRadius.circular(14),
-              boxShadow: [BoxShadow(color: const Color(0xFF7C3AED).withOpacity(0.3), blurRadius: 8, offset: const Offset(0, 4))],
+              color: AppColors.violet600,
+              borderRadius: BorderRadius.circular(12),
+              boxShadow: [BoxShadow(color: AppColors.black10, blurRadius: 8, offset: const Offset(0, 4))],
             ),
             child: IconButton(
               onPressed: isLoading ? null : () => onSend(controller.text),
               icon: isLoading
                   ? SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                  : Icon(Icons.send_rounded, color: Colors.white, size: 18),
+                  : Icon(LucideIcons.send, color: Colors.white, size: 18),
             ),
           ),
         ],

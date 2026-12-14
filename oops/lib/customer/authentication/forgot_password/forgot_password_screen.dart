@@ -51,7 +51,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       if (!mounted) return;
       final msg = e is ApiException ? e.message : 'Request failed: $e';
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(msg), backgroundColor: Colors.red),
+        SnackBar(content: Text(msg), backgroundColor: AppColors.errorDark),
       );
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -71,7 +71,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 16),
-              Text('reset_password'.tr(context), style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
+              Text('reset_password'.tr(context), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
               const SizedBox(height: 8),
               Text('enter_your_registered_email_address'.tr(context),
                 style: TextStyle(),

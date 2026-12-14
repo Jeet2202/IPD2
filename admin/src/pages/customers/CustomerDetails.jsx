@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Avatar from '../../components/common/Avatar';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -17,7 +18,7 @@ import {
   CreditCard,
   MessageSquare,
   FileText,
-  Plus,
+  Plus, Star,
 } from 'lucide-react';
 
 import PageContainer from '../../components/layout/PageContainer';
@@ -60,7 +61,7 @@ export default function CustomerDetails() {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <button
             onClick={() => navigate('/admin/customers')}
-            className="inline-flex items-center gap-2 text-xs font-extrabold text-[#64748B] hover:text-[#0F172A] transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-bold text-n500 hover:text-n900 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Customers</span>
@@ -70,7 +71,7 @@ export default function CustomerDetails() {
             {customer.status === 'Blocked' ? (
               <button
                 onClick={() => handleUpdateStatus('Active')}
-                className="px-4 py-2 bg-[#DCFCE7] hover:bg-[#BBF7D0] text-[#16A34A] text-xs font-extrabold rounded-xl border border-[#BBF7D0] transition-colors"
+                className="px-4 py-2 bg-success-surface hover:bg-success-border text-success text-xs font-bold rounded-xl border border-success-border transition-colors"
               >
                 Unblock Customer
               </button>
@@ -87,7 +88,7 @@ export default function CustomerDetails() {
                     onConfirm: () => handleUpdateStatus('Blocked'),
                   })
                 }
-                className="px-4 py-2 bg-[#FEE2E2] hover:bg-[#FCA5A5] text-[#EF4444] text-xs font-extrabold rounded-xl border border-[#FCA5A5] transition-colors"
+                className="px-4 py-2 bg-danger-surface hover:bg-danger-border text-danger text-xs font-bold rounded-xl border border-danger-border transition-colors"
               >
                 Block Account
               </button>
@@ -106,7 +107,7 @@ export default function CustomerDetails() {
                     onConfirm: () => handleUpdateStatus('Suspended'),
                   })
                 }
-                className="px-4 py-2 bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#D97706] text-xs font-extrabold rounded-xl border border-[#FDE68A] transition-colors"
+                className="px-4 py-2 bg-warning-surface hover:bg-warning-border text-warning text-xs font-bold rounded-xl border border-warning-border transition-colors"
               >
                 Suspend Account
               </button>
@@ -115,46 +116,42 @@ export default function CustomerDetails() {
         </div>
 
         {/* ── Top Customer Profile Banner Card ──────────────────────── */}
-        <div className="bg-white rounded-3xl border border-[#E2E8F0] p-6 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="bg-white rounded-xl border border-n200 p-6 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <img
-              src={customer.avatar}
-              alt={customer.name}
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover ring-4 ring-[#F8FAFC] border border-[#E2E8F0]"
-            />
+            <Avatar src={customer.avatar} name={customer.name} className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover ring-4 ring-n50 border border-n200" />
             <div className="space-y-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="text-xl sm:text-2xl font-black text-[#0F172A] tracking-tight">
+                <h1 className="text-xl sm:text-2xl font-bold text-n900 tracking-tight">
                   {customer.name}
                 </h1>
                 <StatusBadge status={customer.status} type="customer" />
                 {customer.phoneVerified && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#16A34A] text-[10px] font-bold">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-surface text-success text-[11px] font-bold">
                     <CheckCircle2 className="w-3 h-3" />
                     Verified Phone
                   </span>
                 )}
               </div>
-              <p className="text-xs text-[#64748B] font-semibold">
-                Customer ID: <strong className="text-[#0F172A]">{customer.id}</strong> • Member Since {customer.joinedDate}
+              <p className="text-xs text-n500 font-semibold">
+                Customer ID: <strong className="text-n900">{customer.id}</strong> • Member Since {customer.joinedDate}
               </p>
-              <p className="text-xs text-[#64748B]">
-                Primary Location: <strong className="text-[#0F172A]">{customer.location}</strong>
+              <p className="text-xs text-n500">
+                Primary Location: <strong className="text-n900">{customer.location}</strong>
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-6 border-t md:border-t-0 md:border-l border-[#F1F5F9] pt-4 md:pt-0 md:pl-6 text-xs">
+          <div className="flex items-center gap-6 border-t md:border-t-0 md:border-l border-n100 pt-4 md:pt-0 md:pl-6 text-xs">
             <div>
-              <p className="text-[#64748B] font-bold">Lifetime Spent</p>
-              <p className="text-xl font-black text-[#2563EB] mt-0.5">
+              <p className="text-n500 font-bold">Lifetime Spent</p>
+              <p className="text-xl font-bold text-primary mt-0.5">
                 ₹{customer.totalSpent.toLocaleString()}
               </p>
             </div>
             <div>
-              <p className="text-[#64748B] font-bold">Avg Rating</p>
-              <p className="text-xl font-black text-[#0F172A] mt-0.5">
-                ★ {customer.avgRatingGiven}
+              <p className="text-n500 font-bold">Avg Rating</p>
+              <p className="text-xl font-bold text-n900 mt-0.5">
+                <Star className="inline w-3.5 h-3.5 fill-warning text-warning -mt-0.5" /> {customer.avgRatingGiven}
               </p>
             </div>
           </div>
@@ -162,73 +159,73 @@ export default function CustomerDetails() {
 
         {/* ── Customer Statistics Overview ──────────────────────────── */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-xs">
-            <p className="text-[11px] font-bold text-[#64748B]">Total Bookings</p>
-            <p className="text-xl font-black text-[#0F172A] mt-1">{customer.totalBookings}</p>
+          <div className="bg-white rounded-xl border border-n200 p-4 shadow-xs">
+            <p className="text-[11px] font-bold text-n500">Total Bookings</p>
+            <p className="text-xl font-bold text-n900 mt-1">{customer.totalBookings}</p>
           </div>
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-xs">
-            <p className="text-[11px] font-bold text-[#64748B]">Completed Jobs</p>
-            <p className="text-xl font-black text-[#16A34A] mt-1">{customer.completedJobs}</p>
+          <div className="bg-white rounded-xl border border-n200 p-4 shadow-xs">
+            <p className="text-[11px] font-bold text-n500">Completed Jobs</p>
+            <p className="text-xl font-bold text-success mt-1">{customer.completedJobs}</p>
           </div>
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-xs">
-            <p className="text-[11px] font-bold text-[#64748B]">Inspection Requests</p>
-            <p className="text-xl font-black text-[#0EA5E9] mt-1">{customer.inspectionRequests}</p>
+          <div className="bg-white rounded-xl border border-n200 p-4 shadow-xs">
+            <p className="text-[11px] font-bold text-n500">Inspection Requests</p>
+            <p className="text-xl font-bold text-sky mt-1">{customer.inspectionRequests}</p>
           </div>
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-xs">
-            <p className="text-[11px] font-bold text-[#64748B]">Cancelled Jobs</p>
-            <p className="text-xl font-black text-[#EF4444] mt-1">{customer.cancelledJobs}</p>
+          <div className="bg-white rounded-xl border border-n200 p-4 shadow-xs">
+            <p className="text-[11px] font-bold text-n500">Cancelled Jobs</p>
+            <p className="text-xl font-bold text-danger mt-1">{customer.cancelledJobs}</p>
           </div>
         </div>
 
         {/* ── Profile Details & Saved Addresses Grid ────────────────── */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Profile Information (1 Column) */}
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
-            <div className="flex items-center gap-2 border-b border-[#F1F5F9] pb-3">
-              <User className="w-4 h-4 text-[#2563EB]" />
-              <h3 className="text-base font-extrabold text-[#0F172A]">
+          <div className="bg-white rounded-xl border border-n200 p-6 shadow-xs space-y-4">
+            <div className="flex items-center gap-2 border-b border-n100 pb-3">
+              <User className="w-4 h-4 text-primary" />
+              <h3 className="text-base font-bold text-n900">
                 Profile Information
               </h3>
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="flex justify-between py-1.5 border-b border-[#F8FAFC]">
-                <span className="text-[#64748B] font-medium">Full Name</span>
-                <span className="font-bold text-[#0F172A]">{customer.name}</span>
+              <div className="flex justify-between py-1.5 border-b border-n50">
+                <span className="text-n500 font-medium">Full Name</span>
+                <span className="font-bold text-n900">{customer.name}</span>
               </div>
-              <div className="flex justify-between py-1.5 border-b border-[#F8FAFC]">
-                <span className="text-[#64748B] font-medium">Phone Number</span>
-                <span className="font-bold text-[#0F172A]">{customer.phone}</span>
+              <div className="flex justify-between py-1.5 border-b border-n50">
+                <span className="text-n500 font-medium">Phone Number</span>
+                <span className="font-bold text-n900">{customer.phone}</span>
               </div>
-              <div className="flex justify-between py-1.5 border-b border-[#F8FAFC]">
-                <span className="text-[#64748B] font-medium">Email Address</span>
-                <span className="font-bold text-[#0F172A]">{customer.email}</span>
+              <div className="flex justify-between py-1.5 border-b border-n50">
+                <span className="text-n500 font-medium">Email Address</span>
+                <span className="font-bold text-n900">{customer.email}</span>
               </div>
-              <div className="flex justify-between py-1.5 border-b border-[#F8FAFC]">
-                <span className="text-[#64748B] font-medium">Gender</span>
-                <span className="font-bold text-[#0F172A]">{customer.gender}</span>
+              <div className="flex justify-between py-1.5 border-b border-n50">
+                <span className="text-n500 font-medium">Gender</span>
+                <span className="font-bold text-n900">{customer.gender}</span>
               </div>
-              <div className="flex justify-between py-1.5 border-b border-[#F8FAFC]">
-                <span className="text-[#64748B] font-medium">Date Joined</span>
-                <span className="font-bold text-[#0F172A]">{customer.joinedDate}</span>
+              <div className="flex justify-between py-1.5 border-b border-n50">
+                <span className="text-n500 font-medium">Date Joined</span>
+                <span className="font-bold text-n900">{customer.joinedDate}</span>
               </div>
-              <div className="flex justify-between py-1.5 border-b border-[#F8FAFC]">
-                <span className="text-[#64748B] font-medium">Last Active</span>
-                <span className="font-bold text-[#0F172A]">{customer.lastActive}</span>
+              <div className="flex justify-between py-1.5 border-b border-n50">
+                <span className="text-n500 font-medium">Last Active</span>
+                <span className="font-bold text-n900">{customer.lastActive}</span>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-[#64748B] font-medium">Language</span>
-                <span className="font-bold text-[#0F172A]">{customer.preferredLanguage}</span>
+                <span className="text-n500 font-medium">Language</span>
+                <span className="font-bold text-n900">{customer.preferredLanguage}</span>
               </div>
             </div>
           </div>
 
           {/* Saved Addresses (2 Columns) */}
-          <div className="lg:col-span-2 bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
-            <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-3">
+          <div className="lg:col-span-2 bg-white rounded-xl border border-n200 p-6 shadow-xs space-y-4">
+            <div className="flex items-center justify-between border-b border-n100 pb-3">
               <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#2563EB]" />
-                <h3 className="text-base font-extrabold text-[#0F172A]">
+                <MapPin className="w-4 h-4 text-primary" />
+                <h3 className="text-base font-bold text-n900">
                   Saved Addresses ({customer.addresses.length})
                 </h3>
               </div>
@@ -238,22 +235,22 @@ export default function CustomerDetails() {
               {customer.addresses.map((addr) => (
                 <div
                   key={addr.id}
-                  className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2 relative"
+                  className="p-4 rounded-xl bg-n50 border border-n200 space-y-2 relative"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-0.5 rounded-md bg-[#EFF6FF] text-[#2563EB] text-[10px] font-bold">
+                    <span className="px-2.5 py-0.5 rounded-md bg-primary-surface text-primary text-[11px] font-bold">
                       {addr.type}
                     </span>
                     {addr.isDefault && (
-                      <span className="px-2 py-0.5 rounded-md bg-[#DCFCE7] text-[#16A34A] text-[10px] font-extrabold">
+                      <span className="px-2 py-0.5 rounded-md bg-success-surface text-success text-[11px] font-bold">
                         Default
                       </span>
                     )}
                   </div>
-                  <p className="text-xs font-semibold text-[#0F172A] leading-relaxed">
+                  <p className="text-xs font-semibold text-n900 leading-relaxed">
                     {addr.address}
                   </p>
-                  <p className="text-[11px] text-[#64748B]">
+                  <p className="text-[11px] text-n500">
                     {addr.city} • PIN {addr.pincode}
                   </p>
                 </div>
@@ -263,12 +260,12 @@ export default function CustomerDetails() {
         </div>
 
         {/* ── Booking History Table ─────────────────────────────────── */}
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
+        <div className="bg-white rounded-xl border border-n200 p-6 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-extrabold text-[#0F172A]">
+            <h3 className="text-base font-bold text-n900">
               Booking History
             </h3>
-            <span className="text-xs text-[#64748B] font-semibold">
+            <span className="text-xs text-n500 font-semibold">
               Showing recent platform bookings
             </span>
           </div>
@@ -276,7 +273,7 @@ export default function CustomerDetails() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#64748B] font-bold uppercase">
+                <tr className="bg-n50 border-b border-n200 text-n500 font-bold">
                   <th className="py-3 px-3">Booking ID</th>
                   <th className="py-3 px-3">Service</th>
                   <th className="py-3 px-3">Worker</th>
@@ -286,26 +283,26 @@ export default function CustomerDetails() {
                   <th className="py-3 px-3">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F1F5F9] font-medium text-[#0F172A]">
+              <tbody className="divide-y divide-n100 font-medium text-n900">
                 {customer.bookings.map((booking) => (
-                  <tr key={booking.id} className="hover:bg-[#F8FAFC]">
-                    <td className="py-3 px-3 font-bold text-[#2563EB]">
+                  <tr key={booking.id} className="hover:bg-n50">
+                    <td className="py-3 px-3 font-bold text-primary">
                       {booking.id}
                     </td>
                     <td className="py-3 px-3 font-semibold">{booking.service}</td>
-                    <td className="py-3 px-3 text-[#475569]">{booking.worker}</td>
+                    <td className="py-3 px-3 text-n600">{booking.worker}</td>
                     <td className="py-3 px-3">
                       <span
-                        className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${
+                        className={`px-2 py-0.5 rounded-md text-[11px] font-bold ${
                           booking.type === 'Inspection'
-                            ? 'bg-[#E0F2FE] text-[#0EA5E9]'
-                            : 'bg-[#F1F5F9] text-[#475569]'
+                            ? 'bg-info-surface text-sky'
+                            : 'bg-n100 text-n600'
                         }`}
                       >
                         {booking.type}
                       </span>
                     </td>
-                    <td className="py-3 px-3 text-[#64748B]">{booking.date}</td>
+                    <td className="py-3 px-3 text-n500">{booking.date}</td>
                     <td className="py-3 px-3 font-bold">₹{booking.amount}</td>
                     <td className="py-3 px-3">
                       <StatusBadge status={booking.status} type="job" />
@@ -320,10 +317,10 @@ export default function CustomerDetails() {
         {/* ── Payment Activity & Complaint History Grid ──────────────── */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Payments */}
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
-            <div className="flex items-center gap-2 border-b border-[#F1F5F9] pb-3">
-              <CreditCard className="w-4 h-4 text-[#2563EB]" />
-              <h3 className="text-base font-extrabold text-[#0F172A]">
+          <div className="bg-white rounded-xl border border-n200 p-6 shadow-xs space-y-4">
+            <div className="flex items-center gap-2 border-b border-n100 pb-3">
+              <CreditCard className="w-4 h-4 text-primary" />
+              <h3 className="text-base font-bold text-n900">
                 Payment Activity
               </h3>
             </div>
@@ -332,17 +329,17 @@ export default function CustomerDetails() {
               {customer.payments.map((txn) => (
                 <div
                   key={txn.id}
-                  className="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between"
+                  className="p-3 rounded-xl bg-n50 border border-n200 flex items-center justify-between"
                 >
                   <div>
-                    <p className="font-bold text-[#0F172A]">{txn.id}</p>
-                    <p className="text-[11px] text-[#64748B]">
+                    <p className="font-bold text-n900">{txn.id}</p>
+                    <p className="text-[11px] text-n500">
                       {txn.method} • {txn.date}
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="font-extrabold text-[#0F172A]">₹{txn.amount}</p>
-                    <span className="text-[10px] font-bold text-[#16A34A]">
+                    <p className="font-bold text-n900">₹{txn.amount}</p>
+                    <span className="text-[11px] font-bold text-success">
                       {txn.status}
                     </span>
                   </div>
@@ -352,10 +349,10 @@ export default function CustomerDetails() {
           </div>
 
           {/* Complaints */}
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
-            <div className="flex items-center gap-2 border-b border-[#F1F5F9] pb-3">
-              <MessageSquare className="w-4 h-4 text-[#D97706]" />
-              <h3 className="text-base font-extrabold text-[#0F172A]">
+          <div className="bg-white rounded-xl border border-n200 p-6 shadow-xs space-y-4">
+            <div className="flex items-center gap-2 border-b border-n100 pb-3">
+              <MessageSquare className="w-4 h-4 text-warning" />
+              <h3 className="text-base font-bold text-n900">
                 Complaint History
               </h3>
             </div>
@@ -365,24 +362,24 @@ export default function CustomerDetails() {
                 {customer.complaints.map((cmp) => (
                   <div
                     key={cmp.id}
-                    className="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1"
+                    className="p-3 rounded-xl bg-n50 border border-n200 space-y-1"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-[#0F172A]">{cmp.id}</span>
-                      <span className="px-2 py-0.5 rounded-md bg-[#FEF3C7] text-[#D97706] text-[10px] font-bold">
+                      <span className="font-bold text-n900">{cmp.id}</span>
+                      <span className="px-2 py-0.5 rounded-md bg-warning-surface text-warning text-[11px] font-bold">
                         {cmp.priority} Priority
                       </span>
                     </div>
-                    <p className="text-xs text-[#475569] font-medium">{cmp.subject}</p>
-                    <div className="flex items-center justify-between text-[11px] text-[#64748B] pt-1">
+                    <p className="text-xs text-n600 font-medium">{cmp.subject}</p>
+                    <div className="flex items-center justify-between text-[11px] text-n500 pt-1">
                       <span>Ref: {cmp.bookingId}</span>
-                      <span className="font-bold text-[#16A34A]">{cmp.status}</span>
+                      <span className="font-bold text-success">{cmp.status}</span>
                     </div>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-[#64748B] italic py-4 text-center">
+              <p className="text-xs text-n500 italic py-4 text-center">
                 No complaints recorded for this customer.
               </p>
             )}
@@ -390,8 +387,8 @@ export default function CustomerDetails() {
         </div>
 
         {/* ── Internal Administrative Notes Card ────────────────────── */}
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
-          <h3 className="text-base font-extrabold text-[#0F172A]">
+        <div className="bg-white rounded-xl border border-n200 p-6 shadow-xs space-y-4">
+          <h3 className="text-base font-bold text-n900">
             Administrative Notes & Internal Logs
           </h3>
 
@@ -399,7 +396,7 @@ export default function CustomerDetails() {
             {internalNotes.map((note, idx) => (
               <div
                 key={idx}
-                className="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] font-medium"
+                className="p-3 rounded-xl bg-n50 border border-n200 text-n900 font-medium"
               >
                 • {note}
               </div>
@@ -412,11 +409,11 @@ export default function CustomerDetails() {
               value={newNote}
               onChange={(e) => setNewNote(e.target.value)}
               placeholder="Add an internal administrative note for this customer..."
-              className="flex-1 px-4 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
+              className="flex-1 px-4 py-2 bg-n50 border border-n200 rounded-xl text-xs text-n900 focus:outline-none focus:ring-2 focus:ring-primary/20"
             />
             <button
               type="submit"
-              className="px-4 py-2 bg-[#2563EB] text-white text-xs font-bold rounded-xl hover:bg-[#1D4ED8] transition-colors flex items-center gap-1 shrink-0"
+              className="px-4 py-2 bg-primary text-white text-xs font-bold rounded-xl hover:bg-primary-dark transition-colors flex items-center gap-1 shrink-0"
             >
               <Plus className="w-4 h-4" />
               <span>Add Note</span>

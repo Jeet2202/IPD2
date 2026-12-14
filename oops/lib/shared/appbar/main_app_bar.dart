@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 
 class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -32,7 +33,7 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
           (canPop
               ? IconButton(
                   icon: Icon(
-                    Icons.arrow_back_rounded,
+                    LucideIcons.arrowLeft,
                     color: theme.appBarTheme.iconTheme?.color,
                   ),
                   onPressed: () => Navigator.pop(context),

@@ -1,5 +1,11 @@
+import 'package:oops/widgets/lucide_3d.dart';
 // File: lib/worker/profile/profile_screen.dart
 
+import '../../utils/localized_labels.dart';
+import '../../services/language_service.dart';
+import '../../shared/utils/category_helper.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../app/routes/app_routes.dart';
 import '../../services/auth_service.dart';
@@ -183,13 +189,13 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
   Color _getAvailabilityColor(String availability) {
     switch (availability.toLowerCase()) {
       case 'available':
-        return const Color(0xFF10B981);
+        return AppColors.success;
       case 'on_job':
       case 'busy':
-        return const Color(0xFF2563EB);
+        return AppColors.primary;
       case 'unavailable':
       default:
-        return const Color(0xFFEF4444);
+        return AppColors.error;
     }
   }
 
@@ -237,19 +243,19 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
         title: Text(
           'profile'.tr(context),
           style: const TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.slate900,
             fontWeight: FontWeight.w800,
             fontSize: 18,
           ),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.language_rounded, color: Color(0xFF2563EB)),
+            icon: const Icon(LucideIcons.globe, color: AppColors.primary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
           IconButton(
-            icon: const Icon(Icons.settings_outlined, color: Color(0xFF0F172A)),
+            icon: const Icon(LucideIcons.settings, color: AppColors.slate900),
             onPressed: () => Navigator.pushNamed(context, '/worker/settings'),
           ),
         ],
@@ -257,7 +263,7 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: _loadProfile,
-          color: const Color(0xFF2563EB),
+          color: AppColors.primary,
           child: _isLoading
               ? _buildSkeletonLoader()
               : _errorMessage != null
@@ -309,7 +315,6 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
   Widget _buildHeroCard() {
     final data = _profileData!;
     final fullName = (data['full_name'] as String?) ?? 'Partner';
-    final email = (data['email'] as String?) ?? '';
     final phone = (data['phone'] as String?) ?? '';
     final photoUrl = data['profile_photo_url'] as String?;
     final expYears = (data['experience_years'] as num?)?.toDouble() ?? 0.0;
@@ -317,30 +322,26 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
     final rating = (data['rating'] as num?)?.toDouble() ?? 0.0;
 
     return Container(
-      padding: const EdgeInsets.all(20),
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF2563EB).withValues(alpha: 0.25),
-            blurRadius: 20,
-            offset: const Offset(0, 8),
-          ),
-        ],
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         children: [
           Row(
             children: [
               CircleAvatar(
-                radius: 36,                backgroundImage: (photoUrl != null && photoUrl.isNotEmpty) ? NetworkImage(photoUrl) : null,
+                radius: 42,
+                backgroundColor: AppColors.slate100,
+                backgroundImage: (photoUrl != null && photoUrl.isNotEmpty) ? NetworkImage(photoUrl) : null,
                 child: (photoUrl == null || photoUrl.isEmpty)
-                    ? const Icon(Icons.person_rounded, size: 42, color: Color(0xFF2563EB))
+                    ? Padding(
+                        padding: const EdgeInsets.all(8),
+                        child: Lucide3D.asset('assets/icons/doodle/construction_worker.png'),
+                      )
                     : null,
               ),
               const SizedBox(width: 16),
@@ -353,36 +354,45 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
                         Flexible(
                           child: Text(
                             fullName,
+                            maxLines: 2,
                             style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 18,
-                              fontWeight: FontWeight.w900,
+                              color: AppColors.slate900,
+                              fontSize: 19,
+                              height: 1.15,
+                              fontWeight: FontWeight.w800,
                             ),
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
                         const SizedBox(width: 6),
-                        const Icon(Icons.verified_rounded, color: Colors.white, size: 18),
+                        const Icon(LucideIcons.badgeCheck, color: AppColors.successDark, size: 22),
                       ],
                     ),
-                    const SizedBox(height: 4),
-                    Text(phone, style: const TextStyle(color: Colors.white70, fontSize: 13, fontWeight: FontWeight.w600)),
-                    const SizedBox(height: 2),
-                    Text(email, style: const TextStyle(color: Colors.white70, fontSize: 12), overflow: TextOverflow.ellipsis),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        const Icon(LucideIcons.phone, size: 16, color: AppColors.slate500),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(phone,
+                              style: const TextStyle(color: AppColors.slate600, fontSize: 15, fontWeight: FontWeight.w600),
+                              overflow: TextOverflow.ellipsis),
+                        ),
+                      ],
+                    ),
                   ],
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 20),
-          const Divider(color: Colors.white24, height: 1),
+          const SizedBox(height: 18),
+          const Divider(color: AppColors.slate200, height: 1),
           const SizedBox(height: 16),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _WorkerHeroStat(title: 'rating'.tr(context), value: rating > 0 ? rating.toStringAsFixed(1) : 'New', icon: Icons.star_rounded),
-              _WorkerHeroStat(title: 'experience'.tr(context), value: '${expYears.toStringAsFixed(expYears.truncateToDouble() == expYears ? 0 : 1)} yrs', icon: Icons.work_history_rounded),
-              _WorkerHeroStat(title: 'hourly_rate'.tr(context), value: hourlyRate != null && hourlyRate > 0 ? '₹${hourlyRate.toInt()}/hr' : 'flexible_rate'.tr(context), icon: Icons.payments_rounded),
+              _WorkerHeroStat(title: 'rating'.tr(context), value: rating > 0 ? rating.toStringAsFixed(1) : LocalizedLabels.newRating(LanguageService.instance.currentLanguageCode), asset: 'assets/icons/doodle/star.png'),
+              _WorkerHeroStat(title: 'experience'.tr(context), value: LocalizedLabels.years(expYears.toStringAsFixed(expYears.truncateToDouble() == expYears ? 0 : 1), LanguageService.instance.currentLanguageCode), asset: 'assets/icons/doodle/briefcase.png'),
+              _WorkerHeroStat(title: 'hourly_rate'.tr(context), value: hourlyRate != null && hourlyRate > 0 ? '₹${hourlyRate.toInt()}/hr' : 'flexible_rate'.tr(context), asset: 'assets/icons/doodle/purse.png'),
             ],
           ),
         ],
@@ -403,9 +413,9 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: AppColors.slate50,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -415,25 +425,25 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
               percentage >= 100
                   ? const SizedBox(
                       width: 50,
-                      height: 50,
-                      child: Icon(Icons.check_circle_rounded, color: Color(0xFF10B981), size: 50),
+                      height: 46,
+                      child: Icon(LucideIcons.circleCheck, color: AppColors.success, size: 50),
                     )
                   : Stack(
                       alignment: Alignment.center,
                       children: [
                         SizedBox(
                           width: 50,
-                          height: 50,
+                          height: 46,
                           child: CircularProgressIndicator(
                             value: percentage / 100.0,
                             strokeWidth: 6,
-                            backgroundColor: const Color(0xFFE2E8F0),
-                            color: isCompleted ? const Color(0xFF10B981) : const Color(0xFF2563EB),
+                            backgroundColor: AppColors.slate200,
+                            color: isCompleted ? AppColors.success : AppColors.primary,
                           ),
                         ),
                         Text(
                           '$percentage%',
-                          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: Color(0xFF0F172A)),
+                          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900),
                         ),
                       ],
                     ),
@@ -444,12 +454,12 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
                   children: [
                     Text(
                       _getCompletionText(percentage),
-                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
+                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppColors.slate900),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       isCompleted ? 'profile_fully_verified'.tr(context) : 'complete_profile_rank_higher'.tr(context),
-                      style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                      style: const TextStyle(fontSize: 12, color: AppColors.slate500),
                     ),
                   ],
                 ),
@@ -458,11 +468,11 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
           ),
           if (suggestions.isNotEmpty && !isCompleted) ...[
             const SizedBox(height: 16),
-            const Divider(color: Color(0xFFE2E8F0), height: 1),
+            const Divider(color: AppColors.slate200, height: 1),
             const SizedBox(height: 12),
             Text(
               'suggestions_boost_ranking'.tr(context),
-              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.slate900),
             ),
             const SizedBox(height: 6),
             ...suggestions.map(
@@ -470,10 +480,10 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
                 padding: const EdgeInsets.only(bottom: 4.0),
                 child: Row(
                   children: [
-                    const Icon(Icons.check_circle_outline_rounded, color: Color(0xFF2563EB), size: 14),
+                    const Icon(LucideIcons.circleCheck, color: AppColors.primary, size: 14),
                     const SizedBox(width: 6),
                     Expanded(
-                      child: Text(s, style: const TextStyle(fontSize: 11, color: Color(0xFF334155), fontWeight: FontWeight.w500)),
+                      child: Text(s, style: const TextStyle(fontSize: 11, color: AppColors.slate700, fontWeight: FontWeight.w500)),
                     ),
                   ],
                 ),
@@ -492,26 +502,27 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
     final color = _getAvailabilityColor(availability);
     final label = _getAvailabilityLabel(availability);
 
+    final isOn = availability == 'available';
     return Container(
+      width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.08),
+        color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withValues(alpha: 0.3)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Row(
         children: [
-          Container(
-            width: 12,
-            height: 12,
-            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          Lucide3D.asset(isOn ? 'assets/icons/doodle/check_mark_button.png' : 'assets/icons/doodle/cross_mark.png', width: 36, height: 36),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(label, maxLines: 2, overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: color)),
           ),
-          const SizedBox(width: 10),
-          Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: color)),
-          const Spacer(),
-          Icon(Icons.near_me_rounded, size: 14, color: color),
+          const Icon(LucideIcons.navigation, size: 18, color: AppColors.slate500),
           const SizedBox(width: 4),
-          Text('${radius.toInt()} ${'km_radius'.tr(context)}', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: color)),
+          Text('${radius.toInt()} ${'km_radius'.tr(context)}',
+              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate600)),
         ],
       ),
     );
@@ -522,16 +533,17 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
     final rawSkills = data['skills'] as List?;
     final rawSkillsList = rawSkills?.map((s) => s.toString().toLowerCase()).toList() ?? [];
 
-    final displaySkills = <String>[];
+    // (slug for the 3D picture, label)
+    final displaySkills = <(String, String)>[];
     bool hasAcOrAppliance = false;
     for (final s in rawSkillsList) {
       if (s == 'ac-repair' || s == 'appliance-repair') {
         if (!hasAcOrAppliance) {
           hasAcOrAppliance = true;
-          displaySkills.add('AC & Appliance Repair');
+          displaySkills.add(('ac-repair', 'AC & Appliance Repair'));
         }
       } else {
-        displaySkills.add(AppTranslations.getLocalizedName(context, s));
+        displaySkills.add((s, AppTranslations.getLocalizedName(context, s)));
       }
     }
 
@@ -539,39 +551,60 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
     final langs = rawLangs?.map((l) => l.toString().toUpperCase()).toList() ?? [];
 
     return Container(
+      width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('offered_services_skills'.tr(context), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+          Text('offered_services_skills'.tr(context), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.slate900)),
           const SizedBox(height: 12),
           displaySkills.isNotEmpty
               ? Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: displaySkills.map((label) => Chip(
-                    label: Text(label, style: const TextStyle(fontSize: 12, color: Color(0xFF1E40AF))),
-                    backgroundColor: const Color(0xFFEFF6FF),
-                    side: const BorderSide(color: Color(0xFFBFDBFE)),
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                  spacing: 12,
+                  runSpacing: 14,
+                  children: displaySkills.map((sk) => SizedBox(
+                    width: 92,
+                    child: Column(
+                      children: [
+                        Container(
+                          width: 56,
+                          height: 56,
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: AppColors.slate100,
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                          child: Lucide3D.asset(
+                            (CategoryHelper.getCategory3dAsset(sk.$1) ?? 'assets/icons/fluent/toolbox.png').replaceFirst('/fluent/', '/doodle/'),
+                            fit: BoxFit.contain,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(sk.$2,
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 13, height: 1.2, fontWeight: FontWeight.w700, color: AppColors.slate900)),
+                      ],
+                    ),
                   )).toList(),
                 )
-              : Text('no_skills_added'.tr(context), style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
+              : Text('no_skills_added'.tr(context), style: const TextStyle(fontSize: 12, color: AppColors.slate400)),
           if (langs.isNotEmpty) ...[
             const SizedBox(height: 16),
-            Text('spoken_languages'.tr(context), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+            Text('spoken_languages'.tr(context), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.slate900)),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
               children: langs.map((l) => Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(color: const Color(0xFFF1F5F9), borderRadius: BorderRadius.circular(8)),
-                child: Text(l, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Color(0xFF475569))),
+                decoration: BoxDecoration(color: AppColors.slate100, borderRadius: BorderRadius.circular(8)),
+                child: Text(l, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.slate600)),
               )).toList(),
             ),
           ],
@@ -595,31 +628,31 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('professional_bio'.tr(context), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+          Text('professional_bio'.tr(context), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.slate900)),
           const SizedBox(height: 8),
           Text(
             bio,
-            style: const TextStyle(fontSize: 13, height: 1.5, color: Color(0xFF475569)),
+            style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.slate600),
           ),
           const SizedBox(height: 16),
-          const Divider(color: Color(0xFFF1F5F9), height: 1),
+          const Divider(color: AppColors.slate100, height: 1),
           const SizedBox(height: 16),
-          Text('address'.tr(context), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+          Text('address'.tr(context), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.slate900)),
           const SizedBox(height: 8),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(Icons.location_on_outlined, size: 16, color: Color(0xFF64748B)),
+              const Icon(LucideIcons.mapPin, size: 16, color: AppColors.slate500),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
                   addressDisplay,
-                  style: const TextStyle(fontSize: 13, height: 1.4, color: Color(0xFF475569)),
+                  style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.slate600),
                 ),
               ),
             ],
@@ -649,18 +682,18 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Column(
         children: [
           _MenuItem(
-            icon: Icons.language_rounded,
+            icon: LucideIcons.globe,
             title: 'select_language'.tr(context),
             subtitle: 'change_language'.tr(context),
             onTap: () => LanguageSelectorWidget.show(context),
           ),
           _MenuItem(
-            icon: Icons.edit_note_rounded,
+            icon: LucideIcons.squarePen,
             title: 'edit_profile'.tr(context),
             onTap: () async {
               await Navigator.pushNamed(context, AppRoutes.workerEditProfile);
@@ -668,7 +701,7 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
             },
           ),
           _MenuItem(
-            icon: Icons.verified_user_rounded,
+            icon: LucideIcons.shieldCheck,
             title: 'verification'.tr(context),
             subtitle: verificationSubtitle,
             onTap: () async {
@@ -677,7 +710,7 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
             },
           ),
           _MenuItem(
-            icon: Icons.location_on_rounded,
+            icon: LucideIcons.mapPin,
             title: 'service_area_location'.tr(context),
             subtitle: locationSubtitle,
             onTap: () async {
@@ -689,12 +722,12 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
             },
           ),
           _MenuItem(
-            icon: Icons.lock_reset_rounded,
+            icon: LucideIcons.lockKeyhole,
             title: 'change_password'.tr(context),
             onTap: () => Navigator.pushNamed(context, '/worker/settings'),
           ),
           _MenuItem(
-            icon: Icons.logout_rounded,
+            icon: LucideIcons.logOut,
             title: 'logout'.tr(context),
             isRed: true,
             onTap: _showLogoutDialog,
@@ -709,11 +742,11 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
       padding: const EdgeInsets.all(20.0),
       child: Column(
         children: [
-          Container(height: 160, decoration: BoxDecoration(color: const Color(0xFFF1F5F9), borderRadius: BorderRadius.circular(24))),
+          Container(height: 160, decoration: BoxDecoration(color: AppColors.slate100, borderRadius: BorderRadius.circular(24))),
           const SizedBox(height: 20),
-          Container(height: 100, decoration: BoxDecoration(color: const Color(0xFFF1F5F9), borderRadius: BorderRadius.circular(24))),
+          Container(height: 100, decoration: BoxDecoration(color: AppColors.slate100, borderRadius: BorderRadius.circular(24))),
           const SizedBox(height: 20),
-          Container(height: 140, decoration: BoxDecoration(color: const Color(0xFFF1F5F9), borderRadius: BorderRadius.circular(24))),
+          Container(height: 140, decoration: BoxDecoration(color: AppColors.slate100, borderRadius: BorderRadius.circular(24))),
         ],
       ),
     );
@@ -726,18 +759,18 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.cloud_off_rounded, size: 64, color: Color(0xFF94A3B8)),
+            const Icon(LucideIcons.cloudOff, size: 64, color: AppColors.slate400),
             const SizedBox(height: 16),
-            Text('failed_load_profile'.tr(context), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+            Text('failed_load_profile'.tr(context), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.slate900)),
             const SizedBox(height: 8),
-            Text(_errorMessage ?? 'network_error'.tr(context), textAlign: TextAlign.center, style: const TextStyle(fontSize: 13, color: Color(0xFF64748B))),
+            Text(_errorMessage ?? 'network_error'.tr(context), textAlign: TextAlign.center, style: const TextStyle(fontSize: 13, color: AppColors.slate500)),
             const SizedBox(height: 24),
             ElevatedButton.icon(
               onPressed: _loadProfile,
-              icon: const Icon(Icons.refresh_rounded),
+              icon: const Icon(LucideIcons.refreshCw),
               label: Text('retry'.tr(context)),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF2563EB),
+                backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
@@ -758,7 +791,7 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text('cancel'.tr(context), style: const TextStyle(color: Color(0xFF64748B))),
+            child: Text('cancel'.tr(context), style: const TextStyle(color: AppColors.slate500)),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -769,7 +802,7 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
               }
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFEF4444),
+              backgroundColor: AppColors.error,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
@@ -784,25 +817,28 @@ class _WorkerProfileScreenState extends State<WorkerProfileScreen> {
 class _WorkerHeroStat extends StatelessWidget {
   final String title;
   final String value;
-  final IconData icon;
+  final String asset;
 
-  const _WorkerHeroStat({required this.title, required this.value, required this.icon});
+  const _WorkerHeroStat({required this.title, required this.value, required this.asset});
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 14, color: Colors.white70),
-            const SizedBox(width: 4),
-            Text(value, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Colors.white)),
-          ],
-        ),
-        const SizedBox(height: 2),
-        Text(title, style: const TextStyle(fontSize: 11, color: Colors.white70)),
-      ],
+    return Expanded(
+      child: Column(
+        children: [
+          Lucide3D.asset(asset, width: 40, height: 40),
+          const SizedBox(height: 6),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(value, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.slate900)),
+          ),
+          const SizedBox(height: 2),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.slate500)),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -819,10 +855,10 @@ class _MenuItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Icon(icon, color: isRed ? const Color(0xFFEF4444) : const Color(0xFF475569)),
-      title: Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: isRed ? const Color(0xFFEF4444) : const Color(0xFF0F172A))),
-      subtitle: subtitle != null ? Text(subtitle!, style: const TextStyle(fontSize: 11, color: Color(0xFF94A3B8))) : null,
-      trailing: const Icon(Icons.chevron_right_rounded, color: Color(0xFF94A3B8)),
+      leading: Icon(icon, color: isRed ? AppColors.error : AppColors.slate600),
+      title: Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: isRed ? AppColors.error : AppColors.slate900)),
+      subtitle: subtitle != null ? Text(subtitle!, style: const TextStyle(fontSize: 11, color: AppColors.slate400)) : null,
+      trailing: const Icon(LucideIcons.chevronRight, color: AppColors.slate400),
       onTap: onTap,
     );
   }

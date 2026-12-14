@@ -1,5 +1,6 @@
 // File: lib/worker/support/ticket_history/ticket_history_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import '../../../app/theme/app_colors.dart';
 
@@ -57,7 +58,7 @@ class _WorkerTicketHistoryScreenState extends State<WorkerTicketHistoryScreen>
         backgroundColor: AppColors.surface,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded),
+          icon: const Icon(LucideIcons.arrowLeft),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
@@ -70,9 +71,9 @@ class _WorkerTicketHistoryScreenState extends State<WorkerTicketHistoryScreen>
         centerTitle: true,
         bottom: TabBar(
           controller: _tabController,
-          labelColor: const Color(0xFF2563EB),
-          unselectedLabelColor: const Color(0xFF64748B),
-          indicatorColor: const Color(0xFF2563EB),
+          labelColor: AppColors.primary,
+          unselectedLabelColor: AppColors.slate500,
+          indicatorColor: AppColors.primary,
           indicatorWeight: 3,
           labelStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
           tabs: const [
@@ -115,8 +116,8 @@ class _WorkerTicketHistoryScreenState extends State<WorkerTicketHistoryScreen>
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: const Color(0xFFF1F5F9), width: 1.5),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: AppColors.slate100, width: 1.5),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withOpacity(0.03),
@@ -135,7 +136,7 @@ class _WorkerTicketHistoryScreenState extends State<WorkerTicketHistoryScreen>
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF2563EB),
+                        color: AppColors.primary,
                       ),
                     ),
                     Container(
@@ -162,7 +163,7 @@ class _WorkerTicketHistoryScreenState extends State<WorkerTicketHistoryScreen>
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.slate900,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -170,7 +171,7 @@ class _WorkerTicketHistoryScreenState extends State<WorkerTicketHistoryScreen>
                   '${tck['category']} • Priority: ${tck['priority']} • ${tck['date']}',
                   style: const TextStyle(
                     fontSize: 11,
-                    color: Color(0xFF64748B),
+                    color: AppColors.slate500,
                   ),
                 ),
               ],
@@ -187,13 +188,13 @@ class _WorkerTicketHistoryScreenState extends State<WorkerTicketHistoryScreen>
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(Icons.confirmation_number_outlined,
-              size: 54, color: Colors.grey.shade300),
+              size: 54, color: AppColors.slate300),
           const SizedBox(height: 12),
           Text(
             msg,
             style: const TextStyle(
               fontSize: 14,
-              color: Color(0xFF64748B),
+              color: AppColors.slate500,
               fontWeight: FontWeight.w500,
             ),
           ),

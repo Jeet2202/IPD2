@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_dimensions.dart';
@@ -20,7 +21,7 @@ class BookingCard extends StatelessWidget {
     this.date = 'Today, 2:00 PM',
     this.status = 'Confirmed',
     this.price = '₹299',
-    this.categoryIcon = Icons.home_repair_service_rounded,
+    this.categoryIcon = LucideIcons.wrench,
     this.statusColor = AppColors.success,
     this.onTap,
     this.onActionPressed,

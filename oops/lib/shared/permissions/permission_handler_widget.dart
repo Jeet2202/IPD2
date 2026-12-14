@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import '../../app/theme/app_dimensions.dart';
 import '../../widgets/app_button.dart';
@@ -12,7 +13,7 @@ class PermissionHandlerWidget extends StatelessWidget {
     super.key,
     this.title = 'Permission Required',
     this.description = 'Please grant permission to access this feature.',
-    this.icon = Icons.security_rounded,
+    this.icon = LucideIcons.shieldCheck,
     required this.onRequestPermission,
   });
 

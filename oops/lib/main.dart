@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import 'app/routes/app_router.dart';
 import 'app/theme/app_theme.dart';
@@ -8,12 +10,23 @@ import 'config/app_config.dart';
 import 'config/environment.dart';
 import 'customer/splash/splash_screen.dart';
 import 'services/language_service.dart';
+import 'widgets/responsive_frame.dart';
 import 'utils/token_storage.dart';
 import 'services/push_notification_service.dart';
 import 'services/in_app_notification_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Show the bundled Fluent Emoji (MIT) notice on Flutter's built-in Licenses page.
+  LicenseRegistry.addLicense(() async* {
+    final text = await rootBundle.loadString('assets/icons/fluent/LICENSE');
+    yield LicenseEntryWithLineBreaks(['Microsoft Fluent Emoji (3D category icons)'], text);
+  });
+  LicenseRegistry.addLicense(() async* {
+    final text = await rootBundle.loadString('assets/images/services/UNSPLASH_CREDITS.txt');
+    yield LicenseEntryWithLineBreaks(['Unsplash photos (service cards)'], text);
+  });
 
   // Load environment variables via flutter_dotenv
   await EnvironmentConfig.initialize();
@@ -48,6 +61,8 @@ Future<void> main() async {
     ),
   );
 
+  LucideIcons.forceCompileTimeTreeShaking();
+
   runApp(const HireMeApp());
 }
 
@@ -77,6 +92,8 @@ class HireMeApp extends StatelessWidget {
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
+          builder: (context, child) =>
+              ResponsiveFrame(child: child ?? const SizedBox.shrink()),
           onGenerateRoute: AppRouter.generateRoute,
           home: const SplashScreen(),
         );

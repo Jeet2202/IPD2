@@ -25,8 +25,8 @@ class AppDimensions {
   static const double iconXl  = 48;
 
   // Button
-  static const double buttonHeight = 52;
-  static const double buttonHeightSm = 40;
+  static const double buttonHeight = 46;
+  static const double buttonHeightSm = 36;
 
   // AppBar
   static const double appBarHeight = 56;

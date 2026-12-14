@@ -1,6 +1,9 @@
 // File: lib/customer/onboarding/onboarding_widgets.dart
 // Shared widgets used across all onboarding screens.
 
+import '../../widgets/ally_logo.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/app_translations.dart';
 
@@ -23,7 +26,7 @@ class OnboardingFloatingBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.07),
@@ -42,7 +45,7 @@ class OnboardingFloatingBadge extends StatelessWidget {
             style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF0F172A),
+              color: AppColors.slate900,
             ),
           ),
         ],
@@ -77,7 +80,7 @@ class OnboardingBottomNav extends StatelessWidget {
       decoration: const BoxDecoration(
         color: Colors.white,
         border: Border(
-          top: BorderSide(color: Color(0xFFF1F5F9), width: 1),
+          top: BorderSide(color: AppColors.slate100, width: 1),
         ),
       ),
       child: Row(
@@ -94,8 +97,8 @@ class OnboardingBottomNav extends StatelessWidget {
                 height: 8,
                 decoration: BoxDecoration(
                   color: isActive
-                      ? const Color(0xFF2563EB)
-                      : const Color(0xFFE2E8F0),
+                      ? AppColors.primary
+                      : AppColors.slate200,
                   borderRadius: BorderRadius.circular(4),
                 ),
               );
@@ -108,7 +111,7 @@ class OnboardingBottomNav extends StatelessWidget {
               if (showBack && onBack != null) ...[
                 OnboardingNavButton(
                   label: 'Back',
-                  icon: Icons.arrow_back_rounded,
+                  icon: LucideIcons.arrowLeft,
                   isOutlined: true,
                   onTap: onBack!,
                 ),
@@ -116,7 +119,7 @@ class OnboardingBottomNav extends StatelessWidget {
               ],
               OnboardingNavButton(
                 label: nextLabel,
-                icon: Icons.arrow_forward_rounded,
+                icon: LucideIcons.arrowRight,
                 isOutlined: false,
                 onTap: onNext,
                 iconOnRight: true,
@@ -149,7 +152,7 @@ class OnboardingNavButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textColor =
-        isOutlined ? const Color(0xFF475569) : Colors.white;
+        isOutlined ? AppColors.slate600 : Colors.white;
 
     final children = iconOnRight
         ? <Widget>[
@@ -177,10 +180,10 @@ class OnboardingNavButton extends StatelessWidget {
       return OutlinedButton(
         onPressed: onTap,
         style: OutlinedButton.styleFrom(
-          side: const BorderSide(color: Color(0xFFCBD5E1), width: 1.5),
+          side: const BorderSide(color: AppColors.slate300, width: 1.5),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),
         child: content,
       );
@@ -189,11 +192,11 @@ class OnboardingNavButton extends StatelessWidget {
     return ElevatedButton(
       onPressed: onTap,
       style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFF2563EB),
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
         elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
       child: content,
     );
@@ -216,33 +219,13 @@ class OnboardingTopBar extends StatelessWidget {
           // Logo chip
           Row(
             children: [
-              Container(
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
-                  child: Image.asset(
-                    'assets/images/logos/ally_logo.png',
-                    width: 32,
-                    height: 32,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
+              AllyLogo(size: 32),
               const SizedBox(width: 8),
               Text('ally'.tr(context),
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.slate900,
                 ),
               ),
             ],
@@ -252,13 +235,13 @@ class OnboardingTopBar extends StatelessWidget {
             TextButton(
               onPressed: onSkip,
               style: TextButton.styleFrom(
-                foregroundColor: const Color(0xFF64748B),
+                foregroundColor: AppColors.slate500,
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                   side:
-                      const BorderSide(color: Color(0xFFE2E8F0), width: 1),
+                      const BorderSide(color: AppColors.slate200, width: 1),
                 ),
               ),
               child: Text('skip'.tr(context),

@@ -82,7 +82,7 @@ export default function Quotations() {
     >
       <div className="space-y-6">
         {/* ── Summary Cards ────────────────────────────────────────── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-6 gap-4">
           <StatCard
             title="Total Quotes"
             value="42"
@@ -90,8 +90,8 @@ export default function Quotations() {
             changeType="positive"
             description="Diagnostic quotes"
             icon={FileText}
-            iconBg="bg-[#EFF6FF]"
-            iconColor="text-[#2563EB]"
+            iconBg="bg-primary-surface"
+            iconColor="text-primary"
           />
           <StatCard
             title="Awaiting Decision"
@@ -100,8 +100,8 @@ export default function Quotations() {
             changeType="warning"
             description="With customer"
             icon={Clock}
-            iconBg="bg-[#FEF3C7]"
-            iconColor="text-[#D97706]"
+            iconBg="bg-warning-surface"
+            iconColor="text-warning"
           />
           <StatCard
             title="Negotiating"
@@ -110,8 +110,8 @@ export default function Quotations() {
             changeType="warning"
             description="Price bargaining"
             icon={History}
-            iconBg="bg-[#E0F2FE]"
-            iconColor="text-[#0EA5E9]"
+            iconBg="bg-info-surface"
+            iconColor="text-sky"
           />
           <StatCard
             title="Accepted"
@@ -120,8 +120,8 @@ export default function Quotations() {
             changeType="positive"
             description="Job created"
             icon={CheckCircle2}
-            iconBg="bg-[#DCFCE7]"
-            iconColor="text-[#16A34A]"
+            iconBg="bg-success-surface"
+            iconColor="text-success"
           />
           <StatCard
             title="Rejected"
@@ -130,8 +130,8 @@ export default function Quotations() {
             changeType="danger"
             description="Offer declined"
             icon={XCircle}
-            iconBg="bg-[#FEE2E2]"
-            iconColor="text-[#EF4444]"
+            iconBg="bg-danger-surface"
+            iconColor="text-danger"
           />
           <StatCard
             title="Flagged Pricing"
@@ -140,32 +140,32 @@ export default function Quotations() {
             changeType="danger"
             description="Exceeds tolerance"
             icon={AlertTriangle}
-            iconBg="bg-[#FEF2F2]"
-            iconColor="text-[#EF4444]"
+            iconBg="bg-danger-surface"
+            iconColor="text-danger"
           />
         </div>
 
         {/* ── Search & Filters Bar ──────────────────────────────────── */}
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-xs flex flex-col lg:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-n200 p-4 shadow-xs flex flex-col lg:flex-row items-center justify-between gap-4">
           <div className="relative w-full lg:w-80">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8]" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-n400" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search quotation, inspection, customer or professional..."
-              className="w-full pl-10 pr-4 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB]"
+              className="w-full pl-10 pr-4 py-2 bg-n50 border border-n200 rounded-xl text-xs text-n900 placeholder-n400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
             {/* Status Filter */}
-            <div className="flex items-center gap-2 bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1.5 rounded-xl text-xs">
-              <span className="text-[#64748B] font-semibold">Status:</span>
+            <div className="flex items-center gap-2 bg-n50 border border-n200 px-3 py-1.5 rounded-xl text-xs">
+              <span className="text-n500 font-semibold">Status:</span>
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="bg-transparent font-bold text-[#0F172A] focus:outline-none cursor-pointer"
+                className="bg-transparent font-bold text-n900 focus:outline-none cursor-pointer"
               >
                 <option value="All">All Statuses</option>
                 <option value="Awaiting Customer">Awaiting Customer</option>
@@ -175,12 +175,12 @@ export default function Quotations() {
             </div>
 
             {/* Assessment Filter */}
-            <div className="flex items-center gap-2 bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1.5 rounded-xl text-xs">
-              <span className="text-[#64748B] font-semibold">Assessment:</span>
+            <div className="flex items-center gap-2 bg-n50 border border-n200 px-3 py-1.5 rounded-xl text-xs">
+              <span className="text-n500 font-semibold">Assessment:</span>
               <select
                 value={assessmentFilter}
                 onChange={(e) => setAssessmentFilter(e.target.value)}
-                className="bg-transparent font-bold text-[#0F172A] focus:outline-none cursor-pointer"
+                className="bg-transparent font-bold text-n900 focus:outline-none cursor-pointer"
               >
                 <option value="All">All Assessments</option>
                 <option value="Within Market">Within Market</option>
@@ -193,11 +193,11 @@ export default function Quotations() {
 
         {/* ── Quotation Table ──────────────────────────────────────── */}
         {filteredQuotations.length > 0 ? (
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-xs overflow-hidden">
+          <div className="bg-white rounded-xl border border-n200 shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#64748B] font-bold uppercase tracking-wider">
+                  <tr className="bg-n50 border-b border-n200 text-n500 font-bold">
                     <th className="py-3.5 px-4">Quotation ID</th>
                     <th className="py-3.5 px-4">Inspection</th>
                     <th className="py-3.5 px-4">Customer</th>
@@ -210,34 +210,34 @@ export default function Quotations() {
                     <th className="py-3.5 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F1F5F9] font-medium text-[#0F172A]">
+                <tbody className="divide-y divide-n100 font-medium text-n900">
                   {filteredQuotations.map((item) => (
-                    <tr key={item.id} className="hover:bg-[#F8FAFC] transition-colors">
-                      <td className="py-3.5 px-4 font-bold text-[#2563EB]">{item.id}</td>
-                      <td className="py-3.5 px-4 font-bold text-[#0EA5E9]">
+                    <tr key={item.id} className="hover:bg-n50 transition-colors">
+                      <td className="py-3.5 px-4 font-bold text-primary">{item.id}</td>
+                      <td className="py-3.5 px-4 font-bold text-sky">
                         {item.inspectionId}
                       </td>
                       <td className="py-3.5 px-4 font-semibold">{item.customerName}</td>
-                      <td className="py-3.5 px-4 font-semibold text-[#475569]">
+                      <td className="py-3.5 px-4 font-semibold text-n600">
                         {item.professionalName}
                       </td>
-                      <td className="py-3.5 px-4 font-extrabold text-[#D97706]">
+                      <td className="py-3.5 px-4 font-bold text-warning">
                         ₹{item.originalProposedPrice.toLocaleString()}
                       </td>
-                      <td className="py-3.5 px-4 font-black text-[#2563EB]">
+                      <td className="py-3.5 px-4 font-bold text-primary">
                         ₹{item.currentOffer.toLocaleString()}
                       </td>
-                      <td className="py-3.5 px-4 text-[#64748B]">
+                      <td className="py-3.5 px-4 text-n500">
                         ₹{item.marketMin} – ₹{item.marketMax}
                       </td>
                       <td className="py-3.5 px-4">
                         <span
-                          className={`px-2.5 py-0.5 rounded-md text-[10px] font-black ${
+                          className={`px-2.5 py-0.5 rounded-md text-[11px] font-bold ${
                             item.pricingAssessment === 'Within Market'
-                              ? 'bg-[#DCFCE7] text-[#16A34A]'
+                              ? 'bg-success-surface text-success'
                               : item.pricingAssessment === 'Within Tolerance'
-                              ? 'bg-[#FEF3C7] text-[#D97706]'
-                              : 'bg-[#FEE2E2] text-[#EF4444]'
+                              ? 'bg-warning-surface text-warning'
+                              : 'bg-danger-surface text-danger'
                           }`}
                         >
                           {item.pricingAssessment}
@@ -245,12 +245,12 @@ export default function Quotations() {
                       </td>
                       <td className="py-3.5 px-4">
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${
+                          className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                             item.customerDecision === 'Accepted'
-                              ? 'bg-[#DCFCE7] text-[#16A34A]'
+                              ? 'bg-success-surface text-success'
                               : item.customerDecision === 'Negotiating'
-                              ? 'bg-[#E0F2FE] text-[#0EA5E9]'
-                              : 'bg-[#FEF3C7] text-[#D97706]'
+                              ? 'bg-info-surface text-sky'
+                              : 'bg-warning-surface text-warning'
                           }`}
                         >
                           {item.customerDecision}
@@ -259,7 +259,7 @@ export default function Quotations() {
                       <td className="py-3.5 px-4 text-right">
                         <button
                           onClick={() => setSelectedQuotation(item)}
-                          className="px-3 py-1.5 bg-[#F8FAFC] hover:bg-[#F1F5F9] text-[#2563EB] font-bold text-xs rounded-xl border border-[#E2E8F0] transition-colors inline-flex items-center gap-1"
+                          className="px-3 py-1.5 bg-n50 hover:bg-n100 text-primary font-bold text-xs rounded-xl border border-n200 transition-colors inline-flex items-center gap-1"
                         >
                           <Eye className="w-3.5 h-3.5" />
                           <span>View Offer</span>
@@ -278,20 +278,20 @@ export default function Quotations() {
 
       {/* Quotation Details & Revision History Modal */}
       {selectedQuotation && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/50 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl border border-[#E2E8F0] shadow-2xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-n900/50 backdrop-blur-xs">
+          <div className="bg-white rounded-xl border border-n200 shadow-lift max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-n100 pb-3">
               <div>
-                <h3 className="text-base font-extrabold text-[#0F172A]">
+                <h3 className="text-base font-bold text-n900">
                   Quotation Details ({selectedQuotation.id})
                 </h3>
-                <p className="text-xs text-[#64748B]">
+                <p className="text-xs text-n500">
                   Inspection Ref: {selectedQuotation.inspectionId}
                 </p>
               </div>
               <button
                 onClick={() => setSelectedQuotation(null)}
-                className="text-[#94A3B8] hover:text-[#0F172A]"
+                className="text-n400 hover:text-n900"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -299,40 +299,40 @@ export default function Quotations() {
 
             <div className="space-y-4 text-xs">
               <div className="grid grid-cols-2 gap-3">
-                <div className="p-3 rounded-xl bg-[#FEF3C7] border border-[#FDE68A]">
-                  <p className="text-[#D97706] font-bold">Original Inspector Proposal</p>
-                  <p className="text-lg font-black text-[#D97706] mt-0.5">
+                <div className="p-3 rounded-xl bg-warning-surface border border-warning-border">
+                  <p className="text-warning font-bold">Original Inspector Proposal</p>
+                  <p className="text-lg font-bold text-warning mt-0.5">
                     ₹{selectedQuotation.originalProposedPrice.toLocaleString()}
                   </p>
                 </div>
-                <div className="p-3 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE]">
-                  <p className="text-[#2563EB] font-bold">Current Active Offer</p>
-                  <p className="text-lg font-black text-[#2563EB] mt-0.5">
+                <div className="p-3 rounded-xl bg-primary-surface border border-primary-border">
+                  <p className="text-primary font-bold">Current Active Offer</p>
+                  <p className="text-lg font-bold text-primary mt-0.5">
                     ₹{selectedQuotation.currentOffer.toLocaleString()}
                   </p>
                 </div>
               </div>
 
               {/* Breakdown */}
-              <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1">
+              <div className="p-3 rounded-xl bg-n50 border border-n200 space-y-1">
                 <div className="flex justify-between py-0.5">
-                  <span className="text-[#64748B]">Labour Charges</span>
+                  <span className="text-n500">Labour Charges</span>
                   <span className="font-bold">₹{selectedQuotation.labourCharges}</span>
                 </div>
                 <div className="flex justify-between py-0.5">
-                  <span className="text-[#64748B]">Material Charges</span>
+                  <span className="text-n500">Material Charges</span>
                   <span className="font-bold">₹{selectedQuotation.materialCharges}</span>
                 </div>
-                <div className="flex justify-between py-0.5 border-t border-[#E2E8F0] pt-1 font-black">
+                <div className="flex justify-between py-0.5 border-t border-n200 pt-1 font-bold">
                   <span>Current Total Offer</span>
-                  <span className="text-[#2563EB]">₹{selectedQuotation.currentOffer}</span>
+                  <span className="text-primary">₹{selectedQuotation.currentOffer}</span>
                 </div>
               </div>
 
               {/* Revision History Timeline */}
-              <div className="space-y-2 pt-2 border-t border-[#F1F5F9]">
-                <h4 className="font-extrabold text-[#0F172A] flex items-center gap-1.5">
-                  <History className="w-4 h-4 text-[#2563EB]" />
+              <div className="space-y-2 pt-2 border-t border-n100">
+                <h4 className="font-bold text-n900 flex items-center gap-1.5">
+                  <History className="w-4 h-4 text-primary" />
                   <span>Quotation Revision & Counter-Offer Timeline</span>
                 </h4>
 
@@ -340,13 +340,13 @@ export default function Quotations() {
                   {selectedQuotation.revisionHistory.map((rev, idx) => (
                     <div
                       key={idx}
-                      className="p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between text-[11px]"
+                      className="p-2.5 rounded-xl bg-n50 border border-n200 flex items-center justify-between text-[11px]"
                     >
                       <div>
-                        <p className="font-bold text-[#0F172A]">{rev.action}</p>
-                        <p className="text-[#64748B]">{rev.time} • {rev.actor}</p>
+                        <p className="font-bold text-n900">{rev.action}</p>
+                        <p className="text-n500">{rev.time} • {rev.actor}</p>
                       </div>
-                      <span className="font-black text-[#2563EB]">
+                      <span className="font-bold text-primary">
                         ₹{rev.amount.toLocaleString()}
                       </span>
                     </div>

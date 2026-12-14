@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import '../../app/theme/app_colors.dart';
 import '../modals/service_filter_modal.dart';
@@ -108,9 +109,9 @@ class ActiveFilterChipsBar extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.only(left: 10, right: 4, top: 4, bottom: 4),
       decoration: BoxDecoration(
-        color: AppColors.primary.withValues(alpha: 0.1),
+        color: AppColors.textPrimary.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.primary.withValues(alpha: 0.3)),
+        border: Border.all(color: AppColors.textPrimary.withValues(alpha: 0.3)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -127,7 +128,7 @@ class ActiveFilterChipsBar extends StatelessWidget {
           GestureDetector(
             onTap: onDeleted,
             child: const Icon(
-              Icons.cancel_rounded,
+              LucideIcons.circleX,
               size: 16,
               color: AppColors.primary,
             ),

@@ -10,6 +10,9 @@ class CategoryModel {
   final int serviceCount;
   final bool isActive;
 
+  /// Typical arrival time in minutes; null when the admin has not set one.
+  final int? etaMinutes;
+
   const CategoryModel({
     required this.id,
     required this.name,
@@ -18,6 +21,7 @@ class CategoryModel {
     this.image = '',
     this.serviceCount = 0,
     this.isActive = true,
+    this.etaMinutes,
   });
 
   String get resolvedImage => image.isNotEmpty ? image : CategoryHelper.getCategoryImageUrl(slug.isNotEmpty ? slug : name);
@@ -33,6 +37,7 @@ class CategoryModel {
         image: json['image_url'] as String? ?? json['image'] as String? ?? '',
         serviceCount: json['service_count'] as int? ?? json['serviceCount'] as int? ?? 0,
         isActive: json['is_active'] as bool? ?? json['isActive'] as bool? ?? true,
+        etaMinutes: (json['eta_minutes'] as num?)?.toInt(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -43,5 +48,6 @@ class CategoryModel {
         'image_url': image,
         'service_count': serviceCount,
         'is_active': isActive,
+        if (etaMinutes != null) 'eta_minutes': etaMinutes,
       };
 }

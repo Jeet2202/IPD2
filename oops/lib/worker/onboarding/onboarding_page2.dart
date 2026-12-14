@@ -1,5 +1,7 @@
 // File: lib/worker/onboarding/onboarding_page2.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/app_translations.dart';
 import '../../widgets/language_selector_widget.dart';
@@ -24,14 +26,10 @@ class WorkerOnboardingPage2 extends StatelessWidget {
                         width: 32,
                         height: 32,
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
+                          color: AppColors.primary,
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: const Icon(Icons.engineering_rounded,
+                        child: const Icon(LucideIcons.hardHat,
                             size: 18, color: Colors.white),
                       ),
                       const SizedBox(width: 8),
@@ -40,7 +38,7 @@ class WorkerOnboardingPage2 extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF0F172A),
+                          color: AppColors.slate900,
                         ),
                       ),
                     ],
@@ -49,13 +47,13 @@ class WorkerOnboardingPage2 extends StatelessWidget {
                     onPressed: () => Navigator.pushReplacementNamed(
                         context, '/worker/auth/login'),
                     style: TextButton.styleFrom(
-                      foregroundColor: const Color(0xFF64748B),
+                      foregroundColor: AppColors.slate500,
                       padding: const EdgeInsets.symmetric(
                           horizontal: 14, vertical: 6),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                         side: const BorderSide(
-                            color: Color(0xFFE2E8F0), width: 1),
+                            color: AppColors.slate200, width: 1),
                       ),
                     ),
                     child: Text('skip'.tr(context),
@@ -63,7 +61,7 @@ class WorkerOnboardingPage2 extends StatelessWidget {
                             fontSize: 13, fontWeight: FontWeight.w600)),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.language_rounded, color: Color(0xFF0F172A), size: 20),
+                    icon: const Icon(LucideIcons.globe, color: AppColors.slate900, size: 20),
                     onPressed: () => LanguageSelectorWidget.show(context),
                   ),
                 ],
@@ -82,11 +80,7 @@ class WorkerOnboardingPage2 extends StatelessWidget {
                       height: 270,
                       width: double.infinity,
                       decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFFEFF6FF), Color(0xFFE0F2FE)],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
+                        color: AppColors.primarySurface,
                         borderRadius: BorderRadius.circular(28),
                       ),
                       child: Stack(
@@ -96,8 +90,8 @@ class WorkerOnboardingPage2 extends StatelessWidget {
                             top: 22,
                             right: 24,
                             child: _buildBadge(
-                              icon: Icons.fact_check_rounded,
-                              iconColor: const Color(0xFF0EA5E9),
+                              icon: LucideIcons.clipboardCheck,
+                              iconColor: AppColors.accentSky,
                               label: 'easy_reports'.tr(context),
                             ),
                           ),
@@ -105,8 +99,8 @@ class WorkerOnboardingPage2 extends StatelessWidget {
                             bottom: 24,
                             left: 24,
                             child: _buildBadge(
-                              icon: Icons.gavel_rounded,
-                              iconColor: const Color(0xFF8B5CF6),
+                              icon: LucideIcons.gavel,
+                              iconColor: AppColors.violet500,
                               label: 'transparent_quotes'.tr(context),
                             ),
                           ),
@@ -117,16 +111,16 @@ class WorkerOnboardingPage2 extends StatelessWidget {
                               shape: BoxShape.circle,
                               boxShadow: [
                                 BoxShadow(
-                                  color: const Color(0xFF0EA5E9).withOpacity(0.18),
+                                  color: AppColors.accentSky.withOpacity(0.18),
                                   blurRadius: 28,
                                   offset: const Offset(0, 10),
                                 ),
                               ],
                             ),
                             child: const Icon(
-                              Icons.search_sharp,
+                              LucideIcons.search,
                               size: 62,
-                              color: Color(0xFF0EA5E9),
+                              color: AppColors.accentSky,
                             ),
                           ),
                         ],
@@ -139,7 +133,7 @@ class WorkerOnboardingPage2 extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 26,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.slate900,
                         letterSpacing: -0.6,
                         height: 1.25,
                       ),
@@ -151,7 +145,7 @@ class WorkerOnboardingPage2 extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w400,
-                        color: Color(0xFF64748B),
+                        color: AppColors.slate500,
                         height: 1.6,
                       ),
                     ),
@@ -167,7 +161,7 @@ class WorkerOnboardingPage2 extends StatelessWidget {
               decoration: const BoxDecoration(
                 color: Colors.white,
                 border: Border(
-                  top: BorderSide(color: Color(0xFFF1F5F9), width: 1),
+                  top: BorderSide(color: AppColors.slate100, width: 1),
                 ),
               ),
               child: Row(
@@ -184,8 +178,8 @@ class WorkerOnboardingPage2 extends StatelessWidget {
                         height: 8,
                         decoration: BoxDecoration(
                           color: isActive
-                              ? const Color(0xFF2563EB)
-                              : const Color(0xFFE2E8F0),
+                              ? AppColors.primary
+                              : AppColors.slate200,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       );
@@ -199,24 +193,24 @@ class WorkerOnboardingPage2 extends StatelessWidget {
                             context, '/worker/onboarding/1'),
                         style: OutlinedButton.styleFrom(
                           side: const BorderSide(
-                              color: Color(0xFFCBD5E1), width: 1.5),
+                              color: AppColors.slate300, width: 1.5),
                           padding: const EdgeInsets.symmetric(
                               horizontal: 20, vertical: 14),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(Icons.arrow_back_rounded,
-                                size: 18, color: Color(0xFF475569)),
+                            const Icon(LucideIcons.arrowLeft,
+                                size: 18, color: AppColors.slate600),
                             const SizedBox(width: 6),
                             Text('back'.tr(context),
                                 style: const TextStyle(
                                     fontSize: 15,
                                     fontWeight: FontWeight.w700,
-                                    color: Color(0xFF475569))),
+                                    color: AppColors.slate600)),
                           ],
                         ),
                       ),
@@ -225,13 +219,13 @@ class WorkerOnboardingPage2 extends StatelessWidget {
                         onPressed: () => Navigator.pushReplacementNamed(
                             context, '/worker/onboarding/3'),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF2563EB),
+                          backgroundColor: AppColors.primary,
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(
                               horizontal: 24, vertical: 14),
                           elevation: 0,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                         ),
                         child: Row(
@@ -241,7 +235,7 @@ class WorkerOnboardingPage2 extends StatelessWidget {
                                 style: const TextStyle(
                                     fontSize: 15, fontWeight: FontWeight.w700)),
                             const SizedBox(width: 6),
-                            const Icon(Icons.arrow_forward_rounded, size: 18),
+                            const Icon(LucideIcons.arrowRight, size: 18),
                           ],
                         ),
                       ),
@@ -265,7 +259,7 @@ class WorkerOnboardingPage2 extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.07),
@@ -284,7 +278,7 @@ class WorkerOnboardingPage2 extends StatelessWidget {
             style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF0F172A),
+              color: AppColors.slate900,
             ),
           ),
         ],

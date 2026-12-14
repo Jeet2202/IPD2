@@ -186,6 +186,15 @@ class ServiceCategory(Document):
         description="Hex color code for UI (e.g., '#FF5722')",
         examples=["#FF5722"],
     )
+    eta_minutes: int | None = Field(
+        default=None,
+        ge=1,
+        le=1440,
+        description=(
+            "Typical time until a professional can arrive (minutes). "
+            "Optional, admin-entered; clients show nothing when it is null."
+        ),
+    )
 
     # --- Extensibility ---
     metadata: dict = Field(

@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import Avatar from '../../components/common/Avatar';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -20,7 +21,7 @@ import {
   Maximize2,
   CheckSquare,
   Square,
-  Sparkles,
+  Star,
 } from 'lucide-react';
 import PageContainer from '../../components/layout/PageContainer';
 import ComplaintStatusBadge from '../../components/common/ComplaintStatusBadge';
@@ -251,7 +252,7 @@ export default function ComplaintDetails() {
     return (
       <PageContainer title="Loading Ticket Details...">
         <div className="flex items-center justify-center p-12">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#2563EB]"></div>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
         </div>
       </PageContainer>
     );
@@ -276,12 +277,12 @@ export default function ComplaintDetails() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate('/admin/complaints')}
-            className="p-1.5 rounded-xl bg-white border border-[#E2E8F0] text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC] transition-colors"
+            className="p-1.5 rounded-xl bg-white border border-n200 text-n500 hover:text-n900 hover:bg-n50 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-xl sm:text-2xl font-extrabold text-[#0F172A]">
+            <span className="text-xl sm:text-2xl font-bold text-n900">
               {complaint.id}
             </span>
             <ComplaintStatusBadge status={complaint.status} />
@@ -295,7 +296,7 @@ export default function ComplaintDetails() {
           {complaint.status === 'Resolved' ? (
             <button
               onClick={() => setReopenModalOpen(true)}
-              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-[#D97706] bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#FDE68A] rounded-xl transition-colors"
+              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-warning bg-warning-surface hover:bg-warning-border border border-warning-border rounded-xl transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Reopen Complaint
@@ -303,7 +304,7 @@ export default function ComplaintDetails() {
           ) : (
             <button
               onClick={() => setResolveModalOpen(true)}
-              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl shadow-sm transition-colors"
+              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-success hover:bg-success-dark rounded-xl shadow-sm transition-colors"
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
               Resolve Complaint
@@ -316,26 +317,26 @@ export default function ComplaintDetails() {
         {/* LEFT & CENTER COLUMN (2 COLS) */}
         <div className="lg:col-span-2 space-y-6">
           {/* COMPLAINT SUMMARY CARD */}
-          <div className="bg-white rounded-2xl p-5 border border-[#E2E8F0] shadow-2xs space-y-4">
-            <div className="flex items-start justify-between gap-4 border-b border-[#F1F5F9] pb-3">
+          <div className="bg-white rounded-xl p-5 border border-n200 shadow-2xs space-y-4">
+            <div className="flex items-start justify-between gap-4 border-b border-n100 pb-3">
               <div>
-                <span className="text-[10px] font-bold text-[#64748B] uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-n500">
                   Category / Issue Type
                 </span>
-                <h3 className="text-base font-extrabold text-[#0F172A]">
+                <h3 className="text-base font-bold text-n900">
                   {complaint.subject}
                 </h3>
               </div>
-              <span className="px-3 py-1 bg-[#F1F5F9] text-[#334155] text-xs font-extrabold rounded-lg">
+              <span className="px-3 py-1 bg-n100 text-n700 text-xs font-bold rounded-lg">
                 {complaint.type}
               </span>
             </div>
 
             <div className="space-y-2">
-              <span className="text-xs font-bold text-[#64748B] uppercase tracking-wider">
+              <span className="text-xs font-bold text-n500">
                 Detailed Description
               </span>
-              <p className="text-xs text-[#334155] leading-relaxed bg-[#F8FAFC] p-4 rounded-xl border border-[#E2E8F0]">
+              <p className="text-xs text-n700 leading-relaxed bg-n50 p-4 rounded-xl border border-n200">
                 {complaint.description}
               </p>
             </div>
@@ -344,46 +345,42 @@ export default function ComplaintDetails() {
           {/* RAISED BY & AGAINST CARDS */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Raised By Card */}
-            <div className="bg-white rounded-2xl p-5 border border-[#E2E8F0] shadow-2xs space-y-3">
+            <div className="bg-white rounded-xl p-5 border border-n200 shadow-2xs space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-extrabold text-[#64748B] uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-n500">
                   Raised By
                 </span>
                 <PersonRoleBadge role={complaint.raisedByType} />
               </div>
               <div className="flex items-center gap-3">
-                <img
-                  src={complaint.raisedByAvatar}
-                  alt={complaint.raisedByName}
-                  className="w-12 h-12 rounded-xl object-cover border border-[#E2E8F0]"
-                />
+                <Avatar src={complaint.raisedByAvatar} name={complaint.raisedByName} className="w-12 h-12 rounded-xl object-cover border border-n200" />
                 <div>
-                  <h4 className="text-sm font-extrabold text-[#0F172A]">
+                  <h4 className="text-sm font-bold text-n900">
                     {complaint.raisedByName}
                   </h4>
-                  <p className="text-xs text-[#64748B]">
+                  <p className="text-xs text-n500">
                     ID: {complaint.raisedById}
                   </p>
-                  <p className="text-xs text-[#64748B]">
+                  <p className="text-xs text-n500">
                     {complaint.raisedByPhone}
                   </p>
                 </div>
               </div>
-              <div className="pt-2 border-t border-[#F1F5F9] flex items-center justify-between">
-                <span className="text-xs text-[#64748B]">
-                  Rating: <strong className="text-[#0F172A]">★ {complaint.raisedByRating}</strong>
+              <div className="pt-2 border-t border-n100 flex items-center justify-between">
+                <span className="text-xs text-n500">
+                  Rating: <strong className="text-n900"><Star className="inline w-3.5 h-3.5 fill-warning text-warning -mt-0.5" /> {complaint.raisedByRating}</strong>
                 </span>
                 {complaint.raisedByType === 'Customer' ? (
                   <Link
                     to={`/admin/customers/${complaint.raisedById}`}
-                    className="text-xs font-bold text-[#2563EB] hover:underline flex items-center gap-1"
+                    className="text-xs font-bold text-primary hover:underline flex items-center gap-1"
                   >
                     View Customer <ExternalLink className="w-3 h-3" />
                   </Link>
                 ) : (
                   <Link
                     to={`/admin/workers/${complaint.raisedById}`}
-                    className="text-xs font-bold text-[#2563EB] hover:underline flex items-center gap-1"
+                    className="text-xs font-bold text-primary hover:underline flex items-center gap-1"
                   >
                     View Worker <ExternalLink className="w-3 h-3" />
                   </Link>
@@ -392,46 +389,42 @@ export default function ComplaintDetails() {
             </div>
 
             {/* Against Card */}
-            <div className="bg-white rounded-2xl p-5 border border-[#E2E8F0] shadow-2xs space-y-3">
+            <div className="bg-white rounded-xl p-5 border border-n200 shadow-2xs space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-extrabold text-[#64748B] uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-n500">
                   Complaint Against
                 </span>
                 <PersonRoleBadge role={complaint.againstType} />
               </div>
               <div className="flex items-center gap-3">
-                <img
-                  src={complaint.againstAvatar}
-                  alt={complaint.againstName}
-                  className="w-12 h-12 rounded-xl object-cover border border-[#E2E8F0]"
-                />
+                <Avatar src={complaint.againstAvatar} name={complaint.againstName} className="w-12 h-12 rounded-xl object-cover border border-n200" />
                 <div>
-                  <h4 className="text-sm font-extrabold text-[#0F172A]">
+                  <h4 className="text-sm font-bold text-n900">
                     {complaint.againstName}
                   </h4>
-                  <p className="text-xs text-[#64748B]">
+                  <p className="text-xs text-n500">
                     ID: {complaint.againstId}
                   </p>
-                  <p className="text-xs text-[#64748B]">
+                  <p className="text-xs text-n500">
                     {complaint.againstPhone}
                   </p>
                 </div>
               </div>
-              <div className="pt-2 border-t border-[#F1F5F9] flex items-center justify-between">
-                <span className="text-xs text-[#64748B]">
-                  Rating: <strong className="text-[#0F172A]">★ {complaint.againstRating || 4.8}</strong>
+              <div className="pt-2 border-t border-n100 flex items-center justify-between">
+                <span className="text-xs text-n500">
+                  Rating: <strong className="text-n900"><Star className="inline w-3.5 h-3.5 fill-warning text-warning -mt-0.5" /> {complaint.againstRating || 4.8}</strong>
                 </span>
                 {complaint.againstType === 'Customer' ? (
                   <Link
                     to={`/admin/customers/${complaint.againstId}`}
-                    className="text-xs font-bold text-[#2563EB] hover:underline flex items-center gap-1"
+                    className="text-xs font-bold text-primary hover:underline flex items-center gap-1"
                   >
                     View Customer <ExternalLink className="w-3 h-3" />
                   </Link>
                 ) : (
                   <Link
                     to={`/admin/workers/${complaint.againstId}`}
-                    className="text-xs font-bold text-[#2563EB] hover:underline flex items-center gap-1"
+                    className="text-xs font-bold text-primary hover:underline flex items-center gap-1"
                   >
                     View Worker <ExternalLink className="w-3 h-3" />
                   </Link>
@@ -442,47 +435,47 @@ export default function ComplaintDetails() {
 
           {/* RELATED RECORD SUMMARY */}
           {complaint.referenceSummary && (
-            <div className="bg-white rounded-2xl p-5 border border-[#E2E8F0] shadow-2xs space-y-3">
+            <div className="bg-white rounded-xl p-5 border border-n200 shadow-2xs space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold text-[#64748B] uppercase tracking-wider flex items-center gap-1.5">
-                  <Tag className="w-3.5 h-3.5 text-[#2563EB]" />
+                <span className="text-xs font-bold text-n500 flex items-center gap-1.5">
+                  <Tag className="w-3.5 h-3.5 text-primary" />
                   Related Platform Record ({complaint.referenceType})
                 </span>
-                <span className="font-mono font-bold text-xs text-[#2563EB] bg-[#EFF6FF] px-2.5 py-1 rounded-lg">
+                <span className="font-mono font-bold text-xs text-primary bg-primary-surface px-2.5 py-1 rounded-lg">
                   {complaint.referenceId}
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#F8FAFC] p-3.5 rounded-xl border border-[#E2E8F0] text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-n50 p-3.5 rounded-xl border border-n200 text-xs">
                 <div>
-                  <span className="text-[#64748B] block text-[10px] uppercase font-bold">
+                  <span className="text-n500 block text-[11px] font-bold">
                     Service / Subject
                   </span>
-                  <span className="font-bold text-[#0F172A]">
+                  <span className="font-bold text-n900">
                     {complaint.referenceSummary.service || complaint.referenceSummary.professional || 'N/A'}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#64748B] block text-[10px] uppercase font-bold">
+                  <span className="text-n500 block text-[11px] font-bold">
                     Amount / Charge
                   </span>
-                  <span className="font-bold text-[#0F172A]">
+                  <span className="font-bold text-n900">
                     ₹{complaint.referenceSummary.amount || complaint.referenceSummary.visitingCharge || 0}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#64748B] block text-[10px] uppercase font-bold">
+                  <span className="text-n500 block text-[11px] font-bold">
                     Date
                   </span>
-                  <span className="font-semibold text-[#334155]">
+                  <span className="font-semibold text-n700">
                     {complaint.referenceSummary.date || complaint.createdAt.split(' ')[0]}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#64748B] block text-[10px] uppercase font-bold">
+                  <span className="text-n500 block text-[11px] font-bold">
                     Status
                   </span>
-                  <span className="font-bold text-[#2563EB]">
+                  <span className="font-bold text-primary">
                     {complaint.referenceSummary.status || complaint.referenceSummary.reportStatus}
                   </span>
                 </div>
@@ -492,7 +485,7 @@ export default function ComplaintDetails() {
                 {complaint.referenceType === 'Job' && (
                   <Link
                     to={`/admin/jobs/${complaint.referenceId}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2563EB] hover:bg-[#EFF6FF] px-3 py-1.5 rounded-lg transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:bg-primary-surface px-3 py-1.5 rounded-lg transition-colors"
                   >
                     Investigate Full Job Record <ExternalLink className="w-3.5 h-3.5" />
                   </Link>
@@ -500,7 +493,7 @@ export default function ComplaintDetails() {
                 {complaint.referenceType === 'Inspection' && (
                   <Link
                     to={`/admin/inspections/${complaint.referenceId}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2563EB] hover:bg-[#EFF6FF] px-3 py-1.5 rounded-lg transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:bg-primary-surface px-3 py-1.5 rounded-lg transition-colors"
                   >
                     Investigate Full Inspection <ExternalLink className="w-3.5 h-3.5" />
                   </Link>
@@ -508,7 +501,7 @@ export default function ComplaintDetails() {
                 {complaint.referenceType === 'Refund' && (
                   <Link
                     to="/admin/refunds"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2563EB] hover:bg-[#EFF6FF] px-3 py-1.5 rounded-lg transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:bg-primary-surface px-3 py-1.5 rounded-lg transition-colors"
                   >
                     Investigate Refunds Dashboard <ExternalLink className="w-3.5 h-3.5" />
                   </Link>
@@ -518,13 +511,13 @@ export default function ComplaintDetails() {
           )}
 
           {/* COMPLAINT EVIDENCE GALLERY */}
-          <div className="bg-white rounded-2xl p-5 border border-[#E2E8F0] shadow-2xs space-y-4">
-            <h4 className="text-xs font-extrabold text-[#64748B] uppercase tracking-wider">
+          <div className="bg-white rounded-xl p-5 border border-n200 shadow-2xs space-y-4">
+            <h4 className="text-xs font-bold text-n500">
               Submitted Evidence & Attachments ({complaint.evidence.length})
             </h4>
 
             {complaint.evidence.length === 0 ? (
-              <p className="text-xs text-[#94A3B8] italic">
+              <p className="text-xs text-n400 italic">
                 No photo or document attachments submitted with this complaint.
               </p>
             ) : (
@@ -532,25 +525,25 @@ export default function ComplaintDetails() {
                 {complaint.evidence.map((item) => (
                   <div
                     key={item.id}
-                    className="flex items-center justify-between p-3 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl group hover:border-[#2563EB] transition-all"
+                    className="flex items-center justify-between p-3 bg-n50 border border-n200 rounded-xl group hover:border-primary transition-all"
                   >
                     <div className="flex items-center gap-3 overflow-hidden">
                       {item.type === 'Photo' ? (
                         <img
                           src={item.url}
                           alt={item.title}
-                          className="w-10 h-10 rounded-lg object-cover border border-[#E2E8F0]"
+                          className="w-10 h-10 rounded-lg object-cover border border-n200"
                         />
                       ) : (
-                        <div className="w-10 h-10 rounded-lg bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center font-bold text-xs">
+                        <div className="w-10 h-10 rounded-lg bg-primary-surface text-primary flex items-center justify-center font-bold text-xs">
                           <FileText className="w-5 h-5" />
                         </div>
                       )}
                       <div className="truncate">
-                        <h5 className="text-xs font-bold text-[#0F172A] truncate">
+                        <h5 className="text-xs font-bold text-n900 truncate">
                           {item.title}
                         </h5>
-                        <span className="text-[10px] text-[#64748B]">
+                        <span className="text-[11px] text-n500">
                           {item.type} • {item.size}
                         </span>
                       </div>
@@ -558,7 +551,7 @@ export default function ComplaintDetails() {
                     {item.type === 'Photo' && (
                       <button
                         onClick={() => setPreviewMedia(item)}
-                        className="p-1.5 text-[#64748B] hover:text-[#2563EB] hover:bg-[#EFF6FF] rounded-lg transition-colors"
+                        className="p-1.5 text-n500 hover:text-primary hover:bg-primary-surface rounded-lg transition-colors"
                         title="Preview Evidence"
                       >
                         <Maximize2 className="w-4 h-4" />
@@ -571,26 +564,26 @@ export default function ComplaintDetails() {
           </div>
 
           {/* CONVERSATION & COMMUNICATION TABS */}
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-2xs overflow-hidden space-y-4">
+          <div className="bg-white rounded-xl border border-n200 shadow-2xs overflow-hidden space-y-4">
             {/* Tabs Bar */}
-            <div className="flex border-b border-[#E2E8F0] bg-[#F8FAFC] p-2 gap-2">
+            <div className="flex border-b border-n200 bg-n50 p-2 gap-2">
               <button
                 onClick={() => setCommTab('internal')}
                 className={`flex-1 py-2 px-3 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 ${
                   commTab === 'internal'
-                    ? 'bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A] shadow-2xs'
-                    : 'text-[#64748B] hover:text-[#0F172A]'
+                    ? 'bg-warning-surface text-warning-deep border border-warning-border shadow-2xs'
+                    : 'text-n500 hover:text-n900'
                 }`}
               >
-                <Lock className="w-3.5 h-3.5 text-[#D97706]" />
+                <Lock className="w-3.5 h-3.5 text-warning" />
                 Internal Admin Notes ({complaint.internalNotes.length})
               </button>
               <button
                 onClick={() => setCommTab('customer')}
                 className={`flex-1 py-2 px-3 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 ${
                   commTab === 'customer'
-                    ? 'bg-[#2563EB] text-white shadow-2xs'
-                    : 'text-[#64748B] hover:text-[#0F172A]'
+                    ? 'bg-primary-surface text-primary font-semibold'
+                    : 'text-n500 hover:text-n900'
                 }`}
               >
                 <User className="w-3.5 h-3.5" />
@@ -600,8 +593,8 @@ export default function ComplaintDetails() {
                 onClick={() => setCommTab('worker')}
                 className={`flex-1 py-2 px-3 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 ${
                   commTab === 'worker'
-                    ? 'bg-[#2563EB] text-white shadow-2xs'
-                    : 'text-[#64748B] hover:text-[#0F172A]'
+                    ? 'bg-primary-surface text-primary font-semibold'
+                    : 'text-n500 hover:text-n900'
                 }`}
               >
                 <HardHat className="w-3.5 h-3.5" />
@@ -613,8 +606,8 @@ export default function ComplaintDetails() {
             <div className="p-5 space-y-4">
               {/* INTERNAL NOTES WARNING BANNER */}
               {commTab === 'internal' && (
-                <div className="p-3 rounded-xl bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] text-xs font-semibold flex items-center gap-2">
-                  <Lock className="w-4 h-4 shrink-0 text-[#D97706]" />
+                <div className="p-3 rounded-xl bg-warning-surface border border-warning-border text-warning-deep text-xs font-semibold flex items-center gap-2">
+                  <Lock className="w-4 h-4 shrink-0 text-warning" />
                   <span>
                     <strong>CONFIDENTIAL:</strong> Internal Admin Notes are strictly visible to admins only. Not shared with customer or professional.
                   </span>
@@ -625,24 +618,24 @@ export default function ComplaintDetails() {
               <div className="space-y-3 max-h-72 overflow-y-auto pr-1">
                 {commTab === 'internal' && (
                   complaint.internalNotes.length === 0 ? (
-                    <p className="text-xs text-[#94A3B8] italic py-4 text-center">
+                    <p className="text-xs text-n400 italic py-4 text-center">
                       No internal admin notes recorded yet.
                     </p>
                   ) : (
                     complaint.internalNotes.map((note) => (
                       <div
                         key={note.id}
-                        className="p-3.5 bg-[#FFFBEB] border border-[#FDE68A] rounded-xl space-y-1"
+                        className="p-3.5 bg-warning-surface border border-warning-border rounded-xl space-y-1"
                       >
                         <div className="flex items-center justify-between text-[11px]">
-                          <span className="font-extrabold text-[#92400E]">
+                          <span className="font-bold text-warning-deep">
                             {note.adminName}
                           </span>
-                          <span className="text-[#B45309] font-medium">
+                          <span className="text-warning-dark font-medium">
                             {note.timestamp}
                           </span>
                         </div>
-                        <p className="text-xs text-[#78350F] leading-relaxed">
+                        <p className="text-xs text-warning-deep leading-relaxed">
                           {note.note}
                         </p>
                       </div>
@@ -652,7 +645,7 @@ export default function ComplaintDetails() {
 
                 {commTab === 'customer' && (
                   complaint.customerCommunication.length === 0 ? (
-                    <p className="text-xs text-[#94A3B8] italic py-4 text-center">
+                    <p className="text-xs text-n400 italic py-4 text-center">
                       No customer chat transcript on file.
                     </p>
                   ) : (
@@ -661,17 +654,17 @@ export default function ComplaintDetails() {
                         key={msg.id}
                         className={`p-3.5 rounded-xl border space-y-1 max-w-[85%] ${
                           msg.senderRole === 'Admin'
-                            ? 'ml-auto bg-[#EFF6FF] border-[#BFDBFE]'
-                            : 'bg-[#F8FAFC] border-[#E2E8F0]'
+                            ? 'ml-auto bg-primary-surface border-primary-border'
+                            : 'bg-n50 border-n200'
                         }`}
                       >
                         <div className="flex items-center justify-between text-[11px] gap-2">
-                          <span className="font-bold text-[#0F172A]">
+                          <span className="font-bold text-n900">
                             {msg.sender}
                           </span>
-                          <span className="text-[#64748B]">{msg.timestamp}</span>
+                          <span className="text-n500">{msg.timestamp}</span>
                         </div>
-                        <p className="text-xs text-[#334155]">{msg.message}</p>
+                        <p className="text-xs text-n700">{msg.message}</p>
                       </div>
                     ))
                   )
@@ -679,7 +672,7 @@ export default function ComplaintDetails() {
 
                 {commTab === 'worker' && (
                   complaint.workerCommunication.length === 0 ? (
-                    <p className="text-xs text-[#94A3B8] italic py-4 text-center">
+                    <p className="text-xs text-n400 italic py-4 text-center">
                       No worker communication transcript recorded.
                     </p>
                   ) : (
@@ -688,17 +681,17 @@ export default function ComplaintDetails() {
                         key={msg.id}
                         className={`p-3.5 rounded-xl border space-y-1 max-w-[85%] ${
                           msg.senderRole === 'Admin'
-                            ? 'ml-auto bg-[#EFF6FF] border-[#BFDBFE]'
-                            : 'bg-[#F8FAFC] border-[#E2E8F0]'
+                            ? 'ml-auto bg-primary-surface border-primary-border'
+                            : 'bg-n50 border-n200'
                         }`}
                       >
                         <div className="flex items-center justify-between text-[11px] gap-2">
-                          <span className="font-bold text-[#0F172A]">
+                          <span className="font-bold text-n900">
                             {msg.sender}
                           </span>
-                          <span className="text-[#64748B]">{msg.timestamp}</span>
+                          <span className="text-n500">{msg.timestamp}</span>
                         </div>
-                        <p className="text-xs text-[#334155]">{msg.message}</p>
+                        <p className="text-xs text-n700">{msg.message}</p>
                       </div>
                     ))
                   )
@@ -706,7 +699,7 @@ export default function ComplaintDetails() {
               </div>
 
               {/* Message Composer Input */}
-              <div className="flex items-center gap-2 pt-2 border-t border-[#F1F5F9]">
+              <div className="flex items-center gap-2 pt-2 border-t border-n100">
                 <input
                   type="text"
                   placeholder={
@@ -719,11 +712,11 @@ export default function ComplaintDetails() {
                   value={newMessage}
                   onChange={(e) => setNewMessage(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
-                  className="flex-1 px-3.5 py-2.5 text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
+                  className="flex-1 px-3.5 py-2.5 text-xs bg-n50 border border-n200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20"
                 />
                 <button
                   onClick={handleSendMessage}
-                  className="px-4 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold rounded-xl transition-colors flex items-center gap-1.5 shadow-sm shrink-0"
+                  className="px-4 py-2.5 bg-primary hover:bg-primary-dark text-white text-xs font-bold rounded-xl transition-colors flex items-center gap-1.5 shadow-sm shrink-0"
                 >
                   <Send className="w-3.5 h-3.5" />
                   Post
@@ -736,12 +729,12 @@ export default function ComplaintDetails() {
         {/* RIGHT COLUMN (1 COL) — CHECKLIST & TIMELINE */}
         <div className="space-y-6">
           {/* ADMIN INVESTIGATION CHECKLIST */}
-          <div className="bg-white rounded-2xl p-5 border border-[#E2E8F0] shadow-2xs space-y-4">
+          <div className="bg-white rounded-xl p-5 border border-n200 shadow-2xs space-y-4">
             <div className="flex items-center justify-between">
-              <h4 className="text-xs font-extrabold text-[#64748B] uppercase tracking-wider">
+              <h4 className="text-xs font-bold text-n500">
                 Investigation Checklist
               </h4>
-              <span className="text-xs font-extrabold text-[#2563EB] bg-[#EFF6FF] px-2 py-0.5 rounded-full">
+              <span className="text-xs font-bold text-primary bg-primary-surface px-2 py-0.5 rounded-full">
                 {checklist.filter((i) => i.completed).length} / {checklist.length}
               </span>
             </div>
@@ -753,14 +746,14 @@ export default function ComplaintDetails() {
                   onClick={() => toggleChecklist(item.key)}
                   className={`w-full text-left p-3 rounded-xl border text-xs font-semibold transition-all flex items-center gap-2.5 ${
                     item.completed
-                      ? 'bg-[#DCFCE7]/40 border-[#BBF7D0] text-[#166534]'
-                      : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#475569] hover:bg-[#F1F5F9]'
+                      ? 'bg-success-surface/40 border-success-border text-success-deep'
+                      : 'bg-n50 border-n200 text-n600 hover:bg-n100'
                   }`}
                 >
                   {item.completed ? (
-                    <CheckSquare className="w-4 h-4 text-[#16A34A] shrink-0" />
+                    <CheckSquare className="w-4 h-4 text-success shrink-0" />
                   ) : (
-                    <Square className="w-4 h-4 text-[#94A3B8] shrink-0" />
+                    <Square className="w-4 h-4 text-n400 shrink-0" />
                   )}
                   <span className={item.completed ? 'line-through opacity-80' : ''}>
                     {item.label}
@@ -772,40 +765,40 @@ export default function ComplaintDetails() {
 
           {/* RESOLUTION STATUS / NOTES IF RESOLVED */}
           {complaint.resolutionType && (
-            <div className="bg-[#DCFCE7]/60 rounded-2xl p-5 border border-[#BBF7D0] shadow-2xs space-y-3">
-              <div className="flex items-center gap-2 text-[#15803D]">
+            <div className="bg-success-surface/60 rounded-xl p-5 border border-success-border shadow-2xs space-y-3">
+              <div className="flex items-center gap-2 text-success-dark">
                 <CheckCircle2 className="w-5 h-5" />
-                <h4 className="text-sm font-extrabold">
+                <h4 className="text-sm font-bold">
                   Resolution: {complaint.resolutionType}
                 </h4>
               </div>
-              <p className="text-xs text-[#166534] bg-white p-3 rounded-xl border border-[#BBF7D0] leading-relaxed">
+              <p className="text-xs text-success-deep bg-white p-3 rounded-xl border border-success-border leading-relaxed">
                 {complaint.resolutionNotes}
               </p>
-              <span className="text-[10px] font-bold text-[#15803D] block text-right">
+              <span className="text-[11px] font-bold text-success-dark block text-right">
                 Resolved at {complaint.resolvedAt || 'Recent'}
               </span>
             </div>
           )}
 
           {/* CASE TIMELINE */}
-          <div className="bg-white rounded-2xl p-5 border border-[#E2E8F0] shadow-2xs space-y-4">
-            <h4 className="text-xs font-extrabold text-[#64748B] uppercase tracking-wider">
+          <div className="bg-white rounded-xl p-5 border border-n200 shadow-2xs space-y-4">
+            <h4 className="text-xs font-bold text-n500">
               Audit Timeline
             </h4>
 
-            <div className="relative pl-5 space-y-4 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-[#E2E8F0]">
+            <div className="relative pl-5 space-y-4 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-n200">
               {complaint.timeline.map((event) => (
                 <div key={event.id} className="relative">
-                  <span className="absolute -left-5 top-1 w-2.5 h-2.5 rounded-full bg-[#2563EB] ring-4 ring-white" />
+                  <span className="absolute -left-5 top-1 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-white" />
                   <div className="space-y-0.5">
-                    <h5 className="text-xs font-bold text-[#0F172A]">
+                    <h5 className="text-xs font-bold text-n900">
                       {event.event}
                     </h5>
-                    <div className="flex items-center gap-2 text-[10px] text-[#64748B]">
+                    <div className="flex items-center gap-2 text-[11px] text-n500">
                       <span>{event.timestamp}</span>
                       <span>•</span>
-                      <span className="font-semibold text-[#334155]">
+                      <span className="font-semibold text-n700">
                         {event.actor}
                       </span>
                     </div>
@@ -825,13 +818,13 @@ export default function ComplaintDetails() {
       >
         <div className="space-y-4 py-2">
           <div>
-            <label className="block text-xs font-bold text-[#0F172A] mb-1">
+            <label className="block text-xs font-bold text-n900 mb-1">
               Select Resolution Decision
             </label>
             <select
               value={resolutionType}
               onChange={(e) => setResolutionType(e.target.value)}
-              className="w-full p-2.5 text-xs font-semibold bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl"
+              className="w-full p-2.5 text-xs font-semibold bg-n50 border border-n200 rounded-xl"
             >
               <option value="No Action Required">No Action Required</option>
               <option value="Warning Issued">Warning Issued</option>
@@ -846,28 +839,28 @@ export default function ComplaintDetails() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#0F172A] mb-1">
-              Resolution Notes & Justification <span className="text-[#DC2626]">*</span>
+            <label className="block text-xs font-bold text-n900 mb-1">
+              Resolution Notes & Justification <span className="text-danger-dark">*</span>
             </label>
             <textarea
               rows={4}
               placeholder="Explain final findings, financial adjustments, or warning directives..."
               value={resolutionNotes}
               onChange={(e) => setResolutionNotes(e.target.value)}
-              className="w-full p-3 text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
+              className="w-full p-3 text-xs bg-n50 border border-n200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20"
             />
           </div>
 
-          <div className="flex justify-end gap-2 pt-3 border-t border-[#E2E8F0]">
+          <div className="flex justify-end gap-2 pt-3 border-t border-n200">
             <button
               onClick={() => setResolveModalOpen(false)}
-              className="px-4 py-2 text-xs font-bold text-[#64748B] hover:text-[#0F172A] bg-[#F1F5F9] rounded-xl"
+              className="px-4 py-2 text-xs font-bold text-n500 hover:text-n900 bg-n100 rounded-xl"
             >
               Cancel
             </button>
             <button
               onClick={handleConfirmResolve}
-              className="px-4 py-2 text-xs font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl shadow-sm"
+              className="px-4 py-2 text-xs font-bold text-white bg-success hover:bg-success-dark rounded-xl shadow-sm"
             >
               Confirm Resolution
             </button>
@@ -897,9 +890,9 @@ export default function ComplaintDetails() {
             <img
               src={previewMedia.url}
               alt={previewMedia.title}
-              className="w-full h-auto max-h-[70vh] object-contain rounded-xl border border-[#E2E8F0]"
+              className="w-full h-auto max-h-[70vh] object-contain rounded-xl border border-n200"
             />
-            <div className="flex justify-between items-center text-xs text-[#64748B]">
+            <div className="flex justify-between items-center text-xs text-n500">
               <span>{previewMedia.title}</span>
               <span>{previewMedia.size}</span>
             </div>

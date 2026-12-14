@@ -1,3 +1,5 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../app/theme/app_colors.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -116,7 +118,7 @@ class InAppNotificationService {
               child: Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF0F172A),
+                  color: AppColors.slate900,
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: [
                     BoxShadow(
@@ -126,7 +128,7 @@ class InAppNotificationService {
                     ),
                   ],
                   border: Border.all(
-                    color: isQuotation ? const Color(0xFF3B82F6) : const Color(0xFF334155),
+                    color: isQuotation ? AppColors.primaryLight : AppColors.slate700,
                     width: 1.5,
                   ),
                 ),
@@ -140,14 +142,14 @@ class InAppNotificationService {
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
                             color: isQuotation
-                                ? const Color(0xFF2563EB).withValues(alpha: 0.25)
+                                ? AppColors.primary.withValues(alpha: 0.25)
                                 : Colors.white10,
                             shape: BoxShape.circle,
                           ),
                           child: Icon(
                             isQuotation
-                                ? Icons.request_quote_rounded
-                                : Icons.notifications_active_rounded,
+                                ? LucideIcons.fileText
+                                : LucideIcons.bellRing,
                             color: isQuotation ? const Color(0xFF60A5FA) : Colors.amber,
                             size: 22,
                           ),
@@ -171,7 +173,7 @@ class InAppNotificationService {
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
-                                  color: Color(0xFF94A3B8),
+                                  color: AppColors.slate400,
                                   fontSize: 12,
                                 ),
                               ),
@@ -184,7 +186,7 @@ class InAppNotificationService {
                           },
                           child: const Padding(
                             padding: EdgeInsets.all(4.0),
-                            child: Icon(Icons.close_rounded, color: Colors.white54, size: 18),
+                            child: Icon(LucideIcons.x, color: Colors.white54, size: 18),
                           ),
                         ),
                       ],
@@ -209,7 +211,7 @@ class InAppNotificationService {
                             }
                           },
                           style: TextButton.styleFrom(
-                            backgroundColor: const Color(0xFF2563EB),
+                            backgroundColor: AppColors.primary,
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                             shape: RoundedRectangleBorder(

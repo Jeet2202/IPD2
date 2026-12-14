@@ -18,6 +18,7 @@ import 'package:http/http.dart' as http;
 
 import '../config/environment.dart';
 import '../utils/token_storage.dart';
+import 'local_voice_summary.dart';
 
 // ── State Enum ────────────────────────────────────────────────────────────────
 
@@ -28,6 +29,11 @@ enum VoiceSummaryState { idle, loading, speaking, error }
 class VoiceSummaryService {
   VoiceSummaryService._() {
     // Listen for playback completion to reset state to idle
+    LocalVoiceSummary.instance.onDone = () {
+      if (state.value == VoiceSummaryState.speaking) {
+        state.value = VoiceSummaryState.idle;
+      }
+    };
     _audioPlayer.onPlayerStateChanged.listen((playerState) {
       if (playerState == PlayerState.completed ||
           playerState == PlayerState.stopped) {
@@ -91,6 +97,8 @@ class VoiceSummaryService {
       await _audioPlayer.play(BytesSource(mp3Bytes));
       state.value = VoiceSummaryState.speaking;
     } on VoiceSummaryException catch (e) {
+      debugPrint('[VoiceSummary] AI service failed (${e.message}); trying on-device voice');
+      if (await _speakOnDevice(screenName, screenData, appLanguageCode)) return;
       _lastError = e.message;
       state.value = VoiceSummaryState.error;
       // Auto-reset to idle after a short delay so UI recovers
@@ -101,6 +109,7 @@ class VoiceSummaryService {
       });
       debugPrint('[VoiceSummary] Error: ${e.message}');
     } catch (e) {
+      if (await _speakOnDevice(screenName, screenData, appLanguageCode)) return;
       _lastError = 'Unexpected error: $e';
       state.value = VoiceSummaryState.error;
       Future.delayed(const Duration(seconds: 3), () {
@@ -112,8 +121,25 @@ class VoiceSummaryService {
     }
   }
 
+  /// Fallback when the AI service is unreachable: the phone reads a short
+  /// summary built from the same screen data (no internet / API key needed).
+  Future<bool> _speakOnDevice(
+    String screenName,
+    Map<String, dynamic> screenData,
+    String appLanguageCode,
+  ) async {
+    final ok = await LocalVoiceSummary.instance.speak(
+      screenName: screenName,
+      data: screenData,
+      lang: appLanguageCode,
+    );
+    if (ok) state.value = VoiceSummaryState.speaking;
+    return ok;
+  }
+
   /// Stop currently playing audio immediately.
   Future<void> stop() async {
+    await LocalVoiceSummary.instance.stop();
     await _audioPlayer.stop();
     state.value = VoiceSummaryState.idle;
   }

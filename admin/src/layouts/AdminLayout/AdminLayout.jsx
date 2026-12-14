@@ -11,7 +11,7 @@ export default function AdminLayout() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-[#F8FAFC] flex flex-col antialiased">
+      <div className="min-h-screen bg-n50 flex flex-col antialiased">
         {/* Sidebar Component */}
         <Sidebar
           isCollapsed={isCollapsed}

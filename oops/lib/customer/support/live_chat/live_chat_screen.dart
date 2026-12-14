@@ -1,10 +1,14 @@
 // File: lib/customer/support/live_chat/live_chat_screen.dart
 
+import '../../../utils/extensions.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../../models/support_model.dart';
 import '../../../services/support_service.dart';
 import '../../../l10n/app_translations.dart';
+import '../../../widgets/app_loader.dart';
 
 class LiveChatScreen extends StatefulWidget {
   const LiveChatScreen({super.key});
@@ -140,19 +144,19 @@ class _LiveChatScreenState extends State<LiveChatScreen> {
     final ticket = _ticket;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Row(
           children: [
             CircleAvatar(
               radius: 18,
-              backgroundColor: Color(0xFFDCFCE7),
-              child: Icon(Icons.support_agent_rounded, color: Color(0xFF16A34A), size: 22),
+              backgroundColor: AppColors.green100,
+              child: Icon(LucideIcons.headset, color: AppColors.green600, size: 22),
             ),
             SizedBox(width: 10),
             Expanded(
@@ -161,12 +165,12 @@ class _LiveChatScreenState extends State<LiveChatScreen> {
                 children: [
                   Text(
                     ticket != null ? 'Support (#${ticket.ticketId})' : 'Ally Support Agent',
-                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900),
                     overflow: TextOverflow.ellipsis,
                   ),
                   Text(
-                    ticket != null ? 'Status: ${ticket.status.toUpperCase()}' : 'Connecting...',
-                    style: TextStyle(fontSize: 10, color: Color(0xFF16A34A), fontWeight: FontWeight.w600),
+                    ticket != null ? 'Status: ${ticket.status.humanized}' : 'Connecting...',
+                    style: TextStyle(fontSize: 10, color: AppColors.green600, fontWeight: FontWeight.w600),
                   ),
                 ],
               ),
@@ -175,7 +179,7 @@ class _LiveChatScreenState extends State<LiveChatScreen> {
         ),
       ),
       body: _isLoading
-          ? Center(child: CircularProgressIndicator(color: Color(0xFF2563EB)))
+          ? const AppLoader()
           : ticket == null
               ? Center(
                   child: Padding(
@@ -183,23 +187,23 @@ class _LiveChatScreenState extends State<LiveChatScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.mark_email_read_outlined, size: 54, color: Color(0xFF94A3B8)),
+                        Icon(LucideIcons.mailCheck, size: 54, color: AppColors.slate400),
                         SizedBox(height: 16),
                         Text('no_active_ticket_found'.tr(context),
-                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900),
                         ),
                         SizedBox(height: 6),
                         Text('submit_a_ticket_to_start'.tr(context),
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                          style: TextStyle(fontSize: 12, color: AppColors.slate500),
                         ),
                         SizedBox(height: 20),
                         ElevatedButton(
                           onPressed: () => Navigator.pushReplacementNamed(context, '/customer/support/raise-complaint'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF2563EB),
+                            backgroundColor: AppColors.primary,
                             foregroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           ),
                           child: Text('raise_a_complaint_ticket'.tr(context)),
                         ),
@@ -213,12 +217,12 @@ class _LiveChatScreenState extends State<LiveChatScreen> {
                     Container(
                       width: double.infinity,
                       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                      color: ticket.isOpen ? const Color(0xFFEFF6FF) : const Color(0xFFDCFCE7),
+                      color: ticket.isOpen ? AppColors.primarySurface : AppColors.green100,
                       child: Row(
                         children: [
                           Icon(
-                            ticket.isOpen ? Icons.info_outline_rounded : Icons.check_circle_rounded,
-                            color: ticket.isOpen ? const Color(0xFF2563EB) : const Color(0xFF16A34A),
+                            ticket.isOpen ? LucideIcons.info : LucideIcons.circleCheck,
+                            color: ticket.isOpen ? AppColors.primary : AppColors.green600,
                             size: 18,
                           ),
                           SizedBox(width: 8),
@@ -230,7 +234,7 @@ class _LiveChatScreenState extends State<LiveChatScreen> {
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
-                                color: ticket.isOpen ? const Color(0xFF1E40AF) : const Color(0xFF15803D),
+                                color: ticket.isOpen ? AppColors.primaryDeep : AppColors.green700,
                               ),
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -279,7 +283,7 @@ class _LiveChatScreenState extends State<LiveChatScreen> {
                             child: Container(
                               padding: EdgeInsets.symmetric(horizontal: 16),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFF1F5F9),
+                                color: AppColors.slate100,
                                 borderRadius: BorderRadius.circular(24),
                               ),
                               child: TextField(
@@ -287,15 +291,20 @@ class _LiveChatScreenState extends State<LiveChatScreen> {
                                 onSubmitted: (_) => _sendMessage(),
                                 decoration: const InputDecoration(
                                   hintText: 'Type your message to admin...',
-                                  hintStyle: TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
+                                  hintStyle: TextStyle(fontSize: 13, color: AppColors.slate400),
                                   border: InputBorder.none,
+                                  enabledBorder: InputBorder.none,
+                                  focusedBorder: InputBorder.none,
+                                  errorBorder: InputBorder.none,
+                                  disabledBorder: InputBorder.none,
+                                  filled: false,
                                 ),
                               ),
                             ),
                           ),
                           SizedBox(width: 8),
                           CircleAvatar(
-                            backgroundColor: const Color(0xFF2563EB),
+                            backgroundColor: AppColors.primary,
                             child: IconButton(
                               icon: _isSending
                                   ? SizedBox(
@@ -303,7 +312,7 @@ class _LiveChatScreenState extends State<LiveChatScreen> {
                                       width: 16,
                                       child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
                                     )
-                                  : Icon(Icons.send_rounded, color: Colors.white, size: 18),
+                                  : Icon(LucideIcons.send, color: Colors.white, size: 18),
                               onPressed: _sendMessage,
                             ),
                           ),
@@ -328,14 +337,14 @@ class _LiveChatScreenState extends State<LiveChatScreen> {
         margin: EdgeInsets.only(bottom: 12),
         padding: EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: isAgent ? Colors.white : const Color(0xFF2563EB),
+          color: isAgent ? Colors.white : AppColors.primary,
           borderRadius: BorderRadius.only(
-            topLeft: const Radius.circular(18),
-            topRight: const Radius.circular(18),
+            topLeft: const Radius.circular(20),
+            topRight: const Radius.circular(20),
             bottomLeft: Radius.circular(isAgent ? 4 : 18),
             bottomRight: Radius.circular(isAgent ? 18 : 4),
           ),
-          border: isAgent ? Border.all(color: const Color(0xFFE2E8F0)) : null,
+          border: isAgent ? Border.all(color: AppColors.slate200) : null,
           boxShadow: [
             BoxShadow(color: Colors.black.withOpacity(0.03), blurRadius: 8, offset: const Offset(0, 2)),
           ],
@@ -348,18 +357,18 @@ class _LiveChatScreenState extends State<LiveChatScreen> {
               style: TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.w800,
-                color: isAgent ? const Color(0xFF2563EB) : const Color(0xFFDBEAFE),
+                color: isAgent ? AppColors.primary : AppColors.primaryTint,
               ),
             ),
             SizedBox(height: 4),
             Text(
               text,
-              style: TextStyle(fontSize: 13, color: isAgent ? const Color(0xFF0F172A) : Colors.white, height: 1.4),
+              style: TextStyle(fontSize: 13, color: isAgent ? AppColors.slate900 : Colors.white, height: 1.4),
             ),
             SizedBox(height: 4),
             Text(
               time,
-              style: TextStyle(fontSize: 9, color: isAgent ? const Color(0xFF94A3B8) : const Color(0xFFBFDBFE)),
+              style: TextStyle(fontSize: 9, color: isAgent ? AppColors.slate400 : AppColors.primaryBorder),
             ),
           ],
         ),

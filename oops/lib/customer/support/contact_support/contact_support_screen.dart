@@ -1,11 +1,14 @@
 // File: lib/customer/support/contact_support/contact_support_screen.dart
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../models/support_model.dart';
 import '../../../services/support_service.dart';
 import '../../../l10n/app_translations.dart';
+import '../../../widgets/app_loader.dart';
 
 class ContactSupportScreen extends StatefulWidget {
   const ContactSupportScreen({super.key});
@@ -79,21 +82,21 @@ class _ContactSupportScreenState extends State<ContactSupportScreen> {
     final info = _contactInfo;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: Icon(LucideIcons.arrowLeft, color: AppColors.slate900),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text('contact_support'.tr(context),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.slate900),
         ),
         centerTitle: true,
       ),
       body: SafeArea(
         child: _isLoading
-            ? Center(child: CircularProgressIndicator(color: Color(0xFF2563EB)))
+            ? const AppLoader()
             : SingleChildScrollView(
                 padding: EdgeInsets.all(20.0),
                 child: Column(
@@ -103,11 +106,7 @@ class _ContactSupportScreenState extends State<ContactSupportScreen> {
                     Container(
                       padding: EdgeInsets.all(20),
                       decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFF2563EB), Color(0xFF1D4ED8)],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
+                        color: AppColors.primary,
                         borderRadius: BorderRadius.circular(24),
                       ),
                       child: Row(
@@ -115,7 +114,7 @@ class _ContactSupportScreenState extends State<ContactSupportScreen> {
                           CircleAvatar(
                             radius: 26,
                             backgroundColor: Colors.white24,
-                            child: Icon(Icons.headset_mic_rounded, color: Colors.white, size: 28),
+                            child: Icon(LucideIcons.headset, color: Colors.white, size: 28),
                           ),
                           SizedBox(width: 16),
                           Expanded(
@@ -127,7 +126,7 @@ class _ContactSupportScreenState extends State<ContactSupportScreen> {
                                 ),
                                 SizedBox(height: 4),
                                 Text('reach_out_to_our_247'.tr(context),
-                                  style: TextStyle(fontSize: 12, color: Color(0xFFDBEAFE)),
+                                  style: TextStyle(fontSize: 12, color: AppColors.primaryTint),
                                 ),
                               ],
                             ),
@@ -140,20 +139,20 @@ class _ContactSupportScreenState extends State<ContactSupportScreen> {
 
                     // Contact Options
                     _buildContactCard(
-                      icon: Icons.call_rounded,
+                      icon: LucideIcons.phone,
                       title: 'Helpline Phone',
                       value: info?.helplinePhone ?? '+919579601589',
-                      color: const Color(0xFF16A34A),
+                      color: AppColors.green600,
                       actionLabel: 'Call Now',
                       onTap: _makePhoneCall,
                     ),
                     SizedBox(height: 12),
 
                     _buildContactCard(
-                      icon: Icons.email_rounded,
+                      icon: LucideIcons.mail,
                       title: 'Support Email',
                       value: info?.email ?? 'support@kaamsetu.com',
-                      color: const Color(0xFF2563EB),
+                      color: AppColors.primary,
                       actionLabel: 'Send Email',
                       onTap: () => _launchUri('mailto:${info?.email ?? 'support@kaamsetu.com'}'),
                     ),
@@ -161,7 +160,7 @@ class _ContactSupportScreenState extends State<ContactSupportScreen> {
 
                     if (info?.whatsappNumber != null && info!.whatsappNumber!.isNotEmpty)
                       _buildContactCard(
-                        icon: Icons.chat_rounded,
+                        icon: LucideIcons.messageCircle,
                         title: 'WhatsApp Support',
                         value: info.whatsappNumber!,
                         color: const Color(0xFF25D366),
@@ -180,36 +179,36 @@ class _ContactSupportScreenState extends State<ContactSupportScreen> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.slate200),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Row(
                             children: [
-                              Icon(Icons.access_time_rounded, color: Color(0xFF64748B), size: 20),
+                              Icon(LucideIcons.clock, color: AppColors.slate500, size: 20),
                               SizedBox(width: 10),
-                              Text('operating_hours'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                              Text('operating_hours'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                             ],
                           ),
                           SizedBox(height: 6),
                           Text(
                             info?.operatingHours ?? 'Monday - Saturday: 9:00 AM - 8:00 PM IST',
-                            style: TextStyle(fontSize: 13, color: Color(0xFF475569)),
+                            style: TextStyle(fontSize: 13, color: AppColors.slate600),
                           ),
                           if (info?.address != null && info!.address!.isNotEmpty) ...[
                             Divider(height: 28),
                             Row(
                               children: [
-                                Icon(Icons.location_on_rounded, color: Color(0xFF64748B), size: 20),
+                                Icon(LucideIcons.mapPin, color: AppColors.slate500, size: 20),
                                 SizedBox(width: 10),
-                                Text('office_address'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                                Text('office_address'.tr(context), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                               ],
                             ),
                             SizedBox(height: 6),
                             Text(
                               info.address!,
-                              style: TextStyle(fontSize: 13, color: Color(0xFF475569), height: 1.4),
+                              style: TextStyle(fontSize: 13, color: AppColors.slate600, height: 1.4),
                             ),
                           ],
                         ],
@@ -235,7 +234,7 @@ class _ContactSupportScreenState extends State<ContactSupportScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.slate200),
       ),
       child: Row(
         children: [
@@ -248,9 +247,9 @@ class _ContactSupportScreenState extends State<ContactSupportScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+                Text(title, style: TextStyle(fontSize: 12, color: AppColors.slate500)),
                 SizedBox(height: 2),
-                Text(value, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                Text(value, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900)),
               ],
             ),
           ),

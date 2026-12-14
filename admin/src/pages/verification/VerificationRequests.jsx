@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import Avatar from '../../components/common/Avatar';
 import { useNavigate } from 'react-router-dom';
 import {
   Search,
@@ -108,13 +109,13 @@ export default function VerificationRequests() {
     >
       <div className="space-y-6">
         {apiError && (
-          <div className="p-4 rounded-xl bg-[#FEE2E2] border border-[#FCA5A5] flex items-center gap-3 text-xs font-bold text-[#991B1B]">
-            <AlertOctagon className="w-5 h-5 flex-shrink-0 text-[#DC2626]" />
+          <div className="p-4 rounded-xl bg-danger-surface border border-danger-border flex items-center gap-3 text-xs font-bold text-danger-deep">
+            <AlertOctagon className="w-5 h-5 flex-shrink-0 text-danger-dark" />
             <span>{apiError}</span>
           </div>
         )}
         {/* ── Summary Cards ────────────────────────────────────────── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <StatCard
             title="Pending Requests"
             value={pendingCount.toString()}
@@ -122,8 +123,8 @@ export default function VerificationRequests() {
             changeType="warning"
             description="Requires admin review"
             icon={Clock}
-            iconBg="bg-[#FEF3C7]"
-            iconColor="text-[#D97706]"
+            iconBg="bg-warning-surface"
+            iconColor="text-warning"
           />
           <StatCard
             title="Approved Today"
@@ -132,8 +133,8 @@ export default function VerificationRequests() {
             changeType="positive"
             description="KYC verified"
             icon={CheckCircle2}
-            iconBg="bg-[#DCFCE7]"
-            iconColor="text-[#16A34A]"
+            iconBg="bg-success-surface"
+            iconColor="text-success"
           />
           <StatCard
             title="Rejected"
@@ -142,8 +143,8 @@ export default function VerificationRequests() {
             changeType="danger"
             description="Failed verification"
             icon={XCircle}
-            iconBg="bg-[#FEE2E2]"
-            iconColor="text-[#EF4444]"
+            iconBg="bg-danger-surface"
+            iconColor="text-danger"
           />
           <StatCard
             title="Needs Resubmission"
@@ -152,32 +153,32 @@ export default function VerificationRequests() {
             changeType="warning"
             description="Document fix requested"
             icon={AlertTriangle}
-            iconBg="bg-[#FFEDD5]"
-            iconColor="text-[#EA580C]"
+            iconBg="bg-orange-surface"
+            iconColor="text-orange"
           />
         </div>
 
         {/* ── Search & Filter Bar ──────────────────────────────────── */}
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-xs flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-n200 p-4 shadow-xs flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="relative w-full md:w-80">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8]" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-n400" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search worker, phone or verification ID..."
-              className="w-full pl-10 pr-4 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB]"
+              className="w-full pl-10 pr-4 py-2 bg-n50 border border-n200 rounded-xl text-xs text-n900 placeholder-n400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
             {/* Status Filter */}
-            <div className="flex items-center gap-2 bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1.5 rounded-xl text-xs">
-              <span className="text-[#64748B] font-semibold">Status:</span>
+            <div className="flex items-center gap-2 bg-n50 border border-n200 px-3 py-1.5 rounded-xl text-xs">
+              <span className="text-n500 font-semibold">Status:</span>
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="bg-transparent font-bold text-[#0F172A] focus:outline-none cursor-pointer"
+                className="bg-transparent font-bold text-n900 focus:outline-none cursor-pointer"
               >
                 <option value="All">All Statuses</option>
                 <option value="Pending">Pending</option>
@@ -189,12 +190,12 @@ export default function VerificationRequests() {
             </div>
 
             {/* Profession Filter */}
-            <div className="flex items-center gap-2 bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1.5 rounded-xl text-xs">
-              <span className="text-[#64748B] font-semibold">Trade:</span>
+            <div className="flex items-center gap-2 bg-n50 border border-n200 px-3 py-1.5 rounded-xl text-xs">
+              <span className="text-n500 font-semibold">Trade:</span>
               <select
                 value={professionFilter}
                 onChange={(e) => setProfessionFilter(e.target.value)}
-                className="bg-transparent font-bold text-[#0F172A] focus:outline-none cursor-pointer"
+                className="bg-transparent font-bold text-n900 focus:outline-none cursor-pointer"
               >
                 <option value="All">All Trades</option>
                 <option value="Electrician">Electrician</option>
@@ -211,11 +212,11 @@ export default function VerificationRequests() {
 
         {/* ── Verification Requests Table ────────────────────────────── */}
         {filteredRequests.length > 0 ? (
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-xs overflow-hidden">
+          <div className="bg-white rounded-xl border border-n200 shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#64748B] font-bold uppercase tracking-wider">
+                  <tr className="bg-n50 border-b border-n200 text-n500 font-bold">
                     <th className="py-3.5 px-4">Worker</th>
                     <th className="py-3.5 px-4">Profession</th>
                     <th className="py-3.5 px-4">Verification ID</th>
@@ -226,25 +227,21 @@ export default function VerificationRequests() {
                     <th className="py-3.5 px-4 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F1F5F9] font-medium text-[#0F172A]">
+                <tbody className="divide-y divide-n100 font-medium text-n900">
                   {filteredRequests.map((req) => (
                     <tr
                       key={req.id}
-                      className="hover:bg-[#F8FAFC] transition-colors group"
+                      className="hover:bg-n50 transition-colors group"
                     >
                       {/* Worker */}
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
-                          <img
-                            src={req.photo}
-                            alt={req.workerName}
-                            className="w-9 h-9 rounded-xl object-cover ring-1 ring-[#E2E8F0]"
-                          />
+                          <Avatar src={req.photo} name={req.workerName} className="w-9 h-9 rounded-xl object-cover ring-1 ring-n200" />
                           <div>
-                            <p className="font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+                            <p className="font-bold text-n900 group-hover:text-primary transition-colors">
                               {req.workerName}
                             </p>
-                            <p className="text-[10px] text-[#64748B] font-semibold">
+                            <p className="text-[11px] text-n500 font-semibold">
                               {req.workerId}
                             </p>
                           </div>
@@ -252,24 +249,24 @@ export default function VerificationRequests() {
                       </td>
 
                       {/* Profession */}
-                      <td className="py-3.5 px-4 font-bold text-[#2563EB]">
+                      <td className="py-3.5 px-4 font-bold text-primary">
                         {req.profession}
                       </td>
 
                       {/* Verification ID */}
-                      <td className="py-3.5 px-4 font-mono font-bold text-[#0F172A]">
+                      <td className="py-3.5 px-4 font-mono font-bold text-n900">
                         {req.id}
                       </td>
 
                       {/* Documents Progress */}
                       <td className="py-3.5 px-4">
-                        <span className="px-2.5 py-1 rounded-lg bg-[#EFF6FF] text-[#2563EB] font-bold text-xs">
+                        <span className="px-2.5 py-1 rounded-lg bg-primary-surface text-primary font-bold text-xs">
                           {req.documentsCount}
                         </span>
                       </td>
 
                       {/* Submitted Date */}
-                      <td className="py-3.5 px-4 text-[#64748B]">
+                      <td className="py-3.5 px-4 text-n500">
                         {req.submittedDate}
                       </td>
 
@@ -288,14 +285,14 @@ export default function VerificationRequests() {
                             {req.issuesFound.map((issue, idx) => (
                               <span
                                 key={idx}
-                                className="px-2 py-0.5 rounded-md bg-[#FEE2E2] text-[#EF4444] text-[10px] font-bold"
+                                className="px-2 py-0.5 rounded-md bg-danger-surface text-danger text-[11px] font-bold"
                               >
                                 {issue}
                               </span>
                             ))}
                           </div>
                         ) : (
-                          <span className="text-[#16A34A] text-[11px] font-bold flex items-center gap-1">
+                          <span className="text-success text-[11px] font-bold flex items-center gap-1">
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             No Mismatch
                           </span>
@@ -306,7 +303,7 @@ export default function VerificationRequests() {
                       <td className="py-3.5 px-4 text-right">
                         <button
                           onClick={() => navigate(`/admin/verifications/${req.id}`)}
-                          className="px-3 py-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold rounded-xl shadow-xs transition-colors flex items-center gap-1.5 ml-auto"
+                          className="px-3 py-1.5 bg-primary hover:bg-primary-dark text-white text-xs font-bold rounded-xl shadow-xs transition-colors flex items-center gap-1.5 ml-auto"
                         >
                           <Eye className="w-3.5 h-3.5" />
                           <span>Review</span>

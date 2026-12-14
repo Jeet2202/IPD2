@@ -1,6 +1,10 @@
 // File: lib/customer/normal_booking/booking_details/booking_details_screen.dart
 
+import '../../../shared/utils/price_text.dart';
+import '../../../utils/extensions.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
+import '../../../widgets/booking_step_bar.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_dimensions.dart';
@@ -12,6 +16,7 @@ import '../../../services/booking_service.dart';
 import '../../../l10n/app_translations.dart';
 import '../../../widgets/language_selector_widget.dart';
 import '../../../utils/booking_slot_utils.dart';
+import '../../../widgets/network_image_x.dart';
 
 class BookingDetailsScreen extends StatefulWidget {
   final ServiceModel? service;
@@ -63,7 +68,9 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
   @override
   void initState() {
     super.initState();
-    _selectedDate = DateTime.now();
+    final _now = DateTime.now();
+    // Late in the day every slot has passed: start from tomorrow.
+    _selectedDate = _now.hour >= 17 ? _now.add(const Duration(days: 1)) : _now;
     _bookingType = widget.initialBookingType ?? 'normal_service';
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -207,8 +214,8 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                       Navigator.pop(ctx);
                       _addNewAddress();
                     },
-                    icon: Icon(Icons.add_rounded, size: 18, color: AppColors.primary),
-                    label: Text('addnew'.tr(context).tr(context), style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary)),
+                    icon: Icon(LucideIcons.plus, size: 18, color: AppColors.textPrimary),
+                    label: Text('addnew'.tr(context).tr(context), style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
                   ),
                 ],
               ),
@@ -227,15 +234,15 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                       leading: Container(
                         padding: EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: isSelected ? AppColors.primary.withValues(alpha: 0.1) : const Color(0xFFF1F5F9),
+                          color: isSelected ? AppColors.textPrimary.withValues(alpha: 0.1) : AppColors.slate100,
                           shape: BoxShape.circle,
                         ),
                         child: Icon(
                           addr.label == 'Home'
-                              ? Icons.home_rounded
+                              ? LucideIcons.house
                               : addr.label == 'Office'
-                                  ? Icons.work_rounded
-                                  : Icons.location_on_rounded,
+                                  ? LucideIcons.briefcase
+                                  : LucideIcons.mapPin,
                           color: isSelected ? AppColors.primary : AppColors.textSecondary,
                           size: 20,
                         ),
@@ -247,8 +254,8 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                             SizedBox(width: 8),
                             Container(
                               padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                              decoration: BoxDecoration(color: const Color(0xFFDCFCE7), borderRadius: BorderRadius.circular(4)),
-                              child: Text('default'.tr(context), style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: Color(0xFF16A34A))),
+                              decoration: BoxDecoration(color: AppColors.green100, borderRadius: BorderRadius.circular(4)),
+                              child: Text('default'.tr(context), style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: AppColors.green600)),
                             ),
                           ],
                         ],
@@ -260,7 +267,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                         style: TextStyle(fontSize: 12),
                       ),
                       trailing: isSelected
-                          ? Icon(Icons.check_circle_rounded, color: AppColors.primary)
+                          ? Icon(LucideIcons.circleCheck, color: AppColors.textPrimary)
                           : Icon(Icons.radio_button_unchecked_rounded, color: AppColors.textHint),
                       onTap: () {
                         setState(() => _selectedAddress = addr);
@@ -296,7 +303,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('please_enter_a_service_title'.tr(context)),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorDark,
         ),
       );
       return;
@@ -306,7 +313,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('please_provide_a_problem_description'.tr(context)),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColors.errorDark,
         ),
       );
       return;
@@ -349,27 +356,31 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     final service = _service;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.slate50,
       appBar: AppBar(
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded),
+          icon: Icon(LucideIcons.arrowLeft),
           onPressed: () => Navigator.pop(context),
         ),
         title: Column(
           children: [
-            Text('bookingdetailsstep1'.tr(context).tr(context),
-              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary),
+            Text('booking_details_step1'.tr(context),
+              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
             ),
-            Text('bookingdetails'.tr(context).tr(context),
+            Text('booking_details'.tr(context),
               style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
             ),
           ],
         ),
         centerTitle: true,
+        bottom: const PreferredSize(
+          preferredSize: Size.fromHeight(30),
+          child: BookingStepBar(current: 1),
+        ),
         actions: [
           IconButton(
-            icon: Icon(Icons.language_rounded, color: AppColors.primary),
+            icon: Icon(LucideIcons.globe, color: AppColors.textPrimary),
             tooltip: 'Select Language',
             onPressed: () => LanguageSelectorWidget.show(context),
           ),
@@ -399,11 +410,11 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                           child: Container(
                             width: 60,
                             height: 60,
-                            color: const Color(0xFFF1F5F9),
-                            child: Image.network(
+                            color: AppColors.slate100,
+                            child: NetworkImageX(
                               service.resolvedImage,
                               fit: BoxFit.cover,
-                              errorBuilder: (_, __, ___) => Icon(Icons.build_rounded, color: AppColors.primary, size: 28),
+                              errorBuilder: (_, __, ___) => Icon(LucideIcons.wrench, color: AppColors.textPrimary, size: 28),
                             ),
                           ),
                         ),
@@ -414,19 +425,19 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                             children: [
                               Text(
                                 service.name,
-                                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                               ),
                               SizedBox(height: 4),
                               Text(
-                                '${service.categorySlug.replaceAll('-', ' ').toUpperCase()} • ${service.durationDisplay}',
+                                '${service.categorySlug.humanized} • ${service.durationDisplay}',
                                 style: TextStyle(fontSize: 12),
                               ),
                             ],
                           ),
                         ),
                         Text(
-                          service.priceRangeDisplay.isNotEmpty ? service.priceRangeDisplay : '₹${service.basePrice.toStringAsFixed(0)}',
-                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.primary),
+                          PriceText.clean(context, service.priceRangeDisplay.isNotEmpty ? service.priceRangeDisplay : '₹${service.basePrice.toStringAsFixed(0)}'),
+                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                         ),
                       ],
                     ),
@@ -437,7 +448,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                 // ── Address Selection Section ──────────────────────────
                 _buildSectionHeader(
                   title: 'service_address'.tr(context),
-                  icon: Icons.location_on_rounded,
+                  icon: LucideIcons.mapPin,
                 ),
                 SizedBox(height: 10),
                 _buildAddressCard(),
@@ -448,7 +459,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                 if (_bookingType != 'normal_service' || _service == null) ...[
                   _buildSectionHeader(
                     title: 'select_service_category'.tr(context),
-                    icon: Icons.grid_view_rounded,
+                    icon: LucideIcons.layoutGrid,
                   ),
                   SizedBox(height: 10),
                   Container(
@@ -462,7 +473,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                       child: DropdownButton<String>(
                         value: _selectedCategorySlug,
                         isExpanded: true,
-                        icon: Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.primary),
+                        icon: Icon(LucideIcons.chevronDown, color: AppColors.textPrimary),
                         items: _categories.map((c) {
                           return DropdownMenuItem<String>(
                             value: c['slug'],
@@ -495,7 +506,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppColors.primary.withValues(alpha: 0.3)),
+                      border: Border.all(color: AppColors.textPrimary.withValues(alpha: 0.3)),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -525,7 +536,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                           maxLines: 3,
                           style: TextStyle(fontSize: 14),
                           decoration: InputDecoration(
-                            hintText: 'write_review'.tr(context),
+                            hintText: 'describe_your_problem_optional'.tr(context),
                             hintStyle: TextStyle(fontSize: 13, color: AppColors.textHint),
                             isDense: true,
                             contentPadding: EdgeInsets.all(12),
@@ -559,7 +570,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                 // ── Date Selector ──────────────────────────────────────
                 _buildSectionHeader(
                   title: 'preferred_date'.tr(context),
-                  icon: Icons.calendar_month_rounded,
+                  icon: LucideIcons.calendarDays,
                 ),
                 SizedBox(height: 10),
                 GestureDetector(
@@ -576,7 +587,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                       children: [
                         Row(
                           children: [
-                            Icon(Icons.today_rounded, color: AppColors.primary, size: 22),
+                            Icon(LucideIcons.calendar, color: AppColors.textPrimary, size: 22),
                             SizedBox(width: 12),
                             Text(
                               '${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}',
@@ -586,9 +597,9 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                         ),
                         Row(
                           children: [
-                            Text('changedate'.tr(context).tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.primary)),
+                            Text('changedate'.tr(context).tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
                             SizedBox(width: 4),
-                            Icon(Icons.chevron_right_rounded, color: AppColors.primary, size: 18),
+                            Icon(LucideIcons.chevronRight, color: AppColors.textPrimary, size: 18),
                           ],
                         ),
                       ],
@@ -601,7 +612,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                 // ── Time Slot Selector ─────────────────────────────────
                 _buildSectionHeader(
                   title: 'preferred_time_slot'.tr(context),
-                  icon: Icons.access_time_rounded,
+                  icon: LucideIcons.clock,
                 ),
                 _buildTimeSlotsWidget(),
 
@@ -611,14 +622,14 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                 if (_bookingType == 'inspection_request') ...[
                   _buildSectionHeader(
                     title: 'problem_desc_required'.tr(context),
-                    icon: Icons.assignment_late_rounded,
+                    icon: LucideIcons.clipboardX,
                   ),
                   SizedBox(height: 10),
                   Container(
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: const Color(0xFFD97706), width: 1.5),
+                      border: Border.all(color: AppColors.warningDark, width: 1.5),
                     ),
                     child: TextField(
                       controller: _problemDescController,
@@ -627,6 +638,11 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                       decoration: InputDecoration(
                         hintText: 'problem_description'.tr(context),
                         border: InputBorder.none,
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        errorBorder: InputBorder.none,
+                        disabledBorder: InputBorder.none,
+                        filled: false,
                         contentPadding: EdgeInsets.all(14),
                       ),
                     ),
@@ -637,7 +653,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                 // ── Customer Notes ─────────────────────────────────────
                 _buildSectionHeader(
                   title: 'customer_notes_optional'.tr(context),
-                  icon: Icons.edit_note_rounded,
+                  icon: LucideIcons.squarePen,
                 ),
                 SizedBox(height: 10),
                 Container(
@@ -653,6 +669,11 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                     decoration: InputDecoration(
                       hintText: 'customer_notes_optional'.tr(context),
                       border: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      errorBorder: InputBorder.none,
+                      disabledBorder: InputBorder.none,
+                      filled: false,
                       contentPadding: EdgeInsets.all(14),
                     ),
                   ),
@@ -682,7 +703,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
               ),
               child: SizedBox(
                 width: double.infinity,
-                height: 52,
+                height: 46,
                 child: ElevatedButton(
                   onPressed: _proceedToSummary,
                   style: ElevatedButton.styleFrom(
@@ -700,7 +721,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                         style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                       ),
                       SizedBox(width: 8),
-                      Icon(Icons.arrow_forward_rounded, size: 20),
+                      Icon(LucideIcons.arrowRight, size: 20),
                     ],
                   ),
                 ),
@@ -715,11 +736,11 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
   Widget _buildSectionHeader({required String title, required IconData icon}) {
     return Row(
       children: [
-        Icon(icon, size: 18, color: AppColors.primary),
+        Icon(icon, size: 18, color: AppColors.textPrimary),
         SizedBox(width: 8),
         Text(
           title,
-          style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+          style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
         ),
       ],
     );
@@ -743,10 +764,10 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     if (_addressError != null) {
       return Container(
         padding: EdgeInsets.all(14),
-        decoration: BoxDecoration(color: const Color(0xFFFEF2F2), borderRadius: BorderRadius.circular(16), border: Border.all(color: const Color(0xFFFCA5A5))),
+        decoration: BoxDecoration(color: AppColors.red50, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.red300)),
         child: Row(
           children: [
-            Icon(Icons.error_outline_rounded, color: AppColors.error, size: 20),
+            Icon(LucideIcons.circleAlert, color: AppColors.error, size: 20),
             SizedBox(width: 10),
             Expanded(child: Text(_addressError!, style: TextStyle(fontSize: 12, color: AppColors.error))),
             TextButton(onPressed: _fetchSavedAddresses, child: Text('retry'.tr(context))),
@@ -763,7 +784,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
           children: [
             Row(
               children: [
-                Icon(Icons.location_off_rounded, color: AppColors.warning, size: 24),
+                Icon(LucideIcons.mapPinOff, color: AppColors.warning, size: 24),
                 SizedBox(width: 12),
                 Expanded(
                   child: Text('no_saved_addresses_found_please'.tr(context),
@@ -777,7 +798,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
               width: double.infinity,
               child: OutlinedButton.icon(
                 onPressed: _addNewAddress,
-                icon: Icon(Icons.add_location_alt_rounded, size: 18),
+                icon: Icon(LucideIcons.mapPinPlus, size: 18),
                 label: Text('add_address_now'.tr(context), style: TextStyle(fontWeight: FontWeight.bold)),
               ),
             ),
@@ -803,15 +824,15 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
             Container(
               padding: EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: 0.1),
+                color: AppColors.textPrimary.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 addr.label == 'Home'
-                    ? Icons.home_rounded
+                    ? LucideIcons.house
                     : addr.label == 'Office'
-                        ? Icons.work_rounded
-                        : Icons.location_on_rounded,
+                        ? LucideIcons.briefcase
+                        : LucideIcons.mapPin,
                 color: AppColors.primary,
                 size: 20,
               ),
@@ -823,13 +844,13 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                 children: [
                   Row(
                     children: [
-                      Text(addr.label, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                      Text(addr.label, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                       if (addr.isDefault) ...[
                         SizedBox(width: 8),
                         Container(
                           padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                          decoration: BoxDecoration(color: const Color(0xFFDCFCE7), borderRadius: BorderRadius.circular(4)),
-                          child: Text('default'.tr(context), style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: Color(0xFF16A34A))),
+                          decoration: BoxDecoration(color: AppColors.green100, borderRadius: BorderRadius.circular(4)),
+                          child: Text('default'.tr(context), style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: AppColors.green600)),
                         ),
                       ],
                     ],
@@ -846,8 +867,8 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
             ),
             Column(
               children: [
-                Text('change'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.primary)),
-                Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.primary, size: 20),
+                Text('change'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
+                Icon(LucideIcons.chevronDown, color: AppColors.textPrimary, size: 20),
               ],
             ),
           ],
@@ -882,12 +903,26 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
             TimeSlotModel(slotId: '16:00 - 18:00', startTime: '16:00', endTime: '18:00', isAvailable: true),
           ];
 
-    return Wrap(
-      spacing: 10,
-      runSpacing: 10,
-      children: slots.map((slot) {
+    final open = slots
+        .where((s) => s.isAvailable && BookingSlotUtils.isSlotAvailable(s.slotId, _selectedDate))
+        .toList();
+    if (open.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Text('no_slots_today'.tr(context),
+            style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Wrap(
+      spacing: 8,
+      runSpacing: 4,
+      // small gap under the heading
+      children: open.map((slot) {
         final isSelected = _selectedTimeSlot == slot.slotId;
-        final isAvail = slot.isAvailable && BookingSlotUtils.isSlotAvailable(slot.slotId, _selectedDate);
+        final isAvail = true;
 
         return ChoiceChip(
           label: Text(
@@ -902,14 +937,15 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
             ),
           ),
           selected: isSelected && isAvail,
-          disabledColor: const Color(0xFFF1F5F9),
+          materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          disabledColor: AppColors.slate100,
           selectedColor: AppColors.primary,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
             side: BorderSide(
               color: isSelected
                   ? AppColors.primary
-                  : (isAvail ? AppColors.divider : const Color(0xFFE2E8F0)),
+                  : (isAvail ? AppColors.divider : AppColors.slate200),
             ),
           ),
           onSelected: isAvail
@@ -919,6 +955,6 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
               : null,
         );
       }).toList(),
-    );
+    ));
   }
 }

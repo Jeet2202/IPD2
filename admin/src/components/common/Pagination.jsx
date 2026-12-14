@@ -13,13 +13,13 @@ export default function Pagination({
   const endItem = Math.min(currentPage * pageSize, totalItems);
 
   return (
-    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#F1F5F9] text-xs">
+    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-n100 text-xs">
       {/* Items count summary */}
-      <div className="flex items-center gap-3 text-[#64748B]">
+      <div className="flex items-center gap-3 text-n500">
         <span>
-          Showing <strong className="text-[#0F172A]">{startItem}</strong> to{' '}
-          <strong className="text-[#0F172A]">{endItem}</strong> of{' '}
-          <strong className="text-[#0F172A]">{totalItems}</strong> entries
+          Showing <strong className="text-n900">{startItem}</strong> to{' '}
+          <strong className="text-n900">{endItem}</strong> of{' '}
+          <strong className="text-n900">{totalItems}</strong> entries
         </span>
 
         {onPageSizeChange && (
@@ -28,7 +28,7 @@ export default function Pagination({
             <select
               value={pageSize}
               onChange={(e) => onPageSizeChange(Number(e.target.value))}
-              className="bg-white border border-[#E2E8F0] rounded-lg px-2 py-1 text-xs font-bold focus:outline-none focus:border-[#2563EB]"
+              className="bg-white border border-n200 rounded-lg px-2 py-1 text-xs font-bold focus:outline-none focus:border-primary"
             >
               <option value={5}>5</option>
               <option value={10}>10</option>
@@ -44,20 +44,20 @@ export default function Pagination({
         <button
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage <= 1}
-          className="p-1.5 rounded-lg border border-[#E2E8F0] bg-white text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="p-1.5 rounded-lg border border-n200 bg-white text-n500 hover:text-n900 hover:bg-n50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           aria-label="Previous page"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
 
-        <span className="px-3 py-1 font-bold text-[#0F172A] text-xs">
+        <span className="px-3 py-1 font-bold text-n900 text-xs">
           Page {currentPage} of {Math.max(1, totalPages)}
         </span>
 
         <button
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage >= totalPages}
-          className="p-1.5 rounded-lg border border-[#E2E8F0] bg-white text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="p-1.5 rounded-lg border border-n200 bg-white text-n500 hover:text-n900 hover:bg-n50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           aria-label="Next page"
         >
           <ChevronRight className="w-4 h-4" />
