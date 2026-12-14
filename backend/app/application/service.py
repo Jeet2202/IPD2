@@ -211,7 +211,7 @@ class JobApplicationService:
             )
 
         # Ownership authorization: only customer who created booking (or admin) can view applicants
-        if booking.customer_id != customer_user.id and getattr(customer_user, "role", None) != "admin":
+        if str(booking.customer_id) != str(customer_user.id) and getattr(customer_user, "role", None) != "admin":
             raise ForbiddenException(
                 message="You are not authorized to view applicants for this booking",
                 error_code="BOOKING_NOT_OWNED",
@@ -293,7 +293,7 @@ class JobApplicationService:
             )
 
         # 2. Customer ownership authorization
-        if booking.customer_id != customer_user.id and getattr(customer_user, "role", None) != "admin":
+        if str(booking.customer_id) != str(customer_user.id) and getattr(customer_user, "role", None) != "admin":
             raise ForbiddenException(
                 message="You are not authorized to accept applicants for this booking",
                 error_code="BOOKING_NOT_OWNED",

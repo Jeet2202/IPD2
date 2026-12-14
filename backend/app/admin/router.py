@@ -6,6 +6,7 @@ Connected directly to live MongoDB Atlas collections via Beanie ODM.
 from datetime import datetime, timezone
 import uuid
 from typing import Any
+from beanie.operators import In
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from app.auth.dependencies import AdminUserDep
@@ -42,7 +43,7 @@ async def get_dashboard_metrics(admin: AdminUserDep) -> dict[str, Any]:
     verified_workers = await WorkerProfile.find(WorkerProfile.rating_average >= 0.0).count()
     active_jobs = await Booking.find().count()
     core_pending = await CoreWorkerVerification.find(
-        (CoreWorkerVerification.status == "submitted") | (CoreWorkerVerification.status == "under_review")
+        In(CoreWorkerVerification.status, ["submitted", "under_review"])
     ).count()
     admin_pending = await AdminWorkerVerification.find(AdminWorkerVerification.verification_status == VerificationStatus.PENDING).count()
     pending_verifications = core_pending + admin_pending
@@ -189,7 +190,7 @@ async def list_workers(
     result = []
     for u in users:
         prof = await WorkerProfile.find_one(WorkerProfile.user_id == u.id)
-        verif = await WorkerVerification.find_one(WorkerVerification.worker_id == str(u.id))
+        verif = await AdminWorkerVerification.find_one(AdminWorkerVerification.worker_id == str(u.id))
         
         # Resolve real verification status
         v_status = "pending"
@@ -260,7 +261,7 @@ async def get_worker_details(
         verif = await CoreWorkerVerification.find_one(CoreWorkerVerification.worker_id == str(u.id))
     except Exception:
         try:
-            verif = await WorkerVerification.find_one(WorkerVerification.worker_id == str(u.id))
+            verif = await AdminWorkerVerification.find_one(AdminWorkerVerification.worker_id == str(u.id))
         except Exception:
             verif = None
     
