@@ -15,6 +15,17 @@ class PriceText {
     return nums.isEmpty || nums.every((n) => n == 0);
   }
 
+  /// "₹100 – ₹100" is one price, not a range: collapse it to "₹100".
+  static String collapseRange(String raw) {
+    final m = RegExp(
+      r'^\s*(₹\s?[\d,]+)\s*[–—-]\s*(₹\s?[\d,]+)\s*$',
+    ).firstMatch(raw);
+    if (m == null) return raw;
+    final a = m.group(1)!.replaceAll(' ', '');
+    final b = m.group(2)!.replaceAll(' ', '');
+    return a == b ? a : raw;
+  }
+
   static String clean(BuildContext context, String raw) =>
-      isZeroPrice(raw) ? 'price_on_request'.tr(context) : raw;
+      isZeroPrice(raw) ? 'price_on_request'.tr(context) : collapseRange(raw);
 }

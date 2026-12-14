@@ -177,6 +177,19 @@ class ApiService {
     );
   }
 
+  /// All active categories, in display order.
+  Future<List<CategoryModel>> getCategories({int limit = 100}) async {
+    final res = await get('/categories', params: {'limit': limit.toString()});
+    final items = res is Map<String, dynamic>
+        ? (res['items'] as List? ?? const [])
+        : (res is List ? res : const []);
+    return items
+        .whereType<Map<String, dynamic>>()
+        .map(CategoryModel.fromJson)
+        .where((c) => c.isActive)
+        .toList();
+  }
+
   Future<CategoryModel> getCategoryById(String categoryId) async {
     final res = await get('/categories/$categoryId') as Map<String, dynamic>;
     return CategoryModel.fromJson(res);

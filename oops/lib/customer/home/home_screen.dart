@@ -6,12 +6,10 @@ import '../../widgets/category_art.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../widgets/icon_3d.dart';
-import '../../widgets/lucide_3d.dart';
 import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter/services.dart';
 import '../../app/routes/app_routes.dart';
 import '../../models/category_model.dart';
-import '../../shared/utils/category_helper.dart';
 import '../../models/home_model.dart';
 import '../../models/service_model.dart';
 import '../../services/api_service.dart';
@@ -21,6 +19,7 @@ import '../../widgets/language_selector_widget.dart';
 import '../../l10n/app_translations.dart';
 import '../../widgets/network_image_x.dart';
 import '../../widgets/trust_promises.dart';
+import '../../widgets/category_grid.dart';
 import '../../shared/utils/service_rating.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -40,6 +39,10 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _isLoading = true;
   String? _errorMessage;
   HomeModel? _homeModel;
+
+  /// Total active categories (from /categories); null until known. Home only
+  /// gets the first 8, so this decides whether the grid shows "View all +N".
+  int? _categoryTotal;
   String? _profilePicUrl;
 
   // Promos / Promotional Banners
@@ -51,19 +54,22 @@ class _HomeScreenState extends State<HomeScreen> {
       'titleKey': 'summer_ac_offer',
       'subKey': 'summer_ac_sub',
       'code': 'USE: COOL30',
-      'image': 'https://images.unsplash.com/photo-1642749776312-aa42ce20c9f5?w=900&auto=format&fit=crop&q=80',
+      'image':
+          'https://images.unsplash.com/photo-1642749776312-aa42ce20c9f5?w=900&auto=format&fit=crop&q=80',
     },
     {
       'titleKey': 'inspection_before_repair',
       'subKey': 'diagnosis_at_99',
       'code': 'Book now',
-      'image': 'https://images.unsplash.com/photo-1646640381839-02748ae8ddf0?w=900&auto=format&fit=crop&q=80',
+      'image':
+          'https://images.unsplash.com/photo-1646640381839-02748ae8ddf0?w=900&auto=format&fit=crop&q=80',
     },
     {
       'titleKey': 'home_deep_cleaning_offer',
       'subKey': 'home_deep_cleaning_sub',
       'code': '20% DISCOUNT',
-      'image': 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=900&auto=format&fit=crop&q=80',
+      'image':
+          'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=900&auto=format&fit=crop&q=80',
     },
   ];
 
@@ -83,6 +89,15 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
+  /// Best effort: if it fails the grid still works, just without the "+N".
+  Future<void> _loadCategoryTotal() async {
+    try {
+      final total = (await ApiService.instance.getCategories()).length;
+      if (mounted && total != _categoryTotal)
+        setState(() => _categoryTotal = total);
+    } catch (_) {}
+  }
+
   Future<void> _fetchHomeData({bool isSilent = false}) async {
     if (!isSilent) {
       setState(() {
@@ -93,6 +108,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     try {
       final homeData = await ApiService.instance.getHomeData();
+      _loadCategoryTotal();
       String? picUrl;
       try {
         final profile = await AuthService.instance.fetchCustomerProfile();
@@ -152,66 +168,69 @@ class _HomeScreenState extends State<HomeScreen> {
       body: AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.light,
         child: SafeArea(
-        top: false,
-        child: RefreshIndicator(
-          onRefresh: _fetchHomeData,
-          color: AppColors.primary,
-          child: NotificationListener<UserScrollNotification>(
-            onNotification: (n) {
-              // Collapse the AI pill to an icon while scrolling down; expand it
-              // again when scrolling back up or near the top.
-              final expand = n.metrics.pixels < 80 ||
-                  n.direction == ScrollDirection.forward;
-              final collapse = n.direction == ScrollDirection.reverse &&
-                  n.metrics.pixels >= 80;
-              if (expand && !_aiFabExpanded) {
-                setState(() => _aiFabExpanded = true);
-              } else if (collapse && _aiFabExpanded) {
-                setState(() => _aiFabExpanded = false);
-              }
-              return false;
-            },
-            child: SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(
-              parent: BouncingScrollPhysics(),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // ── Header: location + actions + search (one coloured block) ──
-                _buildHeader(),
-
-                // Rounded sheet that overlaps the coloured header (UC structure).
-                Stack(
+          top: false,
+          child: RefreshIndicator(
+            onRefresh: _fetchHomeData,
+            color: AppColors.primary,
+            child: NotificationListener<UserScrollNotification>(
+              onNotification: (n) {
+                // Collapse the AI pill to an icon while scrolling down; expand it
+                // again when scrolling back up or near the top.
+                final expand =
+                    n.metrics.pixels < 80 ||
+                    n.direction == ScrollDirection.forward;
+                final collapse =
+                    n.direction == ScrollDirection.reverse &&
+                    n.metrics.pixels >= 80;
+                if (expand && !_aiFabExpanded) {
+                  setState(() => _aiFabExpanded = true);
+                } else if (collapse && _aiFabExpanded) {
+                  setState(() => _aiFabExpanded = false);
+                }
+                return false;
+              },
+              child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(
+                  parent: BouncingScrollPhysics(),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Positioned(
-                      top: 0,
-                      left: 0,
-                      right: 0,
-                      height: 28,
-                      child: const ColoredBox(color: _headerBg),
-                    ),
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.only(top: 22, bottom: 32),
-                      decoration: const BoxDecoration(
-                        color: AppColors.slate50,
-                        borderRadius:
-                            BorderRadius.vertical(top: Radius.circular(24)),
-                      ),
-                      child: _isLoading
-                          ? _buildLoadingShimmer()
-                          : _errorMessage != null
+                    // ── Header: location + actions + search (one coloured block) ──
+                    _buildHeader(),
+
+                    // Rounded sheet that overlaps the coloured header (UC structure).
+                    Stack(
+                      children: [
+                        Positioned(
+                          top: 0,
+                          left: 0,
+                          right: 0,
+                          height: 28,
+                          child: const ColoredBox(color: _headerBg),
+                        ),
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.only(top: 22, bottom: 32),
+                          decoration: const BoxDecoration(
+                            color: AppColors.slate50,
+                            borderRadius: BorderRadius.vertical(
+                              top: Radius.circular(24),
+                            ),
+                          ),
+                          child: _isLoading
+                              ? _buildLoadingShimmer()
+                              : _errorMessage != null
                               ? _buildErrorView()
                               : _buildHomeSections(),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-              ],
+              ),
             ),
           ),
-          ),
-        ),
         ),
       ),
 
@@ -242,7 +261,11 @@ class _HomeScreenState extends State<HomeScreen> {
               Expanded(
                 child: Row(
                   children: [
-                    const Icon(LucideIcons.mapPin, size: 18, color: Colors.white),
+                    const Icon(
+                      LucideIcons.mapPin,
+                      size: 18,
+                      color: Colors.white,
+                    ),
                     const SizedBox(width: 8),
                     Flexible(
                       child: Text(
@@ -258,7 +281,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                     const SizedBox(width: 2),
-                    const Icon(LucideIcons.chevronDown, size: 18, color: Colors.white),
+                    const Icon(
+                      LucideIcons.chevronDown,
+                      size: 18,
+                      color: Colors.white,
+                    ),
                   ],
                 ),
               ),
@@ -282,7 +309,8 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(width: 8),
               GestureDetector(
-                onTap: () => Navigator.pushNamed(context, AppRoutes.customerProfile),
+                onTap: () =>
+                    Navigator.pushNamed(context, AppRoutes.customerProfile),
                 child: Container(
                   width: 40,
                   height: 40,
@@ -297,13 +325,19 @@ class _HomeScreenState extends State<HomeScreen> {
                             width: 40,
                             height: 40,
                             fit: BoxFit.cover,
-                            errorBuilder: (context, error, stackTrace) => const Icon(
-                                LucideIcons.user,
-                                color: Colors.white,
-                                size: 20),
+                            errorBuilder: (context, error, stackTrace) =>
+                                const Icon(
+                                  LucideIcons.user,
+                                  color: Colors.white,
+                                  size: 20,
+                                ),
                           ),
                         )
-                      : const Icon(LucideIcons.user, color: Colors.white, size: 20),
+                      : const Icon(
+                          LucideIcons.user,
+                          color: Colors.white,
+                          size: 20,
+                        ),
                 ),
               ),
             ],
@@ -317,7 +351,10 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _roundIconButton({required IconData icon, required VoidCallback onTap}) {
+  Widget _roundIconButton({
+    required IconData icon,
+    required VoidCallback onTap,
+  }) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -345,7 +382,11 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         child: Row(
           children: [
-            const Icon(LucideIcons.search, color: AppColors.textSecondary, size: 20),
+            const Icon(
+              LucideIcons.search,
+              color: AppColors.textSecondary,
+              size: 20,
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
@@ -373,7 +414,8 @@ class _HomeScreenState extends State<HomeScreen> {
           height: 168,
           child: PageView.builder(
             controller: _bannerController,
-            onPageChanged: (index) => setState(() => _currentBannerIndex = index),
+            onPageChanged: (index) =>
+                setState(() => _currentBannerIndex = index),
             itemCount: _banners.length,
             itemBuilder: (context, index) {
               final banner = _banners[index];
@@ -436,7 +478,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                   const SizedBox(height: 10),
                                   Container(
                                     padding: const EdgeInsets.symmetric(
-                                        horizontal: 10, vertical: 4),
+                                      horizontal: 10,
+                                      vertical: 4,
+                                    ),
                                     decoration: BoxDecoration(
                                       color: Colors.white,
                                       borderRadius: BorderRadius.circular(6),
@@ -492,7 +536,8 @@ class _HomeScreenState extends State<HomeScreen> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
       child: GestureDetector(
-        onTap: () => Navigator.pushNamed(context, AppRoutes.customerAIAssistant),
+        onTap: () =>
+            Navigator.pushNamed(context, AppRoutes.customerAIAssistant),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 220),
           curve: Curves.easeOutCubic,
@@ -620,26 +665,6 @@ class _HomeScreenState extends State<HomeScreen> {
       children: [
         // ── Categories (straight under the header, no title; like Urban Company) ──
         _buildCategoriesList(model.featuredCategories),
-        Align(
-          alignment: Alignment.centerRight,
-          child: Padding(
-            padding: const EdgeInsets.only(right: 20, top: 4),
-            child: GestureDetector(
-              onTap: () => Navigator.pushNamed(context, AppRoutes.customerCategories),
-              behavior: HitTestBehavior.opaque,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text('viewall'.tr(context).tr(context),
-                    style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
-                  ),
-                  const SizedBox(width: 2),
-                  const Icon(LucideIcons.chevronRight, size: 16, color: AppColors.textPrimary),
-                ],
-              ),
-            ),
-          ),
-        ),
 
         SizedBox(height: 28),
 
@@ -683,11 +708,15 @@ class _HomeScreenState extends State<HomeScreen> {
         const SizedBox(height: 24),
         _buildSectionHeader(
           key.tr(context),
-          onViewAll: () => Navigator.pushNamed(context, AppRoutes.customerServices),
+          onViewAll: () =>
+              Navigator.pushNamed(context, AppRoutes.customerServices),
         ),
         const SizedBox(height: 12),
-        _buildHorizontalServicesList(services,
-            emptyMessage: '', showFeaturedBadge: badge),
+        _buildHorizontalServicesList(
+          services,
+          emptyMessage: '',
+          showFeaturedBadge: badge,
+        ),
       ]);
     }
     if (out.isEmpty) {
@@ -728,7 +757,8 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('viewall'.tr(context).tr(context),
+                  Text(
+                    'viewall'.tr(context).tr(context),
                     style: const TextStyle(
                       fontSize: 13.5,
                       fontWeight: FontWeight.w600,
@@ -736,8 +766,11 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   const SizedBox(width: 2),
-                  const Icon(LucideIcons.chevronRight,
-                      size: 16, color: AppColors.primary),
+                  const Icon(
+                    LucideIcons.chevronRight,
+                    size: 16,
+                    color: AppColors.primary,
+                  ),
                 ],
               ),
             ),
@@ -752,305 +785,321 @@ class _HomeScreenState extends State<HomeScreen> {
       return _buildEmptySectionPlaceholder('No categories available');
     }
 
-    // Urban-Company-style grid: 4 per row, full names (2 lines), 3D art tiles.
-    // Row height comes from the measured tile width and the text scale, so
-    // two-line labels never overflow on narrow screens, in the desktop
-    // phone-frame, or with a large system font.
-    final shown = categories.take(8).toList();
-    const hPad = 20.0, gap = 10.0, labelGap = 6.0;
-    // Room for 3 lines: long names such as "General Home Services" must not be cut.
-    final labelH = MediaQuery.textScalerOf(context).scale(12 * 1.25) * 3;
+    // Urban-Company-style grid: 4 per row, square 3D art tiles, full names.
+    // Two rows at most; when there are more categories the 8th slot becomes
+    // "View all +N", which opens the full category grid.
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: hPad),
-      child: LayoutBuilder(builder: (context, box) {
-        final tileW = (box.maxWidth - gap * 3) / 4;
-        return GridView.builder(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        padding: EdgeInsets.zero,
-        itemCount: shown.length,
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 4,
-          crossAxisSpacing: gap,
-          mainAxisSpacing: 14,
-          mainAxisExtent: tileW + labelGap + labelH + 2,
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: CategoryGrid(
+        categories: categories,
+        columns: 4,
+        maxItems: 8,
+        totalCount: _categoryTotal,
+        onTap: (cat) => Navigator.pushNamed(
+          context,
+          AppRoutes.customerCategories,
+          arguments: {'category_id': cat.id, 'category_name': cat.name},
         ),
-        itemBuilder: (context, index) {
-          final cat = shown[index];
-          // An image uploaded by an admin wins; otherwise 3D art (generic fallback).
-          final art = cat.image.isNotEmpty
-              ? null
-              : (CategoryHelper.getCategory3dAsset(cat.slug.isNotEmpty ? cat.slug : cat.name) ??
-                  'assets/icons/fluent/toolbox.png');
-          return GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => Navigator.pushNamed(
-              context,
-              AppRoutes.customerCategories,
-              arguments: {'category_id': cat.id, 'category_name': cat.name},
-            ),
-            child: Column(
-              children: [
-                AspectRatio(
-                  aspectRatio: 1,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      // Flat light tile (Urban Company style): the 3D art does the talking.
-                      color: art != null ? Lucide3D.accentFor(art).withValues(alpha: 0.12) : AppColors.surface,
-                      borderRadius: BorderRadius.circular(14),
-                      border: art != null ? null : Border.all(color: AppColors.divider),
-                    ),
-                    clipBehavior: Clip.antiAlias,
-                    child: art != null
-                        ? Stack(
-                            alignment: Alignment.center,
-                            children: [
-                              Padding(
-                                padding: EdgeInsets.all(tileW * 0.24),
-                                child: Lucide3D(art.split('/').last.replaceAll('.png', ''), color: Lucide3D.accentFor(art)),
-                              ),
-                              if (cat.etaMinutes != null)
-                                Positioned(
-                                  bottom: 6,
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 6, vertical: 2),
-                                    decoration: BoxDecoration(
-                                      color: AppColors.surface,
-                                      borderRadius: BorderRadius.circular(6),
-                                      border: Border.all(color: AppColors.divider),
-                                    ),
-                                    child: Text(
-                                      '${cat.etaMinutes} mins',
-                                      style: const TextStyle(
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.w700,
-                                        color: AppColors.secondaryDark,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                            ],
-                          )
-                        : NetworkImageX(
-                            cat.resolvedImage,
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) => Icon(
-                              cat.resolvedIcon,
-                              color: cat.resolvedColor,
-                              size: 28,
-                            ),
-                          ),
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  AppTranslations.getLocalizedName(context, cat.name),
-                  style: const TextStyle(
-                    fontSize: 12,
-                    height: 1.25,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.slate700,
-                  ),
-                  textAlign: TextAlign.center,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
-            ),
-          );
-        },
-        );
-      }),
-    );
-  }
-
-  // ── Reusable Horizontal Service List ───────────────────────────────────────
-  Widget _buildHorizontalServicesList(
-    List<ServiceModel> services, {
-    required String emptyMessage,
-    bool showFeaturedBadge = false,
-  }) {
-    if (services.isEmpty) {
-      return _buildEmptySectionPlaceholder(emptyMessage);
-    }
-
-    return SizedBox(
-      height: 176,
-      child: ListView.builder(
-        padding: EdgeInsets.symmetric(horizontal: 16),
-        scrollDirection: Axis.horizontal,
-        physics: const BouncingScrollPhysics(),
-        itemCount: services.length,
-        itemBuilder: (context, index) {
-          final service = services[index];
-          return Padding(
-            padding: EdgeInsets.symmetric(horizontal: 6),
-            child: _buildServiceCard(service, showFeaturedBadge: showFeaturedBadge),
-          );
-        },
+        onViewAll: () =>
+            Navigator.pushNamed(context, AppRoutes.customerAllCategories),
       ),
     );
   }
 
-  // ── Service Card Widget ────────────────────────────────────────────────────
-  /// Short description, plus duration when the description is short enough
-  /// to leave room for it. Falls back to a generic line only when both are empty.
-  String _serviceSubtitle(ServiceModel service) {
-    final parts = <String>[
-      if (service.shortDescription.isNotEmpty) service.shortDescription,
-      if (service.durationDisplay.isNotEmpty &&
-          service.shortDescription.length < 24)
-        service.durationDisplay,
-    ];
-    return parts.isEmpty ? 'Professional Service' : parts.join(' · ');
+  // ── Service grid (2 per row) ───────────────────────────────────────────────
+  /// Each home rail is a 2-column grid of at most 4 cards; "View all" in the
+  /// section header opens the full list. Rows are as tall as their tallest
+  /// card, so names get two lines and every price is visible.
+  Widget _buildHorizontalServicesList(
+    List<ServiceModel> services, {
+    required String emptyMessage,
+    bool showFeaturedBadge = false,
+    int maxItems = 4,
+  }) {
+    if (services.isEmpty) {
+      return _buildEmptySectionPlaceholder(emptyMessage);
+    }
+    final shown = services.take(maxItems).toList();
+    const gap = 12.0;
+    final rows = <Widget>[];
+    for (var i = 0; i < shown.length; i += 2) {
+      rows.add(
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: _buildServiceCard(
+                  shown[i],
+                  showFeaturedBadge: showFeaturedBadge,
+                ),
+              ),
+              const SizedBox(width: gap),
+              Expanded(
+                child: i + 1 < shown.length
+                    ? _buildServiceCard(
+                        shown[i + 1],
+                        showFeaturedBadge: showFeaturedBadge,
+                      )
+                    : const SizedBox.shrink(),
+              ),
+            ],
+          ),
+        ),
+      );
+      if (i + 2 < shown.length) rows.add(const SizedBox(height: gap));
+    }
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(children: rows),
+    );
   }
 
-  Widget _buildServiceCard(ServiceModel service, {bool showFeaturedBadge = false}) {
+  // ── Service Card Widget ────────────────────────────────────────────────────
+  Widget _buildServiceCard(
+    ServiceModel service, {
+    bool showFeaturedBadge = false,
+  }) {
     return GestureDetector(
       onTap: () => Navigator.pushNamed(
         context,
         AppRoutes.customerServiceDetail,
         arguments: {'service_id': service.id, 'service': service},
       ),
-      child: SizedBox(
-        width: 150,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Image — big rounded tile, fades in, soft placeholder
-            Stack(
-              children: [
-                Container(
-                  height: 96,
-                  width: double.infinity,
-                  decoration: BoxDecoration(
+      child: Semantics(
+        button: true,
+        label: AppTranslations.getLocalizedName(context, service.name),
+        child: Container(
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: AppColors.slate200),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x0F0F172A),
+                blurRadius: 10,
+                offset: Offset(0, 3),
+              ),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Image — full-bleed at the top of the card, fades in
+              Stack(
+                children: [
+                  Container(
+                    height: 116,
+                    width: double.infinity,
                     color: AppColors.slate100,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(20),
-                    child: service.resolvedImage.isEmpty
-                        ? CategoryArt(
-                            slugOrName: service.categorySlug.isNotEmpty
-                                ? service.categorySlug
-                                : service.name)
-                        : NetworkImageX(
-                            service.resolvedImage,
-                            fit: BoxFit.cover,
-                            width: double.infinity,
-                            frameBuilder: (context, child, frame, sync) {
-                              if (sync) return child;
-                              return AnimatedOpacity(
-                                opacity: frame == null ? 0 : 1,
-                                duration: const Duration(milliseconds: 350),
-                                curve: Curves.easeOut,
-                                child: child,
-                              );
-                            },
-                            errorBuilder: (_, __, ___) => CategoryArt(
+                    child: ClipRect(
+                      child: service.resolvedImage.isEmpty
+                          ? CategoryArt(
+                              slugOrName: service.categorySlug.isNotEmpty
+                                  ? service.categorySlug
+                                  : service.name,
+                            )
+                          : NetworkImageX(
+                              service.resolvedImage,
+                              fit: BoxFit.cover,
+                              width: double.infinity,
+                              frameBuilder: (context, child, frame, sync) {
+                                if (sync) return child;
+                                return AnimatedOpacity(
+                                  opacity: frame == null ? 0 : 1,
+                                  duration: const Duration(milliseconds: 350),
+                                  curve: Curves.easeOut,
+                                  child: child,
+                                );
+                              },
+                              errorBuilder: (_, __, ___) => CategoryArt(
                                 slugOrName: service.categorySlug.isNotEmpty
                                     ? service.categorySlug
-                                    : service.name),
-                          ),
-                  ),
-                ),
-                if (showFeaturedBadge && service.isFeatured)
-                  Positioned(
-                    top: 10,
-                    left: 10,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(999),
-                        boxShadow: const [
-                          BoxShadow(
-                            color: Color(0x1F000000),
-                            blurRadius: 6,
-                            offset: Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: Text(
-                        'featured'.tr(context),
-                        style: const TextStyle(
-                          color: AppColors.textPrimary,
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
+                                    : service.name,
+                              ),
+                            ),
                     ),
                   ),
-              ],
-            ),
-
-            // Text block (no box — sits on the canvas like a listing)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(2, 10, 2, 0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
+                  if (showFeaturedBadge && service.isFeatured)
+                    Positioned(
+                      top: 10,
+                      left: 10,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 9,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.surface,
+                          borderRadius: BorderRadius.circular(999),
+                          boxShadow: const [
+                            BoxShadow(
+                              color: Color(0x1F000000),
+                              blurRadius: 6,
+                              offset: Offset(0, 2),
+                            ),
+                          ],
+                        ),
                         child: Text(
-                          AppTranslations.getLocalizedName(context, service.name),
+                          'featured'.tr(context),
                           style: const TextStyle(
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w700,
                             color: AppColors.textPrimary,
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w700,
                           ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      if (service.hasRealRating) ...[
-                        const SizedBox(width: 6),
-                        const Icon(Icons.star_rounded,
-                            size: 14, color: AppColors.textPrimary),
-                        const SizedBox(width: 2),
-                        Text(
-                          service.rating!.toStringAsFixed(1),
-                          style: const TextStyle(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.textPrimary,
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    _serviceSubtitle(service),
-                    style: const TextStyle(
-                      fontSize: 12.5,
-                      color: AppColors.textSecondary,
                     ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const SizedBox(height: 5),
-                  Text(
-                    PriceText.clean(
-                      context,
-                      service.priceRangeDisplay.isNotEmpty
-                          ? service.priceRangeDisplay
-                          : '₹${service.basePrice.toStringAsFixed(0)}',
-                    ),
-                    style: const TextStyle(
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
                 ],
               ),
-            ),
-          ],
+
+              // Text block
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Name without its "(…)" note; the note gets its own line.
+                      Builder(
+                        builder: (context) {
+                          final full = AppTranslations.getLocalizedName(
+                            context,
+                            service.name,
+                          );
+                          final m = RegExp(
+                            r'^(.*?)\s*\((.+)\)\s*$',
+                          ).firstMatch(full);
+                          final title = (m != null && m.group(1)!.isNotEmpty)
+                              ? m.group(1)!
+                              : full;
+                          final note = (m != null && m.group(1)!.isNotEmpty)
+                              ? m.group(2)!
+                              : null;
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // At least two lines tall; grows to three for long names.
+                              ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  minHeight:
+                                      MediaQuery.textScalerOf(
+                                        context,
+                                      ).scale(14.5 * 1.3) *
+                                      2,
+                                ),
+                                child: Text(
+                                  title,
+                                  style: const TextStyle(
+                                    fontSize: 14.5,
+                                    height: 1.3,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.textPrimary,
+                                  ),
+                                  maxLines: 3,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              if (note != null)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 2),
+                                  child: Text(
+                                    note,
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      color: AppColors.textSecondary,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                            ],
+                          );
+                        },
+                      ),
+                      const SizedBox(height: 6),
+                      Row(
+                        children: [
+                          if (service.hasRealRating) ...[
+                            const Icon(
+                              Icons.star_rounded,
+                              size: 14,
+                              color: AppColors.textPrimary,
+                            ),
+                            const SizedBox(width: 2),
+                            Text(
+                              service.rating!.toStringAsFixed(1),
+                              style: const TextStyle(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.textPrimary,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                          ],
+                          if (service.durationDisplay.isNotEmpty)
+                            Flexible(
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(
+                                    LucideIcons.clock,
+                                    size: 12,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                  const SizedBox(width: 3),
+                                  Flexible(
+                                    child: Text(
+                                      service.durationDisplay,
+                                      style: const TextStyle(
+                                        fontSize: 12,
+                                        color: AppColors.textSecondary,
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                        ],
+                      ),
+                      const Spacer(),
+                      Builder(
+                        builder: (context) {
+                          final price = PriceText.clean(
+                            context,
+                            service.priceRangeDisplay.isNotEmpty
+                                ? service.priceRangeDisplay
+                                : '₹${service.basePrice.toStringAsFixed(0)}',
+                          );
+                          final hasNumber = RegExp(r'\d').hasMatch(price);
+                          return Padding(
+                            padding: const EdgeInsets.only(top: 8),
+                            child: Text(
+                              price,
+                              style: TextStyle(
+                                fontSize: hasNumber ? 14.5 : 13,
+                                fontWeight: hasNumber
+                                    ? FontWeight.w800
+                                    : FontWeight.w600,
+                                color: hasNumber
+                                    ? AppColors.textPrimary
+                                    : AppColors.textSecondary,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -1143,7 +1192,8 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           Icon(LucideIcons.wifiOff, size: 48, color: AppColors.error),
           SizedBox(height: 12),
-          Text('unable_to_connect_to_ally'.tr(context),
+          Text(
+            'unable_to_connect_to_ally'.tr(context),
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
@@ -1164,7 +1214,9 @@ class _HomeScreenState extends State<HomeScreen> {
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.primary,
               foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
               padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
             ),
           ),

@@ -26,6 +26,7 @@ import '../../customer/authentication/location_permission/location_permission_sc
 import '../../customer/home/home_screen.dart';
 import '../../customer/search/search_screen.dart';
 import '../../customer/categories/category_screen.dart';
+import '../../customer/categories/categories_screen.dart';
 import '../../customer/services/services_screen.dart';
 import '../../customer/services/service_details_screen.dart';
 import '../../customer/services/service_faq_screen.dart';
@@ -454,6 +455,9 @@ class AppRouter {
           return _build(CategoryScreen(categoryId: catId, categoryName: catName), settings);
         }
         return _build(const ServicesScreen(), settings);
+
+      case AppRoutes.customerAllCategories:
+        return _build(const CategoriesScreen(), settings);
 
       case AppRoutes.customerServices:
         return _build(const ServicesScreen(), settings);

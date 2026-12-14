@@ -440,13 +440,15 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                       ),
                       SizedBox(height: 12),
 
-                      Row(
+                      IntrinsicHeight(
+                        child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Expanded(
                             child: _ContactBox(
                               icon: LucideIcons.headset,
-                              title: 'Live Chat',
-                              sub: 'Chat with Admin',
+                              title: 'support_live_chat'.tr(context),
+                              sub: 'support_chat_sub'.tr(context),
                               color: AppColors.primary,
                               onTap: () {
                                 if (ticket != null) {
@@ -466,13 +468,14 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                           Expanded(
                             child: _ContactBox(
                               icon: LucideIcons.phone,
-                              title: 'Call Us',
+                              title: 'support_call_us'.tr(context),
                               sub: contact?.helplinePhone ?? '1800-123-4567',
                               color: AppColors.green600,
                               onTap: () => _makePhoneCall(contact?.helplinePhone ?? '1800-123-4567'),
                             ),
                           ),
                         ],
+                      ),
                       ),
 
                       SizedBox(height: 24),
@@ -626,40 +629,53 @@ class _ContactBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Colors.white,
+    // Icon on top, text below: the full card width goes to the text, so the
+    // helpline number and longer Hindi/Marathi labels are never cut off.
+    return Semantics(
+      button: true,
+      label: '$title, $sub',
+      excludeSemantics: true,
+      child: Material(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        child: InkWell(
+          onTap: onTap,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: AppColors.slate200),
-        ),
-        child: Row(
-          children: [
-            Icon(icon, color: color, size: 24),
-            SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900),
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 1,
-                  ),
-                  SizedBox(height: 2),
-                  Text(
-                    sub,
-                    style: TextStyle(fontSize: 11, color: AppColors.slate500),
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 1,
-                  ),
-                ],
-              ),
+          child: Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: AppColors.slate200),
             ),
-          ],
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: color.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(icon, color: color, size: 22),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  title,
+                  style: const TextStyle(
+                      fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  sub,
+                  style: const TextStyle(fontSize: 12.5, color: AppColors.slate500),
+                  maxLines: 2,
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

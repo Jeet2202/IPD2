@@ -21,6 +21,7 @@ class AppRoutes {
   static const String customerHome          = '/customer/home';
   static const String customerSearch        = '/customer/search';
   static const String customerCategories    = '/customer/categories';
+  static const String customerAllCategories = '/customer/all-categories';
   static const String customerServices      = '/customer/services';
   static const String customerServiceDetail  = '/customer/service-detail';
 
