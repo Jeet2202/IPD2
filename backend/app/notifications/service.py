@@ -176,6 +176,10 @@ class NotificationService:
             
         if notif_type in [NotificationType.WORKER_ARRIVING, NotificationType.WORKER_REACHED]:
             return prefs.booking_notifications
+
+        if notif_type in [NotificationType.JOB_ASSIGNED, NotificationType.JOB_CANCELLED,
+                          NotificationType.JOB_CONFIRMED, NotificationType.REVIEW_RECEIVED]:
+            return prefs.booking_notifications
             
         if notif_type == NotificationType.AI_RECOMMENDATION:
             return prefs.ai_notifications

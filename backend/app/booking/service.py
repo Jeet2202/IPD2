@@ -385,6 +385,9 @@ class BookingService:
             service_snapshot.name,
             payload.booking_type.value,
         )
+        from app.notifications.worker_events import notify_new_job, spawn
+
+        spawn(notify_new_job(booking))
         return await _to_response(booking)
 
     # ── Inspection Workflow Actions (Phase 5) ──────────────────────────────────
@@ -1109,6 +1112,9 @@ class BookingService:
             booking.booking_number,
             customer_user.id,
         )
+        from app.notifications.worker_events import notify_job_confirmed, spawn
+
+        spawn(notify_job_confirmed(booking))
         return await _to_response(booking)
 
     # ── Timeline Audit Log (Phase 4.7.4) ─────────────────────────────────────
@@ -1281,6 +1287,10 @@ class BookingService:
             user.id,
             user.role,
         )
+        if user.role != "worker":
+            from app.notifications.worker_events import notify_job_cancelled, spawn
+
+            spawn(notify_job_cancelled(booking, user.id))
         return await _to_response(booking)
 
     # ── Chat Messages History ───────────────────────────────────────────────

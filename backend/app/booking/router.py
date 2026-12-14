@@ -519,7 +519,15 @@ async def accept_booking_applicant(
 ) -> CustomerApplicantItemResponse:
     """Accept worker applicant for a booking owned by the authenticated customer."""
     app_service = JobApplicationService()
-    return await app_service.accept_applicant_for_customer(current_user, booking_id, application_id)
+    result = await app_service.accept_applicant_for_customer(current_user, booking_id, application_id)
+
+    from app.booking.models import Booking
+    from app.notifications.worker_events import notify_job_assigned, spawn
+
+    accepted_booking = await Booking.get(booking_id)
+    if accepted_booking:
+        spawn(notify_job_assigned(accepted_booking, result.worker_id))
+    return result
 
 
 # ---------------------------------------------------------------------------

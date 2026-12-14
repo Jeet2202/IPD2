@@ -899,8 +899,11 @@ class QuotationService:
         other_quotes = await Quotation.find(
             {"booking_id": booking.id, "_id": {"$ne": q.id}}
         ).to_list()
+        auto_rejected: list[Quotation] = []
         for o_q in other_quotes:
             o_q_prev_status = o_q.quotation_status
+            if o_q_prev_status == QuotationStatus.SUBMITTED:
+                auto_rejected.append(o_q)
             o_q_prev_snap = o_q.model_dump()
             o_q_prev_snap["id"] = str(o_q.id)
             o_q_prev_snap["quotation_status"] = (
@@ -928,6 +931,12 @@ class QuotationService:
         for o_app in other_apps:
             o_app.application_status = ApplicationStatus.REJECTED
             await o_app.save()
+
+        from app.notifications.worker_events import notify_quotation_decision, spawn
+
+        spawn(notify_quotation_decision(booking, q.worker_id, q.id, accepted=True))
+        for o_q in auto_rejected:
+            spawn(notify_quotation_decision(booking, o_q.worker_id, o_q.id, accepted=False))
 
         return QuotationAcceptResponse(
             booking_id=str(booking.id),
@@ -996,6 +1005,12 @@ class QuotationService:
         if app and app.application_status == ApplicationStatus.PENDING:
             app.application_status = ApplicationStatus.REJECTED
             await app.save()
+
+        from app.notifications.worker_events import notify_quotation_decision, spawn
+
+        rejected_booking = await Booking.get(q.booking_id)
+        if rejected_booking:
+            spawn(notify_quotation_decision(rejected_booking, q.worker_id, q.id, accepted=False))
 
         return await self._build_customer_response(q)
 
