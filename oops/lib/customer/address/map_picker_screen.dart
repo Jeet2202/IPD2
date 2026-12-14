@@ -1,6 +1,8 @@
 // File: lib/customer/address/map_picker_screen.dart
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../app/theme/app_colors.dart';
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart' hide Size;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -43,7 +45,8 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
   bool _isLocatingGps = false;
   String? _previewAddress;
 
-  DateTime _lastGeocode = DateTime(0);
+  Timer? _geocodeDebounce;
+  int _geocodeSeq = 0;
   double _currentZoom = 15.0;
 
   @override
@@ -58,6 +61,12 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
     _geocodeSelected();
   }
 
+  @override
+  void dispose() {
+    _geocodeDebounce?.cancel();
+    super.dispose();
+  }
+
   void _onMapCreated(MapboxMap mapboxMap) {
     _mapboxMap = mapboxMap;
   }
@@ -69,7 +78,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
       
       // Parse GeoJSON Point map to get coordinates
       final centerPoint = cameraState.center;
-      if (centerPoint != null) {
+      {
           final lng = centerPoint.coordinates.lng.toDouble();
           final lat = centerPoint.coordinates.lat.toDouble();
           
@@ -124,19 +133,23 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
   }
 
   Future<void> _geocodeSelected() async {
-    final now = DateTime.now();
-    if (now.difference(_lastGeocode).inMilliseconds < 1500) return;
-    _lastGeocode = now;
-
-    setState(() {
-      _isGeocodingLoading = true;
+    // Debounce: wait until the map stops moving so the address always matches
+    // the final pin position (the old throttle dropped the last update).
+    _geocodeDebounce?.cancel();
+    if (mounted) setState(() => _isGeocodingLoading = true);
+    final completer = Completer<void>();
+    _geocodeDebounce = Timer(const Duration(milliseconds: 600), () {
+      if (!completer.isCompleted) completer.complete();
     });
+    await completer.future;
+    if (!mounted) return;
 
+    final seq = ++_geocodeSeq;
     final result = await LocationService.instance.reverseGeocode(
       LatLng(_selectedLocation.latitude, _selectedLocation.longitude)
     );
 
-    if (!mounted) return;
+    if (!mounted || seq != _geocodeSeq) return;
     setState(() {
       _isGeocodingLoading = false;
       _previewAddress = result.displayName ??
