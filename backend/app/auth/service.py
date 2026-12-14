@@ -917,11 +917,26 @@ class AuthService:
         """
         user = await AuthRepository.find_user_by_email(payload.email)
         if user is not None and user.is_active:
-            plain_otp, _ = await OTPService.generate_otp(
-                purpose="password_reset",
-                email=payload.email,
-                user_id=user.id,
-            )
+            # resend_otp enforces the resend cooldown and max-resend limits so
+            # this endpoint cannot be used to flood an inbox. When a limit is
+            # hit we skip the email silently: the response stays identical, so
+            # it still leaks nothing about whether the account exists, and the
+            # OTP already sent remains valid.
+            try:
+                plain_otp, _ = await OTPService.resend_otp(
+                    purpose="password_reset",
+                    email=payload.email,
+                    user_id=user.id,
+                )
+            except BadRequestException as exc:
+                if exc.error_code in ("OTP_RESEND_COOLDOWN", "OTP_MAX_RESEND_EXCEEDED"):
+                    logger.info(
+                        "Password reset OTP not re-sent (%s) | recipient=%s",
+                        exc.error_code,
+                        payload.email,
+                    )
+                    return
+                raise
             AuthService._queue_otp_email(
                 background_tasks=background_tasks,
                 purpose="password_reset",
