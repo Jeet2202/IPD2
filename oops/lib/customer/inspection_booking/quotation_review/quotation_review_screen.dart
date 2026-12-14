@@ -6,6 +6,7 @@ import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../l10n/app_translations.dart';
+import '../../../widgets/label_value_row.dart';
 
 class QuotationReviewScreen extends StatelessWidget {
   const QuotationReviewScreen({super.key});
@@ -98,12 +99,9 @@ class QuotationReviewScreen extends StatelessWidget {
                       Divider(color: AppColors.slate200, height: 1),
                       SizedBox(height: 14),
 
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text('final_quotation_total'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900)),
-                          Text('125000'.tr(context), style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
-                        ],
+                      LabelValueRow(
+                        label: Text('final_quotation_total'.tr(context), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.slate900)),
+                        value: Text('125000'.tr(context), style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                       ),
                     ],
                   ),
@@ -185,11 +183,9 @@ class QuotationReviewScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(title, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: isDiscount ? AppColors.green600 : AppColors.slate900)),
-            Text(
+        LabelValueRow(
+          label: Text(title, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: isDiscount ? AppColors.green600 : AppColors.slate900)),
+          value: Text(
               val,
               style: TextStyle(
                 fontSize: 13,
@@ -197,7 +193,6 @@ class QuotationReviewScreen extends StatelessWidget {
                 color: isDiscount ? AppColors.green600 : AppColors.slate900,
               ),
             ),
-          ],
         ),
         if (subtitle != null) ...[
           SizedBox(height: 2),

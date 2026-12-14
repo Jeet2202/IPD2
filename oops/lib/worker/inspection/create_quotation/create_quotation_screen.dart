@@ -5,6 +5,7 @@ import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../../l10n/app_translations.dart';
 import '../../../../widgets/language_selector_widget.dart';
+import '../../../widgets/label_value_row.dart';
 
 class WorkerCreateQuotationScreen extends StatefulWidget {
   const WorkerCreateQuotationScreen({super.key});
@@ -200,50 +201,41 @@ class _WorkerCreateQuotationScreenState
                 ),
                 child: Column(
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('subtotal'.tr(context),
+                    LabelValueRow(
+                      label: Text('subtotal'.tr(context),
                             style: TextStyle(
                                 fontSize: 13, color: AppColors.slate500)),
-                        Text('₹ ${_subtotal.toStringAsFixed(0)}',
+                      value: Text('₹ ${_subtotal.toStringAsFixed(0)}',
                             style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.slate900)),
-                      ],
                     ),
                     SizedBox(height: 6),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('applicable_gst_18'.tr(context),
+                    LabelValueRow(
+                      label: Text('applicable_gst_18'.tr(context),
                             style: TextStyle(
                                 fontSize: 13, color: AppColors.slate500)),
-                        Text('₹ ${_gstTax.toStringAsFixed(0)}',
+                      value: Text('₹ ${_gstTax.toStringAsFixed(0)}',
                             style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.slate900)),
-                      ],
                     ),
                     SizedBox(height: 8),
                     Divider(color: AppColors.slate200),
                     SizedBox(height: 6),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('final_customer_price'.tr(context),
+                    LabelValueRow(
+                      label: Text('final_customer_price'.tr(context),
                             style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w800,
                                 color: AppColors.slate900)),
-                        Text('₹ ${_grandTotal.toStringAsFixed(0)}',
+                      value: Text('₹ ${_grandTotal.toStringAsFixed(0)}',
                             style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.success)),
-                      ],
                     ),
                   ],
                 ),

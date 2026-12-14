@@ -6,6 +6,7 @@ import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../l10n/app_translations.dart';
+import '../../../widgets/label_value_row.dart';
 
 class NegotiationChatScreen extends StatefulWidget {
   const NegotiationChatScreen({super.key});
@@ -246,12 +247,9 @@ class _NegotiationChatScreenState extends State<NegotiationChatScreen> {
       ),
       child: Column(
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text('negotiation_status'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
-              Text(msg['time'] as String, style: TextStyle(fontSize: 10, color: AppColors.slate400)),
-            ],
+          LabelValueRow(
+            label: Text('negotiation_status'.tr(context), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
+            value: Text(msg['time'] as String, style: TextStyle(fontSize: 10, color: AppColors.slate400)),
           ),
           SizedBox(height: 12),
           Row(

@@ -6,6 +6,7 @@ import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../l10n/app_translations.dart';
+import '../../../widgets/label_value_row.dart';
 
 class WorkerAssignedScreen extends StatelessWidget {
   const WorkerAssignedScreen({super.key});
@@ -251,28 +252,19 @@ class WorkerAssignedScreen extends StatelessWidget {
                   children: [
                     Text('service_booking_details'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                     SizedBox(height: 10),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('booking_id_3'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
-                        Text('ks94821'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
-                      ],
+                    LabelValueRow(
+                      label: Text('booking_id_3'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
+                      value: Text('ks94821'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                     ),
                     SizedBox(height: 6),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('service'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
-                        Text('switchboard_wiring_repair'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
-                      ],
+                    LabelValueRow(
+                      label: Text('service'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
+                      value: Text('switchboard_wiring_repair'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                     ),
                     SizedBox(height: 6),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('total_amount'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
-                        Text('377_cashupi_on_spot'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
-                      ],
+                    LabelValueRow(
+                      label: Text('total_amount'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
+                      value: Text('377_cashupi_on_spot'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                     ),
                   ],
                 ),

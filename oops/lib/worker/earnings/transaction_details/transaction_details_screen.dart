@@ -6,6 +6,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../../l10n/app_translations.dart';
+import '../../../widgets/label_value_row.dart';
 
 class WorkerTransactionDetailsScreen extends StatelessWidget {
   const WorkerTransactionDetailsScreen({super.key});
@@ -114,10 +115,8 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                     const SizedBox(height: 10),
                     const Divider(color: AppColors.slate200),
                     const SizedBox(height: 8),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
+                    LabelValueRow(
+                      label: Text(
                           'net_earned_amount'.tr(context),
                           style: const TextStyle(
                             fontSize: 14,
@@ -125,7 +124,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                             color: AppColors.slate900,
                           ),
                         ),
-                        Text(
+                      value: Text(
                           'amount_950_00'.tr(context),
                           style: const TextStyle(
                             fontSize: 18,
@@ -133,7 +132,6 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                             color: AppColors.success,
                           ),
                         ),
-                      ],
                     ),
                   ],
                 ),
@@ -253,17 +251,15 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
   }
 
   Widget _buildRowItem(String label, String value) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
+    return LabelValueRow(
+      label: Text(
           label,
           style: const TextStyle(
             fontSize: 12,
             color: AppColors.slate500,
           ),
         ),
-        Text(
+      value: Text(
           value,
           style: const TextStyle(
             fontSize: 13,
@@ -271,7 +267,6 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
             color: AppColors.slate900,
           ),
         ),
-      ],
     );
   }
 }

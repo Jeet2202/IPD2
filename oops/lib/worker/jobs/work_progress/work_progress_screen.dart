@@ -5,6 +5,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import '../../../l10n/app_translations.dart';
+import '../../../widgets/label_value_row.dart';
 
 class WorkerWorkProgressScreen extends StatefulWidget {
   const WorkerWorkProgressScreen({super.key});
@@ -151,15 +152,12 @@ class _WorkerWorkProgressScreenState extends State<WorkerWorkProgressScreen> {
                       ),
                     ),
                     SizedBox(height: 8),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('progress_percentage'.tr(context).replaceAll('{}', '${(_progressValue * 100).round()}'),
+                    LabelValueRow(
+                      label: Text('progress_percentage'.tr(context).replaceAll('{}', '${(_progressValue * 100).round()}'),
                             style: TextStyle(
                                 fontSize: 11, color: Colors.white)),
-                        Text('est_remaining_mock'.tr(context),
+                      value: Text('est_remaining_mock'.tr(context),
                             style: TextStyle(fontSize: 11, color: Colors.white)),
-                      ],
                     ),
                   ],
                 ),

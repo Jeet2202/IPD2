@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../services/ai_service.dart';
 import '../../../l10n/app_translations.dart';
+import '../../../widgets/label_value_row.dart';
 
 class PriceEstimationScreen extends StatefulWidget {
   const PriceEstimationScreen({super.key});
@@ -369,10 +370,8 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
   }
 
   Widget _buildPriceRow(String label, String price, {bool isDiscount = false, bool isTotal = false}) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
+    return LabelValueRow(
+      label: Text(
           label,
           style: TextStyle(
             fontSize: isTotal ? 15 : 13,
@@ -380,7 +379,7 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
             color: isTotal ? AppColors.slate900 : (isDiscount ? AppColors.green600 : AppColors.slate600),
           ),
         ),
-        Text(
+      value: Text(
           price,
           style: TextStyle(
             fontSize: isTotal ? 18 : 14,
@@ -390,7 +389,6 @@ class _PriceEstimationScreenState extends State<PriceEstimationScreen> {
                 : (isDiscount ? AppColors.green600 : AppColors.slate900),
           ),
         ),
-      ],
     );
   }
 }

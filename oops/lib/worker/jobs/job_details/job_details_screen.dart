@@ -4,6 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/app_translations.dart';
+import '../../../widgets/label_value_row.dart';
 
 class WorkerJobDetailsScreen extends StatelessWidget {
   const WorkerJobDetailsScreen({super.key});
@@ -343,10 +344,8 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                       ),
                       child: Column(
                         children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
+                          LabelValueRow(
+                            label: Text(
                                 'suggested_price_earnings'.tr(context),
                                 style: TextStyle(
                                   fontSize: 13,
@@ -354,7 +353,7 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                                   color: AppColors.slate600,
                                 ),
                               ),
-                              Text(
+                            value: Text(
                                 '₹ 850',
                                 style: TextStyle(
                                   fontSize: 20,
@@ -362,37 +361,30 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                                   color: AppColors.primary,
                                 ),
                               ),
-                            ],
                           ),
                           SizedBox(height: 8),
                           Divider(color: AppColors.primaryTint),
                           SizedBox(height: 8),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text('payment_method'.tr(context),
+                          LabelValueRow(
+                            label: Text('payment_method'.tr(context),
                                   style: TextStyle(
                                       fontSize: 12, color: AppColors.slate500)),
-                              Text('online_prepaid'.tr(context),
+                            value: Text('online_prepaid'.tr(context),
                                   style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w700,
                                       color: AppColors.success)),
-                            ],
                           ),
                           SizedBox(height: 4),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text('est_work_duration'.tr(context),
+                          LabelValueRow(
+                            label: Text('est_work_duration'.tr(context),
                                   style: TextStyle(
                                       fontSize: 12, color: AppColors.slate500)),
-                              Text('45_60_mins'.tr(context),
+                            value: Text('45_60_mins'.tr(context),
                                   style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w700,
                                       color: AppColors.slate900)),
-                            ],
                           ),
                         ],
                       ),

@@ -14,6 +14,7 @@ import 'package:latlong2/latlong.dart' as ll;
 import 'package:flutter_map/flutter_map.dart';
 import 'dart:math' as math;
 import '../../../widgets/app_loader.dart';
+import '../../../widgets/label_value_row.dart';
 
 class WorkerServiceAreaScreen extends StatefulWidget {
   const WorkerServiceAreaScreen({super.key});
@@ -670,18 +671,15 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
+          LabelValueRow(
+            label: Text(
                 'max_coverage_radius'.tr(context),
                 style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.slate500),
               ),
-              Text(
+            value: Text(
                 '${_radius.round()} ${'km'.tr(context)}',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.primary),
               ),
-            ],
           ),
           SizedBox(height: 12),
 
@@ -723,12 +721,9 @@ class _WorkerServiceAreaScreenState extends State<WorkerServiceAreaScreen> {
               onChanged: (val) => setState(() => _radius = val),
             ),
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text('2 ${'km'.tr(context)}', style: TextStyle(fontSize: 11, color: AppColors.slate400)),
-              Text('40 ${'km'.tr(context)}', style: TextStyle(fontSize: 11, color: AppColors.slate400)),
-            ],
+          LabelValueRow(
+            label: Text('2 ${'km'.tr(context)}', style: TextStyle(fontSize: 11, color: AppColors.slate400)),
+            value: Text('40 ${'km'.tr(context)}', style: TextStyle(fontSize: 11, color: AppColors.slate400)),
           ),
         ],
       ),

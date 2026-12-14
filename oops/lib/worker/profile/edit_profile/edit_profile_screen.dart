@@ -9,6 +9,7 @@ import '../../../services/auth_service.dart';
 import '../../../services/api_service.dart';
 import '../../../l10n/app_translations.dart';
 import '../../../widgets/app_loader.dart';
+import '../../../widgets/label_value_row.dart';
 
 class WorkerEditProfileScreen extends StatefulWidget {
   const WorkerEditProfileScreen({super.key});
@@ -447,12 +448,9 @@ class _WorkerEditProfileScreenState extends State<WorkerEditProfileScreen> {
                       const SizedBox(height: 20),
 
                       // Service Radius Slider
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text('service_radius_km'.tr(context), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.slate900)),
-                          Text('${_workingRadiusKm.toInt()} ${'km_radius'.tr(context)}', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary)),
-                        ],
+                      LabelValueRow(
+                        label: Text('service_radius_km'.tr(context), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.slate900)),
+                        value: Text('${_workingRadiusKm.toInt()} ${'km_radius'.tr(context)}', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary)),
                       ),
                       Slider(
                         value: _workingRadiusKm,

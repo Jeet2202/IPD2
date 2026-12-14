@@ -10,6 +10,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../services/booking_chat_service.dart';
 import '../../../widgets/booking_chat_bottom_sheet.dart';
 import '../../../l10n/app_translations.dart';
+import '../../../widgets/label_value_row.dart';
 
 class WorkerActiveJobsScreen extends StatefulWidget {
   const WorkerActiveJobsScreen({super.key});
@@ -195,10 +196,8 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
+                    LabelValueRow(
+                      label: Text(
                           'job_status_on_the_way'.tr(context),
                           style: const TextStyle(
                             fontSize: 12,
@@ -206,14 +205,13 @@ class _WorkerActiveJobsScreenState extends State<WorkerActiveJobsScreen>
                             color: AppColors.primary,
                           ),
                         ),
-                        Text(
+                      value: Text(
                           'step_2_of_4'.tr(context),
                           style: const TextStyle(
                             fontSize: 11,
                             color: AppColors.slate500,
                           ),
                         ),
-                      ],
                     ),
                     const SizedBox(height: 6),
                     ClipRRect(

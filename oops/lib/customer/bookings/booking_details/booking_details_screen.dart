@@ -22,6 +22,7 @@ import '../../../widgets/language_selector_widget.dart';
 import '../../quotations/customer_quotations_screen.dart';
 import '../../../widgets/network_image_x.dart';
 import '../../../widgets/app_loader.dart';
+import '../../../widgets/label_value_row.dart';
 
 class BookingDetailsScreen extends StatefulWidget {
   final BookingModel? booking;
@@ -992,20 +993,14 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
           SizedBox(height: 14),
           Divider(color: AppColors.slate100, height: 1),
           SizedBox(height: 12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text('base_market_price'.tr(context), style: TextStyle(fontSize: 13)),
-              Text('₹${svc.baseMarketPrice.toStringAsFixed(0)}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
-            ],
+          LabelValueRow(
+            label: Text('base_market_price'.tr(context), style: TextStyle(fontSize: 13)),
+            value: Text('₹${svc.baseMarketPrice.toStringAsFixed(0)}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
           ),
           SizedBox(height: 6),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text('estimated_duration'.tr(context), style: TextStyle(fontSize: 13)),
-              Text('${svc.estimatedDurationMinutes} mins', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
-            ],
+          LabelValueRow(
+            label: Text('estimated_duration'.tr(context), style: TextStyle(fontSize: 13)),
+            value: Text('${svc.estimatedDurationMinutes} mins', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -1230,18 +1225,15 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
+          LabelValueRow(
+            label: Text(
                 isAgreed ? 'Agreed Quotation Price' : 'Estimated Price',
                 style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
               ),
-              Text(
+            value: Text(
                 '₹${effectivePrice?.toStringAsFixed(0) ?? '0'}',
                 style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
               ),
-            ],
           ),
           if (isAgreed) ...[
             SizedBox(height: 6),
@@ -1307,30 +1299,24 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
           SizedBox(height: 12),
           Divider(height: 1),
           SizedBox(height: 12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
+          LabelValueRow(
+            label: Text(
                 isPaid ? 'Amount Paid' : 'Amount Payable',
                 style: TextStyle(fontSize: 13, color: AppColors.slate500),
               ),
-              Text(
+            value: Text(
                 '₹${effectivePrice.toStringAsFixed(0)}',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: paymentColor),
               ),
-            ],
           ),
           if (isPaid && _booking!.paymentId != null && _booking!.paymentId!.isNotEmpty) ...[
             SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text('razorpay_ref_id'.tr(context), style: TextStyle(fontSize: 12, color: AppColors.slate500)),
-                Text(
+            LabelValueRow(
+              label: Text('razorpay_ref_id'.tr(context), style: TextStyle(fontSize: 12, color: AppColors.slate500)),
+              value: Text(
                   _booking!.paymentId!,
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, fontFamily: 'monospace'),
                 ),
-              ],
             ),
           ],
           if (!isPaid && _booking!.isWorkCompleted && effectivePrice > 0) ...[
