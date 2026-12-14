@@ -15,6 +15,17 @@ class NotificationType(str, Enum):
     AI_RECOMMENDATION = "AI Recommendation Ready"
     ADMIN_BROADCAST = "Admin Broadcast"
     SYSTEM_ANNOUNCEMENT = "System Announcement"
+    # Worker-facing marketplace events
+    JOB_ASSIGNED = "Job Assigned"
+    JOB_CANCELLED = "Job Cancelled"
+    JOB_CONFIRMED = "Job Confirmed"
+    REVIEW_RECEIVED = "Review Received"
+
+def _job_label(data: Dict[str, Any]) -> str:
+    name = data.get("service_name") or "The job"
+    number = data.get("booking_number")
+    return f"{name} ({number})" if number else name
+
 
 def get_notification_template(notif_type: str, data: Dict[str, Any] = None) -> Tuple[str, str]:
     """
@@ -43,6 +54,14 @@ def get_notification_template(notif_type: str, data: Dict[str, Any] = None) -> T
         return "Worker is Arriving", f"{data.get('worker_name', 'Your worker')} is on the way!"
     elif notif_type == NotificationType.WORKER_REACHED:
         return "Worker Reached", f"{data.get('worker_name', 'Your worker')} has reached the location."
+    elif notif_type == NotificationType.JOB_ASSIGNED:
+        return "You got the job", f"{_job_label(data)} has been assigned to you."
+    elif notif_type == NotificationType.JOB_CANCELLED:
+        return "Job cancelled", f"{_job_label(data)} was cancelled by the customer."
+    elif notif_type == NotificationType.JOB_CONFIRMED:
+        return "Work confirmed", f"The customer confirmed that {_job_label(data)} is complete."
+    elif notif_type == NotificationType.REVIEW_RECEIVED:
+        return "New review", f"You received a {data.get('rating', '')}★ review."
     elif notif_type == NotificationType.AI_RECOMMENDATION:
         return "AI Recommendation", "Your personalized service recommendations are ready."
     elif notif_type == NotificationType.ADMIN_BROADCAST:

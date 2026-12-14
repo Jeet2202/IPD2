@@ -132,6 +132,10 @@ class ReviewService:
         # 6. Incrementally Update Worker Profile Rating Metrics
         await cls._update_worker_metrics_incrementally(booking.worker_id, review)
 
+        from app.notifications.worker_events import notify_review_received, spawn
+
+        spawn(notify_review_received(review, booking))
+
         logger.info(
             "Review created: id=%s booking_id=%s worker_id=%s overall=%.1f",
             review.id,
