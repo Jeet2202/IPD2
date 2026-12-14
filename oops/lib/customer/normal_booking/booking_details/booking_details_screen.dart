@@ -922,37 +922,28 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       // small gap under the heading
       children: open.map((slot) {
         final isSelected = _selectedTimeSlot == slot.slotId;
-        final isAvail = true;
-
         return ChoiceChip(
           label: Text(
-            isAvail ? slot.slotId : '${slot.slotId} (Passed)',
+            slot.slotId,
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.bold,
-              color: isSelected
-                  ? Colors.white
-                  : (isAvail ? AppColors.textPrimary : AppColors.textHint),
-              decoration: isAvail ? TextDecoration.none : TextDecoration.lineThrough,
+              color: isSelected ? Colors.white : AppColors.textPrimary,
             ),
           ),
-          selected: isSelected && isAvail,
+          selected: isSelected,
           materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
           disabledColor: AppColors.slate100,
           selectedColor: AppColors.primary,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
             side: BorderSide(
-              color: isSelected
-                  ? AppColors.primary
-                  : (isAvail ? AppColors.divider : AppColors.slate200),
+              color: isSelected ? AppColors.primary : AppColors.divider,
             ),
           ),
-          onSelected: isAvail
-              ? (val) {
-                  if (val) setState(() => _selectedTimeSlot = slot.slotId);
-                }
-              : null,
+          onSelected: (val) {
+            if (val) setState(() => _selectedTimeSlot = slot.slotId);
+          },
         );
       }).toList(),
     ));

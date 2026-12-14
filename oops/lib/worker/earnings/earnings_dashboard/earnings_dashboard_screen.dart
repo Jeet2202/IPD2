@@ -13,7 +13,6 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../config/demo_mode.dart';
 import '../../../l10n/app_translations.dart';
-import '../../../models/booking_model.dart';
 import '../../../services/booking_service.dart';
 import '../../../shared/utils/category_helper.dart';
 import '../../../utils/extensions.dart';

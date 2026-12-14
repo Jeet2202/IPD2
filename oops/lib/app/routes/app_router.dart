@@ -37,7 +37,6 @@ import '../../customer/chat/chat_screen.dart';
 import '../../customer/payment/payment_screen.dart';
 import '../../customer/payment/invoice_screen.dart';
 import '../../customer/reviews/review_screen.dart';
-import '../../customer/normal_booking/service_selection/service_selection_screen.dart';
 import '../../customer/normal_booking/booking_details/booking_details_screen.dart' as create_booking;
 import '../../customer/bookings/booking_details/booking_details_screen.dart' as view_booking;
 import '../../customer/normal_booking/schedule/schedule_screen.dart';
@@ -47,7 +46,6 @@ import '../../customer/normal_booking/booking_success_screen.dart';
 import '../../customer/normal_booking/searching_worker/searching_worker_screen.dart';
 import '../../customer/normal_booking/worker_assigned/worker_assigned_screen.dart';
 import '../../customer/normal_booking/live_tracking/live_tracking_screen.dart';
-import '../../customer/normal_booking/booking_status/booking_status_screen.dart';
 import '../../customer/normal_booking/work_in_progress/work_in_progress_screen.dart';
 import '../../customer/normal_booking/work_completed/work_completed_screen.dart';
 import '../../customer/notifications/notification_center_screen.dart';
@@ -162,7 +160,6 @@ import '../../customer/support/help_support/help_support_screen.dart';
 import '../../customer/support/live_chat/live_chat_screen.dart';
 import '../../customer/support/raise_complaint/raise_complaint_screen.dart';
 import '../../customer/settings/settings_screen.dart';
-import '../../customer/settings/privacy_security/privacy_security_screen.dart';
 
 // About & Legal & System Imports
 import '../../customer/about/about_screen.dart';
@@ -263,15 +260,12 @@ class AppRouter {
         return _build(const WorkerUnderReviewScreen(), settings);
 
       case AppRoutes.workerDashboard:
-      case '/worker/dashboard':
         return _build(const WorkerDashboardScreen(), settings);
 
       case AppRoutes.workerWork:
-      case '/worker/work':
         return _build(const WorkerWorkScreen(), settings);
 
       case AppRoutes.workerMarketplace:
-      case '/worker/marketplace':
         return _build(const WorkerMarketplaceScreen(), settings);
 
       case AppRoutes.workerIncomingJobs:
@@ -357,7 +351,6 @@ class AppRouter {
         return _build(const WorkerRatingsScreen(), settings);
 
       case AppRoutes.workerJobHistory:
-      case '/worker/performance/job-history':
         return _build(const WorkerJobHistoryScreen(), settings);
 
       case '/worker/performance/analytics':
@@ -370,7 +363,6 @@ class AppRouter {
         return _build(const WorkerLeaderboardScreen(), settings);
 
       case AppRoutes.workerProfile:
-      case '/worker/profile':
         return _build(const WorkerProfileScreen(), settings);
 
       case '/worker/profile/edit':
@@ -381,11 +373,9 @@ class AppRouter {
         return _build(const WorkerDocumentsScreen(), settings);
 
       case AppRoutes.workerNotifications:
-      case '/worker/notifications':
         return _build(const WorkerNotificationsScreen(), settings);
 
       case AppRoutes.workerSettings:
-      case '/worker/settings':
         return _build(const WorkerSettingsScreen(), settings);
 
       case AppRoutes.workerSupport:
@@ -405,15 +395,12 @@ class AppRouter {
         return _build(const WorkerTicketDetailsScreen(), settings);
 
       case AppRoutes.workerAbout:
-      case '/worker/about':
         return _build(const WorkerAboutScreen(), settings);
 
       case AppRoutes.workerTerms:
-      case '/worker/legal/terms':
         return _build(const WorkerTermsConditionsScreen(), settings);
 
       case AppRoutes.workerPrivacy:
-      case '/worker/legal/privacy':
         return _build(const WorkerPrivacyPolicyScreen(), settings);
 
       case '/worker/system/no-internet':
@@ -664,12 +651,6 @@ class AppRouter {
 
       case '/customer/booking/work-completed':
         return _build(const WorkCompletedScreen(), settings);
-
-      case AppRoutes.workerDashboard:
-        return _build(const WorkerDashboardScreen(), settings);
-
-      case AppRoutes.workInProgress:
-        return _build(BookingStatusScreen(), settings);
 
       // ── AI Assistant (Phase 5.5) ──────────────────────────────────────
       case AppRoutes.customerAIAssistant:

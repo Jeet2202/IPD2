@@ -125,6 +125,7 @@ async def test_reject_verification_workflow():
          patch("app.trust.service.RiskService.record_risk_event", new_callable=AsyncMock) as mock_risk, \
          patch("app.trust.service.TrustService.get_or_create_profile", new_callable=AsyncMock, return_value=fake_profile), \
          patch("app.trust.service.TrustService.update_trust_score", new_callable=AsyncMock) as mock_update_score, \
+         patch("app.verification.service.VerificationService.sync_worker_verification_status", new_callable=AsyncMock), \
          patch("app.trust.service.AuditService.log_event", new_callable=AsyncMock):
 
         rejected = await ApprovalService.reject_verification(

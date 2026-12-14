@@ -45,6 +45,8 @@ async def test_faq_and_knowledge_base_workflow():
         tags=["booking"],
         order=1,
         is_active=True,
+        save=AsyncMock(),
+        delete=AsyncMock(),
     )
 
     mock_article = MagicMock(
@@ -80,7 +82,7 @@ async def test_faq_and_knowledge_base_workflow():
 
         # 2. Get FAQ details
         faq_detail = await FAQService.get_faq_by_id("faq_001", user_id="user_123")
-        assert faq_detail.question == "How do I book a service on KaamSetu?"
+        assert faq_detail.question == "How do I book a service on Ally?"
 
         # 3. List Help Articles
         articles = await KnowledgeBaseService.list_articles(category="Booking Help", role="customer")

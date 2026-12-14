@@ -2,7 +2,6 @@ import '../models/address_model.dart';
 import '../models/category_model.dart';
 import '../models/service_model.dart';
 import '../models/worker_model.dart';
-import '../models/booking_model.dart';
 import '../models/user_model.dart';
 
 class MockData {

@@ -9,7 +9,6 @@ import '../../../utils/token_storage.dart';
 import 'notification_preferences_screen.dart';
 import '../../l10n/app_translations.dart';
 import '../../shared/loaders/list_skeleton.dart';
-import '../../widgets/app_loader.dart';
 
 class NotificationCenterScreen extends StatefulWidget {
   const NotificationCenterScreen({super.key});
