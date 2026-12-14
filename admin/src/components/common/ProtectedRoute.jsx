@@ -2,20 +2,16 @@ import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 
 /**
- * ProtectedRoute — Route Guard scaffolding for KaamSetu Admin Web Panel.
+ * ProtectedRoute — Route Guard for KaamSetu Admin Web Panel.
  *
- * Prevents unauthenticated access to /admin/* routes.
- * In Phase 2/local preview, checks localStorage for `admin_auth_token` or defaults
- * to development mode allowance so UI preview flows remain testable.
- * In Phase 3, replace `isAuthenticated` check with real JWT / AuthContext verification.
+ * Prevents unauthenticated access to /admin/* routes: a login token
+ * (`admin_auth_token`, set by the admin login page) is required in every
+ * environment. The backend independently enforces the ADMIN role on each API.
  */
 export default function ProtectedRoute({ children, requireAuth = true }) {
   const location = useLocation();
 
-  // Scaffolding check: looks for auth token in localStorage or allows DEV preview
-  const token = localStorage.getItem('admin_auth_token');
-  const isDevPreview = import.meta.env.DEV;
-  const isAuthenticated = Boolean(token) || isDevPreview;
+  const isAuthenticated = Boolean(localStorage.getItem('admin_auth_token'));
 
   if (requireAuth && !isAuthenticated) {
     return <Navigate to="/admin/login" state={{ from: location }} replace />;

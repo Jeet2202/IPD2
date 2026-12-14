@@ -247,44 +247,25 @@ async def get_current_worker(
 
 
 async def get_current_admin(
-    token: str | None = Depends(oauth2_scheme),
-    authorization: str | None = Header(default=None, alias="Authorization"),
+    user: User = Depends(get_current_active_user),
 ) -> User:
     """
     Restrict access strictly to ADMIN role.
-    In development mode without valid admin token, returns a dev admin user instance.
+
+    Requires a valid access token for an active account. There is no
+    development-mode fallback: missing/invalid tokens get 401 and
+    non-admin accounts get 403 in every environment.
+
+    Raises:
+        AuthenticationError: If the token is missing or invalid.
+        InsufficientPermissionsError: If the account is not an ADMIN.
     """
-    token_str = token
-    if not token_str and authorization:
-        token_str = extract_bearer_token(authorization)
-
-    if token_str and token_str != "kaamsetu_demo_token":
-        try:
-            payload = decode_token(token_str, expected_type=ACCESS_TOKEN_TYPE)
-            user = await User.get(payload.sub)
-            if user and user.role == UserRole.ADMIN:
-                return user
-        except Exception:
-            pass
-
-    if not settings.is_production:
-        return User.model_construct(
-            id="admin-dev-id",
-            email="admin@kaamsetu.com",
-            phone="+91 99999 99999",
-            password_hash="mock_hash",
-            full_name="Suresh Mehta",
-            role=UserRole.ADMIN,
-            is_active=True,
-            is_email_verified=True,
-            is_phone_verified=True,
+    if user.role != UserRole.ADMIN:
+        raise InsufficientPermissionsError(
+            message="This endpoint is restricted to platform administrators",
+            error_code="ADMIN_ROLE_REQUIRED",
         )
-
-    raise InsufficientPermissionsError(
-        message="This endpoint is restricted to platform administrators",
-        error_code="ADMIN_ROLE_REQUIRED",
-    )
-
+    return user
 
 
 # =============================================================================
