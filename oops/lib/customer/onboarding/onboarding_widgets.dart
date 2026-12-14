@@ -106,25 +106,37 @@ class OnboardingBottomNav extends StatelessWidget {
           ),
 
           // ── Nav Buttons ───────────────────────────────
-          Row(
-            children: [
-              if (showBack && onBack != null) ...[
-                OnboardingNavButton(
-                  label: 'Back',
-                  icon: LucideIcons.arrowLeft,
-                  isOutlined: true,
-                  onTap: onBack!,
+          // Flexible + scaleDown: on narrow screens, large text or longer
+          // translations the buttons shrink instead of overflowing the row.
+          Flexible(
+            child: Padding(
+              padding: const EdgeInsets.only(left: 12),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerRight,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (showBack && onBack != null) ...[
+                      OnboardingNavButton(
+                        label: 'Back',
+                        icon: LucideIcons.arrowLeft,
+                        isOutlined: true,
+                        onTap: onBack!,
+                      ),
+                      const SizedBox(width: 12),
+                    ],
+                    OnboardingNavButton(
+                      label: nextLabel,
+                      icon: LucideIcons.arrowRight,
+                      isOutlined: false,
+                      onTap: onNext,
+                      iconOnRight: true,
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 12),
-              ],
-              OnboardingNavButton(
-                label: nextLabel,
-                icon: LucideIcons.arrowRight,
-                isOutlined: false,
-                onTap: onNext,
-                iconOnRight: true,
               ),
-            ],
+            ),
           ),
         ],
       ),

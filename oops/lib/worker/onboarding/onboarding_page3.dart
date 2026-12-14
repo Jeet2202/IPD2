@@ -169,7 +169,16 @@ class WorkerOnboardingPage3 extends StatelessWidget {
                     }),
                   ),
                   // Back & Get Started Buttons
-                  Row(
+                  // Flexible + scaleDown: shrink on narrow screens / long
+                  // translations instead of overflowing the row.
+                  Flexible(
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 12),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerRight,
+                        child: Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
                       OutlinedButton(
                         onPressed: () => Navigator.pushReplacementNamed(
@@ -223,6 +232,9 @@ class WorkerOnboardingPage3 extends StatelessWidget {
                         ),
                       ),
                     ],
+                  ),
+                      ),
+                    ),
                   ),
                 ],
               ),
