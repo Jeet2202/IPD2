@@ -7,7 +7,7 @@ Check `git log` / open PRs before assuming something here is still open.
 
 | Issue | Detail |
 |-------|--------|
-| **OTP emails are not delivered** | `SMTP_USERNAME` / `SMTP_PASSWORD` are not set in the dev `.env`. Signup and forgot-password return success but nobody gets the OTP; unverified users cannot log in. See [05-auth-otp-email.md](05-auth-otp-email.md). |
+| **OTP emails are not delivered** | `BREVO_API_KEY` / `SENDER_EMAIL` are not set in the dev `.env`. Signup and forgot-password return success but nobody gets the OTP; unverified users cannot log in. See [05-auth-otp-email.md](05-auth-otp-email.md). |
 | **Push notifications are off** | `FIREBASE_CREDENTIALS_PATH` unset → only the in-app notification list works. |
 | **Release APK cannot use `http://`** | Only the debug manifest allows cleartext. Production needs an HTTPS backend. Release build is also signed with the *debug* key (`android/app/build.gradle.kts`). |
 | **Demo data ON by default** | `DEMO_DATA=true`: ratings and wallet/earnings numbers are samples. |

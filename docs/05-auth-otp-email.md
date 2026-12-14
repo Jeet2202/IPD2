@@ -56,36 +56,31 @@ OTP already sent stays valid.
 
 ## Email delivery — the part that must be configured
 
-Code path: `app/auth/service.py` → `app/email/provider.py` (`SMTPEmailProvider`:
-STARTTLS + login on `SMTP_HOST:SMTP_PORT`).
+Code path: `app/auth/service.py` → `app/email/service.py` →
+`app/email/provider.py` (`BrevoEmailProvider`: `POST https://api.brevo.com/v3/smtp/email`
+over HTTPS via `httpx`, so it also works on hosts that block SMTP ports).
 
-If `SMTP_USERNAME`/`SMTP_PASSWORD` are missing, the OTP is generated but sending
-raises `EmailProviderConfigException: SMTP_USERNAME and SMTP_PASSWORD must be
-configured`. The API **still returns success** (emails are queued in the
-background and failures are only logged), so users silently receive nothing.
-**OTP is never printed to the console** and is stored hashed, so it cannot be
-recovered.
+If `BREVO_API_KEY` or `SENDER_EMAIL` is missing, sending raises
+`EmailProviderConfigException`. The API **still returns success** (emails are
+sent in the background and failures are only logged), so users silently receive
+nothing. **OTP is never printed to the console** and is stored hashed, so it
+cannot be recovered.
 
-To enable real mail with Gmail:
+To enable real mail:
 
-1. Turn on 2-Step Verification on the sending Google account.
-2. Create an **App Password** (Google Account → Security → App passwords).
+1. Create a Brevo account and an API key (SMTP & API → API Keys).
+2. Verify the sender address in Brevo (Senders & IP).
 3. Put in `backend/.env` (never commit):
    ```
-   EMAIL_PROVIDER=smtp
-   SMTP_HOST=smtp.gmail.com
-   SMTP_PORT=587
-   SMTP_USERNAME=<sender@gmail.com>
-   SMTP_PASSWORD=<16-char app password>
-   FROM_EMAIL=<sender@gmail.com>
+   EMAIL_PROVIDER=brevo
+   BREVO_API_KEY=<xkeysib-...>
+   SENDER_EMAIL=<verified sender>
+   SENDER_NAME=Ally
    ```
-4. Restart the backend. Watch the log for `Email delivered successfully`.
+4. Restart the backend. Watch the log for `Brevo email accepted for delivery`.
 
-Gmail has daily sending limits and mail may land in spam. For production use a
-transactional provider.
-
-Testing OTP without real email: use a local SMTP sink
-([09-testing.md](09-testing.md)).
+Brevo errors map to: 401/403 → provider config error, 429 → rate limit,
+400 with "sender" → unverified sender.
 
 ## Admin authentication
 

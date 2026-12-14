@@ -65,7 +65,7 @@ Details, status names and rules: [03-booking-lifecycle.md](03-booking-lifecycle.
 2. **The Flutter app shows demo data by default** (`DEMO_DATA=true`): service
    ratings like ★4.5, wallet/earnings numbers are *samples*. See
    [07-flutter-app.md](07-flutter-app.md).
-3. **OTP emails do not work until SMTP is configured.** Without
-   `SMTP_USERNAME`/`SMTP_PASSWORD` in `backend/.env`, signup and forgot-password
+3. **OTP emails do not work until Brevo is configured.** Without
+   `BREVO_API_KEY`/`SENDER_EMAIL` in `backend/.env`, signup and forgot-password
    generate an OTP but cannot deliver it. See
    [05-auth-otp-email.md](05-auth-otp-email.md).

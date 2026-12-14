@@ -64,22 +64,22 @@ Sequence (all JSON over `/api/v1`):
 
 Goal: exercise signup and forgot-password end to end with no Gmail.
 
-1. `pip install aiosmtpd`. Generate a throw-away certificate
-   (`openssl req -x509 -newkey rsa:2048 -nodes -keyout key.pem -out cert.pem
-   -days 1 -subj /CN=localhost`).
-2. Run a small `aiosmtpd` controller on `127.0.0.1:1025` with
-   `tls_context` set, `require_starttls=True`, an authenticator that accepts any
-   login, and a handler that writes each message body to a file. (The backend
-   always does `starttls()` then `login()`, so the sink must support both.)
-3. Start a **second** backend instance on another port with env overrides — no
-   `.env` edits:
+1. Email now goes through the Brevo HTTPS API (no SMTP), so there is no
+   local SMTP sink. Run a tiny local HTTP stub that accepts
+   `POST /v3/smtp/email`, saves the JSON body (it contains `htmlContent` /
+   `textContent` with the OTP) and returns `201`.
+2. Point `BREVO_TRANSACTIONAL_EMAIL_URL` (`app/email/provider.py`) at the stub
+   in a throw-away local patch, or monkeypatch `httpx.AsyncClient.post` in a
+   test. Set dummy `BREVO_API_KEY` / `SENDER_EMAIL` env values.
+3. Start a **second** backend instance on another port with env overrides:
    ```bash
-   EMAIL_PROVIDER=smtp SMTP_HOST=127.0.0.1 SMTP_PORT=1025 \
-   SMTP_USERNAME=sink SMTP_PASSWORD=sink \
+   BREVO_API_KEY=dummy SENDER_EMAIL=test@example.com \
    uvicorn app.main:app --host 127.0.0.1 --port 8001
    ```
-4. Drive the API against `:8001` and read the OTP from the captured mail
+4. Drive the API against `:8001` and read the OTP from the captured request
    (subject looks like `Your Ally Registration Code: 123456`).
+   The automated version of this lives in
+   `backend/tests/auth/test_brevo_email_verification.py`.
 
 What to assert: unverified login blocked; wrong OTP → 400; right OTP verifies;
 OTP reuse fails; forgot-password for an unknown email sends nothing and returns

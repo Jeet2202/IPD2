@@ -98,7 +98,7 @@ class Settings(BaseSettings):
     EMAIL_PROVIDER: str = "brevo"
     BREVO_API_KEY: SecretStr | None = None
     SENDER_EMAIL: str | None = None
-    SENDER_NAME: str = "MyApp"
+    SENDER_NAME: str = "Ally"
 
     # --- OTP Configuration ---
     OTP_LENGTH: int = 6

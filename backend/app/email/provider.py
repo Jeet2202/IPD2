@@ -87,12 +87,12 @@ class BrevoEmailProvider(BaseEmailProvider):
         raw_sender_name = (
             self._explicit_sender_name
             if self._explicit_sender_name is not None
-            else (settings.SENDER_NAME or "MyApp")
+            else (settings.SENDER_NAME or "Ally")
         )
 
         api_key = raw_api_key.strip()
         sender_email = raw_sender_email.strip()
-        sender_name = raw_sender_name.strip() or "MyApp"
+        sender_name = raw_sender_name.strip() or "Ally"
 
         if not api_key or not sender_email:
             raise EmailProviderConfigException(

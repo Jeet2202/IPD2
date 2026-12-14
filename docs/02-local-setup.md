@@ -34,7 +34,7 @@ Names only — values come from the owner.
 | `MONGODB_URI`, `MONGODB_DATABASE` | Database connection. **Dev points at shared Atlas.** |
 | `JWT_SECRET_KEY` (required), `JWT_ALGORITHM`, `JWT_ISSUER`, `JWT_AUDIENCE`, `JWT_ACCESS_TOKEN_EXPIRE_MINUTES`, `JWT_REFRESH_TOKEN_EXPIRE_DAYS` | Token signing. The app will not start without a valid secret. |
 | `ALLOWED_ORIGINS`, `TRUSTED_HOSTS` | CORS / host header allow-lists. |
-| `EMAIL_PROVIDER` (`smtp`), `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `FROM_EMAIL`, `FROM_NAME` | **Required for OTP emails.** Gmail needs an App Password. |
+| `EMAIL_PROVIDER` (`brevo`), `BREVO_API_KEY`, `SENDER_EMAIL`, `SENDER_NAME` | **Required for OTP emails** (Brevo REST API over HTTPS). `SENDER_EMAIL` must be a verified sender in Brevo. |
 | `OTP_LENGTH`, `OTP_EXPIRY_MINUTES`, `OTP_MAX_ATTEMPTS`, `OTP_MAX_RESEND`, `OTP_RESEND_COOLDOWN_SECONDS` | OTP tuning (defaults 6 / 5 / 5 / 3 / 60). |
 | `FIREBASE_CREDENTIALS_PATH` | FCM push. Unset in dev → push disabled, in-app list still works. |
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Payments. |

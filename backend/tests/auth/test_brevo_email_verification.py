@@ -308,7 +308,7 @@ def test_settings_boots_without_smtp_config():
         JWT_SECRET_KEY="a" * 64,
     )
     assert cfg.EMAIL_PROVIDER == "brevo"
-    assert cfg.SENDER_NAME == "MyApp"
+    assert cfg.SENDER_NAME == "Ally"
     assert cfg.BREVO_API_KEY is None
     assert cfg.SENDER_EMAIL is None
 
