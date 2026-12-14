@@ -94,14 +94,11 @@ class Settings(BaseSettings):
     # --- Password Security ---
     BCRYPT_ROUNDS: int = 12  # Work factor: 4 for testing, 12 for production
 
-    # --- Email Provider (Gmail SMTP / Resend / SendGrid) ---
-    EMAIL_PROVIDER: str = "smtp"
-    SMTP_HOST: str = "smtp.gmail.com"
-    SMTP_PORT: int = 587
-    SMTP_USERNAME: str | None = None
-    SMTP_PASSWORD: SecretStr | None = None
-    FROM_EMAIL: str = "noreply@ally.com"
-    FROM_NAME: str = "Ally - AI Home Services"
+    # --- Email Provider (Brevo Transactional Email REST API) ---
+    EMAIL_PROVIDER: str = "brevo"
+    BREVO_API_KEY: SecretStr | None = None
+    SENDER_EMAIL: str | None = None
+    SENDER_NAME: str = "MyApp"
 
     # --- OTP Configuration ---
     OTP_LENGTH: int = 6

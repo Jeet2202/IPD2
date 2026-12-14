@@ -1,22 +1,19 @@
 """
-Production-Ready Swappable Email Architecture — Ally Auth Module.
+Swappable Email Architecture — Ally Auth Module.
 
 Provides an Abstract Base Class (EmailProvider) with concrete implementations:
-  1. SMTPEmailProvider: Sends real emails via SMTP using asyncio threadpool executor.
+  1. BrevoAuthEmailProvider: Delegates to Brevo Transactional Email REST API (HTTPS).
   2. ConsoleMockEmailProvider: Logs branded emails to console for local dev & test suites.
 
 Includes reusable responsive HTML and plaintext email templates for all OTP verification workflows.
 """
 
-import asyncio
-import logging
-import os
-import smtplib
 from abc import ABC, abstractmethod
-from email.mime.multipart import MIMEMultipart
-from email.mime.text import MIMEText
+import logging
 
 from app.auth.models import OTPPurpose
+from app.core.config import settings
+from app.email.provider import BrevoEmailProvider
 
 logger = logging.getLogger(__name__)
 
@@ -28,7 +25,6 @@ logger = logging.getLogger(__name__)
 class EmailProvider(ABC):
     """
     Abstract interface for sending transactional emails.
-    Can be swapped seamlessly between SMTP, SendGrid, AWS SES, Resend, or Console Mock.
     """
 
     @abstractmethod
@@ -41,74 +37,21 @@ class EmailProvider(ABC):
     ) -> bool:
         """
         Send an email asynchronously.
-
-        Args:
-            to_email: Target recipient address.
-            subject: Email subject line.
-            html_content: Responsive HTML template body.
-            text_content: Plaintext fallback body.
-
-        Returns:
-            True if email dispatch succeeded, False otherwise.
         """
         ...
 
 
 # =============================================================================
-# Concrete Provider 1 — Standard SMTP Email Provider (asyncio to_thread)
+# Concrete Provider 1 — Brevo Transactional Email REST API Provider
 # =============================================================================
 
-class SMTPEmailProvider(EmailProvider):
+class BrevoAuthEmailProvider(EmailProvider):
     """
-    Production SMTP provider using Python smtplib inside an asyncio threadpool executor
-    to prevent blocking the ASGI event loop.
+    Production email provider delegating delivery to BrevoEmailProvider over HTTPS.
     """
 
-    def __init__(
-        self,
-        host: str,
-        port: int,
-        username: str | None = None,
-        password: str | None = None,
-        from_email: str = "no-reply@ally.com",
-        use_tls: bool = True,
-    ) -> None:
-        self.host = host
-        self.port = port
-        self.username = username
-        self.password = password
-        self.from_email = from_email
-        self.use_tls = use_tls
-
-    def _send_sync_smtp(
-        self,
-        to_email: str,
-        subject: str,
-        html_content: str,
-        text_content: str | None = None,
-    ) -> bool:
-        """Synchronous SMTP worker executed inside threadpool."""
-        msg = MIMEMultipart("alternative")
-        msg["Subject"] = subject
-        msg["From"] = self.from_email
-        msg["To"] = to_email
-
-        if text_content:
-            msg.attach(MIMEText(text_content, "plain", "utf-8"))
-        msg.attach(MIMEText(html_content, "html", "utf-8"))
-
-        try:
-            with smtplib.SMTP(self.host, self.port, timeout=15) as server:
-                if self.use_tls:
-                    server.starttls()
-                if self.username and self.password:
-                    server.login(self.username, self.password)
-                server.send_message(msg)
-            logger.info("SMTP email successfully sent to %s (Subject: %s)", to_email, subject)
-            return True
-        except Exception as exc:
-            logger.error("Failed to send SMTP email to %s: %s", to_email, exc, exc_info=True)
-            return False
+    def __init__(self) -> None:
+        self._provider = BrevoEmailProvider()
 
     async def send_email(
         self,
@@ -117,12 +60,11 @@ class SMTPEmailProvider(EmailProvider):
         html_content: str,
         text_content: str | None = None,
     ) -> bool:
-        return await asyncio.to_thread(
-            self._send_sync_smtp,
-            to_email,
-            subject,
-            html_content,
-            text_content,
+        return await self._provider.send_email(
+            to_email=to_email,
+            subject=subject,
+            html_content=html_content,
+            text_content=text_content,
         )
 
 
@@ -160,25 +102,13 @@ class ConsoleMockEmailProvider(EmailProvider):
 
 def get_email_provider() -> EmailProvider:
     """
-    Resolve and return the appropriate EmailProvider instance based on environment variables.
-
-    Reads:
-      - EMAIL_PROVIDER: 'smtp' or 'console' (default: 'console' unless SMTP_HOST is present)
-      - SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, SMTP_FROM_EMAIL, SMTP_TLS
+    Resolve and return the appropriate EmailProvider instance.
+    Defaults to BrevoAuthEmailProvider when EMAIL_PROVIDER is 'brevo' or Brevo credentials exist.
     """
-    provider_type = os.getenv("EMAIL_PROVIDER", "").lower()
-    smtp_host = os.getenv("SMTP_HOST")
-
-    if provider_type == "smtp" or (not provider_type and smtp_host):
-        return SMTPEmailProvider(
-            host=smtp_host or "localhost",
-            port=int(os.getenv("SMTP_PORT", "587")),
-            username=os.getenv("SMTP_USERNAME"),
-            password=os.getenv("SMTP_PASSWORD"),
-            from_email=os.getenv("FROM_EMAIL", "no-reply@ally.com"),
-            use_tls=os.getenv("SMTP_TLS", "true").lower() == "true",
-        )
-    return ConsoleMockEmailProvider()
+    provider_type = (settings.EMAIL_PROVIDER or "brevo").lower()
+    if provider_type == "console":
+        return ConsoleMockEmailProvider()
+    return BrevoAuthEmailProvider()
 
 
 # =============================================================================

@@ -29,12 +29,13 @@ class EmailSendFailedException(EmailException):
         self,
         message: str = "Failed to send email message",
         details: list | None = None,
+        status_code: int = 500,
     ) -> None:
-        super().__init__(message, "EMAIL_SEND_FAILED", 500, details)
+        super().__init__(message, "EMAIL_SEND_FAILED", status_code, details)
 
 
 class EmailProviderConfigException(EmailException):
-    """Raised when email provider configuration (SMTP credentials, host) is missing or invalid."""
+    """Raised when email provider configuration (API key, verified sender) is missing or invalid."""
 
     def __init__(
         self,

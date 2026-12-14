@@ -204,18 +204,25 @@ class AuthService:
     ) -> None:
         started_at = perf_counter()
         try:
-            await email_service.send_registration_otp(
+            sent = await email_service.send_registration_otp(
                 to_email=to_email,
                 otp_code=otp_code,
                 user_name=user_name,
             )
-            logger.info(
-                "Registration OTP email completed | duration_ms=%.2f",
-                _elapsed_ms(started_at),
-            )
-        except Exception:
-            logger.exception(
-                "Registration OTP email failed | duration_ms=%.2f",
+            if sent:
+                logger.info(
+                    "Registration OTP email delivered | duration_ms=%.2f",
+                    _elapsed_ms(started_at),
+                )
+            else:
+                logger.error(
+                    "Registration OTP email was rejected by provider | duration_ms=%.2f",
+                    _elapsed_ms(started_at),
+                )
+        except Exception as exc:
+            logger.error(
+                "Registration OTP email failed | error=%s | duration_ms=%.2f",
+                str(exc),
                 _elapsed_ms(started_at),
             )
 
@@ -520,22 +527,31 @@ class AuthService:
         started_at = perf_counter()
         try:
             if purpose == "registration":
-                await email_service.send_registration_otp(to_email, otp_code, user_name)
+                sent = await email_service.send_registration_otp(to_email, otp_code, user_name)
             elif purpose == "login":
-                await email_service.send_login_otp(to_email, otp_code, user_name)
+                sent = await email_service.send_login_otp(to_email, otp_code, user_name)
             elif purpose == "password_reset":
-                await email_service.send_password_reset_otp(to_email, otp_code, user_name)
+                sent = await email_service.send_password_reset_otp(to_email, otp_code, user_name)
             else:
-                await email_service.send_email_verification_otp(to_email, otp_code, user_name)
-            logger.info(
-                "OTP email completed | purpose=%s | duration_ms=%.2f",
+                sent = await email_service.send_email_verification_otp(to_email, otp_code, user_name)
+
+            if sent:
+                logger.info(
+                    "OTP email delivered | purpose=%s | duration_ms=%.2f",
+                    purpose,
+                    _elapsed_ms(started_at),
+                )
+            else:
+                logger.error(
+                    "OTP email was rejected by provider | purpose=%s | duration_ms=%.2f",
+                    purpose,
+                    _elapsed_ms(started_at),
+                )
+        except Exception as exc:
+            logger.error(
+                "OTP email failed | purpose=%s | error=%s | duration_ms=%.2f",
                 purpose,
-                _elapsed_ms(started_at),
-            )
-        except Exception:
-            logger.exception(
-                "OTP email failed | purpose=%s | duration_ms=%.2f",
-                purpose,
+                str(exc),
                 _elapsed_ms(started_at),
             )
 
