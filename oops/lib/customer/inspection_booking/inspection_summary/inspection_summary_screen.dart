@@ -10,6 +10,7 @@ import '../../../services/api_service.dart';
 import '../../../services/booking_service.dart';
 import '../../../services/razorpay_service.dart';
 import '../../../l10n/app_translations.dart';
+import '../../../widgets/label_value_row.dart';
 
 class InspectionSummaryScreen extends StatefulWidget {
   const InspectionSummaryScreen({super.key});
@@ -268,30 +269,21 @@ class _InspectionSummaryScreenState extends State<InspectionSummaryScreen> {
                   ),
                   child: Column(
                     children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text('diagnostic_visit_charge'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
-                          Text('₹${_inspectionCharge.toStringAsFixed(2)}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900)),
-                        ],
+                      LabelValueRow(
+                        label: Text('diagnostic_visit_charge'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
+                        value: Text('₹${_inspectionCharge.toStringAsFixed(2)}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                       ),
                       SizedBox(height: 8),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text('taxes_gst_18'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
-                          Text('included'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.green600)),
-                        ],
+                      LabelValueRow(
+                        label: Text('taxes_gst_18'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
+                        value: Text('included'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.green600)),
                       ),
                       SizedBox(height: 12),
                       Divider(color: AppColors.slate100, height: 1),
                       SizedBox(height: 12),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text('total_payable_now'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
-                          Text('₹${_inspectionCharge.toStringAsFixed(2)}', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
-                        ],
+                      LabelValueRow(
+                        label: Text('total_payable_now'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
+                        value: Text('₹${_inspectionCharge.toStringAsFixed(2)}', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                       ),
                     ],
                   ),

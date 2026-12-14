@@ -16,6 +16,7 @@ import '../../../services/booking_service.dart';
 import '../../../l10n/app_translations.dart';
 import '../../../widgets/language_selector_widget.dart';
 import '../../../widgets/network_image_x.dart';
+import '../../../widgets/label_value_row.dart';
 
 class BookingSummaryScreen extends StatefulWidget {
   final ServiceModel? service;
@@ -527,10 +528,8 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
   }
 
   Widget _buildRow(String label, String value, {bool isBold = false}) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
+    return LabelValueRow(
+      label: Text(
           label,
           style: TextStyle(
             fontSize: isBold ? 14 : 13,
@@ -538,7 +537,7 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
             color: isBold ? AppColors.textPrimary : AppColors.textSecondary,
           ),
         ),
-        Text(
+      value: Text(
           value,
           style: TextStyle(
             fontSize: isBold ? 15 : 13,
@@ -546,7 +545,6 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
             color: isBold ? AppColors.primary : AppColors.textPrimary,
           ),
         ),
-      ],
     );
   }
 }

@@ -10,6 +10,7 @@ import '../../services/quotation_service.dart';
 import 'quotation_history_timeline_screen.dart';
 import '../../l10n/app_translations.dart';
 import '../../widgets/app_loader.dart';
+import '../../widgets/label_value_row.dart';
 
 class CustomerQuotationDetailScreen extends StatefulWidget {
   final String quotationId;
@@ -463,10 +464,8 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
   Widget _buildBreakdownRow(String label, String value, {bool isBold = false, bool isHighlight = false}) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 5),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
+      child: LabelValueRow(
+        label: Text(
             label,
             style: TextStyle(
               fontSize: 13,
@@ -474,7 +473,7 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
               color: isBold ? AppColors.slate900 : AppColors.slate500,
             ),
           ),
-          Text(
+        value: Text(
             value,
             style: TextStyle(
               fontSize: 13,
@@ -486,7 +485,6 @@ class _CustomerQuotationDetailScreenState extends State<CustomerQuotationDetailS
                       : AppColors.slate700,
             ),
           ),
-        ],
       ),
     );
   }

@@ -6,6 +6,7 @@ import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../app/routes/app_routes.dart';
 import '../../l10n/app_translations.dart';
+import '../../widgets/label_value_row.dart';
 
 class OffersScreen extends StatefulWidget {
   const OffersScreen({super.key});
@@ -157,12 +158,9 @@ class _OffersScreenState extends State<OffersScreen> {
                             color: (offer['color'] as Color).withOpacity(0.08),
                             borderRadius: const BorderRadius.only(topLeft: Radius.circular(24), topRight: Radius.circular(24)),
                           ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(offer['tag'] as String, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: offer['color'] as Color)),
-                              Text(offer['valid'] as String, style: TextStyle(fontSize: 11, color: AppColors.slate500)),
-                            ],
+                          child: LabelValueRow(
+                            label: Text(offer['tag'] as String, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: offer['color'] as Color)),
+                            value: Text(offer['valid'] as String, style: TextStyle(fontSize: 11, color: AppColors.slate500)),
                           ),
                         ),
                         Padding(

@@ -3,6 +3,7 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
+import '../../../widgets/label_value_row.dart';
 
 class WorkerTicketDetailsScreen extends StatelessWidget {
   const WorkerTicketDetailsScreen({super.key});
@@ -217,10 +218,8 @@ class WorkerTicketDetailsScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
+          LabelValueRow(
+            label: Text(
                 sender,
                 style: TextStyle(
                   fontSize: 12,
@@ -228,11 +227,10 @@ class WorkerTicketDetailsScreen extends StatelessWidget {
                   color: isUser ? AppColors.primary : AppColors.slate900,
                 ),
               ),
-              Text(
+            value: Text(
                 time,
                 style: const TextStyle(fontSize: 10, color: AppColors.slate400),
               ),
-            ],
           ),
           const SizedBox(height: 6),
           Text(

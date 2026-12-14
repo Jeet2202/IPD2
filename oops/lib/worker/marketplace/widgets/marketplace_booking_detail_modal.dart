@@ -10,6 +10,7 @@ import '../../../../l10n/app_translations.dart';
 import '../../quotations/quotation_form_screen.dart';
 import '../../../widgets/network_image_x.dart';
 import '../../../widgets/app_loader.dart';
+import '../../../widgets/label_value_row.dart';
 
 class MarketplaceBookingDetailModal extends StatefulWidget {
   final String bookingId;
@@ -266,10 +267,8 @@ class _MarketplaceBookingDetailModalState
           // Section 3: Customer Uploaded Photos & Media Gallery
           if (detail.problemPhotos.isNotEmpty) ...[
             const SizedBox(height: 20),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
+            LabelValueRow(
+              label: Text(
                   'customer_uploaded_media'.tr(context),
                   style: const TextStyle(
                     fontSize: 15,
@@ -277,11 +276,10 @@ class _MarketplaceBookingDetailModalState
                     color: AppColors.slate900,
                   ),
                 ),
-                Text(
+              value: Text(
                   '${detail.problemPhotos.length} item(s)',
                   style: const TextStyle(fontSize: 12, color: AppColors.primary, fontWeight: FontWeight.bold),
                 ),
-              ],
             ),
             const SizedBox(height: 10),
             SizedBox(

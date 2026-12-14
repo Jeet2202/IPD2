@@ -6,6 +6,7 @@ import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../l10n/app_translations.dart';
+import '../../../widgets/label_value_row.dart';
 
 class RepairConfirmationScreen extends StatelessWidget {
   const RepairConfirmationScreen({super.key});
@@ -68,12 +69,9 @@ class RepairConfirmationScreen extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('booking_id'.tr(context), style: TextStyle(fontSize: 12, color: AppColors.slate400)),
-                        Text('rep94812'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.slate900)),
-                      ],
+                    LabelValueRow(
+                      label: Text('booking_id'.tr(context), style: TextStyle(fontSize: 12, color: AppColors.slate400)),
+                      value: Text('rep94812'.tr(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                     ),
                     SizedBox(height: 12),
                     Divider(color: AppColors.slate100, height: 1),
@@ -105,20 +103,14 @@ class RepairConfirmationScreen extends StatelessWidget {
                     Divider(color: AppColors.slate100, height: 1),
                     SizedBox(height: 12),
 
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('agreed_total'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
-                        Text('485000'.tr(context), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
-                      ],
+                    LabelValueRow(
+                      label: Text('agreed_total'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
+                      value: Text('485000'.tr(context), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                     ),
                     SizedBox(height: 6),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('est_work_duration'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
-                        Text('45_minutes'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
-                      ],
+                    LabelValueRow(
+                      label: Text('est_work_duration'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
+                      value: Text('45_minutes'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                     ),
                   ],
                 ),

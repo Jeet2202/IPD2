@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/app_translations.dart';
+import '../../../widgets/label_value_row.dart';
 
 class RevisedQuotationScreen extends StatelessWidget {
   const RevisedQuotationScreen({super.key});
@@ -124,12 +125,9 @@ class RevisedQuotationScreen extends StatelessWidget {
                       SizedBox(height: 14),
                       Divider(color: AppColors.slate200, height: 1),
                       SizedBox(height: 12),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text('final_amount'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
-                          Text('485000'.tr(context), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
-                        ],
+                      LabelValueRow(
+                        label: Text('final_amount'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
+                        value: Text('485000'.tr(context), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                       ),
                     ],
                   ),
@@ -207,12 +205,9 @@ class _CostItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(title, style: TextStyle(fontSize: 13, color: AppColors.slate900)),
-        Text(val, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
-      ],
+    return LabelValueRow(
+      label: Text(title, style: TextStyle(fontSize: 13, color: AppColors.slate900)),
+      value: Text(val, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
     );
   }
 }

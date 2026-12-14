@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import '../../models/quotation_model.dart';
 import '../../services/quotation_service.dart';
 import '../../widgets/app_loader.dart';
+import '../../widgets/label_value_row.dart';
 
 class QuotationFormScreen extends StatefulWidget {
   final String bookingId;
@@ -568,10 +569,8 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
           const SizedBox(height: 6),
           _buildSummaryRow('Discount Offered', '- ₹${_discount.toStringAsFixed(0)}', AppColors.secondaryLight),
           const Divider(height: 20, color: Colors.white24),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
+          LabelValueRow(
+            label: Text(
                 'Total Quotation',
                 style: TextStyle(
                   fontSize: 16,
@@ -579,7 +578,7 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
                   color: Colors.white,
                 ),
               ),
-              Text(
+            value: Text(
                 '₹${_calculatedTotal.toStringAsFixed(0)}',
                 style: const TextStyle(
                   fontSize: 22,
@@ -587,7 +586,6 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
                   color: AppColors.sky400,
                 ),
               ),
-            ],
           ),
         ],
       ),
@@ -595,18 +593,15 @@ class _QuotationFormScreenState extends State<QuotationFormScreen> {
   }
 
   Widget _buildSummaryRow(String label, String value, Color valueColor) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
+    return LabelValueRow(
+      label: Text(
           label,
           style: const TextStyle(fontSize: 13, color: Colors.white70),
         ),
-        Text(
+      value: Text(
           value,
           style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: valueColor),
         ),
-      ],
     );
   }
 

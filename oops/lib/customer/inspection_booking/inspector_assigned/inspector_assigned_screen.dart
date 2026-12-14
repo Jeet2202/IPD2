@@ -6,6 +6,7 @@ import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../l10n/app_translations.dart';
+import '../../../widgets/label_value_row.dart';
 
 class InspectorAssignedScreen extends StatelessWidget {
   const InspectorAssignedScreen({super.key});
@@ -248,28 +249,19 @@ class InspectorAssignedScreen extends StatelessWidget {
                   children: [
                     Text('inspection_details'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                     SizedBox(height: 10),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('request_id'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
-                        Text('ins49210'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
-                      ],
+                    LabelValueRow(
+                      label: Text('request_id'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
+                      value: Text('ins49210'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                     ),
                     SizedBox(height: 6),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('inspection_type'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
-                        Text('electrical_db_short_circuit'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
-                      ],
+                    LabelValueRow(
+                      label: Text('inspection_type'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
+                      value: Text('electrical_db_short_circuit'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.slate900)),
                     ),
                     SizedBox(height: 6),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('inspection_fee'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
-                        Text('99_waived_on_repair'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
-                      ],
+                    LabelValueRow(
+                      label: Text('inspection_fee'.tr(context), style: TextStyle(fontSize: 13, color: AppColors.slate500)),
+                      value: Text('99_waived_on_repair'.tr(context), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                     ),
                   ],
                 ),

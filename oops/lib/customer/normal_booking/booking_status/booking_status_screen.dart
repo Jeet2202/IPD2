@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/app_translations.dart';
+import '../../../widgets/label_value_row.dart';
 
 class BookingStatusScreen extends StatelessWidget {
   BookingStatusScreen({super.key});
@@ -164,10 +165,8 @@ class BookingStatusScreen extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
+                                  LabelValueRow(
+                                    label: Text(
                                         step['title'] as String,
                                         style: TextStyle(
                                           fontSize: 15,
@@ -175,7 +174,7 @@ class BookingStatusScreen extends StatelessWidget {
                                           color: isActive || isCompleted ? AppColors.slate900 : AppColors.slate400,
                                         ),
                                       ),
-                                      Text(
+                                    value: Text(
                                         step['time'] as String,
                                         style: TextStyle(
                                           fontSize: 11,
@@ -183,7 +182,6 @@ class BookingStatusScreen extends StatelessWidget {
                                           color: isActive ? AppColors.primary : AppColors.slate400,
                                         ),
                                       ),
-                                    ],
                                   ),
                                   SizedBox(height: 4),
                                   Text(

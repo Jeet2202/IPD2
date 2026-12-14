@@ -6,6 +6,7 @@ import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../l10n/app_translations.dart';
+import '../../../widgets/label_value_row.dart';
 
 class InspectionInProgressScreen extends StatefulWidget {
   const InspectionInProgressScreen({super.key});
@@ -181,10 +182,8 @@ class _InspectionInProgressScreenState extends State<InspectionInProgressScreen>
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
+                                  LabelValueRow(
+                                    label: Text(
                                         step['title'] as String,
                                         style: TextStyle(
                                           fontSize: 14,
@@ -192,7 +191,7 @@ class _InspectionInProgressScreenState extends State<InspectionInProgressScreen>
                                           color: isDone || isActive ? AppColors.slate900 : AppColors.slate400,
                                         ),
                                       ),
-                                      Text(
+                                    value: Text(
                                         step['time'] as String,
                                         style: TextStyle(
                                           fontSize: 11,
@@ -200,7 +199,6 @@ class _InspectionInProgressScreenState extends State<InspectionInProgressScreen>
                                           color: isActive ? AppColors.primary : AppColors.slate400,
                                         ),
                                       ),
-                                    ],
                                   ),
                                 ],
                               ),

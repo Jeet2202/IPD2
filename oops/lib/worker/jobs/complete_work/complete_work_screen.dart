@@ -4,6 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/app_translations.dart';
+import '../../../widgets/label_value_row.dart';
 
 class WorkerCompleteWorkScreen extends StatefulWidget {
   const WorkerCompleteWorkScreen({super.key});
@@ -205,10 +206,8 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
                     SizedBox(height: 12),
                     Divider(color: AppColors.slate200),
                     SizedBox(height: 8),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
+                    LabelValueRow(
+                      label: Text(
                           'total_receivable_amount'.tr(context),
                           style: TextStyle(
                             fontSize: 15,
@@ -216,7 +215,7 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
                             color: AppColors.slate900,
                           ),
                         ),
-                        Text(
+                      value: Text(
                           '₹ $_totalAmount',
                           style: TextStyle(
                             fontSize: 22,
@@ -224,7 +223,6 @@ class _WorkerCompleteWorkScreenState extends State<WorkerCompleteWorkScreen> {
                             color: AppColors.success,
                           ),
                         ),
-                      ],
                     ),
                   ],
                 ),

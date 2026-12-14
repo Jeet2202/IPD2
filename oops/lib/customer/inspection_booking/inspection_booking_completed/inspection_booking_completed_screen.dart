@@ -6,6 +6,7 @@ import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../l10n/app_translations.dart';
+import '../../../widgets/label_value_row.dart';
 
 class InspectionBookingCompletedScreen extends StatefulWidget {
   const InspectionBookingCompletedScreen({super.key});
@@ -112,12 +113,9 @@ class _InspectionBookingCompletedScreenState extends State<InspectionBookingComp
                 ),
                 child: Column(
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('total_amount_paid'.tr(context), style: TextStyle(fontSize: 14, color: AppColors.slate500)),
-                        Text('485000'.tr(context), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
-                      ],
+                    LabelValueRow(
+                      label: Text('total_amount_paid'.tr(context), style: TextStyle(fontSize: 14, color: AppColors.slate500)),
+                      value: Text('485000'.tr(context), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                     ),
                     SizedBox(height: 16),
                     Divider(color: AppColors.slate100, height: 1),

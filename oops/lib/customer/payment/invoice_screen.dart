@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/app_translations.dart';
+import '../../widgets/label_value_row.dart';
 
 class InvoiceScreen extends StatelessWidget {
   const InvoiceScreen({super.key});
@@ -130,12 +131,9 @@ class InvoiceScreen extends StatelessWidget {
                     SizedBox(height: 14),
 
                     // Grand Total
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('total_amount_paid'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
-                        Text('37700'.tr(context), style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
-                      ],
+                    LabelValueRow(
+                      label: Text('total_amount_paid'.tr(context), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.slate900)),
+                      value: Text('37700'.tr(context), style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                     ),
                   ],
                 ),
@@ -193,11 +191,9 @@ class InvoiceScreen extends StatelessWidget {
   }
 
   Widget _buildLineItem(String label, String val, {bool isDiscount = false}) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(label, style: TextStyle(fontSize: 13, color: isDiscount ? AppColors.green600 : AppColors.slate500)),
-        Text(
+    return LabelValueRow(
+      label: Text(label, style: TextStyle(fontSize: 13, color: isDiscount ? AppColors.green600 : AppColors.slate500)),
+      value: Text(
           val,
           style: TextStyle(
             fontSize: 13,
@@ -205,7 +201,6 @@ class InvoiceScreen extends StatelessWidget {
             color: isDiscount ? AppColors.green600 : AppColors.slate900,
           ),
         ),
-      ],
     );
   }
 }

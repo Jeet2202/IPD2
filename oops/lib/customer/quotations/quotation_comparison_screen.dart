@@ -5,6 +5,7 @@ import '../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../models/quotation_model.dart';
 import '../../l10n/app_translations.dart';
+import '../../widgets/label_value_row.dart';
 
 class QuotationComparisonScreen extends StatelessWidget {
   final String bookingNumber;
@@ -217,14 +218,12 @@ class QuotationComparisonScreen extends StatelessWidget {
   Widget _buildRow(String label, String value, {bool isDiscount = false}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
+      child: LabelValueRow(
+        label: Text(
             label,
             style: const TextStyle(fontSize: 11, color: AppColors.slate500),
           ),
-          Text(
+        value: Text(
             value,
             style: TextStyle(
               fontSize: 11,
@@ -232,7 +231,6 @@ class QuotationComparisonScreen extends StatelessWidget {
               color: isDiscount ? AppColors.successDark : AppColors.slate900,
             ),
           ),
-        ],
       ),
     );
   }

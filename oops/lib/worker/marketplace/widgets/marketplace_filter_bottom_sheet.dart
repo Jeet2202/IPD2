@@ -3,6 +3,7 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
+import '../../../widgets/label_value_row.dart';
 
 class MarketplaceFilterData {
   final String? bookingType;
@@ -306,10 +307,8 @@ class _MarketplaceFilterBottomSheetState
 
                   if (_enablePriceFilter) ...[
                     const SizedBox(height: 6),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
+                    LabelValueRow(
+                      label: Text(
                           '₹ ${_priceRange.start.toStringAsFixed(0)}',
                           style: const TextStyle(
                             fontSize: 13,
@@ -317,7 +316,7 @@ class _MarketplaceFilterBottomSheetState
                             color: AppColors.primary,
                           ),
                         ),
-                        Text(
+                      value: Text(
                           '₹ ${_priceRange.end.toStringAsFixed(0)}',
                           style: const TextStyle(
                             fontSize: 13,
@@ -325,7 +324,6 @@ class _MarketplaceFilterBottomSheetState
                             color: AppColors.primary,
                           ),
                         ),
-                      ],
                     ),
                     RangeSlider(
                       values: _priceRange,
