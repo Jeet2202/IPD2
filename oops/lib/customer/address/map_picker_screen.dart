@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart' hide Size;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:latlong2/latlong.dart' as ll;
+import 'package:flutter_map/flutter_map.dart' as fm;
 
 import '../../services/location_service.dart';
 import '../../l10n/app_translations.dart';
@@ -34,6 +35,8 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
   static const _defaultCenter = ll.LatLng(19.0760, 72.8777);
 
   MapboxMap? _mapboxMap;
+  final fm.MapController _osmController = fm.MapController();
+  late final bool _useMapbox;
   late ll.LatLng _selectedLocation;
 
   bool _isGeocodingLoading = false;
@@ -47,8 +50,11 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
   void initState() {
     super.initState();
     _selectedLocation = widget.initialLocation ?? _defaultCenter;
-    final token = dotenv.env['MAPBOX_PUBLIC_TOKEN'] ?? 'YOUR_MAPBOX_PUBLIC_TOKEN_HERE';
-    MapboxOptions.setAccessToken(token);
+    final token = (dotenv.env['MAPBOX_PUBLIC_TOKEN'] ?? '').trim();
+    // Without a real Mapbox token the Mapbox map renders black, so fall back
+    // to OpenStreetMap tiles (flutter_map, no API key needed).
+    _useMapbox = token.isNotEmpty && !token.startsWith('YOUR_');
+    if (_useMapbox) MapboxOptions.setAccessToken(token);
     _geocodeSelected();
   }
 
@@ -93,11 +99,14 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
         _isLocatingGps = false;
       });
 
-      if (_mapboxMap != null) {
-        _mapboxMap!.setCamera(CameraOptions(
+      if (_useMapbox) {
+        _mapboxMap?.setCamera(CameraOptions(
             center: Point(coordinates: Position(loc.longitude, loc.latitude)),
             zoom: 16.0,
         ));
+      } else {
+        _currentZoom = 16.0;
+        _osmController.move(_selectedLocation, 16.0);
       }
       await _geocodeSelected();
     } on LocationException catch (e) {
@@ -233,6 +242,11 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
   }
 
   void _zoomIn() {
+    if (!_useMapbox) {
+      _currentZoom = (_currentZoom + 1).clamp(4.0, 19.0);
+      _osmController.move(_osmController.camera.center, _currentZoom);
+      return;
+    }
     if (_mapboxMap != null) {
       _currentZoom = (_currentZoom + 1).clamp(4.0, 19.0);
       _mapboxMap!.setCamera(CameraOptions(zoom: _currentZoom));
@@ -240,6 +254,11 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
   }
 
   void _zoomOut() {
+    if (!_useMapbox) {
+      _currentZoom = (_currentZoom - 1).clamp(4.0, 19.0);
+      _osmController.move(_osmController.camera.center, _currentZoom);
+      return;
+    }
     if (_mapboxMap != null) {
       _currentZoom = (_currentZoom - 1).clamp(4.0, 19.0);
       _mapboxMap!.setCamera(CameraOptions(zoom: _currentZoom));
@@ -269,19 +288,41 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
       body: Stack(
         children: [
           // ── Mapbox Map ────────────────────────────────────────────
-          MapWidget(
-            onMapCreated: _onMapCreated,
-            cameraOptions: CameraOptions(
-                center: Point(coordinates: Position(
-                    _selectedLocation.longitude, 
-                    _selectedLocation.latitude
-                )),
-                zoom: _currentZoom,
+          if (_useMapbox)
+            MapWidget(
+              onMapCreated: _onMapCreated,
+              cameraOptions: CameraOptions(
+                  center: Point(coordinates: Position(
+                      _selectedLocation.longitude,
+                      _selectedLocation.latitude
+                  )),
+                  zoom: _currentZoom,
+              ),
+              onCameraChangeListener: (CameraChangedEventData event) {
+                  _fetchCenterAndGeocode();
+              },
+            )
+          else
+            fm.FlutterMap(
+              mapController: _osmController,
+              options: fm.MapOptions(
+                initialCenter: _selectedLocation,
+                initialZoom: _currentZoom,
+                minZoom: 4,
+                maxZoom: 19,
+                onPositionChanged: (camera, hasGesture) {
+                  _selectedLocation = camera.center;
+                  _currentZoom = camera.zoom;
+                  if (hasGesture) _geocodeSelected();
+                },
+              ),
+              children: [
+                fm.TileLayer(
+                  urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                  userAgentPackageName: 'com.yourally.ally',
+                ),
+              ],
             ),
-            onCameraChangeListener: (CameraChangedEventData event) {
-                _fetchCenterAndGeocode();
-            },
-          ),
 
           // ── Center Marker (always points at selected location) ───────
           const Center(
@@ -477,7 +518,8 @@ class _BottomPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+      padding: EdgeInsets.fromLTRB(
+          20, 16, 20, 16 + MediaQuery.of(context).padding.bottom),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
