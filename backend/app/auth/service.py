@@ -227,34 +227,6 @@ class AuthService:
             )
 
     @staticmethod
-    def _queue_registration_otp_email(
-        background_tasks: BackgroundTasks | None,
-        to_email: str,
-        otp_code: str,
-        user_name: str | None,
-    ) -> str:
-        try:
-            if background_tasks is not None:
-                background_tasks.add_task(
-                    AuthService._send_registration_otp_background,
-                    to_email=to_email,
-                    otp_code=otp_code,
-                    user_name=user_name,
-                )
-            else:
-                asyncio.create_task(
-                    AuthService._send_registration_otp_background(
-                        to_email=to_email,
-                        otp_code=otp_code,
-                        user_name=user_name,
-                    )
-                )
-            return "queued"
-        except Exception:
-            logger.exception("Failed to queue registration OTP email")
-            return "failed_to_queue"
-
-    @staticmethod
     async def register(
         payload: RegisterRequest,
         background_tasks: BackgroundTasks | None = None,
@@ -374,12 +346,17 @@ class AuthService:
             )
 
         email_started_at = perf_counter()
-        email_delivery_status = AuthService._queue_registration_otp_email(
-            background_tasks=background_tasks,
-            to_email=payload.email,
-            otp_code=plain_otp,
-            user_name=user.full_name,
-        )
+        try:
+            await AuthService._deliver_otp_email(
+                purpose="registration",
+                to_email=payload.email,
+                otp_code=plain_otp,
+                user_name=user.full_name,
+            )
+            email_delivery_status = "sent"
+        except AppException:
+            # The account exists and is unverified; the user can request a new code.
+            email_delivery_status = "failed"
         logger.info(
             "Registration email scheduling completed | user_id=%s | status=%s | duration_ms=%.2f",
             str(user.id),
@@ -389,7 +366,12 @@ class AuthService:
 
         user_response = AuthService._to_user_response(user)
         info = {
-            "message": "Account registered successfully. An OTP verification code has been queued for email delivery.",
+            "message": (
+                "Account registered successfully. A verification code has been emailed to you."
+                if email_delivery_status == "sent"
+                else "Account registered, but we couldn't send the verification email. "
+                "Please use 'Resend code' to get a new one."
+            ),
             "email": user.email,
             "registration_status": "pending_email_verification",
             "email_delivery_status": email_delivery_status,
@@ -587,6 +569,50 @@ class AuthService:
             return "failed_to_queue"
 
     @staticmethod
+    async def _deliver_otp_email(
+        purpose: str,
+        to_email: str,
+        otp_code: str,
+        user_name: str | None,
+    ) -> None:
+        """
+        Send an OTP email inline and raise if it was not delivered.
+
+        Used where the caller is allowed to tell the user about a failure
+        (registration, login, email verification). Never use it for
+        password_reset: that flow must stay silent to avoid account enumeration.
+        """
+        started_at = perf_counter()
+        try:
+            if purpose == "registration":
+                sent = await email_service.send_registration_otp(to_email, otp_code, user_name)
+            elif purpose == "login":
+                sent = await email_service.send_login_otp(to_email, otp_code, user_name)
+            else:
+                sent = await email_service.send_email_verification_otp(to_email, otp_code, user_name)
+        except Exception as exc:
+            logger.error(
+                "OTP email failed | purpose=%s | error=%s | duration_ms=%.2f",
+                purpose,
+                type(exc).__name__,
+                _elapsed_ms(started_at),
+            )
+            sent = False
+
+        if not sent:
+            raise AppException(
+                message="We couldn't send the verification email right now. Please try again in a moment.",
+                error_code="EMAIL_DELIVERY_FAILED",
+                status_code=503,
+            )
+
+        logger.info(
+            "OTP email delivered | purpose=%s | duration_ms=%.2f",
+            purpose,
+            _elapsed_ms(started_at),
+        )
+
+    @staticmethod
     async def resend_email_otp(
         payload: ResendEmailOTPRequest,
         background_tasks: BackgroundTasks | None = None,
@@ -606,13 +632,22 @@ class AuthService:
         )
 
         user_name = user.full_name if user else None
-        AuthService._queue_otp_email(
-            background_tasks=background_tasks,
-            purpose=payload.purpose,
-            to_email=payload.email,
-            otp_code=plain_otp,
-            user_name=user_name,
-        )
+        if payload.purpose == "password_reset":
+            # Stay silent: a visible failure would reveal whether the account exists.
+            AuthService._queue_otp_email(
+                background_tasks=background_tasks,
+                purpose=payload.purpose,
+                to_email=payload.email,
+                otp_code=plain_otp,
+                user_name=user_name,
+            )
+        else:
+            await AuthService._deliver_otp_email(
+                purpose=payload.purpose,
+                to_email=payload.email,
+                otp_code=plain_otp,
+                user_name=user_name,
+            )
 
         return {"message": f"A new verification OTP code has been sent to {payload.email}."}
 

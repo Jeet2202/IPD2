@@ -60,11 +60,17 @@ Code path: `app/auth/service.py` → `app/email/service.py` →
 `app/email/provider.py` (`BrevoEmailProvider`: `POST https://api.brevo.com/v3/smtp/email`
 over HTTPS via `httpx`, so it also works on hosts that block SMTP ports).
 
-If `BREVO_API_KEY` or `SENDER_EMAIL` is missing, sending raises
-`EmailProviderConfigException`. The API **still returns success** (emails are
-sent in the background and failures are only logged), so users silently receive
-nothing. **OTP is never printed to the console** and is stored hashed, so it
-cannot be recovered.
+If `BREVO_API_KEY` or `SENDER_EMAIL` is missing (or Brevo rejects the send),
+what the user sees depends on the flow:
+
+| Flow | On email failure |
+|------|------------------|
+| Register | `201`, account kept (unverified), `email_delivery_status: "failed"` and a message telling the user to tap "Resend code". |
+| Resend OTP (`registration`, `login`, `email_verification`) | `503` with `error_code: EMAIL_DELIVERY_FAILED`. |
+| Forgot password / resend `password_reset` | Still silent success (sent in the background) so the response never reveals whether the account exists. Failures are only logged. |
+
+**OTP is never printed to the console** and is stored hashed, so it cannot be
+recovered.
 
 To enable real mail:
 

@@ -15,6 +15,7 @@ from app.main import app
 from app.auth.schemas import RegisterRequest, ResendEmailOTPRequest, VerifyEmailRequest
 from app.auth.service import AuthService
 from app.core.config import Settings, settings
+from app.core.exceptions import AppException
 from app.email.exceptions import EmailProviderConfigException, EmailSendFailedException
 from app.email.provider import (
     BREVO_TRANSACTIONAL_EMAIL_URL,
@@ -190,12 +191,11 @@ async def test_customer_and_worker_registration_send_otp_via_brevo(brevo_setting
          patch("app.auth.service.email_service", fresh_email_service), \
          patch("app.email.provider.httpx.AsyncClient", return_value=cm):
         user_resp, info = await AuthService.register(payload, background_tasks=bg)
-        assert len(bg.tasks) == 1
-        await bg()
+        assert len(bg.tasks) == 0
 
     assert user_resp.role == role
     assert info["registration_status"] == "pending_email_verification"
-    assert info["email_delivery_status"] == "queued"
+    assert info["email_delivery_status"] == "sent"
 
     if role == UserRole.CUSTOMER:
         cust_prof.assert_awaited_once_with(user_id)
@@ -252,8 +252,7 @@ async def test_resend_email_otp_uses_brevo(brevo_settings):
             ResendEmailOTPRequest(email="customer@example.com", purpose="registration"),
             background_tasks=bg,
         )
-        assert len(bg.tasks) == 1
-        await bg()
+        assert len(bg.tasks) == 0
 
     assert "customer@example.com" in res["message"]
     assert "778899" in client.post.await_args.kwargs["json"]["htmlContent"]
@@ -362,8 +361,88 @@ async def test_register_and_verify_http_routes_preserve_flutter_contract(brevo_s
     assert body["success"] is True
     assert body["data"]["email"] == fake_user.email
     assert body["data"]["registration_status"] == "pending_email_verification"
-    assert body["data"]["email_delivery_status"] == "queued"
+    assert body["data"]["email_delivery_status"] == "sent"
     assert body["data"]["user"]["role"] == role.value
     client.post.assert_awaited_once()
     assert "246810" in client.post.await_args.kwargs["json"]["htmlContent"]
 
+
+
+# ---------------------------------------------------------------------------
+# Email delivery failures are visible to the user (except password reset)
+# ---------------------------------------------------------------------------
+
+def _failing_email_service():
+    return EmailService(provider=BrevoEmailProvider())
+
+
+async def test_resend_email_otp_reports_delivery_failure(brevo_settings):
+    user = SimpleNamespace(
+        id=PydanticObjectId(), email="customer@example.com", full_name="Customer", is_email_verified=False
+    )
+    cm, _ = _mock_async_client(
+        post_return_value=_fake_response(401, {"code": "unauthorized", "message": "Invalid API key"})
+    )
+    for purpose in ("registration", "login", "email_verification"):
+        with patch("app.auth.service.AuthRepository.find_user_by_email", new=AsyncMock(return_value=user)), \
+             patch("app.auth.service.OTPService.resend_otp", new=AsyncMock(return_value=("778899", MagicMock()))), \
+             patch("app.auth.service.email_service", _failing_email_service()), \
+             patch("app.email.provider.httpx.AsyncClient", return_value=cm):
+            with pytest.raises(AppException) as exc:
+                await AuthService.resend_email_otp(
+                    ResendEmailOTPRequest(email="customer@example.com", purpose=purpose),
+                    background_tasks=BackgroundTasks(),
+                )
+        assert exc.value.error_code == "EMAIL_DELIVERY_FAILED"
+        assert exc.value.status_code == 503
+        assert "test-brevo-secret-key" not in exc.value.message
+
+
+async def test_resend_password_reset_stays_silent_on_delivery_failure(brevo_settings):
+    user = SimpleNamespace(
+        id=PydanticObjectId(), email="customer@example.com", full_name="Customer", is_email_verified=True
+    )
+    bg = BackgroundTasks()
+    cm, _ = _mock_async_client(
+        post_return_value=_fake_response(401, {"code": "unauthorized", "message": "Invalid API key"})
+    )
+    with patch("app.auth.service.AuthRepository.find_user_by_email", new=AsyncMock(return_value=user)), \
+         patch("app.auth.service.OTPService.resend_otp", new=AsyncMock(return_value=("778899", MagicMock()))), \
+         patch("app.auth.service.email_service", _failing_email_service()), \
+         patch("app.email.provider.httpx.AsyncClient", return_value=cm):
+        res = await AuthService.resend_email_otp(
+            ResendEmailOTPRequest(email="customer@example.com", purpose="password_reset"),
+            background_tasks=bg,
+        )
+        assert len(bg.tasks) == 1
+        await bg()  # delivery fails inside the background task; nothing is raised
+
+    assert "customer@example.com" in res["message"]
+
+
+async def test_register_reports_failed_email_delivery_but_keeps_account(brevo_settings):
+    fake_user = SimpleNamespace(
+        id=PydanticObjectId(), email="fail@example.com", phone="9876543210", full_name="Test User",
+        role=UserRole.CUSTOMER, is_active=True, is_email_verified=False, is_phone_verified=False,
+        last_login=None, created_at=datetime.now(timezone.utc),
+    )
+    payload = RegisterRequest(
+        email=fake_user.email, phone="9876543210", password="StrongPassword123!",
+        first_name="Test", last_name="User", role=UserRole.CUSTOMER,
+    )
+    cm, _ = _mock_async_client(
+        post_return_value=_fake_response(401, {"code": "unauthorized", "message": "Invalid API key"})
+    )
+    with patch("app.auth.service.AuthRepository.email_exists", new=AsyncMock(return_value=False)), \
+         patch("app.auth.service.AuthRepository.phone_exists", new=AsyncMock(return_value=False)), \
+         patch("app.auth.service.AuthRepository.create_user", new=AsyncMock(return_value=fake_user)), \
+         patch("app.auth.service.AuthService.create_customer_profile", new=AsyncMock()), \
+         patch("app.auth.service.AuthService._rollback_registration", new=AsyncMock()) as rollback, \
+         patch("app.auth.service.OTPService.generate_otp", new=AsyncMock(return_value=("654321", MagicMock()))), \
+         patch("app.auth.service.email_service", _failing_email_service()), \
+         patch("app.email.provider.httpx.AsyncClient", return_value=cm):
+        _, info = await AuthService.register(payload, background_tasks=BackgroundTasks())
+
+    rollback.assert_not_awaited()
+    assert info["email_delivery_status"] == "failed"
+    assert "couldn't send" in info["message"]
